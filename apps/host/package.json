@@ -10,8 +10,10 @@
     "typecheck": "tsc -p ."
   },
   "dependencies": {
+    "@hush/sdk": "*",
     "@hush/shared": "*",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "uqr": "^0.1.3"
   }
 }

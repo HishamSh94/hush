@@ -18,4 +18,15 @@ export interface ServerHealth {
   name: string;
   status: 'ok';
   time: string;
+  /**
+   * The server PC's address on the home network (e.g. "192.168.1.8"), or null if unknown.
+   * The TV uses it to build a QR link phones can open, even when the TV page itself was
+   * opened as "localhost".
+   */
+  lanAddress: string | null;
+}
+
+/** Link a phone opens to join a room, e.g. http://192.168.1.8:5174/j/ABCD */
+export function joinUrl(controllerHost: string, code: string, port: number = PORTS.controller): string {
+  return `http://${controllerHost}:${port}/j/${code}`;
 }

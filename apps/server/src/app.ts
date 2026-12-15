@@ -2,10 +2,16 @@
 import { createEndpoint, createRouter, defineRoom, defineServer } from '@colyseus/core';
 import { WebSocketTransport } from '@colyseus/ws-transport';
 import { APP_NAME, type ServerHealth } from '@hush/shared';
+import { findLanAddress } from './lanAddress.ts';
 import { PartyRoom } from './rooms/PartyRoom.ts';
 
 const health = createEndpoint('/', { method: 'GET' }, async (ctx) => {
-  const body: ServerHealth = { name: `${APP_NAME} server`, status: 'ok', time: new Date().toISOString() };
+  const body: ServerHealth = {
+    name: `${APP_NAME} server`,
+    status: 'ok',
+    time: new Date().toISOString(),
+    lanAddress: findLanAddress(),
+  };
   // The TV and phone pages run on other ports, so allow them to read this.
   ctx.setHeader('Access-Control-Allow-Origin', '*');
   return ctx.json(body);

@@ -1,23 +1,114 @@
-/* TV first: big text, dark background, 5% safe margins for TV overscan. */
+/* TV first: readable from 3 metres, dark background, 5% safe margins for TV overscan.
+   Sizes use vh/vw so the layout scales from a laptop to a 75" TV. */
 :root {
   color-scheme: dark;
-  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  font-family: system-ui, 'Segoe UI', Roboto, 'Noto Sans', 'Noto Sans Arabic', Tahoma, sans-serif;
   background: #12101c;
   color: #f4f1ff;
+  --accent: #ffcf4a;
+  --panel: #1d1930;
+  --muted: #b7b0d4;
 }
 * { box-sizing: border-box; }
 html, body, #root { height: 100%; margin: 0; }
-.screen {
+
+/* Focus ring for TV remote (D-pad) and keyboard users: big and obvious. */
+:focus-visible { outline: 0.6vh solid var(--accent); outline-offset: 0.6vh; }
+
+.center {
   height: 100%;
   padding: 5vh 5vw;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2vh;
+  gap: 3vh;
+  text-align: center;
 }
-h1 { font-size: 12vh; margin: 0; letter-spacing: 0.05em; }
-.subtitle { font-size: 4vh; margin: 0; opacity: 0.7; }
-.status { font-size: 3.5vh; padding: 1vh 3vh; border-radius: 99px; background: #2a2540; }
-.status-online { background: #1f5f3a; }
-.status-offline { background: #6b2230; }
+.logo { font-size: 12vh; margin: 0; letter-spacing: 0.05em; }
+.subtitle { font-size: 4vh; margin: 0; color: var(--muted); }
+.button {
+  font: inherit;
+  font-size: 4vh;
+  padding: 1.5vh 5vh;
+  border: none;
+  border-radius: 99px;
+  background: var(--accent);
+  color: #12101c;
+  cursor: pointer;
+}
+
+/* ---------- Lobby ---------- */
+.lobby {
+  height: 100%;
+  padding: 5vh 5vw;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 4vw;
+}
+.join-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 4vh;
+}
+.eyebrow { font-size: 4vh; margin: 0; color: var(--muted); }
+.room-code {
+  margin: 0;
+  font-size: 22vh;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.join-how { font-size: 3.2vh; margin: 0; color: var(--muted); max-width: 40vw; }
+.join-how strong { color: #fff; }
+.qr { width: 32vh; height: 32vh; border-radius: 1.5vh; }
+
+.players-panel {
+  background: var(--panel);
+  border-radius: 3vh;
+  padding: 4vh 3vw;
+  overflow: hidden;
+}
+.players-panel h2 { font-size: 5vh; margin: 0 0 3vh; display: flex; align-items: baseline; gap: 2vh; }
+.count { font-size: 3.5vh; color: var(--muted); font-weight: 400; }
+.waiting { font-size: 3.5vh; color: var(--muted); margin: 0; }
+.players {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1.6vh;
+}
+.player {
+  display: flex;
+  align-items: center;
+  gap: 2vh;
+  font-size: 4.2vh;
+  min-height: 6vh;
+}
+.player.away { opacity: 0.45; }
+.seat {
+  flex: none;
+  width: 6vh;
+  height: 6vh;
+  border-radius: 50%;
+  background: #2f2950;
+  display: grid;
+  place-items: center;
+  font-size: 3vh;
+  font-weight: 700;
+}
+.name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; unicode-bidi: isolate; }
+.badge {
+  flex: none;
+  font-size: 2.4vh;
+  padding: 0.6vh 1.6vh;
+  border-radius: 99px;
+  background: #2f2950;
+  color: var(--muted);
+}
+.badge.leader { background: var(--accent); color: #12101c; font-weight: 700; }

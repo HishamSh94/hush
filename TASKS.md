@@ -23,7 +23,7 @@ Legend: [ ] todo, [x] done. Update this file at the end of every session.
 - [x] Server: create room with 4-letter code
 - [x] Server: join room by code, with errors (not found, full, already started)
 - [x] Party leader = first phone to join; leader starts the game and kicks players; passes to lowest seat
-- [ ] Host page shows the code and a QR code
+- [x] Host page shows the code and a QR code (plus live player list with leader badge)
 - [ ] Controller page /j/CODE and manual PIN entry
 - [ ] Player enters name; host shows players live
 - [ ] Phone button press appears on the host
