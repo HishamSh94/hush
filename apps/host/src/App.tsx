@@ -94,7 +94,7 @@ export function App() {
   if (screen.kind === 'error') return <ErrorScreen message={screen.message} onRetry={retry} />;
   return (
     <main className="center">
-      <h1 className="logo">{APP_NAME}</h1>
+      <h1 className="logo brand">{APP_NAME.toLowerCase()}!</h1>
       <p className="subtitle">Opening a room…</p>
     </main>
   );
@@ -106,7 +106,7 @@ function ErrorScreen({ message, onRetry }: { message: string; onRetry: () => voi
   useEffect(() => button.current?.focus(), []);
   return (
     <main className="center">
-      <h1 className="logo">{APP_NAME}</h1>
+      <h1 className="logo brand">{APP_NAME.toLowerCase()}!</h1>
       <p className="subtitle" role="alert">
         {message}
       </p>

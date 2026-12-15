@@ -22,11 +22,13 @@ export function PhoneResults({ snapshot, connection, me, isLeader }: Props) {
 
   return (
     <section className="phone-results">
-      <p className="eyebrow">Game over</p>
+      <p className="tag game-over">Game over</p>
       {mine && (
         <>
-          <p className="big">{mine.place === 1 ? 'You won!' : `You came ${placeText(mine.place)}`}</p>
-          <p className="hint">{mine.score} points</p>
+          <div className={`place-card sticker ${mine.place === 1 ? 'tone-yellow' : 'tone-lavender'}`}>
+            <span className="place-big">{mine.place === 1 ? 'You won!' : `You came ${placeText(mine.place)}`}</span>
+            <span className="place-points">{mine.score.toLocaleString('en')} points</span>
+          </div>
         </>
       )}
       {isLeader ? (

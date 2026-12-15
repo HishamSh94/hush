@@ -30,6 +30,8 @@ Full plan: docs/Party-Game-Platform-Product-Document.pdf
 - apps/server      realtime server (rooms, players, game state)
 - packages/sdk     Game SDK: interface every mini-game implements
 - packages/shared  shared types and the host/controller/server message protocol
+- packages/theme   the "Pop Party" look: colours, font, sticker/tag/tone classes (pop.css). Use its
+                   CSS variables (var(--ink), var(--coral)…) in every screen and game; no new colours
 - games/<id>       one folder per mini-game: rules.ts (server referee), Tv.tsx, Phone.tsx, info.ts, tests.
                    Register a new game in apps/server/src/games.ts, apps/host/src/games.ts, apps/controller/src/games.ts
 - content/en, content/ar  game content files

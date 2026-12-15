@@ -12,7 +12,7 @@ export function GamePicker({ connection, playerCount }: { connection: PartyConne
         return (
           <button
             key={info.id}
-            className="game-card"
+            className="game-card sticker"
             disabled={tooFew || tooMany}
             onClick={() => connection.send({ type: 'start', gameId: info.id })}
           >

@@ -34,7 +34,7 @@ Legend: [ ] todo, [x] done. Update this file at the end of every session.
 - [x] Tested on my real phone and real TV or laptop browser (iPhone 17 Pro Max + TCL Google TV in BrowseHere: text readable, AFK works, round trip ~20 ms)
 - [ ] Demo recorded or screenshots saved (optional: drop photos into docs/screenshots/)
 
-Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, timers and Quick Tap done; next: visual style mockups, then Quick Quiz.
+Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, timers and Quick Tap done; Pop Party look picked and applied to every screen; next: Quick Quiz.
 
 ## Step 2 - Platform core (weeks 5-10)
 - [ ] Avatars and name filter (English and Arabic)
@@ -48,10 +48,12 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
 - [x] Test game 'Quick Tap' (games/quick-tap): picker, play, results, play again
 - [x] Quick Tap on the real iPhone + TCL TV (owner confirmed)
 - [x] Show 2-3 visual style options as mockups (TV lobby, phone, question screen) - 3 looks: A Neon Night, B Pop Party, C Desert Evening: https://claude.ai/artifact/EbfyeBKHCBPG2sGUsopy6r (private to the owner)
-- [ ] Owner picks a look (or a mix)
-- [ ] Design system for TV and phone; Arabic and Latin fonts
+- [x] Owner picks a look: B 'Pop Party'
+- [x] Design system for TV and phone (packages/theme); one font for Arabic and Latin; lobby, Quick Tap, results restyled
+- [ ] Owner checks the new look on the real iPhone + TCL TV
+- [ ] Bundle the font files with the app instead of loading them from Google Fonts (before launch)
 - [ ] Game picker with mouse, keyboard and D-pad navigation (check TV remote reaches every button)
-- [x] Scoreboard and results screens (first version; restyled after the visual style is picked)
+- [x] Scoreboard and results screens (TV podium for the top 3)
 - [ ] Analytics events (join funnel, time to join, rematch)
 - [ ] Error tracking
 

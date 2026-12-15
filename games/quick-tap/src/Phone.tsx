@@ -50,7 +50,7 @@ export function QuickTapPhone({ view, privateView, me, send }: PhoneScreenProps<
       )}
       {/* onPointerDown: reacts the instant the finger touches, not when it lifts. */}
       <button
-        className={`qt-tap ${className}`}
+        className={`qt-tap sticker ${className}`}
         onPointerDown={tap}
         onKeyDown={(e) => {
           if (e.key === 'Enter' || e.key === ' ') {

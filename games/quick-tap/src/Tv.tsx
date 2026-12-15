@@ -1,5 +1,6 @@
 // Quick Tap on the TV: big "Get ready… / GO! / winner" in the middle, scores on the side.
 import type { TvScreenProps } from '@hush/sdk';
+import { seatTone, toneClass } from '@hush/theme';
 import type { QuickTapView } from './types.ts';
 import './quickTap.css';
 
@@ -9,7 +10,7 @@ export function QuickTapTv({ view, players }: TvScreenProps<QuickTapView | null>
   const ranked = [...players].sort((a, b) => b.score - a.score || a.seat - b.seat);
   return (
     <main className="qt-tv">
-      <section className={`qt-stage ${view?.stage === 'go' ? 'go' : ''}`} aria-live="assertive">
+      <section className={`qt-stage sticker ${view?.stage ?? 'ready'}`} aria-live="assertive">
         {view && (
           <p className="qt-round">
             Round {view.round} of {view.rounds}
@@ -24,8 +25,9 @@ export function QuickTapTv({ view, players }: TvScreenProps<QuickTapView | null>
           <p className="qt-big">GO!</p>
         ) : view.winnerId ? (
           <>
-            <p className="qt-medium" dir="auto">
-              {view.winnerName} wins!
+            {/* The sentence is English; only the name inside keeps its own (maybe Arabic) direction. */}
+            <p className="qt-medium">
+              <bdi>{view.winnerName}</bdi> wins!
             </p>
             <p className="qt-note">{seconds(view.reactionMs)}</p>
           </>
@@ -33,20 +35,27 @@ export function QuickTapTv({ view, players }: TvScreenProps<QuickTapView | null>
           <p className="qt-medium">Nobody tapped in time</p>
         )}
         {view && view.stage !== 'result' && view.early.length > 0 && (
-          <p className="qt-early" dir="auto">
-            Too early: {view.early.join(', ')}
+          <p className="qt-early">
+            Too early:{' '}
+            {view.early.map((name, i) => (
+              <span key={i}>
+                {i > 0 && ', '}
+                <bdi>{name}</bdi>
+              </span>
+            ))}
           </p>
         )}
       </section>
-      <aside className="qt-scores">
+      <aside className="qt-scores sticker">
         <h2>Scores</h2>
         <ol>
           {ranked.map((p) => (
             <li key={p.id}>
+              <span className={`qt-seat ${toneClass(seatTone(p.seat))}`}>{p.seat}</span>
               <span className="qt-name" dir="auto">
                 {p.name}
               </span>
-              <span className="qt-points">{p.score}</span>
+              <span className="qt-points">{p.score.toLocaleString('en')}</span>
             </li>
           ))}
         </ol>

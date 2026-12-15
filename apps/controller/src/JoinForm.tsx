@@ -47,7 +47,7 @@ export function JoinForm({ initialCode, initialName, busy, failure, onJoin }: Pr
 
   return (
     <main className="screen">
-      <h1 className="logo">{APP_NAME}</h1>
+      <h1 className="logo brand">{APP_NAME.toLowerCase()}!</h1>
       <form className="join-form" onSubmit={submit} noValidate>
         <label className="field">
           <span className="label">Room code</span>

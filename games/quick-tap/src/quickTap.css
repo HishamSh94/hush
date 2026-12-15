@@ -1,38 +1,67 @@
-/* Quick Tap screens. Class names start with qt- so they never clash with other games. */
+/* Quick Tap screens. Class names start with qt- so they never clash with other games.
+   Colours and the "sticker" outline come from @hush/theme (pop.css), loaded by the app. */
 
 /* ---------- TV ---------- */
 .qt-tv {
   height: 100%;
-  padding: 5vh 5vw;
+  padding: 6vh 5vw;
   display: grid;
-  grid-template-columns: 1fr 30vw;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 30vw);
   gap: 4vw;
 }
 .qt-stage {
-  border-radius: 4vh;
-  background: var(--panel, #1d1930);
+  border-radius: 5vh;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 3vh;
+  padding: 4vh;
   text-align: center;
+  background: var(--lavender);
   transition: background-color 120ms;
 }
-.qt-stage.go { background: #1f9d55; }
-.qt-round { font-size: 3.6vh; color: var(--muted, #b7b0d4); margin: 0; letter-spacing: 0.08em; text-transform: uppercase; }
-.qt-stage.go .qt-round { color: #eafff2; }
-.qt-big { font-size: 16vh; font-weight: 900; margin: 0; line-height: 1; }
-.qt-medium { font-size: 7vh; font-weight: 800; margin: 0; unicode-bidi: plaintext; }
-.qt-note { font-size: 3.6vh; margin: 0; color: var(--muted, #b7b0d4); }
-.qt-early { font-size: 3.4vh; margin: 0; color: #ff9aa2; unicode-bidi: plaintext; }
+.qt-stage.go { background: var(--go); }
+.qt-stage.result { background: var(--yellow); }
+.qt-round {
+  margin: 0;
+  font-size: 3.2vh;
+  font-weight: 800;
+  padding: 0.2vh 2.2vh;
+  border: var(--line) solid var(--ink);
+  border-radius: 99px;
+  background: var(--paper);
+}
+.qt-big { font-size: 22vh; font-weight: 800; margin: 0; line-height: 1; }
+.qt-medium { font-size: 9vh; font-weight: 800; margin: 0; line-height: 1.15; max-width: 100%; overflow-wrap: anywhere; }
+.qt-note { font-size: 3.8vh; font-weight: 700; margin: 0; }
+.qt-early {
+  margin: 0;
+  font-size: 3.2vh;
+  font-weight: 800;
+  padding: 0.4vh 2.4vh;
+  border-radius: 99px;
+  background: var(--danger);
+  color: #fff;
+}
 
-.qt-scores { background: var(--panel, #1d1930); border-radius: 3vh; padding: 4vh 2.5vw; overflow: hidden; }
-.qt-scores h2 { font-size: 4.4vh; margin: 0 0 3vh; }
-.qt-scores ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.6vh; }
-.qt-scores li { display: flex; align-items: center; gap: 1.6vh; font-size: 3.8vh; }
+.qt-scores { border-radius: 4.2vh; padding: 4vh 3vh; overflow: hidden; }
+.qt-scores h2 { font-size: 5vh; font-weight: 800; margin: 0 0 2.5vh; }
+.qt-scores ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.4vh; }
+.qt-scores li { display: flex; align-items: center; gap: 1.6vh; font-size: 3.6vh; font-weight: 700; }
+.qt-seat {
+  flex: none;
+  width: 5.2vh;
+  height: 5.2vh;
+  border: calc(var(--line) * 0.6) solid var(--ink);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 2.6vh;
+  font-weight: 800;
+}
 .qt-scores .qt-name { flex: 1; text-align: left; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; unicode-bidi: isolate; }
-.qt-scores .qt-points { font-weight: 800; color: var(--accent, #ffcf4a); }
+.qt-scores .qt-points { font-weight: 800; }
 
 /* ---------- Phone ---------- */
 .qt-phone {
@@ -46,20 +75,21 @@
   flex: 1;
   min-height: 300px;
   width: 100%;
-  border: 0;
-  border-radius: 28px;
-  font: inherit;
+  border-width: 4px;
+  border-radius: 32px;
+  box-shadow: 7px 7px 0 var(--ink);
   font-size: 44px;
-  font-weight: 900;
-  color: #fff;
-  background: #3a3360;
+  font-weight: 800;
+  line-height: 1.15;
+  background: var(--lavender);
   touch-action: manipulation;
   user-select: none;
   -webkit-user-select: none;
   cursor: pointer;
 }
-.qt-tap.go { background: #1f9d55; }
-.qt-tap.early { background: #7a2333; font-size: 30px; }
-.qt-tap.won { background: var(--accent, #ffcf4a); color: #12101c; font-size: 32px; }
-.qt-tap.done { background: #26213f; font-size: 28px; }
-.qt-tap small { display: block; font-size: 18px; font-weight: 500; margin-top: 8px; opacity: 0.9; }
+.qt-tap:active { transform: translate(5px, 5px); box-shadow: 2px 2px 0 var(--ink); }
+.qt-tap.go { background: var(--go); font-size: 72px; }
+.qt-tap.early { background: var(--coral); font-size: 32px; }
+.qt-tap.won { background: var(--yellow); font-size: 32px; }
+.qt-tap.done { background: var(--paper); font-size: 28px; }
+.qt-tap small { display: block; font-size: 18px; font-weight: 700; margin-top: 8px; }

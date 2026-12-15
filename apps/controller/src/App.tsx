@@ -145,7 +145,7 @@ export function App() {
   if (screen.kind === 'rejoining') {
     return (
       <main className="screen">
-        <h1 className="logo">{APP_NAME}</h1>
+        <h1 className="logo brand">{APP_NAME.toLowerCase()}!</h1>
         <p className="hint">Getting your seat back…</p>
       </main>
     );
@@ -164,7 +164,7 @@ export function App() {
   if (screen.kind === 'ended') {
     return (
       <main className="screen">
-        <h1 className="logo">{APP_NAME}</h1>
+        <h1 className="logo brand">{APP_NAME.toLowerCase()}!</h1>
         <p className="hint" role="alert">
           {screen.reason === 'kicked' ? 'You were removed from the room by the party leader.' : 'The room was closed.'}
         </p>

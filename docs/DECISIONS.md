@@ -38,6 +38,11 @@
     timers on the server, keeps scores, refuses late or invalid inputs, and ends a crashed game instead of the room.
     Screens show countdowns from the server's clock. The leader picks and starts games on their phone;
     after a game, the leader chooses 'Play again' or 'Back to the lobby'. 'Quick Tap' is the test game.
+13. Visual style (2026-12-15): **'Pop Party'** (look B of the mockups). Cream background, dark-purple ink
+    outlines with hard shadows, four bright tones (coral, teal, yellow, lavender) for answers, seats and
+    the room code. One font for English and Arabic: Baloo Bhaijaan 2 (free, SIL Open Font License).
+    Lives in packages/theme. The font loads from Google Fonts for now; before launch we bundle the font
+    files with the app (faster on TVs, works without that outside request).
 
 ## Open questions
 - None right now.

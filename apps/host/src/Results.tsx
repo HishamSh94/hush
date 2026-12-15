@@ -1,24 +1,62 @@
-// After a game: final scores, biggest first. Same score = same place.
+// After a game: a podium for the top three, everyone else below. Same score = same place.
 import { rankPlayers, type RoomSnapshot } from '@hush/shared';
 import { TV_GAMES } from './games.ts';
 
+/** Podium order on screen: 2nd on the left, 1st in the middle, 3rd on the right. */
+const PODIUM_SLOTS = [1, 0, 2];
+const PODIUM_TONE = ['tone-yellow', 'tone-teal', 'tone-coral'];
+
 export function Results({ snapshot }: { snapshot: RoomSnapshot }) {
   const name = snapshot.game ? (TV_GAMES[snapshot.game.id]?.info.name ?? 'Game') : 'Game';
+  const ranked = rankPlayers(snapshot.players);
+  const winners = ranked.filter((p) => p.place === 1);
+  const podium = ranked.slice(0, 3);
+  const rest = ranked.slice(3);
+
   return (
     <main className="results">
-      <p className="eyebrow-tv">{name}</p>
-      <h1 className="results-title">Final scores</h1>
-      <ol className="results-list">
-        {rankPlayers(snapshot.players).map((p) => (
-          <li key={p.id} className={p.place === 1 ? 'first' : ''}>
-            <span className="place">{p.place}</span>
-            <span className="name" dir="auto">
-              {p.name}
-            </span>
-            <span className="points">{p.score}</span>
-          </li>
-        ))}
+      <span className="tag game-tag tone-teal">{name} · Final scores</span>
+      <h1 className="results-title">
+        {winners.length === 1 ? (
+          <>
+            <bdi>{winners[0]!.name}</bdi> wins!
+          </>
+        ) : winners.length > 1 ? (
+          "It's a tie!"
+        ) : (
+          'Game over'
+        )}
+      </h1>
+      <ol className="podium">
+        {PODIUM_SLOTS.map((index) => {
+          const p = podium[index];
+          if (!p) return null;
+          return (
+            <li key={p.id} className={`podium-spot spot-${index + 1}`}>
+              <span className="name" dir="auto">
+                {p.name}
+              </span>
+              <div className={`podium-block sticker ${PODIUM_TONE[index]}`}>
+                <span className="podium-place">{p.place}</span>
+                <span className="podium-points">{p.score.toLocaleString('en')}</span>
+              </div>
+            </li>
+          );
+        })}
       </ol>
+      {rest.length > 0 && (
+        <ol className="results-rest">
+          {rest.map((p) => (
+            <li key={p.id} className="rest-pill">
+              <span className="rest-place">{p.place}</span>
+              <span className="name" dir="auto">
+                {p.name}
+              </span>
+              <span className="rest-points">{p.score.toLocaleString('en')}</span>
+            </li>
+          ))}
+        </ol>
+      )}
       <p className="subtitle">The party leader can play again or go back to the lobby on their phone.</p>
     </main>
   );

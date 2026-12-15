@@ -14,7 +14,8 @@
   },
   "dependencies": {
     "@hush/sdk": "*",
-    "@hush/shared": "*"
+    "@hush/shared": "*",
+    "@hush/theme": "*"
   },
   "peerDependencies": {
     "react": "^19.3.1"

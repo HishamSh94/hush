@@ -1,4 +1,5 @@
 import type { RoomSnapshot } from '@hush/shared';
+import { seatTone, toneClass } from '@hush/theme';
 import type { ConnectionStatus, PartyConnection } from '@hush/sdk';
 import { ButtonPad } from './ButtonPad.tsx';
 import { GamePicker } from './GamePicker.tsx';
@@ -67,11 +68,11 @@ export function Joined({ snapshot, connection, status }: Props) {
       <header className="joined-head">
         <p className="eyebrow">Room {snapshot.code}</p>
         <div className="me">
-          <span className="seat">{me.seat}</span>
+          <span className={`seat ${toneClass(seatTone(me.seat))}`}>{me.seat}</span>
           <span className="name" dir="auto">
             {me.name}
           </span>
-          {isLeader && <span className="badge leader">Leader</span>}
+          {isLeader && <span className="tag">Leader</span>}
         </div>
         <p className="hint">
           {others === 0 ? 'Waiting for friends to join…' : `${others} other ${others === 1 ? 'player' : 'players'} here.`}
