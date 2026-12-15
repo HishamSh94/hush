@@ -66,6 +66,8 @@
     on their phone and describes it out loud without saying it. Got it +1 for the team, Skip free, and the other
     team (who see the word) can Buzz if it is said: word lost, -1. Everyone gives clues 1/2/3 times; turns 45/60/90 s.
     Both teams get the same number of turns. The TV never shows the word during a turn. 4-10 players.
+    Owner, same day: the leader picks the teams first (move players, mix randomly, rename teams; names go
+    through the bad-word filter, up to 16 characters, English or Arabic). Fuller how-to-play on the TV and phones.
 
 ## Open questions
 - None right now.

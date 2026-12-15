@@ -11,6 +11,7 @@ const FOUR = ['Ali', 'Sara', 'Omar', 'Lina']; // Coral: Ali, Omar · Teal: Sara,
 function play(options: Record<string, string> = {}, names = FOUR, memory: Record<string, unknown> = {}) {
   const t = testGame(clueCard, names, { options: { ...OPTIONS, ...options }, memory });
   t.start();
+  t.input(names[0]!, { go: true }); // the leader keeps the first split
   t.advance(INTRO_SECONDS * S);
   return t;
 }
@@ -23,9 +24,13 @@ function begin(t: ReturnType<typeof play>) {
 const giverCard = (t: ReturnType<typeof play>) => t.privateView(t.view().giver.id);
 
 describe('Clue Card', () => {
-  it('splits players into two teams by seat, then the first clue giver gets ready', () => {
+  it('starts with a split by seat for the leader to change; then how to play, then the first clue giver', () => {
     const t = testGame(clueCard, FOUR, { options: OPTIONS });
     t.start();
+    expect(t.view()).toMatchObject({ stage: 'setup', ready: true });
+    t.advance(600 * S); // no timer: waits for the leader
+    expect(t.view().stage).toBe('setup');
+    t.input('Ali', { go: true });
     const intro = t.view();
     expect(intro.stage).toBe('intro');
     expect(intro.teams.map((team: { members: { id: string }[] }) => team.members.map((m) => m.id))).toEqual([
@@ -33,6 +38,7 @@ describe('Clue Card', () => {
       ['Sara', 'Lina'],
     ]);
     expect(intro.turns).toBe(1);
+    expect(intro.teams.map((team: { name: string }) => team.name)).toEqual(['Team Coral', 'Team Teal']);
     t.advance(INTRO_SECONDS * S);
     expect(t.view()).toMatchObject({ stage: 'ready', turn: 1, total: 4, team: 'coral', giver: { id: 'Ali' } });
   });
@@ -196,9 +202,93 @@ describe('Clue Card', () => {
     expect(CARD_FILES.ar.cards.map((c) => c.word)).toContain(giverCard(t).word);
   });
 
+  describe('team setup (the leader)', () => {
+    const setUp = (names = FOUR) => {
+      const t = testGame(clueCard, names, { options: OPTIONS });
+      t.start();
+      return t;
+    };
+    const membersOf = (t: ReturnType<typeof setUp>) =>
+      t.view().teams.map((team: { members: { id: string }[] }) => team.members.map((m) => m.id));
+
+    it('moves a player to the other team (seat order kept); no start until each team has 2', () => {
+      const t = setUp();
+      t.input('Ali', { move: 'Lina' });
+      expect(membersOf(t)).toEqual([['Ali', 'Omar', 'Lina'], ['Sara']]);
+      expect(t.view().ready).toBe(false);
+      t.input('Ali', { go: true });
+      expect(t.view().stage).toBe('setup');
+      t.input('Ali', { move: 'Omar' });
+      expect(membersOf(t)).toEqual([['Ali', 'Lina'], ['Sara', 'Omar']]);
+      t.input('Ali', { go: true });
+      expect(t.view().stage).toBe('intro');
+      t.advance(INTRO_SECONDS * S);
+      expect(t.view()).toMatchObject({ stage: 'ready', giver: { id: 'Ali' } });
+      t.input('Ali', { start: true });
+      expect(t.privateView('Lina').role).toBe('guess');
+      expect(t.privateView('Omar').role).toBe('watch');
+    });
+
+    it('only the leader picks teams', () => {
+      const t = setUp();
+      t.input('Sara', { move: 'Ali' });
+      t.input('Sara', { rename: 'teal', name: 'Winners' });
+      t.input('Sara', { go: true });
+      expect(membersOf(t)).toEqual([['Ali', 'Omar'], ['Sara', 'Lina']]);
+      expect(t.view().teams[1].name).toBe('Team Teal');
+      expect(t.view().stage).toBe('setup');
+    });
+
+    it('team names: English or Arabic, friendly, short, not the same as the other team', () => {
+      const t = setUp();
+      t.input('Ali', { rename: 'coral', name: '  الصقور  ' });
+      t.input('Ali', { rename: 'teal', name: 'The Lions' });
+      expect(t.view().teams.map((x: { name: string }) => x.name)).toEqual(['الصقور', 'The Lions']);
+      t.input('Ali', { rename: 'teal', name: 'shit team' });
+      expect(t.privateView('Ali')).toEqual({ turn: 0, role: 'setup', team: 'teal', problem: 'NOT_ALLOWED' });
+      t.input('Ali', { rename: 'teal', name: 'A'.repeat(17) });
+      expect(t.privateView('Ali')).toMatchObject({ problem: 'TOO_LONG' });
+      t.input('Ali', { rename: 'teal', name: '   ' });
+      expect(t.privateView('Ali')).toMatchObject({ problem: 'EMPTY' });
+      t.input('Ali', { rename: 'teal', name: 'الصقور' });
+      expect(t.privateView('Ali')).toMatchObject({ problem: 'SAME' });
+      expect(t.view().teams[1].name).toBe('The Lions');
+      t.input('Ali', { rename: 'teal', name: 'Eagles' });
+      expect(t.privateView('Ali')).toBeNull(); // the message goes away
+      t.input('Ali', { go: true });
+      t.advance(INTRO_SECONDS * S);
+      expect(t.view().teams.map((x: { name: string }) => x.name)).toEqual(['الصقور', 'Eagles']);
+    });
+
+    it('mix teams randomly: everyone placed, halves', () => {
+      const t = setUp(['Ali', 'Sara', 'Omar', 'Lina', 'Nour']);
+      t.input('Ali', { shuffle: true });
+      const [a, b] = membersOf(t);
+      expect([...a, ...b].sort()).toEqual(['Ali', 'Lina', 'Nour', 'Omar', 'Sara']);
+      expect(Math.abs(a.length - b.length)).toBeLessThanOrEqual(1);
+    });
+
+    it('players who join or leave during setup appear or disappear', () => {
+      const t = setUp();
+      t.leave('Omar');
+      expect(membersOf(t)).toEqual([['Ali'], ['Sara', 'Lina']]);
+      expect(t.view().ready).toBe(false);
+      expect(t.ended()).toBe(false);
+    });
+
+    it('the leader can skip the how-to-play', () => {
+      const t = setUp();
+      t.input('Ali', { go: true });
+      t.input('Sara', { next: true });
+      expect(t.view().stage).toBe('intro');
+      t.input('Ali', { next: true });
+      expect(t.view().stage).toBe('ready');
+    });
+  });
+
   it('ignores junk from phones', () => {
     const t = play();
-    for (const junk of [null, 'got', 5, [], { got: '1' }, { buzz: null }, { start: 'yes' }]) t.input('Ali', junk);
+    for (const junk of [null, 'got', 5, [], { got: '1' }, { buzz: null }, { start: 'yes' }, { move: 5 }, { rename: 'x', name: 'y' }]) t.input('Ali', junk);
     expect(t.view().stage).toBe('ready');
     expect(t.crash).toBeUndefined();
   });

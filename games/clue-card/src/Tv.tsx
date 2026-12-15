@@ -11,15 +11,47 @@ const signed = (n: number) => (n > 0 ? `+${n}` : n < 0 ? `−${-n}` : '0');
 
 const RESULT_ICON: Record<CardResult, string> = { got: '✓', skip: '→', buzz: '✗', open: '⏱' };
 
-/** Both teams side by side with their scores; the team playing stands out. */
 export { signed };
 
+/** How to play, in order. The TV shows all of it before the first turn; phones show the part for each role. */
+export const HOW_TO_PLAY = [
+  'Each turn, one player is the clue giver: a secret word appears on their phone',
+  "Describe it so your team guesses it. Don't say the word, part of it, spell it or translate it",
+  'Your team shouts guesses, as many as they like. Tap Got it ✓ when they say it (+1)',
+  'Too hard? Skip it. Skipping is free, it only costs time',
+  'The other team sees the word too. If the clue giver says it, they tap Buzz! (−1)',
+];
+
+/** The two teams with their players. */
+export function TeamPanels({ teams }: { teams: TeamInfo[] }) {
+  return (
+    <div className="cc-teams">
+      {teams.map((team) => (
+        <section key={team.id} className={`cc-team sticker tone-${team.id}`}>
+          <h2>
+            <bdi>{team.name}</bdi>
+          </h2>
+          <ul>
+            {team.members.map((m) => (
+              <li key={m.id}>
+                <bdi>{m.name}</bdi>
+              </li>
+            ))}
+            {team.members.length === 0 && <li className="cc-empty">Nobody yet</li>}
+          </ul>
+        </section>
+      ))}
+    </div>
+  );
+}
+
+/** Both teams side by side with their scores; the team playing stands out. */
 export function TeamScores({ teams, playing }: { teams: TeamInfo[]; playing?: string }) {
   return (
     <div className="cc-scores">
       {teams.map((team) => (
         <div key={team.id} className={`cc-score sticker tone-${team.id} ${playing && playing !== team.id ? 'resting' : ''}`}>
-          <span className="cc-score-name">{team.name}</span>
+          <bdi className="cc-score-name">{team.name}</bdi>
           <span className="cc-score-points">{team.score}</span>
         </div>
       ))}
@@ -41,35 +73,46 @@ function Header({ view, right }: { view: { turn: number; total: number }; right?
 export function ClueCardTv({ view, secondsLeft }: TvScreenProps<ClueView | null>) {
   if (!view) return <main className="cc-tv" />;
 
-  if (view.stage === 'intro') {
+  if (view.stage === 'setup') {
     return (
       <main className="cc-tv cc-center">
         <span className="tag cc-game-tag">Clue Card</span>
-        <h1 className="cc-title" dir="auto">
-          {view.title}
-        </h1>
-        <div className="cc-teams">
-          {view.teams.map((team) => (
-            <section key={team.id} className={`cc-team sticker tone-${team.id}`}>
-              <h2>{team.name}</h2>
-              <ul>
-                {team.members.map((m) => (
-                  <li key={m.id}>
-                    <bdi>{m.name}</bdi>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ))}
-        </div>
-        <ol className="cc-how">
-          <li>The clue giver sees a secret word on their phone</li>
-          <li>Describe it without saying it. Your team shouts guesses!</li>
-          <li>The other team sees the word too, and buzzes if you say it</li>
-        </ol>
+        <h1 className="cc-setup-title">Picking teams</h1>
+        <TeamPanels teams={view.teams} />
         <p className="cc-note">
-          Everyone gives clues {view.turns === 1 ? 'once' : view.turns === 2 ? 'twice' : `${view.turns} times`} · {view.seconds} seconds a turn
+          {view.ready
+            ? 'The party leader can rename the teams, then taps Start game'
+            : 'The party leader is choosing the teams: at least 2 players in each'}
         </p>
+      </main>
+    );
+  }
+
+  if (view.stage === 'intro') {
+    return (
+      <main className="cc-tv cc-intro">
+        <div className="cc-intro-head">
+          {/* The tag only when the title is another language's name ("Clue Card" twice looks odd). */}
+          {view.title !== 'Clue Card' && <span className="tag cc-game-tag">Clue Card</span>}
+          <h1 className="cc-title" dir="auto">
+            {view.title}
+          </h1>
+        </div>
+        <div className="cc-intro-body">
+          <section className="cc-how-card sticker">
+            <h2>How to play</h2>
+            <ol className="cc-how">
+              {HOW_TO_PLAY.map((line) => (
+                <li key={line}>{line}</li>
+              ))}
+            </ol>
+            <p className="cc-note">
+              Everyone gives clues {view.turns === 1 ? 'once' : view.turns === 2 ? 'twice' : `${view.turns} times`} · {view.seconds}{' '}
+              seconds a turn · the team with the most words wins
+            </p>
+          </section>
+          <TeamPanels teams={view.teams} />
+        </div>
       </main>
     );
   }
@@ -80,9 +123,12 @@ export function ClueCardTv({ view, secondsLeft }: TvScreenProps<ClueView | null>
       <main className="cc-tv">
         <Header view={view} />
         <section className={`cc-up sticker tone-${view.team}`}>
-          <span className="cc-up-small">Next up for {team.name}</span>
+          <span className="cc-up-small">
+            Next up for <bdi>{team.name}</bdi>
+          </span>
           <bdi className="cc-up-name">{view.giver.name}</bdi>
           <span className="cc-up-small">gives the clues. Tap Start on your phone when your team is ready!</span>
+          <span className="cc-up-rule">Don't say the word, part of it, spell it or translate it</span>
         </section>
         <TeamScores teams={view.teams} playing={view.team} />
       </main>
@@ -96,7 +142,7 @@ export function ClueCardTv({ view, secondsLeft }: TvScreenProps<ClueView | null>
         <Header view={view} right={<span className="cc-timer sticker">{secondsLeft}</span>} />
         <section className={`cc-up sticker tone-${view.team}`}>
           <span className="cc-up-small">
-            <bdi>{view.giver.name}</bdi> is giving clues to {team.name}
+            <bdi>{view.giver.name}</bdi> is giving clues to <bdi>{team.name}</bdi>
           </span>
           <span className="cc-got">
             {view.got} <span className="cc-got-label">{view.got === 1 ? 'word' : 'words'}</span>
@@ -120,7 +166,7 @@ export function ClueCardTv({ view, secondsLeft }: TvScreenProps<ClueView | null>
     <main className="cc-tv">
       <Header view={view} />
       <h1 className="cc-recap-title">
-        {team.name}: {signed(view.gained)}
+        <bdi>{team.name}</bdi>: {signed(view.gained)}
       </h1>
       {view.cards.length === 0 ? (
         <p className="cc-note cc-center-text">No words this turn.</p>

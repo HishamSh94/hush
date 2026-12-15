@@ -1,22 +1,26 @@
-// Clue Card: two teams take turns. One player (the clue giver) sees a secret word on their phone and
+// Clue Card: the leader picks two teams (and can name them). Then the teams take turns. One player (the clue giver) sees a secret word on their phone and
 // describes it out loud without saying it; their team shouts guesses until the time runs out.
 // Got it: +1 for the team. Skip: free (it only costs time). The other team sees the word too and can
 // press Buzz if the clue giver says it: the word is thrown away and the team loses 1 point.
 // Everyone gives clues the same number of times (the leader's choice); both teams get as many turns.
 // Words don't repeat in a room until the whole list has been played.
 import type { GameContext, GameRules } from '@hush/sdk/game';
+import { isOffensive, normalizePlayerName, visibleLength } from '@hush/shared';
 import { clueCardInfo } from './info.ts';
 import { CARD_FILES, directionOf, type Card, type Language } from './cards.ts';
 import {
   BUZZ_POINTS,
   GOT_POINTS,
   INTRO_SECONDS,
+  MIN_TEAM,
+  TEAM_NAME_MAX,
   READY_SECONDS,
   RECAP_SECONDS,
   TEAM_IDS,
   TEAM_NAMES,
   type CardResult,
   type CluePrivate,
+  type NameProblem,
   type ClueView,
   type Person,
   type TeamId,
@@ -46,6 +50,7 @@ export const clueCard: GameRules = {
     /** Team -> member ids, in seat order. */
     const members: Record<TeamId, string[]> = { coral: [], teal: [] };
     const teamScore: Record<TeamId, number> = { coral: 0, teal: 0 };
+    const teamNames: Record<TeamId, string> = { ...TEAM_NAMES };
     const names = new Map<string, string>();
     let total = 0;
     /** 0-based turn index. */
@@ -64,7 +69,7 @@ export const clueCard: GameRules = {
     const playing = (): TeamId => TEAM_IDS[turn % 2]!;
     const current = () => played[played.length - 1]!;
     const teams = (): TeamInfo[] =>
-      TEAM_IDS.map((id) => ({ id, name: TEAM_NAMES[id], members: members[id].map(person), score: teamScore[id] }));
+      TEAM_IDS.map((id) => ({ id, name: teamNames[id], members: members[id].map(person), score: teamScore[id] }));
 
     /** Names, and a team for anyone without one (a player who joined late goes to the smaller team). */
     function sync(ctx: GameContext) {
@@ -92,6 +97,64 @@ export const clueCard: GameRules = {
       const card = deck.shift()!;
       ctx.memory.used = [...(Array.isArray(ctx.memory.used) ? (ctx.memory.used as string[]) : []), card.id];
       return card;
+    }
+
+    // ---------- Team setup (the leader) ----------
+
+    const enough = () => TEAM_IDS.every((t) => members[t].length >= MIN_TEAM);
+
+    function showSetup(ctx: GameContext) {
+      sync(ctx);
+      ctx.setView({ stage: 'setup', teams: teams(), ready: enough() } satisfies ClueView);
+    }
+
+    /** Checks a team name typed by the leader. */
+    function checkName(team: TeamId, input: unknown): { ok: true; name: string } | { ok: false; problem: NameProblem } | null {
+      if (typeof input !== 'string') return null;
+      const name = normalizePlayerName(input);
+      if (!name) return { ok: false, problem: 'EMPTY' };
+      if (visibleLength(name) > TEAM_NAME_MAX) return { ok: false, problem: 'TOO_LONG' };
+      if (isOffensive(name)) return { ok: false, problem: 'NOT_ALLOWED' };
+      const other = TEAM_IDS.find((t) => t !== team)!;
+      if (name.toLowerCase() === teamNames[other].toLowerCase()) return { ok: false, problem: 'SAME' };
+      return { ok: true, name };
+    }
+
+    function setup(ctx: GameContext, playerId: string, data: { move?: unknown; rename?: unknown; name?: unknown; shuffle?: unknown; go?: unknown }) {
+      if (playerId !== ctx.leaderId()) return;
+      if (typeof data.move === 'string') {
+        const from = teamOf(data.move);
+        if (!from) return;
+        const to = TEAM_IDS.find((t) => t !== from)!;
+        members[from] = members[from].filter((id) => id !== data.move);
+        members[to].push(data.move as string);
+      } else if (data.rename === 'coral' || data.rename === 'teal') {
+        const check = checkName(data.rename, data.name);
+        if (!check) return;
+        if (!check.ok) {
+          ctx.setPrivateView(playerId, { turn: 0, role: 'setup', team: data.rename, problem: check.problem } satisfies CluePrivate);
+          return;
+        }
+        teamNames[data.rename] = check.name;
+        ctx.setPrivateView(playerId, null);
+      } else if (data.shuffle === true) {
+        const everyone = shuffle(ctx, ctx.players().map((p) => p.id));
+        members.coral = everyone.filter((_, i) => i % 2 === 0);
+        members.teal = everyone.filter((_, i) => i % 2 === 1);
+      } else if (data.go === true) {
+        if (!enough()) return;
+        ctx.setPrivateView(playerId, null);
+        total = rounds * 2 * Math.max(members.coral.length, members.teal.length);
+        ctx.setPhase('intro', INTRO_SECONDS);
+        ctx.setView({ stage: 'intro', title: file.title, teams: teams(), turns: rounds, seconds } satisfies ClueView);
+        return;
+      } else {
+        return;
+      }
+      // Keep the seat order inside each team (it's the order of clue givers).
+      const seat = new Map(ctx.players().map((p) => [p.id, p.seat]));
+      for (const t of TEAM_IDS) members[t].sort((a, b) => (seat.get(a) ?? 99) - (seat.get(b) ?? 99));
+      showSetup(ctx);
     }
 
     const counter = () => ({ turn: turn + 1, total, team: playing(), giver: person(giverId), teams: teams() });
@@ -189,14 +252,14 @@ export const clueCard: GameRules = {
 
     return {
       start(ctx) {
-        // Teams: seats 1, 3, 5… are Coral, seats 2, 4, 6… are Teal.
+        // A first split for the leader to change: seats 1, 3, 5… Coral, seats 2, 4, 6… Teal.
         ctx.players().forEach((p, i) => {
           names.set(p.id, p.name);
           members[TEAM_IDS[i % 2]!].push(p.id);
         });
-        total = rounds * 2 * Math.max(members.coral.length, members.teal.length);
-        ctx.setPhase('intro', INTRO_SECONDS);
-        ctx.setView({ stage: 'intro', title: file.title, teams: teams(), turns: rounds, seconds } satisfies ClueView);
+        // No timer: the leader starts when the teams are right.
+        ctx.setPhase('setup');
+        showSetup(ctx);
       },
 
       onPhaseEnd(ctx, phase) {
@@ -208,6 +271,10 @@ export const clueCard: GameRules = {
         if (!input || typeof input !== 'object') return;
         const data = input as { start?: unknown; got?: unknown; skip?: unknown; buzz?: unknown; next?: unknown };
         const phase = ctx.phase().name;
+        if (phase === 'setup') {
+          setup(ctx, playerId, data as Parameters<typeof setup>[2]);
+          return;
+        }
 
         if (data.start === true) {
           if (phase === 'ready' && playerId === giverId) startTurn(ctx);
@@ -230,14 +297,18 @@ export const clueCard: GameRules = {
           lastBuzz = { by: person(playerId), count: ++buzzCount };
           nextCard(ctx);
         } else if (data.next === true) {
-          // The leader's "Next": leave the list of words early.
-          if (playerId === ctx.leaderId() && phase === 'recap') advance(ctx, phase);
+          // The leader's "Next": leave the how-to-play or the list of words early.
+          if (playerId === ctx.leaderId() && (phase === 'recap' || phase === 'intro')) advance(ctx, phase);
         }
       },
 
       onPlayerLeft(ctx, playerId) {
         const team = teamOf(playerId);
         if (team) members[team] = members[team].filter((id) => id !== playerId);
+        if (ctx.phase().name === 'setup') {
+          showSetup(ctx);
+          return;
+        }
         // A team with nobody left: the game can't go on.
         if (TEAM_IDS.some((t) => members[t].length === 0)) {
           ctx.endGame();

@@ -78,6 +78,7 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
 
 ## Step 4 - Games 3 and 4 (weeks 16-19)
 - [x] Clue Card v1: teams, secret word on the clue giver's phone, Got it / Skip / Buzz, 159 English + 174 Arabic words
+- [x] Clue Card: the leader picks teams and team names; how-to-play on the TV and phones, tips for each role
 - [ ] Clue Card on real phones with friends (owner); owner reviews the Arabic word list
 - [ ] Tap Rush (reflex and latency test)
 - [ ] Sound and music, tutorials for each game
