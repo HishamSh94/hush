@@ -56,7 +56,7 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
 - [x] Design system for TV and phone (packages/theme); one font for Arabic and Latin; lobby, Quick Tap, results restyled
 - [x] Owner checked the new look on the real iPhone + TCL TV (looks nice)
 - [x] Night mode: the leader switches it on their phone in the lobby; TV and all phones follow
-- [ ] Bundle the font files with the app instead of loading them from Google Fonts (before launch)
+- [x] Font served from our own site (@fontsource/baloo-bhaijaan-2, SIL OFL 1.1), no Google Fonts
 - [x] TV remote: arrow keys move a big highlight between the TV page's buttons and links (apps/host/src/remote.ts)
 - [ ] Owner tries the arrows + OK on the TCL TV remote at hushparty.app
 - [x] Scoreboard and results screens (TV podium for the top 3)

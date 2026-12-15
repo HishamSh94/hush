@@ -9,5 +9,8 @@
   },
   "scripts": {
     "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@fontsource/baloo-bhaijaan-2": "^5.3.1"
   }
 }

@@ -68,6 +68,8 @@
     Both teams get the same number of turns. The TV never shows the word during a turn. 4-10 players.
     Owner, same day: the leader picks the teams first (move players, mix randomly, rename teams; names go
     through the bad-word filter, up to 16 characters, English or Arabic). Fuller how-to-play on the TV and phones.
+20. Fonts (2026-12-16, owner): Baloo Bhaijaan 2 served from our own site via @fontsource (free, SIL OFL 1.1),
+    not Google Fonts: more reliable on slow or filtered networks, faster first load, no visitor data to Google.
 
 ## Open questions
 - None right now.

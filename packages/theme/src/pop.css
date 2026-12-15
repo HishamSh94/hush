@@ -1,3 +1,9 @@
+/* The font, served from our own site (not Google): Arabic + Latin letters, three weights.
+   Each file only downloads when the page uses those letters. Font licence: SIL OFL 1.1 (free, commercial use OK). */
+@import '@fontsource/baloo-bhaijaan-2/500.css';
+@import '@fontsource/baloo-bhaijaan-2/700.css';
+@import '@fontsource/baloo-bhaijaan-2/800.css';
+
 /* "Pop Party": the Hush Party look, shared by the TV, the phone and every game.
    Cream paper, dark ink outlines, hard (unblurred) shadows and four bright tones.
    Every colour text sits on has at least 4.5:1 contrast with the ink.
