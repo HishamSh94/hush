@@ -212,3 +212,10 @@
 
 /* Safety net: if a row is still too crowded, tags shorten with "…" instead of spilling out. */
 .player .tag { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+
+/* Small link in the lobby: "Play on this device instead" (keyboard and TV remote can reach it). */
+.switch-link {
+  align-self: flex-start; margin-top: auto; padding: 0.8vh 1.2vh; font-size: 2.6vh; font-weight: 700;
+  color: var(--ink-soft); text-decoration: underline; text-underline-offset: 0.5vh;
+}
+.switch-link:focus-visible { outline: 0.5vh solid var(--ink); outline-offset: 0.4vh; border-radius: 1vh; }

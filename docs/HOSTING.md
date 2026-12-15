@@ -28,7 +28,8 @@ Players are in Jordan / the Middle East first (DECISIONS.md #2). No option below
 
 1. **Domain:** **hushparty.app** on Cloudflare Registrar (sold at cost: about **$14/year** to renew).
 2. **One website** on **Cloudflare Pages** (free, same account as the domain):
-   - `hushparty.app` opens the **home page**: *Join a party* (play on this phone) or *Host a party* (the TV / computer).
+   - `hushparty.app` on a **phone** opens the join form; on a **computer or TV** it opens the TV page.
+     Each has a small switch link ("Host a party on this screen instead" / "Play on this device instead").
    - `hushparty.app/j/ABCD` is the QR-code link: straight to the join form with the code filled in.
    - `hushparty.app/tv/` is the TV page. Phones never download it (it is its own small app).
 3. **Game server:** **Render**, Frankfurt, at `play.hushparty.app`.
@@ -46,7 +47,7 @@ Players are in Jordan / the Middle East first (DECISIONS.md #2). No option below
 | Online addresses (website, game server) | `packages/shared/src/site.ts` |
 | Pages use the online game server when built; the PC itself during `npm run dev` | `apps/*/src/site.ts`, `configureServer` in `packages/sdk` |
 | TV shows `hushparty.app` + the code; the QR code opens `hushparty.app/j/CODE` | `apps/host/src/Lobby.tsx` |
-| Home page (Join / Host) | `apps/controller/src/Home.tsx` |
+| Phone or computer/TV check at hushparty.app | `apps/controller/src/main.tsx`, `isPhoneLike` in `site.ts` |
 | One command builds the whole website into `apps/controller/dist` (TV in `/tv/`) | `npm run build:web` (`scripts/build-web.mjs`) |
 | Server: only our website may use it (`ALLOWED_ORIGINS`); the home Wi-Fi address is hidden online | `apps/server/src/origins.ts`, `app.ts` |
 | Render settings (Frankfurt, health check, auto-deploy, domain) | `render.yaml` |

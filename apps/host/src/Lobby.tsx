@@ -1,6 +1,7 @@
 import { APP_NAME, MAX_PLAYERS, type ButtonId, type RoomSnapshot } from '@hush/shared';
 import { TONES, seatTone, toneClass } from '@hush/theme';
 import { QrCode } from './QrCode.tsx';
+import { playerPageUrl } from './site.ts';
 
 /** Latest press per player id. `count` goes up with every press. */
 export type Presses = Record<string, { button: ButtonId; count: number }>;
@@ -40,6 +41,9 @@ export function Lobby({ snapshot, joinBase, presses }: Props) {
             Scan the code, or open <strong>{shortUrl}</strong> on your phone and type the 4 letters.
           </p>
         </div>
+        <a className="switch-link" href={playerPageUrl()}>
+          Play on this device instead
+        </a>
       </section>
 
       <section className="players-panel sticker" aria-label="Players">

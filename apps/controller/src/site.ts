@@ -9,3 +9,13 @@ export function tvUrl(): string {
   if (import.meta.env.DEV) return `${location.protocol}//${location.hostname}:${PORTS.host}/`;
   return TV_PATH;
 }
+
+/**
+ * A phone or tablet (touch screen first), as opposed to a computer or TV.
+ * Computers and TVs have a mouse or a remote as their main pointer, so they are not "coarse".
+ */
+export function isPhoneLike(): boolean {
+  const touchFirst = window.matchMedia?.('(pointer: coarse)').matches ?? false;
+  const mobileBrowser = /Mobi|iPhone|iPod/i.test(navigator.userAgent);
+  return touchFirst || mobileBrowser;
+}

@@ -13,3 +13,9 @@ export function joinBase(lanHost: string): string {
   if (online) return online.replace(/\/+$/, '');
   return `http://${lanHost}:${PORTS.controller}`;
 }
+
+/** The player (join) page on this same device: for a computer that wants to play rather than host. */
+export function playerPageUrl(): string {
+  if (import.meta.env.DEV) return `${location.protocol}//${location.hostname}:${PORTS.controller}/join`;
+  return '/join';
+}
