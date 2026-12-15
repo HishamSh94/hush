@@ -1,4 +1,4 @@
-import { MAX_PLAYERS, joinUrl, type ButtonId, type RoomSnapshot } from '@hush/shared';
+import { APP_NAME, MAX_PLAYERS, joinUrl, type ButtonId, type RoomSnapshot } from '@hush/shared';
 import { TONES, seatTone, toneClass } from '@hush/theme';
 import { QrCode } from './QrCode.tsx';
 
@@ -22,7 +22,7 @@ export function Lobby({ snapshot, controllerHost, presses }: Props) {
   return (
     <main className="lobby">
       <section className="join-panel" aria-label="How to join">
-        <span className="brand brand-tv">hush!</span>
+        <span className="brand brand-tv">{APP_NAME.toLowerCase()}!</span>
         <p className="eyebrow">Join on your phone</p>
         <p className="room-code" aria-label={`Room code ${snapshot.code.split('').join(' ')}`}>
           {snapshot.code.split('').map((letter, i) => (

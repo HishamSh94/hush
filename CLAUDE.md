@@ -4,7 +4,7 @@ You are helping a non-developer build a commercial party-game platform, step by 
 Read this file and TASKS.md at the start of every session.
 
 ## Product in one paragraph
-Any screen (Google TV app or a browser on a TV/PC) is the HOST. Any phone (mobile app or browser)
+Name: **Hush Party** (domain: hushparty.app). Any screen (Google TV app or a browser on a TV/PC) is the HOST. Any phone (mobile app or browser)
 is the CONTROLLER. Players join a room with a QR code or a 4-letter PIN. The platform runs many mini-games
 (quiz, bluff, guess-the-word, reflex, later drawing and team games). Host pays, guests play free.
 Full plan: docs/Party-Game-Platform-Product-Document.pdf

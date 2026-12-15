@@ -1,4 +1,4 @@
-// "Pop Party", the Hush look: cream paper, dark ink outlines, hard shadows, four bright tones.
+// "Pop Party", the Hush Party look: cream paper, dark ink outlines, hard shadows, four bright tones.
 // The colours themselves live in pop.css (CSS variables); this file only holds the helpers code needs.
 
 /** The four bright tones, in the order seats and room-code letters use them. */

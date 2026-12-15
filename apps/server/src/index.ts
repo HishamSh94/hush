@@ -1,4 +1,4 @@
-// Hush realtime server: starts the game server on the home network.
+// Hush Party realtime server: starts the game server on the home network.
 import { APP_NAME, PORTS } from '@hush/shared';
 import { createGameServer } from './app.ts';
 

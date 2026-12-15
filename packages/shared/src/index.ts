@@ -6,7 +6,7 @@ export * from './protocol.ts';
 export * from './ranking.ts';
 export * from './text.ts';
 
-export const APP_NAME = 'Hush';
+export const APP_NAME = 'Hush Party';
 
 /** Ports used on the developer's PC. */
 export const PORTS = {

@@ -1,4 +1,4 @@
-/* "Pop Party": the Hush look, shared by the TV, the phone and every game.
+/* "Pop Party": the Hush Party look, shared by the TV, the phone and every game.
    Cream paper, dark ink outlines, hard (unblurred) shadows and four bright tones.
    Every colour text sits on has at least 4.5:1 contrast with the ink.
 
@@ -90,7 +90,7 @@ button, input { font: inherit; color: inherit; }
 .tag.afk { background: var(--danger); color: #fff; }
 .tag.quiet { background: transparent; color: var(--ink-soft); border: calc(var(--line) * 0.7) solid var(--ink-faint); }
 
-/* The tilted "hush!" logo badge. */
+/* The tilted "hush party!" logo badge. */
 .brand {
   display: inline-block;
   font-weight: 800;

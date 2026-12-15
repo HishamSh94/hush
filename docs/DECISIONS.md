@@ -9,7 +9,8 @@
 - Stack: TypeScript, npm workspaces, React + Vite, Node + Colyseus, Supabase (Phase 2), Kotlin Android TV shell, Capacitor.
 
 ## Answered questions (2026-12-15)
-1. Product name: **Hush** (working name). Check trademarks and pick a domain before Step 5 (launch prep).
+1. Product name: **Hush Party** (owner, 2026-12-16; was "Hush"). Domain: **hushparty.app** (owner likes it; to buy on
+   Cloudflare). Still check trademarks before launch. Hosting proposal: docs/HOSTING.md.
 2. Launch: **Jordan first, then the wider Middle East.** Host the server in or near the region for low latency.
 3. Arabic content: **simple Modern Standard Arabic** for quiz questions and factual content;
    **Jordanian / Levantine dialect** for fun games (bluff, guess-the-word).

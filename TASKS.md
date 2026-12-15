@@ -84,6 +84,9 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
 ## Step 5 - Content, polish, deploy (weeks 20-22)
 - [ ] Content volume: 300 questions, 100 bluff prompts, 300 clue words per language
 - [ ] Landing page, privacy policy, terms
+- [x] Name: Hush Party (screens, page titles); domain picked: hushparty.app
+- [x] Hosting comparison and recommendation (docs/HOSTING.md)
+- [ ] Owner buys hushparty.app and creates the hosting accounts
 - [ ] Deploy server and web apps; domain and HTTPS
 - [ ] Low-end device performance check
 
