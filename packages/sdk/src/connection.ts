@@ -161,7 +161,14 @@ export async function rejoinParty(
 function toSnapshot(state: any): RoomSnapshot {
   const players: PlayerInfo[] = [];
   state.players?.forEach((p: any) => {
-    players.push({ id: p.id, name: p.name, seat: p.seat, connected: p.connected });
+    players.push({
+      id: p.id,
+      name: p.name,
+      seat: p.seat,
+      connected: p.connected,
+      away: p.away ?? false,
+      awayCount: p.awayCount ?? 0,
+    });
   });
   players.sort((a, b) => a.seat - b.seat);
   return {

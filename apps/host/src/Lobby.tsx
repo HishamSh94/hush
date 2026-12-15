@@ -41,7 +41,7 @@ export function Lobby({ snapshot, controllerHost, presses }: Props) {
         ) : (
           <ol className="players">
             {players.map((p) => (
-              <li key={p.id} className={p.connected ? 'player' : 'player away'}>
+              <li key={p.id} className={p.connected && !p.away ? 'player' : 'player dim'}>
                 <span className="seat">{p.seat}</span>
                 {/* Each name gets its own direction from its first letter:
                     "هِشام" reads right-to-left, "Ali علي" stays left-to-right. */}
@@ -49,7 +49,14 @@ export function Lobby({ snapshot, controllerHost, presses }: Props) {
                   {p.name}
                 </span>
                 {p.id === leaderId && <span className="badge leader">Leader</span>}
+                {/* AFK = left the game page (switched app, locked phone…). Helps spot answer-searching. */}
+                {p.away && <span className="badge afk">AFK</span>}
                 {!p.connected && <span className="badge">Reconnecting…</span>}
+                {!p.away && p.awayCount > 0 && (
+                  <span className="left-count" title="Times this player left the game page">
+                    left {p.awayCount}×
+                  </span>
+                )}
                 {presses[p.id] && (
                   // The key changes on every press, so the flash animation plays again.
                   <span

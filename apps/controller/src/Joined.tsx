@@ -1,6 +1,7 @@
 import type { RoomSnapshot } from '@hush/shared';
 import type { ConnectionStatus, PartyConnection } from '@hush/sdk';
 import { ButtonPad } from './ButtonPad.tsx';
+import { usePresence } from './usePresence.ts';
 
 interface Props {
   snapshot: RoomSnapshot;
@@ -10,6 +11,7 @@ interface Props {
 
 /** Shown after joining: who you are, your seat, whether you lead the party, and the test buttons. */
 export function Joined({ snapshot, connection, status }: Props) {
+  usePresence(connection, status);
   const myId = connection.myId;
   const me = snapshot.players.find((p) => p.id === myId);
   const isLeader = snapshot.leaderId === myId;

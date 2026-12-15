@@ -23,6 +23,10 @@ export const PlayerState = schema(
     name: t.string(),
     seat: t.uint8(),
     connected: t.boolean().default(true),
+    /** Not looking at the game page right now (shown as AFK on the TV). */
+    away: t.boolean().default(false),
+    /** Times the player left the game page since joining. */
+    awayCount: t.uint16().default(0),
   },
   'PlayerState',
 );
@@ -100,6 +104,13 @@ export class PartyRoom extends Room<{ state: PartyState }> {
       this.clients.getById(targetId)?.leave(CLOSE_KICKED);
     });
 
+    // The phone reports when the game page is hidden (app/tab switch, lock screen) or shown again.
+    this.onMessage(MSG.presence, (client, message: { away?: unknown }) => {
+      const player = this.state.players.get(client.sessionId);
+      if (!player || typeof message?.away !== 'boolean') return;
+      this.setAway(player, message.away);
+    });
+
     // A player pressed a button: tell the TV right away, and echo the phone's
     // timestamp back so the phone can measure the round trip.
     this.onMessage(MSG.press, (client, message: { button?: unknown; sentAt?: unknown }) => {
@@ -151,7 +162,11 @@ export class PartyRoom extends Room<{ state: PartyState }> {
     const isHost = client.sessionId === this.hostSessionId;
     // No seat to hold (e.g. the player was kicked): let them go.
     if (!player && !isHost) return;
-    if (player) player.connected = false;
+    if (player) {
+      player.connected = false;
+      // Losing the connection usually means the player left the page (e.g. switched app on iPhone).
+      this.setAway(player, true);
+    }
     this.allowReconnection(client, PartyRoom.reconnectSeconds);
   }
 
@@ -173,6 +188,13 @@ export class PartyRoom extends Room<{ state: PartyState }> {
 
   onDispose() {
     codesInUse.delete(this.roomId);
+  }
+
+  /** Marks a player away / back. Each time they leave the page counts once. */
+  private setAway(player: PlayerState, away: boolean) {
+    if (player.away === away) return;
+    player.away = away;
+    if (away) player.awayCount++;
   }
 
   private isLeader(client: Client): boolean {

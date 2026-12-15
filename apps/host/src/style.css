@@ -105,7 +105,7 @@ html, body, #root { height: 100%; margin: 0; }
   font-size: 4.2vh;
   min-height: 6vh;
 }
-.player.away { opacity: 0.45; }
+.player.dim .seat, .player.dim .name { opacity: 0.45; }
 .seat {
   flex: none;
   width: 6vh;
@@ -127,6 +127,11 @@ html, body, #root { height: 100%; margin: 0; }
   color: var(--muted);
 }
 .badge.leader { background: var(--accent); color: #12101c; font-weight: 700; }
+/* Left the game page: loud on purpose, so everyone in the room notices. */
+.badge.afk { background: #e5484d; color: #fff; font-weight: 800; letter-spacing: 0.08em; }
+.left-count { flex: none; font-size: 2.4vh; color: #ff9aa2; white-space: nowrap; }
+/* When a row is crowded, the name shrinks (with "…") before the badges do, but never below a few letters. */
+.player .name { min-width: 5ch; }
 
 /* Button press: a letter that pops in, then fades away (CSS only, cheap for TVs). */
 .press {

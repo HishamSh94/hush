@@ -24,6 +24,13 @@ export interface PlayerInfo {
   seat: number;
   /** False while the phone is asleep or offline (seat is being held). */
   connected: boolean;
+  /**
+   * True while the player is not looking at the game page (switched app or tab, phone locked,
+   * notification shade open). Shown on the TV as "AFK" to discourage looking up answers.
+   */
+  away: boolean;
+  /** How many times this player has left the game page since joining. */
+  awayCount: number;
 }
 
 export interface RoomSnapshot {
@@ -71,7 +78,9 @@ export type ControllerMessage =
   /** `sentAt` is the phone's own clock (ms); the server echoes it back so the phone can time the round trip. */
   | { type: 'press'; button: ButtonId; sentAt: number }
   | { type: 'start' }
-  | { type: 'kick'; playerId: string };
+  | { type: 'kick'; playerId: string }
+  /** Sent when the game page is hidden / shown again on the phone. */
+  | { type: 'presence'; away: boolean };
 
 /**
  * Connection close code a kicked phone receives, so it can show "You were removed".
@@ -106,4 +115,5 @@ export const MSG = {
   pressAck: 'pressAck',
   start: 'start',
   kick: 'kick',
+  presence: 'presence',
 } as const;
