@@ -30,7 +30,7 @@
     If the leader leaves for good, the player in the lowest seat takes over; a sleeping leader keeps the role
     while their seat is held. Replaces the earlier 'VIP' idea.
 11. AFK flag (2026-12-15): **the TV shows 'AFK' while a player is off the game page** (switched app or tab,
-    phone locked, notification shade open, or connection lost), plus a 'left N×' count afterwards. It discourages
+    phone locked, notification shade open), or 'Offline' (also red) while the phone has lost its connection, plus a 'left N×' count afterwards. It discourages
     looking up answers on the same phone; it cannot see a second device. Games may later use the count
     (e.g. flag an answer given after leaving during a question).
 12. Game structure (2026-12-15): **each game lives in games/<id>/ as three pieces**: rules (run on the server,

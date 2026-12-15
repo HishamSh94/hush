@@ -66,8 +66,14 @@ export function Lobby({ snapshot, controllerHost, presses }: Props) {
                   </span>
                   {p.id === leaderId && <span className="tag">Leader</span>}
                   {/* AFK = left the game page (switched app, locked phone…). Helps spot answer-searching. */}
-                  {p.away && <span className="tag afk">AFK</span>}
-                  {!p.connected && <span className="tag quiet">Reconnecting…</span>}
+                  {/* One status tag, so the row always fits: lost connection beats "off the page". */}
+                  {!p.connected ? (
+                    <span className="tag afk" title="Phone lost its connection; the seat is held">
+                      Offline
+                    </span>
+                  ) : (
+                    p.away && <span className="tag afk">AFK</span>
+                  )}
                   {!p.away && p.awayCount > 0 && (
                     <span className="left-count" title="Times this player left the game page">
                       left {p.awayCount}×

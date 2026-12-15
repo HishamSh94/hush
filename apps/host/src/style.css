@@ -55,7 +55,8 @@
   height: 100%;
   padding: 6vh 5vw;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 34vw);
+  /* The players panel never gets narrower than 56vh, so rows fit on narrow (e.g. 4:3) screens too. */
+  grid-template-columns: minmax(0, 1fr) minmax(0, max(34vw, 56vh));
   gap: 4vw;
 }
 .join-panel {
@@ -70,11 +71,12 @@
 .eyebrow { font-size: 3.9vh; font-weight: 700; margin: 1vh 0 0; }
 .room-code { margin: 0; display: flex; gap: 2vh; }
 .code-tile {
-  width: 17.8vh;
-  height: 20.5vh;
+  /* min(): on narrower screens (e.g. a 4:3 window) the tiles shrink with the width too. */
+  width: min(17.8vh, 9.5vw);
+  height: min(20.5vh, 11vw);
   display: grid;
   place-items: center;
-  font-size: 14.5vh;
+  font-size: min(14.5vh, 7.7vw);
   font-weight: 800;
   line-height: 1;
   border-radius: 3.6vh;
@@ -99,7 +101,8 @@
 .count { font-size: 3.3vh; font-weight: 700; color: var(--ink-soft); }
 .waiting { font-size: 3vh; font-weight: 500; color: var(--ink-soft); margin: 0; }
 .next-step { margin-top: auto; }
-.players { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.4vh; }
+/* minmax(0, 1fr): rows may be narrower than their content, so names and tags shrink to fit the panel. */
+.players { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.4vh; }
 .player {
   display: flex;
   align-items: center;
@@ -115,7 +118,7 @@
 .player.leader { background: var(--butter); }
 /* Away or reconnecting: faded, with a dashed outline. */
 .player.dim { border-style: dashed; border-color: var(--ink-faint); background: var(--mist); color: var(--ink-soft); }
-.player .name { flex: 1; min-width: 5ch; }
+.player .name { flex: 1; min-width: 3ch; }
 .seat {
   flex: none;
   width: 6.4vh;
@@ -206,3 +209,6 @@
 .players.compact .player { min-height: 5.6vh; font-size: 3.2vh; }
 .players.compact .seat { width: 4.8vh; height: 4.8vh; font-size: 2.4vh; }
 .players.compact .press { width: 4.4vh; height: 4.4vh; font-size: 2.8vh; }
+
+/* Safety net: if a row is still too crowded, tags shorten with "…" instead of spilling out. */
+.player .tag { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
