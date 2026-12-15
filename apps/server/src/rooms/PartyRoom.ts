@@ -48,6 +48,8 @@ export const PartyState = schema(
     hostConnected: t.boolean().default(true),
     /** Night mode for the whole room (leader's choice). */
     night: t.boolean().default(false),
+    /** Sound effects on the TV (leader's choice). */
+    sound: t.boolean().default(true),
     /** The game being played or just finished ('' in the lobby). */
     gameId: t.string().default(''),
     /** The game's current phase name, and when it ends (server ms; 0 = no countdown shown). */
@@ -130,6 +132,12 @@ export class PartyRoom extends Room<{ state: PartyState }> {
     this.onMessage(MSG.night, (client, message: { on?: unknown }) => {
       if (!this.isLeader(client) || typeof message?.on !== 'boolean') return;
       this.state.night = message.on;
+    });
+
+    // Only the party leader can switch the TV's sound, at any time.
+    this.onMessage(MSG.sound, (client, message: { on?: unknown }) => {
+      if (!this.isLeader(client) || typeof message?.on !== 'boolean') return;
+      this.state.sound = message.on;
     });
 
     // A player changes their own name, in the lobby only (games keep names steady while they run).

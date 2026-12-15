@@ -2,6 +2,7 @@
 // then the turn's words for everyone to see. The TV never shows the secret word during a turn
 // (the guessers are looking at it).
 import type { TvScreenProps } from '@hush/sdk';
+import { useSoundCue } from '@hush/sdk/sound';
 import { BUZZ_POINTS, GOT_POINTS, type CardResult, type ClueView, type TeamInfo } from './types.ts';
 import './clueCard.css';
 
@@ -71,6 +72,13 @@ function Header({ view, right }: { view: { turn: number; total: number }; right?
 }
 
 export function ClueCardTv({ view, secondsLeft }: TvScreenProps<ClueView | null>) {
+  // Sounds: the turn starts, each Got it / Skip / Buzz, and the turn's end.
+  const turn = view?.stage === 'turn' ? view : null;
+  useSoundCue('start', turn ? turn.turn : null);
+  useSoundCue('ding', turn && turn.got > 0 ? `${turn.turn}-${turn.got}` : null);
+  useSoundCue('whoosh', turn && turn.skipped > 0 ? `${turn.turn}-${turn.skipped}` : null);
+  useSoundCue('buzz', turn && turn.buzzed > 0 ? `${turn.turn}-${turn.buzzed}` : null);
+  useSoundCue('timeUp', view?.stage === 'recap' ? view.turn : null);
   if (!view) return <main className="cc-tv" />;
 
   if (view.stage === 'setup') {

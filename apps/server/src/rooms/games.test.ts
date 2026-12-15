@@ -185,6 +185,19 @@ describe('clock sync', () => {
   });
 });
 
+describe('sound on the TV', () => {
+  it('is on at the start; only the leader switches it', async () => {
+    const { tv, room, leader, other } = await setup();
+    expect(room.state.sound).toBe(true);
+    other.send('sound', { on: false }); // not the leader: ignored
+    await sleep(150);
+    expect(room.state.sound).toBe(true);
+    leader.send('sound', { on: 'off' }); // not a true/false value: ignored
+    leader.send('sound', { on: false });
+    await waitUntil(() => tv.state.sound === false);
+  });
+});
+
 describe('night mode', () => {
   it('only the leader switches it, for everyone, also during a game', async () => {
     const { tv, room, leader, other } = await setup();

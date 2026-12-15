@@ -8,6 +8,7 @@ import { Results } from './Results.tsx';
 import { roomFor, saveHostTicket } from './room.ts';
 import { useNightMode } from './useNightMode.ts';
 import { useRemoteNavigation } from './remote.ts';
+import { useSound } from './useSound.ts';
 
 type Screen =
   | { kind: 'connecting' }
@@ -28,6 +29,7 @@ export function App() {
   /** The TV's own link to the server. */
   const [linkStatus, setLinkStatus] = useState<ConnectionStatus>('connected');
   useNightMode(screen.kind === 'room' && screen.snapshot.night);
+  const sound = useSound(screen.kind !== 'room' || screen.snapshot.sound);
 
   useEffect(() => {
     let cancelled = false;
@@ -93,7 +95,7 @@ export function App() {
         ) : snapshot.phase === 'results' ? (
           <Results snapshot={snapshot} />
         ) : (
-          <Lobby snapshot={snapshot} joinBase={screen.joinBase} presses={presses} />
+          <Lobby snapshot={snapshot} joinBase={screen.joinBase} presses={presses} soundLocked={sound === 'locked'} />
         )}
       </>
     );

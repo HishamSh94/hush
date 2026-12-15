@@ -1,5 +1,6 @@
 // Quick Tap on the TV: big "Get ready… / GO! / winner" in the middle, scores on the side.
 import type { TvScreenProps } from '@hush/sdk';
+import { useSoundCue } from '@hush/sdk/sound';
 import { seatTone, toneClass } from '@hush/theme';
 import type { QuickTapView } from './types.ts';
 import './quickTap.css';
@@ -8,6 +9,9 @@ const seconds = (ms: number) => `${(ms / 1000).toFixed(2)} s`;
 
 export function QuickTapTv({ view, players }: TvScreenProps<QuickTapView | null>) {
   const ranked = [...players].sort((a, b) => b.score - a.score || a.seat - b.seat);
+  // Sounds: GO!, then a ding when someone wins the round.
+  useSoundCue('start', view?.stage === 'go' ? view.round : null);
+  useSoundCue('ding', view?.stage === 'result' && view.winnerId ? view.round : null);
   return (
     <main className="qt-tv">
       <section className={`qt-stage sticker ${view?.stage ?? 'ready'}`} aria-live="assertive">

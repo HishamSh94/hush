@@ -2,6 +2,7 @@
 // then every answer at once (the real one marked, who wrote and who picked each), and the scoreboard.
 // The fact and the answers read in their own language's direction; the rest of the screen stays English.
 import type { TvScreenProps } from '@hush/sdk';
+import { useSoundCue } from '@hush/sdk/sound';
 import type { PlayerInfo } from '@hush/shared';
 import { TONES, seatTone, toneClass } from '@hush/theme';
 import { FOOL_POINTS, TRUTH_POINTS, placeOf, type Dir, type FactsView, type Person } from './types.ts';
@@ -50,6 +51,10 @@ function Timer({ seconds }: { seconds: number | null }) {
 }
 
 export function FakeFactsTv({ view, secondsLeft, players }: TvScreenProps<FactsView | null>) {
+  // Sounds: a new fact to fake, voting opens, then the truth is shown.
+  useSoundCue('whoosh', view?.stage === 'write' ? view.number : null);
+  useSoundCue('start', view?.stage === 'vote' ? view.number : null);
+  useSoundCue('reveal', view?.stage === 'reveal' ? view.number : null);
   if (!view) return <main className="ff-tv" />;
   const seatOf = (id: string) => players.find((p) => p.id === id)?.seat ?? 1;
 

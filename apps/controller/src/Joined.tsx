@@ -5,6 +5,7 @@ import type { ConnectionStatus, PartyConnection } from '@hush/sdk';
 import { ButtonPad } from './ButtonPad.tsx';
 import { GamePicker } from './GamePicker.tsx';
 import { NightToggle } from './NightToggle.tsx';
+import { SoundToggle } from './SoundToggle.tsx';
 import { PhoneGame } from './PhoneGame.tsx';
 import { PhoneResults } from './PhoneResults.tsx';
 import { PlayerMenu } from './PlayerMenu.tsx';
@@ -90,7 +91,12 @@ export function Joined({ snapshot, connection, status, onRename, onLeave }: Prop
           {isLeader ? " You're the party leader." : ''}
         </p>
       </header>
-      {isLeader && <NightToggle connection={connection} night={snapshot.night} />}
+      {isLeader && (
+        <div className="room-switches">
+          <NightToggle connection={connection} night={snapshot.night} />
+          <SoundToggle connection={connection} sound={snapshot.sound} />
+        </div>
+      )}
       {isLeader ? (
         <GamePicker connection={connection} playerCount={snapshot.players.length} />
       ) : (

@@ -225,3 +225,6 @@
 }
 /* Highlighted with the remote: a clear pill, so the small link is easy to spot. */
 .switch-link:focus-visible { background: var(--yellow); color: var(--on-tone); text-decoration: none; border-radius: 99px; font-size: 3.2vh; }
+
+/* Lobby: sound needs one press on this page first (a browser rule). */
+.sound-hint { margin: 0; padding: 0.8vh 2vh; border-radius: 99px; background: var(--butter); border: calc(var(--line) * 0.5) solid var(--ink); font-size: 2.6vh; font-weight: 700; }

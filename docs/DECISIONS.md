@@ -70,6 +70,9 @@
     through the bad-word filter, up to 16 characters, English or Arabic). Fuller how-to-play on the TV and phones.
 20. Fonts (2026-12-16, owner): Baloo Bhaijaan 2 served from our own site via @fontsource (free, SIL OFL 1.1),
     not Google Fonts: more reliable on slow or filtered networks, faster first load, no visitor data to Google.
+21. Sound (2026-12-16, owner): sound effects play on the TV only, never on phones. Made in code from simple
+    tones (Web Audio): no sound files, nothing to license. On by default; the leader switches it for the room.
+    Countdown ticks only on timers of 10+ seconds; hidden timers (Quick Tap's GO) never tick.
 
 ## Open questions
 - None right now.

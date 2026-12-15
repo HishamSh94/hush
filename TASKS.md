@@ -6,6 +6,7 @@ Legend: [ ] todo, [x] done. Update this file at the end of every session.
 - [ ] Play Clue Card with friends on hushparty.app (4+ players) and send notes
 - [ ] Review the Arabic word list: content/ar/clue-card/words.json (words to remove, change or add)
 - [ ] Try the TV remote on the TCL: open hushparty.app, press the arrows and OK
+- [ ] Listen to the new TV sounds (TCL or PC speakers): too loud, too quiet, any annoying?
 - [ ] Before a real party: switch Render (hushparty server) to the Starter plan, about $7/month, so it never sleeps
 
 ## Step 0 - Setup (week 1)
@@ -62,6 +63,7 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
 - [x] Design system for TV and phone (packages/theme); one font for Arabic and Latin; lobby, Quick Tap, results restyled
 - [x] Owner checked the new look on the real iPhone + TCL TV (looks nice)
 - [x] Night mode: the leader switches it on their phone in the lobby; TV and all phones follow
+- [x] Sound effects on the TV, made in code (packages/sdk/src/sound.ts): join, last-5-second ticks, start, ding, buzz, whoosh, reveal, time up, winner fanfare; leader's "Sound on TV" switch
 - [x] Font served from our own site (@fontsource/baloo-bhaijaan-2, SIL OFL 1.1), no Google Fonts
 - [x] TV remote: arrow keys move a big highlight between the TV page's buttons and links (apps/host/src/remote.ts)
 - [ ] Owner tries the arrows + OK on the TCL TV remote at hushparty.app

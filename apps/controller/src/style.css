@@ -337,3 +337,6 @@ button.me:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--i
   text-decoration: underline; text-underline-offset: 4px;
 }
 .switch-link:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; border-radius: 10px; }
+
+/* The leader's room switches (Night mode, Sound on TV), side by side when they fit. */
+.room-switches { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }

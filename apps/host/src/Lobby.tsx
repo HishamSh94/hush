@@ -1,5 +1,7 @@
+import { useState } from 'react';
 import { APP_NAME, MAX_PLAYERS, type ButtonId, type RoomSnapshot } from '@hush/shared';
 import { TONES, seatTone, toneClass } from '@hush/theme';
+import { useSoundCue } from '@hush/sdk/sound';
 import { QrCode } from './QrCode.tsx';
 import { playerPageUrl } from './site.ts';
 
@@ -11,10 +13,16 @@ interface Props {
   /** Address phones open to join, e.g. https://hushparty.app (no trailing slash). */
   joinBase: string;
   presses: Presses;
+  /** Sound is on but the browser needs one press first: show a hint. */
+  soundLocked?: boolean;
 }
 
 /** The TV lobby: big code, QR code, and the players who have joined. */
-export function Lobby({ snapshot, joinBase, presses }: Props) {
+export function Lobby({ snapshot, joinBase, presses, soundLocked }: Props) {
+  // A pop each time someone joins (not for players already here when the TV page opens).
+  const count = snapshot.players.length;
+  const [seen] = useState(count);
+  useSoundCue('join', count > seen ? count : null);
   const url = `${joinBase}/j/${snapshot.code}`;
   // What people type: "hushparty.app" online, "192.168.1.8:5174" at home.
   const shortUrl = joinBase.replace(/^https?:\/\//, '');
@@ -41,6 +49,11 @@ export function Lobby({ snapshot, joinBase, presses }: Props) {
             Scan the code, or open <strong>{shortUrl}</strong> on your phone and type the 4 letters.
           </p>
         </div>
+        {soundLocked && (
+          <p className="sound-hint" role="status">
+            🔇 Press any button on the remote (or click) to turn on sound
+          </p>
+        )}
         <a className="switch-link" href={playerPageUrl()}>
           Play on this device instead
         </a>

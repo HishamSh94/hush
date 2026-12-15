@@ -1,6 +1,7 @@
 // Quick Quiz on the TV: the question, four coloured answers, the timer, then the right answer and the scoreboard.
 // The question and answers read in their own language's direction; the rest of the screen stays English.
 import type { TvScreenProps } from '@hush/sdk';
+import { useSoundCue } from '@hush/sdk/sound';
 import { TONES, seatTone, toneClass } from '@hush/theme';
 import { placeOf, type QuizView } from './types.ts';
 import './quickQuiz.css';
@@ -8,6 +9,9 @@ import './quickQuiz.css';
 const LETTERS = ['A', 'B', 'C', 'D'];
 
 export function QuickQuizTv({ view, secondsLeft, players }: TvScreenProps<QuizView | null>) {
+  // Sounds: a new question, then the right answer shown.
+  useSoundCue('whoosh', view?.stage === 'read' ? view.number : null);
+  useSoundCue('reveal', view?.stage === 'reveal' ? view.number : null);
   if (!view) return <main className="qq-tv" />;
 
   if (view.stage === 'intro') {

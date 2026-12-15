@@ -1,5 +1,6 @@
 // After a game: a podium for the top three, everyone else below. Same score = same place.
 import { rankPlayers, type RoomSnapshot } from '@hush/shared';
+import { useSoundCue } from '@hush/sdk/sound';
 import { TV_GAMES } from './games.ts';
 
 /** Podium order on screen: 2nd on the left, 1st in the middle, 3rd on the right. */
@@ -12,6 +13,7 @@ export function Results({ snapshot }: { snapshot: RoomSnapshot }) {
   const winners = ranked.filter((p) => p.place === 1);
   const podium = ranked.slice(0, 3);
   const rest = ranked.slice(3);
+  useSoundCue('fanfare', 'results');
 
   return (
     <main className="results">
