@@ -40,6 +40,8 @@ export const PartyState = schema(
     players: t.map(PlayerState),
     /** The first phone to join. '' while the room is empty. */
     leaderId: t.string().default(''),
+    /** False while the TV is refreshing or offline (its place is held, phones are told to wait). */
+    hostConnected: t.boolean().default(true),
   },
   'PartyState',
 );
@@ -167,18 +169,21 @@ export class PartyRoom extends Room<{ state: PartyState }> {
       // Losing the connection usually means the player left the page (e.g. switched app on iPhone).
       this.setAway(player, true);
     }
+    // The TV refreshing its page looks the same: hold its place so the room survives.
+    if (isHost) this.state.hostConnected = false;
     this.allowReconnection(client, PartyRoom.reconnectSeconds);
   }
 
   onReconnect(client: Client) {
     const player = this.state.players.get(client.sessionId);
     if (player) player.connected = true;
+    if (client.sessionId === this.hostSessionId) this.state.hostConnected = true;
   }
 
   /** Left for good (pressed leave, or did not come back in time). */
   onLeave(client: Client) {
     if (client.sessionId === this.hostSessionId) {
-      // No TV, no party. (Host reconnect comes in Step 2.)
+      // The TV closed the room on purpose, or did not come back in time: no TV, no party.
       this.hostSessionId = undefined;
       this.disconnect();
       return;

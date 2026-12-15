@@ -20,10 +20,16 @@ export function Joined({ snapshot, connection, status }: Props) {
 
   return (
     <main className="screen joined">
-      {reconnecting && (
+      {reconnecting ? (
         <p className="banner" role="status">
           Reconnecting… your seat is saved.
         </p>
+      ) : (
+        !snapshot.hostConnected && (
+          <p className="banner" role="status">
+            Waiting for the TV to come back…
+          </p>
+        )
       )}
       <header className="joined-head">
         <p className="eyebrow">Room {snapshot.code}</p>

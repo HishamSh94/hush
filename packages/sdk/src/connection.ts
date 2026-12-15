@@ -176,6 +176,7 @@ function toSnapshot(state: any): RoomSnapshot {
     phase: state.phase as RoomPhase,
     players,
     leaderId: state.leaderId ?? '',
+    hostConnected: state.hostConnected ?? true,
   };
 }
 

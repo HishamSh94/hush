@@ -1,13 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { APP_NAME, type RoomSnapshot } from '@hush/shared';
-import {
-  defaultServerHost,
-  fetchServerHealth,
-  hostParty,
-  type ConnectionStatus,
-  type PartyConnection,
-} from '@hush/sdk';
+import { defaultServerHost, fetchServerHealth, type ConnectionStatus, type PartyConnection } from '@hush/sdk';
 import { Lobby, type Presses } from './Lobby.tsx';
+import { roomFor, saveHostTicket } from './room.ts';
 
 type Screen =
   | { kind: 'connecting' }
@@ -18,9 +13,9 @@ const isLocalhost = (host: string) => host === 'localhost' || host === '127.0.0.
 
 export function App() {
   const [screen, setScreen] = useState<Screen>({ kind: 'connecting' });
-  // Bumping this number creates a fresh room (used by the "New room" button).
-  const [attempt, setAttempt] = useState(0);
-  const retry = useCallback(() => setAttempt((n) => n + 1), []);
+  // A new key opens a room again: `fresh` = brand-new room ("New room" button), otherwise take back our old one.
+  const [attempt, setAttempt] = useState({ key: 0, fresh: false });
+  const retry = useCallback(() => setAttempt((a) => ({ key: a.key + 1, fresh: true })), []);
   /** Each player's latest button press, so their row can flash. */
   const [presses, setPresses] = useState<Presses>({});
   /** The TV's own link to the server. */
@@ -28,7 +23,7 @@ export function App() {
 
   useEffect(() => {
     let cancelled = false;
-    let connection: PartyConnection | undefined;
+    const unsubscribe: Array<() => void> = [];
     setScreen({ kind: 'connecting' });
 
     (async () => {
@@ -38,24 +33,32 @@ export function App() {
         const pageHost = defaultServerHost();
         const controllerHost = isLocalhost(pageHost) ? (health.lanAddress ?? pageHost) : pageHost;
 
-        connection = await hostParty();
-        if (cancelled) {
-          await connection.leave();
-          return;
-        }
-        connection.onChange((snapshot) => setScreen({ kind: 'lobby', snapshot, controllerHost }));
-        connection.onStatus(setLinkStatus);
-        connection.onEvent((event) => {
-          if (event.type !== 'pressed') return;
-          // A new `count` restarts the flash animation even when the same button is pressed again.
-          setPresses((all) => ({
-            ...all,
-            [event.playerId]: { button: event.button, count: (all[event.playerId]?.count ?? 0) + 1 },
-          }));
-        });
-        connection.onClosed(() => {
-          if (!cancelled) setScreen({ kind: 'error', message: 'The connection to the server was lost.' });
-        });
+        // After a refresh this takes back the same room (same code, same players).
+        const connection: PartyConnection = await roomFor(attempt.key, attempt.fresh);
+        if (cancelled) return;
+        setLinkStatus(connection.status());
+        unsubscribe.push(
+          connection.onChange((snapshot) => {
+            saveHostTicket(connection.ticket()); // the ticket changes after every reconnect
+            setScreen({ kind: 'lobby', snapshot, controllerHost });
+          }),
+          connection.onStatus((status) => {
+            setTimeout(() => saveHostTicket(connection.ticket()), 0);
+            setLinkStatus(status);
+          }),
+          connection.onEvent((event) => {
+            if (event.type !== 'pressed') return;
+            // A new `count` restarts the flash animation even when the same button is pressed again.
+            setPresses((all) => ({
+              ...all,
+              [event.playerId]: { button: event.button, count: (all[event.playerId]?.count ?? 0) + 1 },
+            }));
+          }),
+          // Automatic retries gave up (e.g. the TV slept for a long time): try to take the room back once more.
+          connection.onClosed(() => {
+            if (!cancelled) setAttempt((a) => ({ key: a.key + 1, fresh: false }));
+          }),
+        );
       } catch {
         if (!cancelled) setScreen({ kind: 'error', message: "Can't reach the game server." });
       }
@@ -63,7 +66,7 @@ export function App() {
 
     return () => {
       cancelled = true;
-      void connection?.leave();
+      for (const off of unsubscribe) off();
     };
   }, [attempt]);
 

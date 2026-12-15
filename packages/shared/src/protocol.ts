@@ -43,6 +43,8 @@ export interface RoomSnapshot {
    * If the leader leaves for good, the player in the lowest seat becomes leader.
    */
   leaderId: string;
+  /** False while the TV is refreshing or offline. Phones show "Waiting for the TV…". */
+  hostConnected: boolean;
 }
 
 // ---------- Joining ----------
