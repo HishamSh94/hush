@@ -34,20 +34,23 @@ Legend: [ ] todo, [x] done. Update this file at the end of every session.
 - [x] Tested on my real phone and real TV or laptop browser (iPhone 17 Pro Max + TCL Google TV in BrowseHere: text readable, AFK works, round trip ~20 ms)
 - [ ] Demo recorded or screenshots saved (optional: drop photos into docs/screenshots/)
 
-Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect done; next Game SDK v0 + phase/timer engine.
+Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, timers and Quick Tap done; next: owner tests Quick Tap, then visual style mockups.
 
 ## Step 2 - Platform core (weeks 5-10)
 - [ ] Avatars and name filter (English and Arabic)
 - [ ] Party leader: hand leadership to another player; mute; leader picks the game and ends the game
-- [ ] Leader controls on the phone (start, kick, pick game, end game)
+- [ ] Leader controls on the phone: pick game, start, end game, play again DONE; kick from phone still to do
 - [x] Host reconnect (host refresh keeps the room; held 60 s; phones show 'Waiting for the TV')
 - [x] Host reconnect on the real TCL TV: refresh the page, check the code and players stay (owner confirmed)
-- [ ] Game SDK v0 (init, start, input, tick, end, scoring, content access)
-- [ ] Phase and timer engine, server-authoritative
+- [x] Game SDK v0: rules interface (start, input, phase end, player left, end), scoring, private views, test helper
+- [ ] Game SDK: content access (questions/prompts from content/en and content/ar) - with Quick Quiz
+- [x] Phase and timer engine, server-authoritative (late inputs refused; countdowns use the server clock)
+- [x] Test game 'Quick Tap' (games/quick-tap): picker, play, results, play again
+- [ ] Quick Tap on the real iPhone + TCL TV
 - [ ] Show 2-3 visual style options as mockups (TV lobby, phone, question screen); owner picks one
 - [ ] Design system for TV and phone; Arabic and Latin fonts
 - [ ] Game picker with mouse, keyboard and D-pad navigation (check TV remote reaches every button)
-- [ ] Scoreboard and results screens
+- [x] Scoreboard and results screens (first version; restyled after the visual style is picked)
 - [ ] Analytics events (join funnel, time to join, rematch)
 - [ ] Error tracking
 

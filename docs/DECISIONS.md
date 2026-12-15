@@ -33,6 +33,11 @@
     phone locked, notification shade open, or connection lost), plus a 'left N×' count afterwards. It discourages
     looking up answers on the same phone; it cannot see a second device. Games may later use the count
     (e.g. flag an answer given after leaving during a question).
+12. Game structure (2026-12-15): **each game lives in games/<id>/ as three pieces**: rules (run on the server,
+    the referee), a TV screen and a phone screen. The platform engine (packages/sdk/src/game.ts) runs phases and
+    timers on the server, keeps scores, refuses late or invalid inputs, and ends a crashed game instead of the room.
+    Screens show countdowns from the server's clock. The leader picks and starts games on their phone;
+    after a game, the leader chooses 'Play again' or 'Back to the lobby'. 'Quick Tap' is the test game.
 
 ## Open questions
 - None right now.

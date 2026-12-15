@@ -1,15 +1,9 @@
-// Game SDK. Two parts:
-// 1. connection.ts: how the TV and phones talk to the server (the only file that knows about Colyseus).
-// 2. GameInfo below: placeholder for the mini-game interface. The real v0 (init, start, input, tick,
-//    end, scoring, content access) is built in Step 2.
+// Game SDK, used by the TV and phone apps and by games' screens.
+// - connection.ts: how the TV and phones talk to the server (the only file that knows about Colyseus).
+// - game.ts: the interface every game's rules implement, and the engine (import from '@hush/sdk/game').
+// - screens.ts: what the platform passes to a game's TV and phone screens.
+// - testing.ts: test helper for game rules (import from '@hush/sdk/testing').
 
 export * from './connection.ts';
-
-export interface GameInfo {
-  /** Stable id, e.g. "quick-quiz". */
-  id: string;
-  /** Name shown on the TV. */
-  name: string;
-  minPlayers: number;
-  maxPlayers: number;
-}
+export type { GameInfo, GameRules } from './game.ts';
+export type { PhoneScreenProps, TvScreenProps } from './screens.ts';

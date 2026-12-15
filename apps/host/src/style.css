@@ -157,3 +157,40 @@ html, body, #root { height: 100%; margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   .press { animation: none; }
 }
+
+/* ---------- Results ---------- */
+.results {
+  height: 100%;
+  padding: 5vh 5vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5vh;
+  text-align: center;
+}
+.eyebrow-tv { margin: 0; font-size: 3.4vh; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; }
+.results-title { margin: 0 0 1vh; font-size: 9vh; }
+.results-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: min(70vw, 110vh);
+  display: grid;
+  gap: 1.4vh;
+}
+.results-list li {
+  display: flex;
+  align-items: center;
+  gap: 2.5vh;
+  padding: 1.6vh 3vh;
+  border-radius: 2vh;
+  background: var(--panel);
+  font-size: 4.4vh;
+}
+.results-list li.first { background: var(--accent); color: #12101c; font-weight: 800; }
+.results-list .place { flex: none; width: 5vh; font-weight: 800; }
+/* Names keep their own direction (dir=auto) but always sit on the left, next to the place. */
+.results-list .name { flex: 1; min-width: 0; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; unicode-bidi: isolate; }
+.results-list .points { flex: none; font-weight: 800; }
+.next-step { margin-top: 3vh; font-size: 3vh; }

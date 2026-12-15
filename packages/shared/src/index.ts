@@ -3,6 +3,7 @@
 export * from './roomCode.ts';
 export * from './playerName.ts';
 export * from './protocol.ts';
+export * from './ranking.ts';
 
 export const APP_NAME = 'Hush';
 

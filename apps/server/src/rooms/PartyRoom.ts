@@ -14,6 +14,8 @@ import {
   type JoinError,
   type RoomPhase,
 } from '@hush/shared';
+import { GameSession, type GameRules } from '@hush/sdk/game';
+import { GAMES } from '../games.ts';
 
 // ---------- Synced state (sent to every screen automatically) ----------
 
@@ -27,6 +29,8 @@ export const PlayerState = schema(
     away: t.boolean().default(false),
     /** Times the player left the game page since joining. */
     awayCount: t.uint16().default(0),
+    /** Points in the current (or last) game. */
+    score: t.uint32().default(0),
   },
   'PlayerState',
 );
@@ -42,6 +46,13 @@ export const PartyState = schema(
     leaderId: t.string().default(''),
     /** False while the TV is refreshing or offline (its place is held, phones are told to wait). */
     hostConnected: t.boolean().default(true),
+    /** The game being played or just finished ('' in the lobby). */
+    gameId: t.string().default(''),
+    /** The game's current phase name, and when it ends (server ms; 0 = no countdown shown). */
+    gamePhase: t.string().default(''),
+    phaseEndsAt: t.float64().default(0),
+    /** The game's shared view, as JSON text (each game decides its shape). */
+    gameView: t.string().default(''),
   },
   'PartyState',
 );
@@ -90,10 +101,31 @@ export class PartyRoom extends Room<{ state: PartyState }> {
     this.roomId = code;
     this.state.code = code;
 
-    // Only the party leader can start the game.
-    this.onMessage(MSG.start, (client) => {
+    // Only the party leader can start a game.
+    this.onMessage(MSG.start, (client, message: { gameId?: unknown }) => {
+      if (!this.isLeader(client) || this.state.phase === 'playing') return; // from the lobby or results ('Play again')
+      const rules = typeof message?.gameId === 'string' ? GAMES.get(message.gameId) : undefined;
+      if (!rules) return;
+      const count = this.state.players.size;
+      if (count < rules.info.minPlayers || count > rules.info.maxPlayers) return;
+      this.startGame(rules);
+    });
+
+    // Only the party leader can stop a game or leave the results screen.
+    this.onMessage(MSG.lobby, (client) => {
       if (!this.isLeader(client)) return;
-      this.setPhase('playing');
+      this.backToLobby();
+    });
+
+    // A player's move: the game's rules decide what it means.
+    this.onMessage(MSG.input, (client, message: { data?: unknown }) => {
+      this.session?.input(client.sessionId, message?.data);
+    });
+
+    // Clock sync: answer with the server's time so screens can show matching countdowns.
+    this.onMessage(MSG.ping, (client, message: { sentAt?: unknown }) => {
+      if (typeof message?.sentAt !== 'number') return;
+      client.send(MSG.pong, { sentAt: message.sentAt, serverNow: Date.now() });
     });
 
     // Only the party leader can remove a player (not themselves, not the TV).
@@ -158,6 +190,12 @@ export class PartyRoom extends Room<{ state: PartyState }> {
     if (this.state.leaderId === '') this.state.leaderId = player.id;
   }
 
+  /** After a join or reconnect: send the phone its private game view again. */
+  private resendPrivateView(client: Client) {
+    const view = this.session?.privateViewOf(client.sessionId);
+    if (view !== undefined && view !== null) client.send(MSG.privateView, { json: JSON.stringify(view) });
+  }
+
   /** Phone or TV lost connection without saying goodbye: hold the seat for a while. */
   async onDrop(client: Client) {
     const player = this.state.players.get(client.sessionId);
@@ -178,6 +216,7 @@ export class PartyRoom extends Room<{ state: PartyState }> {
     const player = this.state.players.get(client.sessionId);
     if (player) player.connected = true;
     if (client.sessionId === this.hostSessionId) this.state.hostConnected = true;
+    this.resendPrivateView(client);
   }
 
   /** Left for good (pressed leave, or did not come back in time). */
@@ -192,7 +231,78 @@ export class PartyRoom extends Room<{ state: PartyState }> {
   }
 
   onDispose() {
+    this.session?.stop();
     codesInUse.delete(this.roomId);
+  }
+
+  // ---------- Games ----------
+
+  /** The game being played, or null. */
+  private session: GameSession | null = null;
+
+  private startGame(rules: GameRules) {
+    for (const p of this.state.players.values()) p.score = 0;
+    this.state.gameId = rules.info.id;
+    this.state.gamePhase = '';
+    this.state.phaseEndsAt = 0;
+    this.state.gameView = '';
+    this.setPhase('playing');
+
+    const timers = new Set<ReturnType<typeof setTimeout>>();
+    const session = new GameSession(rules, {
+      now: () => Date.now(),
+      random: () => Math.random(),
+      setTimer: (ms, fn) => {
+        const timer = setTimeout(() => {
+          timers.delete(timer);
+          fn();
+        }, ms);
+        timers.add(timer);
+        return () => {
+          clearTimeout(timer);
+          timers.delete(timer);
+        };
+      },
+      players: () =>
+        [...this.state.players.values()]
+          .sort((a, b) => a.seat - b.seat)
+          .map((p) => ({ id: p.id, name: p.name, seat: p.seat, connected: p.connected })),
+      onPhase: (phase) => {
+        this.state.gamePhase = phase.name;
+        this.state.phaseEndsAt = phase.endsAt;
+      },
+      onView: (view) => {
+        this.state.gameView = JSON.stringify(view ?? null);
+      },
+      onPrivateView: (playerId, view) => {
+        this.clients.getById(playerId)?.send(MSG.privateView, { json: JSON.stringify(view ?? null) });
+      },
+      onScore: (playerId, total) => {
+        const player = this.state.players.get(playerId);
+        if (player) player.score = total;
+      },
+      onEnd: () => {
+        this.state.gamePhase = '';
+        this.state.phaseEndsAt = 0;
+        this.setPhase('results');
+      },
+      onCrash: (error) => {
+        console.error(`[${this.roomId}] game "${rules.info.id}" crashed:`, error);
+        this.backToLobby();
+      },
+    });
+    this.session = session;
+    session.start();
+  }
+
+  private backToLobby() {
+    this.session?.stop();
+    this.session = null;
+    this.state.gameId = '';
+    this.state.gamePhase = '';
+    this.state.phaseEndsAt = 0;
+    this.state.gameView = '';
+    this.setPhase('lobby');
   }
 
   /** Marks a player away / back. Each time they leave the page counts once. */
@@ -209,6 +319,7 @@ export class PartyRoom extends Room<{ state: PartyState }> {
   /** Removes a player; if they were the leader, the lowest seat takes over. */
   private removePlayer(playerId: string) {
     this.state.players.delete(playerId);
+    this.session?.playerLeft(playerId);
     if (this.state.leaderId !== playerId) return;
     const next = [...this.state.players.values()].sort((a, b) => a.seat - b.seat)[0];
     this.state.leaderId = next?.id ?? '';

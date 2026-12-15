@@ -149,3 +149,47 @@ html, body, #root { min-height: 100%; height: 100%; margin: 0; }
 .leader-note { margin: 0; font-size: 17px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; }
 .badge { font-size: 14px; padding: 4px 12px; border-radius: 99px; background: #2f2950; color: var(--muted); }
 .badge.leader { background: var(--accent); color: #12101c; font-weight: 700; }
+
+/* ---------- Game picker (leader) ---------- */
+.picker { width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: 12px; }
+.game-card {
+  font: inherit;
+  width: 100%;
+  min-height: 72px;
+  padding: 14px 18px;
+  border: 2px solid var(--accent);
+  border-radius: 18px;
+  background: var(--panel);
+  color: inherit;
+  text-align: start;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  cursor: pointer;
+}
+.game-card:disabled { opacity: 0.45; border-color: #3a3360; cursor: default; }
+.game-card:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.game-name { font-size: 22px; font-weight: 800; }
+.game-tagline { font-size: 15px; color: var(--muted); }
+
+/* ---------- Playing ---------- */
+.screen.playing { justify-content: stretch; gap: 14px; }
+.game-area { flex: 1; width: 100%; display: flex; flex-direction: column; }
+.game-area.paused { opacity: 0.4; pointer-events: none; }
+.end-game {
+  font: inherit;
+  font-size: 15px;
+  min-height: 48px;
+  padding: 0 20px;
+  border-radius: 99px;
+  border: 1px solid #4a4370;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+.end-game.armed { background: #7a2333; border-color: #7a2333; color: #fff; }
+
+/* ---------- Results ---------- */
+.phone-results { display: flex; flex-direction: column; align-items: center; gap: 16px; width: 100%; }
+.leader-actions { width: 100%; max-width: 380px; display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
+.button.secondary { background: transparent; color: inherit; border: 2px solid #4a4370; }

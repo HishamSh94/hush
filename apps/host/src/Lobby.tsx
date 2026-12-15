@@ -71,6 +71,7 @@ export function Lobby({ snapshot, controllerHost, presses }: Props) {
             ))}
           </ol>
         )}
+        {players.length > 0 && <p className="waiting next-step">The party leader picks a game on their phone.</p>}
       </section>
     </main>
   );

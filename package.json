@@ -4,7 +4,8 @@
   "type": "module",
   "workspaces": [
     "apps/*",
-    "packages/*"
+    "packages/*",
+    "games/*"
   ],
   "scripts": {
     "dev": "concurrently --names server,host,phone --prefix-colors blue,magenta,green --kill-others-on-fail \"npm run dev -w @hush/server\" \"npm run dev -w @hush/host\" \"npm run dev -w @hush/controller\"",

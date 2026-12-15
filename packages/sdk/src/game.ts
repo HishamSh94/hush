@@ -1,0 +1,218 @@
+// The Game SDK: what every mini-game implements, and the engine that runs it.
+//
+// A game is three pieces in games/<id>/:
+//   rules  (this interface)  runs on the server. The referee: phases, timers, inputs, points.
+//   Tv     (a React screen)  what everyone sees on the big screen.
+//   Phone  (a React screen)  what each player sees and taps.
+//
+// This file has no network or React code, so game rules can be tested quickly (see testing.ts).
+
+import type { PhaseInfo } from '@hush/shared';
+
+/** Shown in the game picker. */
+export interface GameInfo {
+  /** Stable id, e.g. "quick-tap". */
+  id: string;
+  /** Name shown on the TV and phones. */
+  name: string;
+  /** One short line for the game picker. */
+  tagline: string;
+  minPlayers: number;
+  maxPlayers: number;
+}
+
+/** A player as game rules see them. */
+export interface GamePlayer {
+  id: string;
+  name: string;
+  seat: number;
+  /** False while their phone is offline (seat held). */
+  connected: boolean;
+}
+
+/** What game rules can do. Provided by the platform; the same in real rooms and in tests. */
+export interface GameContext {
+  /** Players in the room right now, by seat. */
+  players(): readonly GamePlayer[];
+  /** The current phase. */
+  phase(): PhaseInfo;
+  /** Server time in ms. Use this, never Date.now(), so tests can control time. */
+  now(): number;
+  /** Random number 0..1. Use this, never Math.random(), so tests can be repeated exactly. */
+  random(): number;
+  /**
+   * Move to a new phase. After `seconds`, the game's onPhaseEnd(name) is called.
+   * No seconds = the phase lasts until the game moves on by itself.
+   * hideTimer: run the timer but don't show a countdown (e.g. a surprise "GO!").
+   */
+  setPhase(name: string, seconds?: number, options?: { hideTimer?: boolean }): void;
+  /** What the TV and every phone see. Plain data (it is sent as JSON). */
+  setView(view: unknown): void;
+  /** What only one player's phone sees (secret clues, "too early!"). */
+  setPrivateView(playerId: string, view: unknown): void;
+  /** Give (or with a negative number, take) points. */
+  addScore(playerId: string, points: number): void;
+  score(playerId: string): number;
+  /** The game is over: the platform shows the final scores. */
+  endGame(): void;
+}
+
+/** One running game. Keeps its own state in the closure that `create()` returns. */
+export interface GameInstance {
+  start(ctx: GameContext): void;
+  /** A player's move. `input` comes from a phone: always check its shape. */
+  onInput?(ctx: GameContext, playerId: string, input: unknown): void;
+  /** The timer of a phase ran out. */
+  onPhaseEnd?(ctx: GameContext, phase: string): void;
+  /** A player left the room for good (did not come back in time, or was removed). */
+  onPlayerLeft?(ctx: GameContext, playerId: string): void;
+}
+
+/** What a game's rules file exports. */
+export interface GameRules {
+  info: GameInfo;
+  /** Called once per game played, so each play starts fresh. */
+  create(): GameInstance;
+}
+
+// ---------- The engine ----------
+
+/** What the server (or a test) gives the engine, and how the engine reports back. */
+export interface GameHost {
+  now(): number;
+  random(): number;
+  /** Run `fn` after `ms`. Returns a cancel function. */
+  setTimer(ms: number, fn: () => void): () => void;
+  players(): readonly GamePlayer[];
+  onPhase(phase: PhaseInfo): void;
+  onView(view: unknown): void;
+  onPrivateView(playerId: string, view: unknown): void;
+  onScore(playerId: string, total: number): void;
+  onEnd(): void;
+  /** Game code threw an error. The engine stops the game; the host should log this. */
+  onCrash(error: unknown): void;
+}
+
+/**
+ * Runs one game for one room. The platform rules it enforces for every game:
+ * - inputs only from players in the room, only while the game runs, never after the phase timer ran out;
+ * - one timer at a time (a new phase cancels the old timer);
+ * - a crash in game code ends the game instead of the room.
+ */
+export class GameSession {
+  readonly rules: GameRules;
+  private readonly host: GameHost;
+  private readonly game: GameInstance;
+  private readonly ctx: GameContext;
+  private current: PhaseInfo = { name: '', endsAt: 0 };
+  /** When the current phase's timer runs out (even if hidden); 0 = no timer. */
+  private deadline = 0;
+  private cancelTimer: (() => void) | null = null;
+  private readonly scores = new Map<string, number>();
+  private readonly privateViews = new Map<string, unknown>();
+  private running = false;
+
+  constructor(rules: GameRules, host: GameHost) {
+    this.rules = rules;
+    this.host = host;
+    this.game = rules.create();
+    this.ctx = this.makeContext();
+  }
+
+  get isRunning(): boolean {
+    return this.running;
+  }
+
+  start() {
+    this.running = true;
+    this.guard(() => this.game.start(this.ctx));
+  }
+
+  input(playerId: string, data: unknown) {
+    if (!this.running || !this.game.onInput) return;
+    if (!this.host.players().some((p) => p.id === playerId)) return;
+    // Too late: the timer ran out (the server may not have moved on yet, by a few ms).
+    if (this.deadline > 0 && this.host.now() >= this.deadline) return;
+    this.guard(() => this.game.onInput!(this.ctx, playerId, data));
+  }
+
+  playerLeft(playerId: string) {
+    this.privateViews.delete(playerId);
+    if (!this.running || !this.game.onPlayerLeft) return;
+    this.guard(() => this.game.onPlayerLeft!(this.ctx, playerId));
+  }
+
+  /** The last private view sent to a player (to resend after they reconnect). */
+  privateViewOf(playerId: string): unknown {
+    return this.privateViews.get(playerId) ?? null;
+  }
+
+  /** Stop without showing results (leader pressed "End game", or the room closed). */
+  stop() {
+    this.running = false;
+    this.clearTimer();
+  }
+
+  private clearTimer() {
+    this.cancelTimer?.();
+    this.cancelTimer = null;
+    this.deadline = 0;
+  }
+
+  private guard(fn: () => void) {
+    try {
+      fn();
+    } catch (error) {
+      this.stop();
+      this.host.onCrash(error);
+    }
+  }
+
+  private makeContext(): GameContext {
+    return {
+      players: () => this.host.players(),
+      phase: () => this.current,
+      now: () => this.host.now(),
+      random: () => this.host.random(),
+      setPhase: (name, seconds, options) => {
+        if (!this.running) return;
+        this.clearTimer();
+        const ms = seconds && seconds > 0 ? Math.round(seconds * 1000) : 0;
+        if (ms > 0) {
+          this.deadline = this.host.now() + ms;
+          this.cancelTimer = this.host.setTimer(ms, () => {
+            // Only if we are still in this phase (setPhase cancels, but be safe).
+            if (!this.running || this.current !== phase) return;
+            this.cancelTimer = null;
+            this.deadline = 0;
+            this.guard(() => this.game.onPhaseEnd?.(this.ctx, name));
+          });
+        }
+        const phase: PhaseInfo = { name, endsAt: ms > 0 && !options?.hideTimer ? this.deadline : 0 };
+        this.current = phase;
+        this.host.onPhase(phase);
+      },
+      setView: (view) => {
+        if (this.running) this.host.onView(view);
+      },
+      setPrivateView: (playerId, view) => {
+        if (!this.running) return;
+        this.privateViews.set(playerId, view);
+        this.host.onPrivateView(playerId, view);
+      },
+      addScore: (playerId, points) => {
+        if (!this.running || !Number.isFinite(points)) return;
+        if (!this.host.players().some((p) => p.id === playerId)) return;
+        const total = Math.max(0, (this.scores.get(playerId) ?? 0) + Math.round(points));
+        this.scores.set(playerId, total);
+        this.host.onScore(playerId, total);
+      },
+      score: (playerId) => this.scores.get(playerId) ?? 0,
+      endGame: () => {
+        if (!this.running) return;
+        this.stop();
+        this.host.onEnd();
+      },
+    };
+  }
+}

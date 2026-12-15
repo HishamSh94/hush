@@ -1,0 +1,103 @@
+// The engine's own rules, checked with a tiny made-up game.
+import { describe, expect, it } from 'vitest';
+import type { GameRules } from './game.ts';
+import { testGame } from './testing.ts';
+
+/** "Count": each phase lasts 10 s; every input scores 1; ends after 2 phases. */
+const count: GameRules = {
+  info: { id: 'count', name: 'Count', tagline: 'test', minPlayers: 1, maxPlayers: 10 },
+  create() {
+    let round = 0;
+    return {
+      start(ctx) {
+        round = 1;
+        ctx.setPhase('round', 10);
+        ctx.setView({ round });
+      },
+      onInput(ctx, playerId, input) {
+        if (input === 'boom') throw new Error('game bug');
+        ctx.addScore(playerId, 1);
+        ctx.setPrivateView(playerId, { mine: ctx.score(playerId) });
+      },
+      onPhaseEnd(ctx) {
+        if (round === 2) return ctx.endGame();
+        round++;
+        ctx.setPhase('round', 10, { hideTimer: round === 2 });
+        ctx.setView({ round });
+      },
+    };
+  },
+};
+
+describe('game engine', () => {
+  it('runs phases on the timer and ends the game', () => {
+    const t = testGame(count, ['Ali']);
+    t.start();
+    expect(t.phase()).toEqual({ name: 'round', endsAt: t.now() + 10_000 });
+    t.advance(9_999);
+    expect(t.view()).toEqual({ round: 1 });
+    t.advance(1);
+    expect(t.view()).toEqual({ round: 2 });
+    t.advance(10_000);
+    expect(t.ended()).toBe(true);
+  });
+
+  it('can hide the countdown but still enforces the timer', () => {
+    const t = testGame(count, ['Ali']);
+    t.start();
+    t.advance(10_000);
+    expect(t.phase().endsAt).toBe(0); // hidden
+    t.advance(10_000);
+    expect(t.ended()).toBe(true);
+  });
+
+  it('keeps scores and private views', () => {
+    const t = testGame(count, ['Ali', 'Sara']);
+    t.start();
+    t.input('Ali', 'tap');
+    t.input('Ali', 'tap');
+    t.input('Sara', 'tap');
+    expect([t.score('Ali'), t.score('Sara')]).toEqual([2, 1]);
+    expect(t.privateView('Ali')).toEqual({ mine: 2 });
+    expect(t.session.privateViewOf('Sara')).toEqual({ mine: 1 });
+  });
+
+  it('ignores inputs from strangers, before start and after the end', () => {
+    const t = testGame(count, ['Ali']);
+    t.input('Ali', 'tap'); // not started
+    t.start();
+    t.input('Stranger', 'tap');
+    t.advance(20_000);
+    t.input('Ali', 'tap'); // ended
+    expect(t.score('Ali')).toBe(0);
+    expect(t.score('Stranger')).toBe(0);
+  });
+
+  it('refuses inputs that arrive after the phase timer ran out', () => {
+    const t = testGame(count, ['Ali']);
+    t.start();
+    // Freeze time exactly at the deadline, before the timer has been handled.
+    const late = t.now() + 10_000;
+    (t.session as any).host.now = () => late;
+    t.input('Ali', 'tap');
+    expect(t.score('Ali')).toBe(0);
+  });
+
+  it('a crash in game code stops the game instead of breaking the room', () => {
+    const t = testGame(count, ['Ali']);
+    t.start();
+    t.input('Ali', 'boom');
+    expect(t.crash).toBeInstanceOf(Error);
+    expect(t.session.isRunning).toBe(false);
+    t.advance(30_000); // no timers left firing
+    expect(t.ended()).toBe(false);
+  });
+
+  it('stop() cancels the timer', () => {
+    const t = testGame(count, ['Ali']);
+    t.start();
+    t.session.stop();
+    t.advance(30_000);
+    expect(t.view()).toEqual({ round: 1 });
+  });
+});

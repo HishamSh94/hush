@@ -1,0 +1,65 @@
+/* Quick Tap screens. Class names start with qt- so they never clash with other games. */
+
+/* ---------- TV ---------- */
+.qt-tv {
+  height: 100%;
+  padding: 5vh 5vw;
+  display: grid;
+  grid-template-columns: 1fr 30vw;
+  gap: 4vw;
+}
+.qt-stage {
+  border-radius: 4vh;
+  background: var(--panel, #1d1930);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3vh;
+  text-align: center;
+  transition: background-color 120ms;
+}
+.qt-stage.go { background: #1f9d55; }
+.qt-round { font-size: 3.6vh; color: var(--muted, #b7b0d4); margin: 0; letter-spacing: 0.08em; text-transform: uppercase; }
+.qt-stage.go .qt-round { color: #eafff2; }
+.qt-big { font-size: 16vh; font-weight: 900; margin: 0; line-height: 1; }
+.qt-medium { font-size: 7vh; font-weight: 800; margin: 0; unicode-bidi: plaintext; }
+.qt-note { font-size: 3.6vh; margin: 0; color: var(--muted, #b7b0d4); }
+.qt-early { font-size: 3.4vh; margin: 0; color: #ff9aa2; unicode-bidi: plaintext; }
+
+.qt-scores { background: var(--panel, #1d1930); border-radius: 3vh; padding: 4vh 2.5vw; overflow: hidden; }
+.qt-scores h2 { font-size: 4.4vh; margin: 0 0 3vh; }
+.qt-scores ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.6vh; }
+.qt-scores li { display: flex; align-items: center; gap: 1.6vh; font-size: 3.8vh; }
+.qt-scores .qt-name { flex: 1; text-align: left; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; unicode-bidi: isolate; }
+.qt-scores .qt-points { font-weight: 800; color: var(--accent, #ffcf4a); }
+
+/* ---------- Phone ---------- */
+.qt-phone {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.qt-tap {
+  flex: 1;
+  min-height: 300px;
+  width: 100%;
+  border: 0;
+  border-radius: 28px;
+  font: inherit;
+  font-size: 44px;
+  font-weight: 900;
+  color: #fff;
+  background: #3a3360;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: pointer;
+}
+.qt-tap.go { background: #1f9d55; }
+.qt-tap.early { background: #7a2333; font-size: 30px; }
+.qt-tap.won { background: var(--accent, #ffcf4a); color: #12101c; font-size: 32px; }
+.qt-tap.done { background: #26213f; font-size: 28px; }
+.qt-tap small { display: block; font-size: 18px; font-weight: 500; margin-top: 8px; opacity: 0.9; }

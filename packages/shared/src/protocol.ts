@@ -14,7 +14,8 @@ export const RECONNECT_SECONDS = 60;
 
 // ---------- Room state (server -> everyone, kept in sync automatically) ----------
 
-export type RoomPhase = 'lobby' | 'playing';
+/** lobby = waiting / picking a game. playing = a game is running. results = final scores of the last game. */
+export type RoomPhase = 'lobby' | 'playing' | 'results';
 
 export interface PlayerInfo {
   /** Stable id for this seat. Survives reconnects. */
@@ -31,6 +32,24 @@ export interface PlayerInfo {
   away: boolean;
   /** How many times this player has left the game page since joining. */
   awayCount: number;
+  /** Points in the current (or last) game. Reset when a new game starts. */
+  score: number;
+}
+
+/** A game phase as the screens see it. */
+export interface PhaseInfo {
+  /** Chosen by the game, e.g. 'question', 'reveal'. '' before the game sets one. */
+  name: string;
+  /** Server time (ms) when the phase ends; 0 = no countdown to show. */
+  endsAt: number;
+}
+
+/** The running (or just finished) game, as every screen sees it. */
+export interface GameSnapshot {
+  id: string;
+  phase: PhaseInfo;
+  /** What the game shows on the TV and every phone (the game decides its shape). */
+  view: unknown;
 }
 
 export interface RoomSnapshot {
@@ -45,6 +64,10 @@ export interface RoomSnapshot {
   leaderId: string;
   /** False while the TV is refreshing or offline. Phones show "Waiting for the TV…". */
   hostConnected: boolean;
+  /** The game being played or just finished; null in the lobby. */
+  game: GameSnapshot | null;
+  /** What only this phone may see (e.g. a secret clue). Always null on the TV. */
+  privateView: unknown;
 }
 
 // ---------- Joining ----------
@@ -79,7 +102,12 @@ export const JOIN_ERROR_TEXT: Record<JoinError, string> = {
 export type ControllerMessage =
   /** `sentAt` is the phone's own clock (ms); the server echoes it back so the phone can time the round trip. */
   | { type: 'press'; button: ButtonId; sentAt: number }
-  | { type: 'start' }
+  /** Leader only: start a game from the lobby. */
+  | { type: 'start'; gameId: string }
+  /** Leader only: stop the game, or leave the results screen, and go back to the lobby. */
+  | { type: 'lobby' }
+  /** A player's move in the current game (the game decides its shape). */
+  | { type: 'input'; data: unknown }
   | { type: 'kick'; playerId: string }
   /** Sent when the game page is hidden / shown again on the phone. */
   | { type: 'presence'; away: boolean };
@@ -109,7 +137,6 @@ export const MAX_MESSAGES_PER_SECOND = 40;
 export type ServerEvent =
   | { type: 'pressed'; playerId: string; button: ButtonId; at: number }
   | { type: 'pressAck'; button: ButtonId; sentAt: number };
-
 /** Message type names, shared so nobody mistypes them. */
 export const MSG = {
   press: 'press',
@@ -118,4 +145,11 @@ export const MSG = {
   start: 'start',
   kick: 'kick',
   presence: 'presence',
+  lobby: 'lobby',
+  input: 'input',
+  /** Server -> one phone: its private view (JSON text). */
+  privateView: 'privateView',
+  /** Clock sync: phone/TV sends { sentAt }, server answers { sentAt, serverNow }. */
+  ping: 'ping',
+  pong: 'pong',
 } as const;

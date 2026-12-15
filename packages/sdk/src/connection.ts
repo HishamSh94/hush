@@ -35,6 +35,8 @@ export interface PartyConnection {
   /** One-off events from the server (button presses for the TV, press receipts for the phone). */
   onEvent(listener: (event: ServerEvent) => void): () => void;
   status(): ConnectionStatus;
+  /** The server's clock (ms), estimated. Use it for countdowns: `phase.endsAt - serverNow()`. */
+  serverNow(): number;
   /** Called when the link drops and when it comes back. */
   onStatus(listener: (status: ConnectionStatus) => void): () => void;
   /**
@@ -157,8 +159,25 @@ export async function rejoinParty(
 
 // ---------- internals ----------
 
+/** The game view arrives as JSON text; parse it only when it changes. */
+function viewParser() {
+  let lastText = '';
+  let lastView: unknown = null;
+  return (text: string): unknown => {
+    if (text !== lastText) {
+      lastText = text;
+      try {
+        lastView = text ? JSON.parse(text) : null;
+      } catch {
+        lastView = null;
+      }
+    }
+    return lastView;
+  };
+}
+
 /** Turns the synced state into plain data (players sorted by seat). */
-function toSnapshot(state: any): RoomSnapshot {
+function toSnapshot(state: any, parseView: (text: string) => unknown, privateView: unknown): RoomSnapshot {
   const players: PlayerInfo[] = [];
   state.players?.forEach((p: any) => {
     players.push({
@@ -168,6 +187,7 @@ function toSnapshot(state: any): RoomSnapshot {
       connected: p.connected,
       away: p.away ?? false,
       awayCount: p.awayCount ?? 0,
+      score: p.score ?? 0,
     });
   });
   players.sort((a, b) => a.seat - b.seat);
@@ -177,6 +197,46 @@ function toSnapshot(state: any): RoomSnapshot {
     players,
     leaderId: state.leaderId ?? '',
     hostConnected: state.hostConnected ?? true,
+    game: state.gameId
+      ? {
+          id: state.gameId,
+          phase: { name: state.gamePhase ?? '', endsAt: state.phaseEndsAt ?? 0 },
+          view: parseView(state.gameView ?? ''),
+        }
+      : null,
+    privateView,
+  };
+}
+
+/**
+ * Keeps an estimate of the server's clock, so countdowns on the TV and phones match.
+ * Sends a few pings; the answer with the shortest round trip gives the best estimate.
+ */
+function clockSync(room: Room<any>) {
+  let offset: number | null = null; // serverTime - performance.now()
+  let bestRoundTrip = Infinity;
+  room.onMessage(MSG.pong, (m: { sentAt: number; serverNow: number }) => {
+    const roundTrip = performance.now() - m.sentAt;
+    if (roundTrip > bestRoundTrip) return;
+    bestRoundTrip = roundTrip;
+    offset = m.serverNow + roundTrip / 2 - performance.now();
+  });
+  const burst = () => {
+    bestRoundTrip = Infinity;
+    for (let i = 0; i < 5; i++) {
+      setTimeout(() => {
+        try {
+          room.send(MSG.ping, { sentAt: performance.now() });
+        } catch {
+          /* not connected right now */
+        }
+      }, i * 250);
+    }
+  };
+  burst();
+  return {
+    resync: burst,
+    serverNow: () => (offset === null ? Date.now() : performance.now() + offset),
   };
 }
 
@@ -209,12 +269,28 @@ function wrap(room: Room<any>): PartyConnection {
     for (const l of eventListeners) l(event);
   };
 
-  room.onStateChange((state) => {
-    latest = toSnapshot(state);
+  const parseView = viewParser();
+  let privateView: unknown = null;
+  const publish = () => {
+    latest = toSnapshot(room.state, parseView, privateView);
     for (const l of changeListeners) l(latest);
+  };
+  room.onStateChange(publish);
+  // A private view (only this phone sees it) arrives as its own message.
+  room.onMessage(MSG.privateView, (m: { json: string }) => {
+    try {
+      privateView = JSON.parse(m.json);
+    } catch {
+      privateView = null;
+    }
+    if (room.state) publish();
   });
+  const clock = clockSync(room);
   room.onDrop(() => setStatus('reconnecting'));
-  room.onReconnect(() => setStatus('connected'));
+  room.onReconnect(() => {
+    setStatus('connected');
+    clock.resync();
+  });
   room.onLeave((code) => {
     for (const l of closeListeners) l(code);
   });
@@ -243,6 +319,7 @@ function wrap(room: Room<any>): PartyConnection {
       return () => eventListeners.delete(listener);
     },
     status: () => status,
+    serverNow: () => clock.serverNow(),
     onStatus(listener) {
       statusListeners.add(listener);
       return () => statusListeners.delete(listener);

@@ -1,0 +1,104 @@
+// Test helper for game rules: fake players and a fake clock you move forward by hand.
+// Example:
+//   const t = testGame(quickTap, ['Ali', 'Sara']);
+//   t.start();
+//   t.advance(5000);              // 5 seconds pass
+//   t.input('Ali', { tap: true });
+//   expect(t.score('Ali')).toBe(100);
+
+import type { PhaseInfo } from '@hush/shared';
+import { GameSession, type GamePlayer, type GameRules } from './game.ts';
+
+interface Timer {
+  at: number;
+  fn: () => void;
+  cancelled: boolean;
+}
+
+export interface TestGame {
+  session: GameSession;
+  /** Player ids are their names in tests. */
+  players: GamePlayer[];
+  start(): void;
+  input(playerId: string, data: unknown): void;
+  /** Move the fake clock forward, firing any timers that come due, in order. */
+  advance(ms: number): void;
+  /** Remove a player (left the room for good). */
+  leave(playerId: string): void;
+  now(): number;
+  phase(): PhaseInfo;
+  view<T = any>(): T;
+  privateView<T = any>(playerId: string): T;
+  score(playerId: string): number;
+  ended(): boolean;
+  /** Error thrown by game code, if any. */
+  crash: unknown;
+}
+
+/**
+ * Runs a game with fake players. `random` gives the numbers ctx.random() returns, in order
+ * (then repeats the last one); default always 0.5.
+ */
+export function testGame(rules: GameRules, names: string[], options: { random?: number[] } = {}): TestGame {
+  let clock = 1_000_000;
+  const timers: Timer[] = [];
+  const randoms = [...(options.random ?? [0.5])];
+  let phase: PhaseInfo = { name: '', endsAt: 0 };
+  let view: unknown = null;
+  const privateViews = new Map<string, unknown>();
+  const scores = new Map<string, number>();
+  let ended = false;
+
+  const players: GamePlayer[] = names.map((name, i) => ({ id: name, name, seat: i + 1, connected: true }));
+
+  const result: TestGame = {
+    players,
+    crash: undefined,
+    session: undefined as unknown as GameSession,
+    start: () => result.session.start(),
+    input: (playerId, data) => result.session.input(playerId, data),
+    advance(ms) {
+      const until = clock + ms;
+      for (;;) {
+        const next = timers.filter((t) => !t.cancelled && t.at <= until).sort((a, b) => a.at - b.at)[0];
+        if (!next) break;
+        next.cancelled = true;
+        clock = next.at;
+        next.fn();
+      }
+      clock = until;
+    },
+    leave(playerId) {
+      const index = players.findIndex((p) => p.id === playerId);
+      if (index >= 0) players.splice(index, 1);
+      result.session.playerLeft(playerId);
+    },
+    now: () => clock,
+    phase: () => phase,
+    view: () => view as any,
+    privateView: (playerId) => (privateViews.get(playerId) ?? null) as any,
+    score: (playerId) => scores.get(playerId) ?? 0,
+    ended: () => ended,
+  };
+
+  result.session = new GameSession(rules, {
+    now: () => clock,
+    random: () => (randoms.length > 1 ? randoms.shift()! : randoms[0]!),
+    setTimer(ms, fn) {
+      const timer: Timer = { at: clock + ms, fn, cancelled: false };
+      timers.push(timer);
+      return () => {
+        timer.cancelled = true;
+      };
+    },
+    players: () => players,
+    onPhase: (p) => (phase = p),
+    onView: (v) => (view = JSON.parse(JSON.stringify(v))), // like the real network: plain data only
+    onPrivateView: (id, v) => privateViews.set(id, JSON.parse(JSON.stringify(v))),
+    onScore: (id, total) => scores.set(id, total),
+    onEnd: () => (ended = true),
+    onCrash: (error) => (result.crash = error),
+  });
+
+  return result;
+}

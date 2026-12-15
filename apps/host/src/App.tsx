@@ -1,12 +1,14 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { APP_NAME, type RoomSnapshot } from '@hush/shared';
 import { defaultServerHost, fetchServerHealth, type ConnectionStatus, type PartyConnection } from '@hush/sdk';
+import { GameScreen } from './GameScreen.tsx';
 import { Lobby, type Presses } from './Lobby.tsx';
+import { Results } from './Results.tsx';
 import { roomFor, saveHostTicket } from './room.ts';
 
 type Screen =
   | { kind: 'connecting' }
-  | { kind: 'lobby'; snapshot: RoomSnapshot; controllerHost: string }
+  | { kind: 'room'; snapshot: RoomSnapshot; controllerHost: string; connection: PartyConnection }
   | { kind: 'error'; message: string };
 
 const isLocalhost = (host: string) => host === 'localhost' || host === '127.0.0.1' || host === '[::1]';
@@ -40,7 +42,7 @@ export function App() {
         unsubscribe.push(
           connection.onChange((snapshot) => {
             saveHostTicket(connection.ticket()); // the ticket changes after every reconnect
-            setScreen({ kind: 'lobby', snapshot, controllerHost });
+            setScreen({ kind: 'room', snapshot, controllerHost, connection });
           }),
           connection.onStatus((status) => {
             setTimeout(() => saveHostTicket(connection.ticket()), 0);
@@ -70,7 +72,8 @@ export function App() {
     };
   }, [attempt]);
 
-  if (screen.kind === 'lobby') {
+  if (screen.kind === 'room') {
+    const { snapshot, connection } = screen;
     return (
       <>
         {linkStatus === 'reconnecting' && (
@@ -78,7 +81,13 @@ export function App() {
             Connection lost. Reconnecting…
           </p>
         )}
-        <Lobby snapshot={screen.snapshot} controllerHost={screen.controllerHost} presses={presses} />
+        {snapshot.phase === 'playing' ? (
+          <GameScreen snapshot={snapshot} connection={connection} />
+        ) : snapshot.phase === 'results' ? (
+          <Results snapshot={snapshot} />
+        ) : (
+          <Lobby snapshot={snapshot} controllerHost={screen.controllerHost} presses={presses} />
+        )}
       </>
     );
   }
