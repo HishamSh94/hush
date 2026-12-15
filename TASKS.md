@@ -77,7 +77,8 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
 - [ ] Arabic text: search normalization (later, when there is search)
 
 ## Step 4 - Games 3 and 4 (weeks 16-19)
-- [ ] Clue Card (private clue on phone, timer, teams)
+- [x] Clue Card v1: teams, secret word on the clue giver's phone, Got it / Skip / Buzz, 159 English + 174 Arabic words
+- [ ] Clue Card on real phones with friends (owner); owner reviews the Arabic word list
 - [ ] Tap Rush (reflex and latency test)
 - [ ] Sound and music, tutorials for each game
 

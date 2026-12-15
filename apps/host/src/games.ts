@@ -1,6 +1,8 @@
 // The games the TV can show. Add new games here (and on the server and phone).
 import type { ComponentType } from 'react';
 import type { GameInfo, TvScreenProps } from '@hush/sdk';
+import { clueCardInfo } from '@hush/game-clue-card/info';
+import { ClueCardTv } from '@hush/game-clue-card/tv';
 import { fakeFactsInfo } from '@hush/game-fake-facts/info';
 import { FakeFactsTv } from '@hush/game-fake-facts/tv';
 import { quickQuizInfo } from '@hush/game-quick-quiz/info';
@@ -16,5 +18,6 @@ export interface TvGame {
 export const TV_GAMES: Record<string, TvGame> = {
   [quickQuizInfo.id]: { info: quickQuizInfo, Tv: QuickQuizTv },
   [fakeFactsInfo.id]: { info: fakeFactsInfo, Tv: FakeFactsTv },
+  [clueCardInfo.id]: { info: clueCardInfo, Tv: ClueCardTv },
   [quickTapInfo.id]: { info: quickTapInfo, Tv: QuickTapTv },
 };

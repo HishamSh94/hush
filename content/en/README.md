@@ -37,3 +37,20 @@ English game content (questions, prompts, words).
   Make sure every decoy is really wrong (careful with "up to", "more than": smaller numbers can be true too).
 - Answers and decoys up to 40 characters, in this file's language only (an English file has no Arabic letters).
 - Numbers as digits (3, not "three").
+
+
+## Clue Card: clue-card/words.json
+
+```json
+{
+  "title": "Clue Card",
+  "cards": [
+    { "id": "en-cc-001", "word": "umbrella" }
+  ]
+}
+```
+
+- One word or a short phrase (up to 24 characters) that a player can describe without saying it.
+- Everyday things everyone knows: objects, animals, food, places, jobs. No brand names, no people.
+- Friendly for families. In this file's language only.
+- Ids never change once used: `en-cc-<number>`. At least 120 words (a test checks).

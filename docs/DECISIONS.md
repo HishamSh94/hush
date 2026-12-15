@@ -62,6 +62,10 @@
 18. One website (2026-12-16, owner): **hushparty.app** opens the join form on a phone and the TV page on a computer or TV (owner, same day; it first had a Join/Host home page). Each page links to the other.
     The TV page lives at hushparty.app/tv/, the QR link is hushparty.app/j/CODE, the game server is
     play.hushparty.app (Render, Frankfurt). Replaces the earlier idea of a separate tv.hushparty.app.
+19. Clue Card rules (2026-12-16): two teams (seats alternate: Coral / Teal). The clue giver sees a secret word
+    on their phone and describes it out loud without saying it. Got it +1 for the team, Skip free, and the other
+    team (who see the word) can Buzz if it is said: word lost, -1. Everyone gives clues 1/2/3 times; turns 45/60/90 s.
+    Both teams get the same number of turns. The TV never shows the word during a turn. 4-10 players.
 
 ## Open questions
 - None right now.

@@ -37,3 +37,20 @@ Arabic game content (questions, prompts, words).
   Make sure every decoy is really wrong (careful with "up to", "more than": smaller numbers can be true too).
 - Answers and decoys up to 40 characters, in this file's language only (an Arabic file uses Arabic letters only; digits 0-9 are fine).
 - Numbers as digits (3, not "three").
+
+
+## Clue Card: clue-card/words.json (Arabic: words Jordanians use every day)
+
+```json
+{
+  "title": "Clue Card",
+  "cards": [
+    { "id": "ar-cc-001", "word": "مظلة" }
+  ]
+}
+```
+
+- One word or a short phrase (up to 24 characters) that a player can describe without saying it.
+- Everyday things everyone knows: objects, animals, food, places, jobs. No brand names, no people.
+- Friendly for families. In this file's language only.
+- Ids never change once used: `ar-cc-<number>`. At least 120 words (a test checks).
