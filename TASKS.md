@@ -34,10 +34,11 @@ Legend: [ ] todo, [x] done. Update this file at the end of every session.
 - [x] Tested on my real phone and real TV or laptop browser (iPhone 17 Pro Max + TCL Google TV in BrowseHere: text readable, AFK works, round trip ~20 ms)
 - [ ] Demo recorded or screenshots saved (optional: drop photos into docs/screenshots/)
 
-Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, timers and Quick Tap done; Pop Party look picked and applied to every screen; Quick Quiz v1 playable (English/Arabic, Football/General/Mix); next: owner tests it on real devices.
+Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, timers and Quick Tap done; Pop Party look picked and applied to every screen; Quick Quiz v1 playable (English/Arabic, Football/General/Mix); Fake Facts v1 playable; next: owner tests both games on real devices.
 
 ## Step 2 - Platform core (weeks 5-10)
-- [ ] Avatars and name filter (English and Arabic)
+- [x] Name filter (English and Arabic bad words; the same filter checks typed answers)
+- [ ] Avatars
 - [x] Party leader: hand leadership to another player (player menu); leader picks the game and ends the game
 - [ ] Party leader: mute a player
 - [x] Leader controls on the phone: pick game, start, end game, play again, remove a player
@@ -68,9 +69,12 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
 - [ ] Quick Quiz on the real iPhone + TCL TV (owner)
 - [x] No repeated questions in a room until a set is used up (games get a per-room memory: ctx.memory)
 - [ ] More categories and questions (owner picks topics)
-- [ ] Fake Facts (write fake answers, vote, score)
+- [x] Fake Facts v1: leader picks language, rounds (7/12/20), writing time (15/30/40 s), double last round (on/off); write a fake, vote, reveal one by one, scoreboard waits for the leader; +10 truth, +5 per player fooled; a decoy fills in for players who write nothing (scores nobody); fakes must be in the game's language, not the real answer, no bad words
+- [x] Fake Facts content: 40 hard/strange/funny true facts per language (Arabic in Levantine dialect), content checker
+- [ ] Fake Facts on the real iPhone + TCL TV (owner); owner reviews the Arabic prompts
 - [ ] Content schema; first 100 questions per language
-- [ ] Arabic text: input, display, direction, search normalization
+- [x] Arabic text: comparing typed answers (letter shapes, diacritics, "ال", Arabic digits, number words); Arabic input in Fake Facts
+- [ ] Arabic text: search normalization (later, when there is search)
 
 ## Step 4 - Games 3 and 4 (weeks 16-19)
 - [ ] Clue Card (private clue on phone, timer, teams)

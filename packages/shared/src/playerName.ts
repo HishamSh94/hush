@@ -1,5 +1,6 @@
 // Player names: Arabic and English allowed, short enough to fit on the TV.
-// The bad-word filter (English + Arabic) is added in Step 2.
+// Names with bad words (English + Arabic) are refused.
+import { isOffensive } from './text.ts';
 
 export const PLAYER_NAME_MAX = 16;
 
@@ -24,7 +25,7 @@ export function normalizePlayerName(input: string): string {
   return input.normalize('NFC').replace(/\s+/g, ' ').replace(INVISIBLE, '').replace(/ {2,}/g, ' ').trim();
 }
 
-export type PlayerNameProblem = 'EMPTY' | 'TOO_LONG';
+export type PlayerNameProblem = 'EMPTY' | 'TOO_LONG' | 'NOT_ALLOWED';
 
 /** Returns the cleaned name, or the reason it cannot be used. */
 export function checkPlayerName(
@@ -33,6 +34,7 @@ export function checkPlayerName(
   const name = normalizePlayerName(input);
   if (name.length === 0) return { ok: false, problem: 'EMPTY' };
   if (visibleLength(name) > PLAYER_NAME_MAX) return { ok: false, problem: 'TOO_LONG' };
+  if (isOffensive(name)) return { ok: false, problem: 'NOT_ALLOWED' };
   return { ok: true, name };
 }
 

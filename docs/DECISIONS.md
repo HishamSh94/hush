@@ -51,6 +51,13 @@
     server checks them and 'Play again' reuses them. Questions live in content/<language>/quick-quiz/<category>.json
     (first answer is the right one; the game shuffles). Arabic sets are written for Arab players, not translated
     one-to-one. The screens' own words (Question 3 of 10, Correct!) stay English, per the language policy.
+16. Fake Facts rules (2026-12-15, owner): **+10 for finding the real answer, +5 to the author for each player
+    fooled**. The leader picks rounds (7/12/20), writing time (15/30/40 s) and whether the last round counts double.
+    A player who writes nothing gets a ready-made fake (a 'decoy' from the content file) that scores nobody.
+    Fakes must be in the game's language (Arabic letters in an Arabic game, none in an English one); typed digits
+    are shown as 0-9 so they don't stand out. Prompts are very hard, strange or funny TRUE facts.
+17. Bad-word filter (2026-12-15): a short list of words that are offensive in any context (English + Arabic),
+    checked on player names and typed answers. Innocent look-alikes (دخول, زبيب, Dickens) are allowed.
 
 ## Open questions
 - None right now.

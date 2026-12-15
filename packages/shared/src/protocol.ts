@@ -86,7 +86,7 @@ export type JoinError =
   | 'ROOM_NOT_FOUND'
   | 'ROOM_FULL'
   | 'GAME_STARTED'
-  | PlayerNameProblem; // 'EMPTY' | 'TOO_LONG'
+  | PlayerNameProblem; // 'EMPTY' | 'TOO_LONG' | 'NOT_ALLOWED'
 
 /** Friendly English text for each join error (product UI is English only). */
 export const JOIN_ERROR_TEXT: Record<JoinError, string> = {
@@ -96,6 +96,7 @@ export const JOIN_ERROR_TEXT: Record<JoinError, string> = {
   GAME_STARTED: 'This game has already started. Wait for the next round.',
   EMPTY: 'Please enter your name.',
   TOO_LONG: 'That name is too long.',
+  NOT_ALLOWED: "Let's keep names friendly. Try another one.",
 };
 
 // ---------- Messages ----------

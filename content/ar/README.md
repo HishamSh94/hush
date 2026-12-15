@@ -18,3 +18,22 @@ Arabic game content (questions, prompts, words).
 - Original questions only. Never copy questions from other quiz games or sites.
 - Run `npm test` after editing: a checker finds mistakes (missing answers, duplicates, too long).
 - The Arabic file for the same category is in content/ar/quick-quiz/ and has its own questions.
+
+
+## Fake Facts: fake-facts/facts.json (Arabic: Jordanian / Levantine dialect)
+
+```json
+{
+  "title": "Fake Facts",
+  "prompts": [
+    { "id": "en-ff-01", "prompt": "A group of flamingos is called a ___.", "answer": "flamboyance", "decoys": ["pinkening", "fandango", "parade", "glamour"] }
+  ]
+}
+```
+
+- A TRUE fact that sounds made up, with one gap written as `___`. Very hard, strange, or funny.
+- `answer`: what goes in the gap. Keep it short (players must be able to fake it).
+- `decoys`: 3 or more believable WRONG answers. The game uses one for each player who writes nothing.
+  Make sure every decoy is really wrong (careful with "up to", "more than": smaller numbers can be true too).
+- Answers and decoys up to 40 characters, in this file's language only (an Arabic file uses Arabic letters only; digits 0-9 are fine).
+- Numbers as digits (3, not "three").

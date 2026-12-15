@@ -185,6 +185,11 @@ function RenameForm({ current, onSave }: { current: string; onSave: (name: strin
           Up to {PLAYER_NAME_MAX} characters.
         </p>
       )}
+      {!check.ok && check.problem === 'NOT_ALLOWED' && (
+        <p className="alert" role="alert">
+          Let's keep names friendly. Try another one.
+        </p>
+      )}
       <button className="button" type="submit" disabled={!canSave}>
         Save
       </button>
