@@ -7,7 +7,12 @@
 }
 
 /* Focus ring for TV remote (D-pad) and keyboard users: big and obvious. */
-:focus-visible { outline: 0.7vh solid var(--coral); outline-offset: 0.7vh; }
+/* The highlight the TV remote moves around: thick, two colours (seen on light and dark screens), from the sofa. */
+:focus-visible {
+  outline: 0.9vh solid var(--ink); outline-offset: 0.6vh;
+  box-shadow: 0 0 0 0.6vh var(--paper), 0 0 0 2.2vh var(--yellow);
+}
+.button:focus-visible { transform: scale(1.06); }
 
 .center {
   height: 100%;
@@ -218,4 +223,5 @@
   align-self: flex-start; margin-top: auto; padding: 0.8vh 1.2vh; font-size: 2.6vh; font-weight: 700;
   color: var(--ink-soft); text-decoration: underline; text-underline-offset: 0.5vh;
 }
-.switch-link:focus-visible { outline: 0.5vh solid var(--ink); outline-offset: 0.4vh; border-radius: 1vh; }
+/* Highlighted with the remote: a clear pill, so the small link is easy to spot. */
+.switch-link:focus-visible { background: var(--yellow); color: var(--on-tone); text-decoration: none; border-radius: 99px; font-size: 3.2vh; }

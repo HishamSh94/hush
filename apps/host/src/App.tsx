@@ -7,6 +7,7 @@ import { Lobby, type Presses } from './Lobby.tsx';
 import { Results } from './Results.tsx';
 import { roomFor, saveHostTicket } from './room.ts';
 import { useNightMode } from './useNightMode.ts';
+import { useRemoteNavigation } from './remote.ts';
 
 type Screen =
   | { kind: 'connecting' }
@@ -16,6 +17,8 @@ type Screen =
 const isLocalhost = (host: string) => host === 'localhost' || host === '127.0.0.1' || host === '[::1]';
 
 export function App() {
+  // TV remote: the arrow buttons move a highlight between buttons and links.
+  useRemoteNavigation();
   const [screen, setScreen] = useState<Screen>({ kind: 'connecting' });
   // A new key opens a room again: `fresh` = brand-new room ("New room" button), otherwise take back our old one.
   const [attempt, setAttempt] = useState({ key: 0, fresh: false });

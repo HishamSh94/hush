@@ -57,7 +57,8 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
 - [x] Owner checked the new look on the real iPhone + TCL TV (looks nice)
 - [x] Night mode: the leader switches it on their phone in the lobby; TV and all phones follow
 - [ ] Bundle the font files with the app instead of loading them from Google Fonts (before launch)
-- [ ] Game picker with mouse, keyboard and D-pad navigation (check TV remote reaches every button)
+- [x] TV remote: arrow keys move a big highlight between the TV page's buttons and links (apps/host/src/remote.ts)
+- [ ] Owner tries the arrows + OK on the TCL TV remote at hushparty.app
 - [x] Scoreboard and results screens (TV podium for the top 3)
 - [ ] Analytics events (join funnel, time to join, rematch)
 - [ ] Error tracking
