@@ -30,7 +30,7 @@ Legend: [ ] todo, [x] done. Update this file at the end of every session.
 - [x] Reconnect: phone drops or reloads and rejoins the same seat (seat held 60 s; automated tests + browser check)
 - [x] Reconnect on the real iPhone: screen off 30 s, then back (owner confirmed same seat)
 - [x] AFK flag: TV shows 'AFK' while a player leaves the game page, then 'left N×' (anti-cheat hint)
-- [ ] AFK on the real iPhone: switch app, check the TV
+- [x] AFK on the real iPhone: switch app, check the TV (owner confirmed)
 - [ ] Tested on my real phone and real TV or laptop browser
 - [ ] Demo recorded or screenshots saved
 
