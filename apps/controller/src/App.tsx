@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { APP_NAME, CLOSE_KICKED, type RoomSnapshot } from '@hush/shared';
 import {
   JoinFailedError,
@@ -65,6 +65,9 @@ export function App() {
   // Night mode follows the room; outside a room (join form, "room closed") it's day.
   useNightMode(screen.kind === 'joined' && screen.snapshot?.night === true);
 
+  /** Set while we leave on purpose, so the closed connection isn't shown as "The room was closed". */
+  const leaving = useRef(false);
+
   const enter = useCallback((connection: PartyConnection) => {
     saveTicket(connection.ticket());
     history.replaceState(null, '', `/j/${connection.code}`);
@@ -121,6 +124,7 @@ export function App() {
       setScreen((s) => (s.kind === 'joined' && s.connection === connection ? { ...s, status } : s));
     });
     const offClosed = connection.onClosed(async (closeCode) => {
+      if (leaving.current) return;
       if (closeCode === CLOSE_KICKED) {
         clearTicket();
         setScreen({ kind: 'ended', reason: 'kicked' });
@@ -155,8 +159,33 @@ export function App() {
   }
 
   if (screen.kind === 'joined') {
+    const joined = screen;
+    const rename = (newName: string) => {
+      joined.connection.send({ type: 'rename', name: newName });
+      setName(newName);
+      try {
+        localStorage.setItem(NAME_KEY, newName);
+      } catch {
+        /* private browsing */
+      }
+    };
+    const leave = async () => {
+      leaving.current = true;
+      clearTicket();
+      await joined.connection.leave().catch(() => undefined);
+      leaving.current = false;
+      history.replaceState(null, '', '/');
+      setCode('');
+      setScreen({ kind: 'form', failure: null, busy: false });
+    };
     return screen.snapshot ? (
-      <Joined snapshot={screen.snapshot} connection={screen.connection} status={screen.status} />
+      <Joined
+        snapshot={screen.snapshot}
+        connection={screen.connection}
+        status={screen.status}
+        onRename={rename}
+        onLeave={() => void leave()}
+      />
     ) : (
       <main className="screen">
         <p className="hint">Joining…</p>

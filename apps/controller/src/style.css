@@ -246,3 +246,65 @@ html, body, #root { min-height: 100%; }
 }
 .night-toggle[aria-checked='true'] .switch { background: var(--lavender); }
 .night-toggle[aria-checked='true'] .knob { transform: translateX(20px); background: var(--yellow); }
+
+/* ---------- Player menu (tap your name) ---------- */
+button.me { cursor: pointer; touch-action: manipulation; }
+button.me:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--ink); }
+.me-more { flex: none; font-size: 14px; letter-spacing: 1px; color: var(--ink-soft); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 12px 12px max(12px, env(safe-area-inset-bottom));
+  background: rgba(20, 12, 50, 0.55);
+}
+.sheet {
+  width: 100%;
+  max-width: 440px;
+  max-height: 85%;
+  overflow-y: auto;
+  padding: 16px 18px 20px;
+  border-radius: 28px;
+  text-align: start;
+  animation: sheet-up 160ms ease-out;
+}
+@keyframes sheet-up { from { transform: translateY(24px); opacity: 0; } }
+.sheet-head { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+.sheet-head h2 { flex: 1; margin: 0; font-size: 22px; font-weight: 800; }
+.sheet-back, .sheet-close {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--ink-faint);
+  border-radius: 50%;
+  background: transparent;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+}
+.menu-list { display: flex; flex-direction: column; gap: 10px; }
+.menu-list .hint { text-align: start; max-width: none; }
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 8px 18px;
+  border: var(--line) solid var(--ink);
+  border-radius: 18px;
+  background: var(--cream);
+  font-size: 19px;
+  font-weight: 700;
+  text-align: start;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.menu-item:active { background: var(--butter); }
+.menu-item.danger { color: var(--danger-text); border-color: var(--danger); }
+.player-item { padding-inline-start: 6px; }
+.button.danger { background: var(--danger); color: #fff; }

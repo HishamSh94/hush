@@ -111,6 +111,10 @@ export type ControllerMessage =
   /** A player's move in the current game (the game decides its shape). */
   | { type: 'input'; data: unknown }
   | { type: 'kick'; playerId: string }
+  /** Change your own name (lobby only). Same rules as joining. */
+  | { type: 'rename'; name: string }
+  /** Leader only: hand the leader role to another player. */
+  | { type: 'makeLeader'; playerId: string }
   /** Leader only: night mode on or off for the whole room. */
   | { type: 'night'; on: boolean }
   /** Sent when the game page is hidden / shown again on the phone. */
@@ -151,6 +155,8 @@ export const MSG = {
   presence: 'presence',
   lobby: 'lobby',
   night: 'night',
+  rename: 'rename',
+  makeLeader: 'makeLeader',
   input: 'input',
   /** Server -> one phone: its private view (JSON text). */
   privateView: 'privateView',

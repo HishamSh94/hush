@@ -38,8 +38,10 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
 
 ## Step 2 - Platform core (weeks 5-10)
 - [ ] Avatars and name filter (English and Arabic)
-- [ ] Party leader: hand leadership to another player; mute; leader picks the game and ends the game
-- [ ] Leader controls on the phone: pick game, start, end game, play again DONE; kick from phone still to do
+- [x] Party leader: hand leadership to another player (player menu); leader picks the game and ends the game
+- [ ] Party leader: mute a player
+- [x] Leader controls on the phone: pick game, start, end game, play again, remove a player
+- [x] Player menu (tap your name in the lobby): change name, make someone else leader, remove a player, leave the room
 - [x] Host reconnect (host refresh keeps the room; held 60 s; phones show 'Waiting for the TV')
 - [x] Host reconnect on the real TCL TV: refresh the page, check the code and players stay (owner confirmed)
 - [x] Game SDK v0: rules interface (start, input, phase end, player left, end), scoring, private views, test helper

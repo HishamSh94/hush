@@ -125,6 +125,23 @@ export class PartyRoom extends Room<{ state: PartyState }> {
       this.state.night = message.on;
     });
 
+    // A player changes their own name, in the lobby only (games keep names steady while they run).
+    this.onMessage(MSG.rename, (client, message: { name?: unknown }) => {
+      const player = this.state.players.get(client.sessionId);
+      if (!player || this.state.phase !== 'lobby' || typeof message?.name !== 'string') return;
+      const name = checkPlayerName(message.name);
+      if (name.ok) player.name = name.name;
+    });
+
+    // The party leader hands the role to another player (not the TV, not themselves).
+    this.onMessage(MSG.makeLeader, (client, message: { playerId?: unknown }) => {
+      if (!this.isLeader(client)) return;
+      const targetId = message?.playerId;
+      if (typeof targetId !== 'string' || targetId === client.sessionId) return;
+      if (!this.state.players.has(targetId)) return;
+      this.state.leaderId = targetId;
+    });
+
     // A player's move: the game's rules decide what it means.
     this.onMessage(MSG.input, (client, message: { data?: unknown }) => {
       this.session?.input(client.sessionId, message?.data);

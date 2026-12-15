@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import type { RoomSnapshot } from '@hush/shared';
 import { seatTone, toneClass } from '@hush/theme';
 import type { ConnectionStatus, PartyConnection } from '@hush/sdk';
@@ -6,17 +7,21 @@ import { GamePicker } from './GamePicker.tsx';
 import { NightToggle } from './NightToggle.tsx';
 import { PhoneGame } from './PhoneGame.tsx';
 import { PhoneResults } from './PhoneResults.tsx';
+import { PlayerMenu } from './PlayerMenu.tsx';
 import { usePresence } from './usePresence.ts';
 
 interface Props {
   snapshot: RoomSnapshot;
   connection: PartyConnection;
   status: ConnectionStatus;
+  onRename: (name: string) => void;
+  onLeave: () => void;
 }
 
 /** Everything after joining: the lobby, the game being played, and the results. */
-export function Joined({ snapshot, connection, status }: Props) {
+export function Joined({ snapshot, connection, status, onRename, onLeave }: Props) {
   usePresence(connection, status);
+  const [menuOpen, setMenuOpen] = useState(false);
   const myId = connection.myId;
   const me = snapshot.players.find((p) => p.id === myId);
   const isLeader = snapshot.leaderId === myId;
@@ -68,13 +73,18 @@ export function Joined({ snapshot, connection, status }: Props) {
       {banner}
       <header className="joined-head">
         <p className="eyebrow">Room {snapshot.code}</p>
-        <div className="me">
+        {/* Tap your name for options: change name, leader tools, leave. */}
+        <button className="me" onClick={() => setMenuOpen(true)} aria-haspopup="dialog">
           <span className={`seat ${toneClass(seatTone(me.seat))}`}>{me.seat}</span>
           <span className="name" dir="auto">
             {me.name}
           </span>
           {isLeader && <span className="tag">Leader</span>}
-        </div>
+          <span className="me-more" aria-hidden="true">
+            •••
+          </span>
+          <span className="visually-hidden">Options</span>
+        </button>
         <p className="hint">
           {others === 0 ? 'Waiting for friends to join…' : `${others} other ${others === 1 ? 'player' : 'players'} here.`}
           {isLeader ? " You're the party leader." : ''}
@@ -90,6 +100,17 @@ export function Joined({ snapshot, connection, status }: Props) {
       )}
       {/* Presses while offline would arrive late, so the pad is paused until we're back. */}
       <ButtonPad connection={connection} disabled={reconnecting} />
+      {menuOpen && (
+        <PlayerMenu
+          snapshot={snapshot}
+          me={me}
+          isLeader={isLeader}
+          connection={connection}
+          onRename={onRename}
+          onLeave={onLeave}
+          onClose={() => setMenuOpen(false)}
+        />
+      )}
     </main>
   );
 }
