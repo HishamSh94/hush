@@ -1,5 +1,8 @@
 // Things the server, host and controller all agree on.
-// The message protocol and room-code rules are added in Step 1, part 2.
+
+export * from './roomCode.ts';
+export * from './playerName.ts';
+export * from './protocol.ts';
 
 export const APP_NAME = 'Hush';
 
