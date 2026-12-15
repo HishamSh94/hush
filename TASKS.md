@@ -47,7 +47,8 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
 - [x] Phase and timer engine, server-authoritative (late inputs refused; countdowns use the server clock)
 - [x] Test game 'Quick Tap' (games/quick-tap): picker, play, results, play again
 - [x] Quick Tap on the real iPhone + TCL TV (owner confirmed)
-- [ ] Show 2-3 visual style options as mockups (TV lobby, phone, question screen); owner picks one
+- [x] Show 2-3 visual style options as mockups (TV lobby, phone, question screen) - 3 looks: A Neon Night, B Pop Party, C Desert Evening: https://claude.ai/artifact/EbfyeBKHCBPG2sGUsopy6r (private to the owner)
+- [ ] Owner picks a look (or a mix)
 - [ ] Design system for TV and phone; Arabic and Latin fonts
 - [ ] Game picker with mouse, keyboard and D-pad navigation (check TV remote reaches every button)
 - [x] Scoreboard and results screens (first version; restyled after the visual style is picked)
