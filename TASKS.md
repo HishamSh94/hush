@@ -11,8 +11,8 @@ Legend: [ ] todo, [x] done. Update this file at the end of every session.
 - [x] Git name and email set (git config --global)
 - [x] Local Git repository created (branch main)
 - [ ] Code editor installed (VS Code, optional but useful for viewing files)
-- [ ] GitHub account + private repository created
-- [ ] Project folder created from the starter kit, first commit pushed
+- [x] GitHub account + private repository created (HishamSh94/hush)
+- [x] Project folder created from the starter kit, first commit pushed
 - [x] Test devices listed in docs/DEVICES.md (phones, TV or laptop, Wi-Fi)
 - [x] Decisions in docs/DECISIONS.md reviewed and open questions answered
 - [x] Claude Code opened in the project folder and the first prompt run (see docs/FIRST-PROMPT.md)
