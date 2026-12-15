@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { testGame, type TestGame } from '@hush/sdk/testing';
 import { fakeFacts } from './rules.ts';
 import { PROMPT_FILES } from './prompts.ts';
-import { FOOL_POINTS, INTRO_SECONDS, REVEAL_STEP_SECONDS, SCORES_MAX_SECONDS, TRUTH_POINTS, VOTE_SECONDS } from './types.ts';
+import { FOOL_POINTS, INTRO_SECONDS, REVEAL_SECONDS, SCORES_MAX_SECONDS, TRUTH_POINTS, VOTE_SECONDS } from './types.ts';
 
 const S = 1000;
 const OPTIONS = { language: 'en', rounds: '7', time: '30', double: 'off' };
@@ -83,6 +83,7 @@ describe('Fake Facts', () => {
     t.input('Ali', { fake: 'Ali fake' });
     t.input('Sara', { fake: 'Sara fake' });
     t.input('Omar', { fake: 'Omar fake' });
+    const onVoteScreen: string[] = t.view().choices;
     // Ali finds the truth; Sara and Omar both fall for Ali's fake.
     t.input('Ali', { vote: truthIndex(t) });
     t.input('Sara', { vote: indexOf(t, 'Ali fake') });
@@ -92,14 +93,16 @@ describe('Fake Facts', () => {
     expect(t.score('Sara')).toBe(0);
     expect(t.score('Omar')).toBe(0);
     expect(t.privateView('Ali').result).toEqual({ foundTruth: true, fooled: 2, gained: 20 });
-    // Reveal: Ali's fake (2 votes), then the real answer last.
+    // Reveal: every answer at once, in the voting order, with who wrote and who picked each.
     const items = t.view().items;
-    expect(items).toHaveLength(2);
-    expect(items[0]).toMatchObject({ text: 'Ali fake', truth: false, points: 10 });
-    expect(items[0].authors).toEqual([{ id: 'Ali', name: 'Ali' }]);
-    expect(items[0].voters.map((v: { id: string }) => v.id)).toEqual(['Sara', 'Omar']);
-    expect(items[1]).toMatchObject({ truth: true, points: TRUTH_POINTS });
-    expect(t.view().step).toBe(0);
+    const choices: string[] = items.map((item: { text: string }) => item.text);
+    expect(choices).toEqual(onVoteScreen); // same places as on the voting screen
+    const ali = items[choices.indexOf('Ali fake')];
+    expect(ali).toMatchObject({ text: 'Ali fake', truth: false, points: 10 });
+    expect(ali.authors).toEqual([{ id: 'Ali', name: 'Ali' }]);
+    expect(ali.voters.map((v: { id: string }) => v.id)).toEqual(['Sara', 'Omar']);
+    expect(items[choices.indexOf(promptOf(t).answer)]).toMatchObject({ truth: true, points: TRUTH_POINTS, voters: [{ id: 'Ali', name: 'Ali' }] });
+    expect(items[choices.indexOf('Sara fake')]).toMatchObject({ voters: [], points: 0 });
   });
 
   it('no voting for your own fake; same fake from two players = one answer, both score', () => {
@@ -136,10 +139,10 @@ describe('Fake Facts', () => {
     t.input('Sara', { vote: choices.indexOf(decoy) });
     t.input('Omar', { vote: choices.indexOf(decoy) });
     expect([t.score('Ali'), t.score('Sara'), t.score('Omar')]).toEqual([0, 0, 0]);
-    expect(t.view().items[0]).toMatchObject({ text: decoy, authors: [] });
+    expect(t.view().items[choices.indexOf(decoy)]).toMatchObject({ text: decoy, authors: [], points: 0 });
   });
 
-  it('reveal steps, then the scoreboard waits for the leader\'s Next (30 s fallback)', () => {
+  it('the reveal shows for a while (the leader can skip it), then the scoreboard waits for the leader\'s Next', () => {
     const t = play();
     t.input('Ali', { fake: 'Ali fake' });
     t.input('Sara', { fake: 'Sara fake' });
@@ -147,14 +150,10 @@ describe('Fake Facts', () => {
     t.input('Ali', { vote: indexOf(t, 'Sara fake') });
     t.input('Sara', { vote: indexOf(t, 'Omar fake') });
     t.input('Omar', { vote: truthIndex(t) });
-    expect(t.view().items).toHaveLength(3);
-    t.advance(REVEAL_STEP_SECONDS * S);
-    expect(t.view().step).toBe(1);
+    expect(t.view().items).toHaveLength(4);
     t.input('Sara', { next: true }); // not the leader
-    expect(t.view().step).toBe(1);
+    expect(t.view().stage).toBe('reveal');
     t.input('Ali', { next: true });
-    expect(t.view().step).toBe(2);
-    t.advance(REVEAL_STEP_SECONDS * S);
     expect(t.view().stage).toBe('scores');
     expect(t.phase().endsAt).toBe(0);
     expect(t.view().board.map((r: { id: string }) => r.id)).toEqual(['Omar', 'Sara', 'Ali']); // 15, 5, 0
@@ -162,7 +161,7 @@ describe('Fake Facts', () => {
     expect(t.view()).toMatchObject({ stage: 'write', number: 2 });
     // Fallback: nobody taps Next.
     t.advance(30 * S + VOTE_SECONDS * S);
-    while (t.view().stage === 'reveal') t.advance(REVEAL_STEP_SECONDS * S);
+    t.advance(REVEAL_SECONDS * S);
     t.advance(SCORES_MAX_SECONDS * S);
     expect(t.view()).toMatchObject({ stage: 'write', number: 3 });
   });
@@ -212,7 +211,8 @@ describe('Fake Facts', () => {
     t.input('Ali', { vote: indexOf(t, 'Sara fake') });
     t.leave('Sara');
     expect(t.view().stage).toBe('reveal');
-    expect(t.view().items[0].authors).toEqual([{ id: 'Sara', name: 'Sara' }]); // name kept after leaving
+    const sara = t.view().items.find((item: { text: string }) => item.text === 'Sara fake');
+    expect(sara.authors).toEqual([{ id: 'Sara', name: 'Sara' }]); // name kept after leaving
   });
 
   it('ignores junk input', () => {

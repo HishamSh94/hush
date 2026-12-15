@@ -50,18 +50,26 @@
 .ff-choices.many { grid-template-columns: 1fr 1fr 1fr; gap: 1.6vh 2vh; }
 .ff-choices.many .ff-choice { font-size: 3.6vh; }
 
-.ff-reveal {
-  flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.6vh;
-  border-radius: 4vh; padding: 3vh 4vh; text-align: center; animation: ff-pop 350ms ease-out;
+/* Reveal: every answer in its voting place. The real one stands out; each card says who wrote it
+   and shows small name tags for who picked it. */
+.ff-result-card { position: relative; flex-direction: column; gap: 0.8vh; padding: 1.6vh 2.4vh; }
+.ff-result-card.fake { opacity: 0.85; }
+.ff-result-card.truth { outline: 0.8vh solid var(--teal); outline-offset: 0.6vh; transform: scale(1.03); z-index: 1; }
+.ff-badge {
+  position: absolute; top: -2.2vh; inset-inline-start: 2vh; padding: 0.2vh 1.6vh; border-radius: 99px;
+  border: calc(var(--line) * 0.6) solid var(--ink); background: var(--teal); color: var(--on-tone); font-size: 2.6vh; font-weight: 800;
 }
-@keyframes ff-pop { from { transform: scale(0.85); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-.ff-reveal-kind { font-size: 3.6vh; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; }
-.ff-reveal-text { margin: 0; font-size: 9vh; font-weight: 800; line-height: 1.15; overflow-wrap: anywhere; }
-.ff-reveal-line { margin: 0; font-size: 3.8vh; font-weight: 700; }
-.ff-points { display: inline-block; margin-inline-start: 1vh; padding: 0 1.6vh; border-radius: 99px; background: var(--paper); color: var(--text); border: calc(var(--line) * 0.6) solid var(--ink); }
-.ff-dots { display: flex; justify-content: center; gap: 1.2vh; }
-.ff-dots span { width: 1.8vh; height: 1.8vh; border-radius: 50%; background: var(--ink-faint); }
-.ff-dots span.on { background: var(--ink); }
+.ff-result-text { font-size: 4.4vh; font-weight: 800; line-height: 1.15; overflow-wrap: anywhere; }
+.ff-by { font-size: 2.7vh; font-weight: 700; }
+.ff-voters { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6vh 0.8vh; }
+.ff-voter {
+  display: inline-flex; align-items: center; gap: 0.6vh; max-width: 100%; padding: 0.2vh 1.2vh 0.2vh 0.5vh; border-radius: 99px;
+  background: var(--paper); color: var(--text); border: calc(var(--line) * 0.4) solid var(--ink); font-size: 2.7vh; font-weight: 700;
+}
+.ff-voter bdi { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ff-voter-dot { flex: none; width: 2.2vh; height: 2.2vh; border-radius: 50%; border: calc(var(--line) * 0.4) solid var(--ink); }
+.ff-choices.many .ff-result-text { font-size: 3.2vh; }
+.ff-choices.many .ff-voter { font-size: 2.2vh; }
 
 .ff-board-title { margin: 0; font-size: 7vh; font-weight: 800; text-align: center; }
 .ff-board { list-style: none; margin: 0 auto; padding: 0; width: min(80vw, 120vh); display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.4vh; }

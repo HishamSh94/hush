@@ -12,7 +12,7 @@ import {
   FAKE_MAX,
   FOOL_POINTS,
   INTRO_SECONDS,
-  REVEAL_STEP_SECONDS,
+  REVEAL_SECONDS,
   SCORES_MAX_SECONDS,
   TRUTH_POINTS,
   VOTE_SECONDS,
@@ -88,7 +88,6 @@ export const fakeFacts: GameRules = {
     /** This round: player id -> the answer (index) they voted for. */
     const votes = new Map<string, number>();
     let items: RevealItem[] = [];
-    let step = 0;
     /** Points won this round, for the scoreboard. */
     const gained = new Map<string, number>();
     /** Names of everyone who played, even if they left since (for the reveal). */
@@ -191,19 +190,14 @@ export const fakeFacts: GameRules = {
       });
       for (const [id, points] of gained) ctx.addScore(id, points);
 
-      // Fakes that fooled someone (fewest votes first), then the real answer last.
-      const order = choices
-        .map((choice, i) => ({ choice, voters: votersOf[i]! }))
-        .filter(({ choice, voters }) => !choice.truth && voters.length > 0)
-        .sort((a, b) => a.voters.length - b.voters.length);
-      const truthIndex = choices.findIndex((c) => c.truth);
-      order.push({ choice: choices[truthIndex]!, voters: votersOf[truthIndex]! });
-      items = order.map(({ choice, voters }) => ({
+      // Every answer, in the same order as on the voting screen.
+      items = choices.map((choice, i) => ({ choice, voters: votersOf[i]! })).map(({ choice, voters }) => ({
         text: choice.text,
         truth: choice.truth,
         authors: choice.authors.map(person),
         voters: voters.map(person),
-        points: (choice.truth ? TRUTH_POINTS : FOOL_POINTS * voters.length) * times,
+        // Per author for a fake (0 for one the game added), per finder for the real answer.
+        points: (choice.truth ? TRUTH_POINTS : choice.authors.length ? FOOL_POINTS * voters.length : 0) * times,
       }));
 
       for (const p of ctx.players()) {
@@ -220,13 +214,8 @@ export const fakeFacts: GameRules = {
           },
         });
       }
-      step = 0;
-      showReveal(ctx);
-    }
-
-    function showReveal(ctx: GameContext) {
-      ctx.setPhase('reveal', REVEAL_STEP_SECONDS);
-      ctx.setView({ stage: 'reveal', ...counter(), prompt: current().prompt, dir, items, step } satisfies FactsView);
+      ctx.setPhase('reveal', REVEAL_SECONDS);
+      ctx.setView({ stage: 'reveal', ...counter(), prompt: current().prompt, dir, items } satisfies FactsView);
     }
 
     function showScores(ctx: GameContext) {
@@ -245,14 +234,8 @@ export const fakeFacts: GameRules = {
       else if (phase === 'write') startVoting(ctx);
       else if (phase === 'vote') reveal(ctx);
       else if (phase === 'reveal') {
-        if (step < items.length - 1) {
-          step++;
-          showReveal(ctx);
-        } else if (isLast()) {
-          ctx.endGame();
-        } else {
-          showScores(ctx);
-        }
+        if (isLast()) ctx.endGame();
+        else showScores(ctx);
       } else if (phase === 'scores') nextRound(ctx);
     }
 
@@ -301,7 +284,7 @@ export const fakeFacts: GameRules = {
         if (!input || typeof input !== 'object') return;
         const data = input as { next?: unknown; fake?: unknown; vote?: unknown };
         if (data?.next === true) {
-          // The leader's "Next": the next reveal step, or leave the scoreboard.
+          // The leader's "Next": leave the reveal early, or leave the scoreboard.
           const phase = ctx.phase().name;
           if (playerId === ctx.leaderId() && (phase === 'reveal' || phase === 'scores')) advance(ctx, phase);
         } else if ('fake' in data) {

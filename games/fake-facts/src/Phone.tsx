@@ -130,7 +130,6 @@ export function FakeFactsPhone({ view, privateView, me, isLeader, send, secondsL
 
   if (view.stage === 'reveal') {
     const result = mine?.result;
-    const last = view.step >= view.items.length - 1;
     return (
       <div className="ff-phone ff-phone-center">
         {header}
@@ -145,7 +144,7 @@ export function FakeFactsPhone({ view, privateView, me, isLeader, send, secondsL
             <span className="ff-result-small">+{result.gained} points this round</span>
           </div>
         )}
-        {next(!last ? 'Next answer' : view.number >= view.total ? 'See final results' : 'Show scores') ?? (
+        {next(view.number >= view.total ? 'See final results' : 'Show scores') ?? (
           <p className="hint">Watch the TV!</p>
         )}
       </div>

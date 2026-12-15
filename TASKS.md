@@ -69,7 +69,7 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
 - [ ] Quick Quiz on the real iPhone + TCL TV (owner)
 - [x] No repeated questions in a room until a set is used up (games get a per-room memory: ctx.memory)
 - [ ] More categories and questions (owner picks topics)
-- [x] Fake Facts v1: leader picks language, rounds (7/12/20), writing time (15/30/40 s), double last round (on/off); write a fake, vote, reveal one by one, scoreboard waits for the leader; +10 truth, +5 per player fooled; a decoy fills in for players who write nothing (scores nobody); fakes must be in the game's language, not the real answer, no bad words
+- [x] Fake Facts v1: leader picks language, rounds (7/12/20), writing time (15/30/40 s), double last round (on/off); write a fake, vote, reveal all answers at once (real one marked, who wrote and who picked each), scoreboard waits for the leader; +10 truth, +5 per player fooled; a decoy fills in for players who write nothing (scores nobody); fakes must be in the game's language, not the real answer, no bad words
 - [x] Fake Facts content: 40 hard/strange/funny true facts per language (Arabic in Levantine dialect), content checker
 - [ ] Fake Facts on the real iPhone + TCL TV (owner); owner reviews the Arabic prompts
 - [ ] Content schema; first 100 questions per language

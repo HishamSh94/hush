@@ -1,5 +1,5 @@
 // Fake Facts on the TV: the fact with a gap, who has written, the answers to vote on,
-// then the answers uncovered one by one (fakes first, the real one last), and the scoreboard.
+// then every answer at once (the real one marked, who wrote and who picked each), and the scoreboard.
 // The fact and the answers read in their own language's direction; the rest of the screen stays English.
 import type { TvScreenProps } from '@hush/sdk';
 import type { PlayerInfo } from '@hush/shared';
@@ -128,48 +128,49 @@ export function FakeFactsTv({ view, secondsLeft, players }: TvScreenProps<FactsV
   }
 
   if (view.stage === 'reveal') {
-    const item = view.items[view.step]!;
+    const many = view.items.length > 6;
     return (
       <main className="ff-tv">
         <Header view={view} />
         <section className="ff-card sticker">
-          <Fact text={view.prompt} dir={view.dir} fill={item.truth ? item.text : undefined} />
+          <Fact text={view.prompt} dir={view.dir} fill={view.items.find((item) => item.truth)?.text} />
         </section>
-        <section key={view.step} className={`ff-reveal sticker ${item.truth ? 'tone-teal' : 'tone-coral'}`}>
-          <span className="ff-reveal-kind">{item.truth ? 'The real answer ✓' : 'Fake!'}</span>
-          <p className="ff-reveal-text" dir={view.dir}>
-            {item.text}
-          </p>
-          {item.truth ? (
-            <p className="ff-reveal-line">
-              {item.voters.length ? (
-                <>
-                  Found it: {namesOf(item.voters)} <span className="ff-points">+{item.points}</span>
-                </>
-              ) : (
-                'Nobody found it!'
-              )}
-            </p>
-          ) : (
-            <>
-              <p className="ff-reveal-line">Fooled: {namesOf(item.voters)}</p>
-              <p className="ff-reveal-line">
-                {item.authors.length ? (
+        <ol className={`ff-choices ff-results ${many ? 'many' : ''}`}>
+          {view.items.map((item, i) => (
+            <li key={i} className={`ff-choice ff-result-card sticker ${toneClass(TONES[i % TONES.length]!)} ${item.truth ? 'truth' : 'fake'}`}>
+              {item.truth && <span className="ff-badge">✓ Real answer</span>}
+              <span className="ff-result-text" dir={view.dir}>
+                {item.text}
+              </span>
+              <span className="ff-by">
+                {item.truth ? (
+                  item.voters.length ? (
+                    <>Found it · +{item.points} each</>
+                  ) : (
+                    'Nobody found it!'
+                  )
+                ) : item.authors.length ? (
                   <>
-                    Written by {namesOf(item.authors)} <span className="ff-points">+{item.points}</span>
+                    Fake by {namesOf(item.authors)}
+                    {item.points > 0 && <> · +{item.points}</>}
                   </>
                 ) : (
-                  'Added by the game (no points)'
+                  'Added by the game'
                 )}
-              </p>
-            </>
-          )}
-        </section>
-        <div className="ff-dots" aria-hidden>
-          {view.items.map((_, i) => (
-            <span key={i} className={i <= view.step ? 'on' : ''} />
+              </span>
+              {item.voters.length > 0 && (
+                <span className="ff-voters">
+                  {item.voters.map((v) => (
+                    <span key={v.id} className="ff-voter">
+                      <span className={`ff-voter-dot ${toneClass(seatTone(seatOf(v.id)))}`} />
+                      <bdi>{v.name}</bdi>
+                    </span>
+                  ))}
+                </span>
+              )}
+            </li>
           ))}
-        </div>
+        </ol>
       </main>
     );
   }

@@ -1,9 +1,9 @@
 // What the Fake Facts rules show to the screens, and what phones send.
 
-/** Seconds: title card, voting, each reveal step. Writing time is the leader's choice (15/30/40). */
+/** Seconds: title card, voting, the reveal (the leader can skip it). Writing time is the leader's choice (15/30/40). */
 export const INTRO_SECONDS = 6;
 export const VOTE_SECONDS = 20;
-export const REVEAL_STEP_SECONDS = 5;
+export const REVEAL_SECONDS = 12;
 /** The scoreboard waits for the leader's "Next round"; after this long it moves on by itself. */
 export const SCORES_MAX_SECONDS = 30;
 /** Finding the real answer, and each player your fake answer fooled. Doubled in the last round if the leader chose so. */
@@ -27,7 +27,7 @@ export interface Person {
   name: string;
 }
 
-/** One answer on the voting screen, as uncovered at the reveal. */
+/** One answer on the voting screen, as shown at the reveal. */
 export interface RevealItem {
   text: string;
   truth: boolean;
@@ -46,8 +46,8 @@ export type FactsView =
   | ({ stage: 'write'; prompt: string; dir: Dir; done: string[]; players: number } & RoundCounter)
   /** Everyone votes for the answer they think is real. `voted` = ids of players who voted. */
   | ({ stage: 'vote'; prompt: string; dir: Dir; choices: string[]; voted: string[]; players: number } & RoundCounter)
-  /** Answers uncovered one at a time: fakes that fooled someone, then the real one. `step` = index into `items`. */
-  | ({ stage: 'reveal'; prompt: string; dir: Dir; items: RevealItem[]; step: number } & RoundCounter)
+  /** Every answer at once, in the same places as on the voting screen: the real one marked, who wrote and who picked each. */
+  | ({ stage: 'reveal'; prompt: string; dir: Dir; items: RevealItem[] } & RoundCounter)
   /** Scoreboard between rounds: everyone, best first, with the points they just won. */
   | ({ stage: 'scores'; board: { id: string; name: string; score: number; gained: number }[] } & RoundCounter);
 
