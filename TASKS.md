@@ -50,7 +50,7 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
 - [x] Show 2-3 visual style options as mockups (TV lobby, phone, question screen) - 3 looks: A Neon Night, B Pop Party, C Desert Evening: https://claude.ai/artifact/EbfyeBKHCBPG2sGUsopy6r (private to the owner)
 - [x] Owner picks a look: B 'Pop Party'
 - [x] Design system for TV and phone (packages/theme); one font for Arabic and Latin; lobby, Quick Tap, results restyled
-- [x] Owner checked the new look on the real iPhone + TCL TV (looks nice, QR scans)
+- [x] Owner checked the new look on the real iPhone + TCL TV (looks nice)
 - [x] Night mode: the leader switches it on their phone in the lobby; TV and all phones follow
 - [ ] Bundle the font files with the app instead of loading them from Google Fonts (before launch)
 - [ ] Game picker with mouse, keyboard and D-pad navigation (check TV remote reaches every button)
