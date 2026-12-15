@@ -9,6 +9,13 @@
     "typecheck": "tsc -p ."
   },
   "dependencies": {
+    "@colyseus/core": "^0.18.30",
+    "@colyseus/schema": "^5.0.53",
+    "@colyseus/ws-transport": "^0.18.5",
     "@hush/shared": "*"
+  },
+  "devDependencies": {
+    "@colyseus/sdk": "^0.18.10",
+    "@colyseus/testing": "^0.18.6"
   }
 }

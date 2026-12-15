@@ -20,8 +20,8 @@ Legend: [ ] todo, [x] done. Update this file at the end of every session.
 ## Step 1 - Prototype (weeks 2-4)
 - [x] npm workspaces monorepo created with host, controller, server, sdk, shared packages
 - [x] Room code rules (4 letters, no O/I/L, rude words blocked) + name rules + message protocol, with tests
-- [ ] Server: create room with 4-letter code
-- [ ] Server: join room by code, with errors (not found, full, already started)
+- [x] Server: create room with 4-letter code
+- [x] Server: join room by code, with errors (not found, full, already started)
 - [ ] Host page shows the code and a QR code
 - [ ] Controller page /j/CODE and manual PIN entry
 - [ ] Player enters name; host shows players live
