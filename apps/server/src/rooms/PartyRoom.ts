@@ -46,6 +46,8 @@ export const PartyState = schema(
     leaderId: t.string().default(''),
     /** False while the TV is refreshing or offline (its place is held, phones are told to wait). */
     hostConnected: t.boolean().default(true),
+    /** Night mode for the whole room (leader's choice). */
+    night: t.boolean().default(false),
     /** The game being played or just finished ('' in the lobby). */
     gameId: t.string().default(''),
     /** The game's current phase name, and when it ends (server ms; 0 = no countdown shown). */
@@ -115,6 +117,12 @@ export class PartyRoom extends Room<{ state: PartyState }> {
     this.onMessage(MSG.lobby, (client) => {
       if (!this.isLeader(client)) return;
       this.backToLobby();
+    });
+
+    // Only the party leader can switch night mode, at any time (also during a game).
+    this.onMessage(MSG.night, (client, message: { on?: unknown }) => {
+      if (!this.isLeader(client) || typeof message?.on !== 'boolean') return;
+      this.state.night = message.on;
     });
 
     // A player's move: the game's rules decide what it means.

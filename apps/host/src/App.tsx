@@ -5,6 +5,7 @@ import { GameScreen } from './GameScreen.tsx';
 import { Lobby, type Presses } from './Lobby.tsx';
 import { Results } from './Results.tsx';
 import { roomFor, saveHostTicket } from './room.ts';
+import { useNightMode } from './useNightMode.ts';
 
 type Screen =
   | { kind: 'connecting' }
@@ -22,6 +23,7 @@ export function App() {
   const [presses, setPresses] = useState<Presses>({});
   /** The TV's own link to the server. */
   const [linkStatus, setLinkStatus] = useState<ConnectionStatus>('connected');
+  useNightMode(screen.kind === 'room' && screen.snapshot.night);
 
   useEffect(() => {
     let cancelled = false;

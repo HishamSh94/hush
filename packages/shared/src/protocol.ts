@@ -64,6 +64,8 @@ export interface RoomSnapshot {
   leaderId: string;
   /** False while the TV is refreshing or offline. Phones show "Waiting for the TV…". */
   hostConnected: boolean;
+  /** Night mode (dark colours) for the whole room: TV and every phone. Only the leader switches it. */
+  night: boolean;
   /** The game being played or just finished; null in the lobby. */
   game: GameSnapshot | null;
   /** What only this phone may see (e.g. a secret clue). Always null on the TV. */
@@ -109,6 +111,8 @@ export type ControllerMessage =
   /** A player's move in the current game (the game decides its shape). */
   | { type: 'input'; data: unknown }
   | { type: 'kick'; playerId: string }
+  /** Leader only: night mode on or off for the whole room. */
+  | { type: 'night'; on: boolean }
   /** Sent when the game page is hidden / shown again on the phone. */
   | { type: 'presence'; away: boolean };
 
@@ -146,6 +150,7 @@ export const MSG = {
   kick: 'kick',
   presence: 'presence',
   lobby: 'lobby',
+  night: 'night',
   input: 'input',
   /** Server -> one phone: its private view (JSON text). */
   privateView: 'privateView',

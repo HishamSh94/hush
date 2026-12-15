@@ -19,6 +19,7 @@
   padding: 4vh;
   text-align: center;
   background: var(--lavender);
+  color: var(--on-tone);
   transition: background-color 120ms;
 }
 .qt-stage.go { background: var(--go); }
@@ -31,6 +32,7 @@
   border: var(--line) solid var(--ink);
   border-radius: 99px;
   background: var(--paper);
+  color: var(--text);
 }
 .qt-big { font-size: 22vh; font-weight: 800; margin: 0; line-height: 1; }
 .qt-medium { font-size: 9vh; font-weight: 800; margin: 0; line-height: 1.15; max-width: 100%; overflow-wrap: anywhere; }
@@ -82,6 +84,7 @@
   font-weight: 800;
   line-height: 1.15;
   background: var(--lavender);
+  color: var(--on-tone);
   touch-action: manipulation;
   user-select: none;
   -webkit-user-select: none;
@@ -91,5 +94,5 @@
 .qt-tap.go { background: var(--go); font-size: 72px; }
 .qt-tap.early { background: var(--coral); font-size: 32px; }
 .qt-tap.won { background: var(--yellow); font-size: 32px; }
-.qt-tap.done { background: var(--paper); font-size: 28px; }
+.qt-tap.done { background: var(--paper); color: var(--text); font-size: 28px; }
 .qt-tap small { display: block; font-size: 18px; font-weight: 700; margin-top: 8px; }

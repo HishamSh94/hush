@@ -3,6 +3,7 @@ import { seatTone, toneClass } from '@hush/theme';
 import type { ConnectionStatus, PartyConnection } from '@hush/sdk';
 import { ButtonPad } from './ButtonPad.tsx';
 import { GamePicker } from './GamePicker.tsx';
+import { NightToggle } from './NightToggle.tsx';
 import { PhoneGame } from './PhoneGame.tsx';
 import { PhoneResults } from './PhoneResults.tsx';
 import { usePresence } from './usePresence.ts';
@@ -46,6 +47,7 @@ export function Joined({ snapshot, connection, status }: Props) {
       <main className="screen playing">
         {banner}
         <PhoneGame snapshot={snapshot} connection={connection} me={me} isLeader={isLeader} disabled={reconnecting} />
+        {isLeader && <NightToggle connection={connection} night={snapshot.night} />}
       </main>
     );
   }
@@ -55,6 +57,7 @@ export function Joined({ snapshot, connection, status }: Props) {
       <main className="screen">
         {banner}
         <PhoneResults snapshot={snapshot} connection={connection} me={me} isLeader={isLeader} />
+        {isLeader && <NightToggle connection={connection} night={snapshot.night} />}
       </main>
     );
   }
@@ -79,6 +82,7 @@ export function Joined({ snapshot, connection, status }: Props) {
           {isLeader ? " You're the party leader." : ''}
         </p>
       </header>
+      {isLeader && <NightToggle connection={connection} night={snapshot.night} />}
       {isLeader ? (
         <GamePicker connection={connection} playerCount={snapshot.players.length} />
       ) : (

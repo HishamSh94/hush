@@ -197,6 +197,7 @@ function toSnapshot(state: any, parseView: (text: string) => unknown, privateVie
     players,
     leaderId: state.leaderId ?? '',
     hostConnected: state.hostConnected ?? true,
+    night: state.night ?? false,
     game: state.gameId
       ? {
           id: state.gameId,

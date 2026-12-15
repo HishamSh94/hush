@@ -12,6 +12,7 @@ import {
 import { JoinForm } from './JoinForm.tsx';
 import { Joined } from './Joined.tsx';
 import { clearTicket, loadTicket, saveTicket } from './ticket.ts';
+import { useNightMode } from './useNightMode.ts';
 
 const NAME_KEY = 'hush.name';
 
@@ -61,6 +62,8 @@ export function App() {
   );
   const [code, setCode] = useState(codeFromUrl);
   const [name, setName] = useState(savedName);
+  // Night mode follows the room; outside a room (join form, "room closed") it's day.
+  useNightMode(screen.kind === 'joined' && screen.snapshot?.night === true);
 
   const enter = useCallback((connection: PartyConnection) => {
     saveTicket(connection.ticket());

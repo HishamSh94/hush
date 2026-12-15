@@ -11,7 +11,9 @@
   --paper: #ffffff;      /* cards */
   --butter: #ffe9a8;     /* highlighted card (you, the leader, first place) */
   --mist: #f4f0ff;       /* faded card (away players) */
-  --ink: #2a1b5c;        /* text, outlines, shadows */
+  --ink: #2a1b5c;        /* outlines, shadows */
+  --text: #2a1b5c;       /* text on the page and on cards */
+  --on-tone: #2a1b5c;    /* text on the bright tones (same in day and night) */
   --ink-soft: #5b4e86;   /* secondary text */
   --ink-faint: #8a7fb0;  /* dashed outlines, disabled */
 
@@ -24,7 +26,8 @@
   /* Signals */
   --go: #2ec4b6;
   --danger: #d7263d;     /* AFK, errors: white text on it */
-  --danger-soft: #ffe1e1;
+  --danger-soft: #ffe1e1;  /* error box */
+  --danger-text: #8f1022;
 
   /* One font for English and Arabic, with safe fallbacks while it loads. */
   --font: 'Baloo Bhaijaan 2', system-ui, 'Segoe UI', Roboto, 'Noto Sans', 'Noto Sans Arabic', Tahoma, sans-serif;
@@ -35,7 +38,24 @@
   color-scheme: light;
   font-family: var(--font);
   background: var(--cream);
-  color: var(--ink);
+  color: var(--text);
+}
+
+/* Night mode: the party leader switches it on for the whole room (TV and every phone).
+   Dark paper, light text; outlines and shadows go darker still, so the "sticker" look stays.
+   The four tones do not change, so answers keep the same colours in both modes. */
+:root[data-theme='night'] {
+  --cream: #1a1238;
+  --paper: #2b2160;
+  --butter: #463685;
+  --mist: #211a45;
+  --ink: #0b061d;
+  --text: #fff1cc;
+  --ink-soft: #c9bfee;
+  --ink-faint: #6f64a0;
+  --danger-soft: #4a1424;
+  --danger-text: #ffb8c2;
+  color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
@@ -50,6 +70,7 @@ button, input { font: inherit; color: inherit; }
 }
 
 /* Tones: paint any element. Ink text reads well on all four. (after .sticker, so a tone wins over its white) */
+.tone-coral, .tone-teal, .tone-yellow, .tone-lavender { color: var(--on-tone); }
 .tone-coral { background: var(--coral); }
 .tone-teal { background: var(--teal); }
 .tone-yellow { background: var(--yellow); }
@@ -76,6 +97,7 @@ button, input { font: inherit; color: inherit; }
   border: var(--line) solid var(--ink);
   border-radius: 99px;
   background: var(--yellow);
+  color: var(--on-tone);
   transform: rotate(-3deg);
   line-height: 1.3;
 }

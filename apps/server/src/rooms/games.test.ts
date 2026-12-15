@@ -184,3 +184,23 @@ describe('clock sync', () => {
     expect(Math.abs(answer.serverNow - Date.now())).toBeLessThan(1000);
   });
 });
+
+describe('night mode', () => {
+  it('only the leader switches it, for everyone, also during a game', async () => {
+    const { tv, room, leader, other } = await setup();
+    expect(room.state.night).toBe(false);
+
+    other.send('night', { on: true }); // not the leader: ignored
+    await sleep(150);
+    expect(room.state.night).toBe(false);
+
+    leader.send('night', { on: true });
+    await waitUntil(() => tv.state.night === true && other.state.night === true);
+
+    leader.send('start', { gameId: 'test-fast' });
+    await waitUntil(() => room.state.phase === 'playing');
+    leader.send('night', { on: 'yes' }); // not a true/false value: ignored
+    leader.send('night', { on: false });
+    await waitUntil(() => tv.state.night === false);
+  });
+});

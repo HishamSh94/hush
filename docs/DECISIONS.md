@@ -43,6 +43,9 @@
     the room code. One font for English and Arabic: Baloo Bhaijaan 2 (free, SIL Open Font License).
     Lives in packages/theme. The font loads from Google Fonts for now; before launch we bundle the font
     files with the app (faster on TVs, works without that outside request).
+14. Night mode (2026-12-15): **one setting for the whole room, switched by the party leader** on their phone
+    (lobby, during a game, results). Dark paper and light text; the four tones stay the same so answer colours
+    never change. Starts in day mode for every new room.
 
 ## Open questions
 - None right now.

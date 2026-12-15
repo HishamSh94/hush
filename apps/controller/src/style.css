@@ -56,7 +56,7 @@ html, body, #root { min-height: 100%; }
   border: var(--line) solid var(--danger);
   border-radius: 16px;
   background: var(--danger-soft);
-  color: #8f1022;
+  color: var(--danger-text);
   font-size: 16px;
   font-weight: 700;
 }
@@ -68,13 +68,14 @@ html, body, #root { min-height: 100%; }
   border: var(--line) solid var(--ink);
   border-radius: 99px;
   background: var(--yellow);
+  color: var(--on-tone);
   box-shadow: var(--lift) var(--lift) 0 var(--ink);
   cursor: pointer;
   touch-action: manipulation;
 }
 .button:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--ink); }
 .button:disabled { background: var(--paper); color: var(--ink-faint); border-color: var(--ink-faint); box-shadow: none; transform: none; cursor: default; }
-.button.secondary { background: var(--paper); }
+.button.secondary { background: var(--paper); color: var(--text); }
 :focus-visible { outline: 3px solid var(--coral); outline-offset: 4px; }
 
 /* ---------- Joined (lobby) ---------- */
@@ -117,6 +118,7 @@ html, body, #root { min-height: 100%; }
   aspect-ratio: 1;
   border: 4px solid var(--ink);
   border-radius: 28px;
+  color: var(--on-tone);
   cursor: pointer;
   /* No double-tap zoom, no text selection, no grey flash: it should feel like a game pad. */
   touch-action: manipulation;
@@ -141,6 +143,7 @@ html, body, #root { min-height: 100%; }
   border: var(--line) solid var(--ink);
   border-radius: 16px;
   background: var(--yellow);
+  color: var(--on-tone);
   box-shadow: var(--lift) var(--lift) 0 var(--ink);
   font-size: 16px;
   font-weight: 800;
@@ -157,6 +160,7 @@ html, body, #root { min-height: 100%; }
   padding: 12px 18px;
   border-radius: 22px;
   background: var(--yellow);
+  color: var(--on-tone);
   text-align: start;
   display: flex;
   flex-direction: column;
@@ -201,3 +205,44 @@ html, body, #root { min-height: 100%; }
 .place-big { font-size: 40px; font-weight: 800; line-height: 1.15; }
 .place-points { font-size: 20px; font-weight: 700; }
 .leader-actions { width: 100%; max-width: 380px; display: flex; flex-direction: column; gap: 14px; margin-top: 8px; }
+
+/* ---------- Night mode switch (leader only) ---------- */
+.night-toggle {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 4px 8px 4px 16px;
+  border: 2px solid var(--ink-faint);
+  border-radius: 99px;
+  background: var(--paper);
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.night-icon { font-size: 20px; line-height: 1; }
+.switch {
+  position: relative;
+  width: 48px;
+  height: 28px;
+  border: 2px solid var(--ink);
+  border-radius: 99px;
+  background: var(--mist);
+  transition: background-color 150ms;
+}
+.knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--paper);
+  transition: transform 150ms;
+}
+.night-toggle[aria-checked='true'] .switch { background: var(--lavender); }
+.night-toggle[aria-checked='true'] .knob { transform: translateX(20px); background: var(--yellow); }
