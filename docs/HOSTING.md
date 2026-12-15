@@ -1,13 +1,12 @@
 # Hosting plan: putting Hush Party online (2026-12-16)
 
-Status: **proposal**. Nothing is bought or set up yet. The owner creates every account and pays for every service.
+Status: **decided, code ready** (one website, see below). Nothing is bought or set up yet. The owner creates every account and pays for every service.
 
 ## What has to be online
 
 | Part | What it is | Needs |
 |---|---|---|
-| Phone page (controller) | Static web files | Any static host + HTTPS |
-| TV page (host) | Static web files | Any static host + HTTPS |
+| Website: home page, phone pages, TV page (/tv/) | Static web files | Any static host + HTTPS |
 | Game server | Node + Colyseus, keeps rooms in memory, WebSockets | A server that **stays on** (one instance for now) |
 | Domain | hushparty.app | Registrar; `.app` always requires HTTPS (fine, every option below gives HTTPS) |
 
@@ -25,29 +24,81 @@ Players are in Jordan / the Middle East first (DECISIONS.md #2). No option below
 | **Hetzner** VPS | ~EUR 5-7 | Yes | Yes | High: we run the whole server (updates, security) | New orders limited since mid-2026 |
 | Cloudflare Workers | ~$5 | Yes | Global | Very high | Would need a rewrite of the server (no Colyseus) |
 
-## Recommendation
+## Decision
 
-1. **Domain:** buy **hushparty.app** on Cloudflare Registrar (sold at cost: about **$14/year** to renew).
-2. **TV and phone pages:** **Cloudflare Pages**, free, same account as the domain.
-   - `hushparty.app` = phone page (short to type on a phone)
-   - `tv.hushparty.app` = TV page
+1. **Domain:** **hushparty.app** on Cloudflare Registrar (sold at cost: about **$14/year** to renew).
+2. **One website** on **Cloudflare Pages** (free, same account as the domain):
+   - `hushparty.app` opens the **home page**: *Join a party* (play on this phone) or *Host a party* (the TV / computer).
+   - `hushparty.app/j/ABCD` is the QR-code link: straight to the join form with the code filled in.
+   - `hushparty.app/tv/` is the TV page. Phones never download it (it is its own small app).
 3. **Game server:** **Render**, Frankfurt, at `play.hushparty.app`.
-   - Start on **Free** while we test with friends (cost $0; first connection of the evening waits ~1 minute).
+   - Start on **Free** while we test with friends ($0; the first connection of the evening waits ~1 minute).
    - Switch to **Starter (~$7/month)** before real parties or the beta, so it never sleeps.
-   - Render redeploys by itself every time we push to GitHub: no manual uploads.
+   - Render redeploys by itself every time we push to GitHub.
 4. Later, if cost matters more than simplicity: move the server to Fly.io (~$3/month). The code does not change.
 
 **Total to start: about $14/year (domain). Later: + ~$7/month.**
 
-## What Claude changes in the code (no cost)
+## What is already in the code
 
-- Server address from settings instead of "same PC, port 2567" (`VITE_SERVER_URL`).
-- The TV shows `hushparty.app` + the code, and the QR code points there.
-- Allow only our own web addresses to connect to the server (CORS).
-- Build commands for Cloudflare Pages and Render; a health check for Render.
+| What | Where |
+|---|---|
+| Online addresses (website, game server) | `packages/shared/src/site.ts` |
+| Pages use the online game server when built; the PC itself during `npm run dev` | `apps/*/src/site.ts`, `configureServer` in `packages/sdk` |
+| TV shows `hushparty.app` + the code; the QR code opens `hushparty.app/j/CODE` | `apps/host/src/Lobby.tsx` |
+| Home page (Join / Host) | `apps/controller/src/Home.tsx` |
+| One command builds the whole website into `apps/controller/dist` (TV in `/tv/`) | `npm run build:web` (`scripts/build-web.mjs`) |
+| Server: only our website may use it (`ALLOWED_ORIGINS`); the home Wi-Fi address is hidden online | `apps/server/src/origins.ts`, `app.ts` |
+| Render settings (Frankfurt, health check, auto-deploy, domain) | `render.yaml` |
 
-## What the owner does (Claude guides click by click)
+No secrets are needed: the addresses are public. For a test build against another server:
+`VITE_SERVER_URL=https://… VITE_PUBLIC_URL=https://… npm run build:web` (set them in the shell, never commit a `.env`).
 
-1. Buy hushparty.app on Cloudflare.
-2. Create a Render account (sign in with GitHub) and give it access to the `hush` repository.
-3. Connect Cloudflare Pages to the same GitHub repository.
+## What the owner does, click by click
+
+Do the steps in this order. If any page asks for a credit card when it should be free, stop and ask Claude.
+
+### Step 1. Buy the domain (Cloudflare)
+
+1. Log in at dash.cloudflare.com.
+2. Left menu: **Domain Registration → Register Domains**.
+3. Search `hushparty.app`, choose **1 year**, keep **auto-renew** on, and pay.
+4. Wait for the "active" email (a few minutes to an hour).
+
+### Step 2. Game server (Render)
+
+1. Go to render.com and choose **Get Started → GitHub** (sign in with GitHub).
+2. When GitHub asks which repositories Render may see, choose **Only select repositories → hush**.
+3. In Render: **New + → Blueprint** → pick the `hush` repository → **Apply**.
+   Render reads `render.yaml` and creates **hush-party-server** (Frankfurt, Free).
+4. Wait until it says **Live** (5-10 minutes the first time). Open the `…onrender.com` address it shows:
+   you should see `{"name":"Hush Party server","status":"ok",…}`.
+5. In the service: **Settings → Custom Domains**. `play.hushparty.app` is listed, and Render shows a
+   target like `hush-party-server.onrender.com`. Copy it.
+6. In Cloudflare: **hushparty.app → DNS → Records → Add record**:
+   Type **CNAME**, Name **play**, Target *(the address you copied)*, Proxy status **DNS only (grey cloud)** → Save.
+7. Back in Render, press **Verify** next to the domain. After a few minutes it shows a certificate (HTTPS).
+   Check: `https://play.hushparty.app` shows the same `status: ok` text.
+
+### Step 3. Website (Cloudflare Pages)
+
+1. In Cloudflare: **Workers & Pages → Create → Pages → Connect to Git** → GitHub → choose **hush**.
+2. Build settings:
+   - Production branch: `main`
+   - Framework preset: **None**
+   - Build command: `npm run build:web`
+   - Build output directory: `apps/controller/dist`
+   - Root directory: *(leave empty)*
+   - Environment variable: `NODE_VERSION` = `26`
+3. **Save and Deploy**. Wait for "Success" and open the `….pages.dev` address: the home page appears.
+   (Joining from the `.pages.dev` address is refused on purpose: the server only accepts hushparty.app.)
+4. In the Pages project: **Custom domains → Set up a custom domain** → `hushparty.app` → Activate.
+   Do the same for `www.hushparty.app`.
+
+### Step 4. Try it
+
+1. On the TV or computer: open `hushparty.app` → **Host a party**.
+2. On a phone (on mobile data, not Wi-Fi, to be sure it works from anywhere): scan the QR code.
+3. Tell Claude what you see. If something fails, send a screenshot.
+
+After this, every `git push` to `main` updates both the website and the server by itself.

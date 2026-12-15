@@ -13,8 +13,12 @@ import { JoinForm } from './JoinForm.tsx';
 import { Joined } from './Joined.tsx';
 import { clearTicket, loadTicket, saveTicket } from './ticket.ts';
 import { useNightMode } from './useNightMode.ts';
+import { Home } from './Home.tsx';
 
 const NAME_KEY = 'hush.name';
+
+/** The home page is the bare address (hushparty.app/); /join and /j/ABCD go straight to the join form. */
+const isHomePath = () => location.pathname === '/' || location.pathname === '';
 
 /** The QR code opens /j/ABCD. Anything else starts with an empty code. */
 function codeFromUrl(): string {
@@ -51,6 +55,7 @@ const CLOSE_FAILED_TO_RECONNECT = 4003;
 const CLOSE_ABNORMAL = 1006;
 
 type Screen =
+  | { kind: 'home' }
   | { kind: 'rejoining' }
   | { kind: 'form'; failure: JoinFailure | null; busy: boolean }
   | { kind: 'joined'; connection: PartyConnection; snapshot: RoomSnapshot | null; status: ConnectionStatus }
@@ -58,7 +63,11 @@ type Screen =
 
 export function App() {
   const [screen, setScreen] = useState<Screen>(() =>
-    ticketForThisPage() ? { kind: 'rejoining' } : { kind: 'form', failure: null, busy: false },
+    ticketForThisPage()
+      ? { kind: 'rejoining' }
+      : isHomePath()
+        ? { kind: 'home' }
+        : { kind: 'form', failure: null, busy: false },
   );
   const [code, setCode] = useState(codeFromUrl);
   const [name, setName] = useState(savedName);
@@ -109,6 +118,20 @@ export function App() {
     [enter],
   );
 
+  // Browser "back" from the join form returns to the home page (and "forward" goes back to the form).
+  useEffect(() => {
+    const onPop = () =>
+      setScreen((s) =>
+        s.kind === 'home' || s.kind === 'form' || s.kind === 'ended'
+          ? isHomePath()
+            ? { kind: 'home' }
+            : { kind: 'form', failure: null, busy: false }
+          : s,
+      );
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
+
   // While joined: follow room updates and connection status; handle the end of the connection.
   const connection = screen.kind === 'joined' ? screen.connection : null;
   useEffect(() => {
@@ -149,6 +172,17 @@ export function App() {
     };
   }, [connection, enter]);
 
+  if (screen.kind === 'home') {
+    return (
+      <Home
+        onJoin={() => {
+          history.pushState(null, '', '/join');
+          setScreen({ kind: 'form', failure: null, busy: false });
+        }}
+      />
+    );
+  }
+
   if (screen.kind === 'rejoining') {
     return (
       <main className="screen">
@@ -174,7 +208,7 @@ export function App() {
       clearTicket();
       await joined.connection.leave().catch(() => undefined);
       leaving.current = false;
-      history.replaceState(null, '', '/');
+      history.replaceState(null, '', '/join');
       setCode('');
       setScreen({ kind: 'form', failure: null, busy: false });
     };
@@ -203,7 +237,7 @@ export function App() {
         <button
           className="button"
           onClick={() => {
-            history.replaceState(null, '', '/');
+            history.replaceState(null, '', '/join');
             setCode('');
             setScreen({ kind: 'form', failure: null, busy: false });
           }}

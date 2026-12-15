@@ -1,0 +1,21 @@
+# Render "Blueprint": the game server online (see docs/HOSTING.md).
+# Render reads this file from GitHub and redeploys after every push to main.
+services:
+  - type: web
+    name: hush-party-server
+    runtime: node
+    region: frankfurt # closest to Jordan / the Middle East
+    plan: free # switch to "starter" (never sleeps) before real parties
+    branch: main
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /
+    autoDeploy: true
+    domains:
+      - play.hushparty.app
+    envVars:
+      - key: NODE_VERSION
+        value: "26"
+      # Only our website may use the server (see apps/server/src/origins.ts).
+      - key: ALLOWED_ORIGINS
+        value: https://hushparty.app,https://www.hushparty.app

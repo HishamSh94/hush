@@ -1,4 +1,4 @@
-import { APP_NAME, MAX_PLAYERS, joinUrl, type ButtonId, type RoomSnapshot } from '@hush/shared';
+import { APP_NAME, MAX_PLAYERS, type ButtonId, type RoomSnapshot } from '@hush/shared';
 import { TONES, seatTone, toneClass } from '@hush/theme';
 import { QrCode } from './QrCode.tsx';
 
@@ -7,15 +7,16 @@ export type Presses = Record<string, { button: ButtonId; count: number }>;
 
 interface Props {
   snapshot: RoomSnapshot;
-  /** Address phones use to reach the controller app (the PC's home-network address). */
-  controllerHost: string;
+  /** Address phones open to join, e.g. https://hushparty.app (no trailing slash). */
+  joinBase: string;
   presses: Presses;
 }
 
 /** The TV lobby: big code, QR code, and the players who have joined. */
-export function Lobby({ snapshot, controllerHost, presses }: Props) {
-  const url = joinUrl(controllerHost, snapshot.code);
-  const shortUrl = url.replace(/^https?:\/\//, '').replace(/\/j\/.*$/, '');
+export function Lobby({ snapshot, joinBase, presses }: Props) {
+  const url = `${joinBase}/j/${snapshot.code}`;
+  // What people type: "hushparty.app" online, "192.168.1.8:5174" at home.
+  const shortUrl = joinBase.replace(/^https?:\/\//, '');
   const { players, leaderId } = snapshot;
   const leaderName = players.find((p) => p.id === leaderId)?.name;
 

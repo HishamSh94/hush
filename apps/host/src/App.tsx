@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { APP_NAME, type RoomSnapshot } from '@hush/shared';
-import { defaultServerHost, fetchServerHealth, type ConnectionStatus, type PartyConnection } from '@hush/sdk';
+import { joinBase } from './site.ts';
+import { fetchServerHealth, type ConnectionStatus, type PartyConnection } from '@hush/sdk';
 import { GameScreen } from './GameScreen.tsx';
 import { Lobby, type Presses } from './Lobby.tsx';
 import { Results } from './Results.tsx';
@@ -9,7 +10,7 @@ import { useNightMode } from './useNightMode.ts';
 
 type Screen =
   | { kind: 'connecting' }
-  | { kind: 'room'; snapshot: RoomSnapshot; controllerHost: string; connection: PartyConnection }
+  | { kind: 'room'; snapshot: RoomSnapshot; joinBase: string; connection: PartyConnection }
   | { kind: 'error'; message: string };
 
 const isLocalhost = (host: string) => host === 'localhost' || host === '127.0.0.1' || host === '[::1]';
@@ -34,8 +35,9 @@ export function App() {
       try {
         const health = await fetchServerHealth();
         // Phones can't open "localhost" (that would be the phone itself), so use the PC's home address.
-        const pageHost = defaultServerHost();
-        const controllerHost = isLocalhost(pageHost) ? (health.lanAddress ?? pageHost) : pageHost;
+        const pageHost = location.hostname;
+        const lanHost = isLocalhost(pageHost) ? (health.lanAddress ?? pageHost) : pageHost;
+        const join = joinBase(lanHost);
 
         // After a refresh this takes back the same room (same code, same players).
         const connection: PartyConnection = await roomFor(attempt.key, attempt.fresh);
@@ -44,7 +46,7 @@ export function App() {
         unsubscribe.push(
           connection.onChange((snapshot) => {
             saveHostTicket(connection.ticket()); // the ticket changes after every reconnect
-            setScreen({ kind: 'room', snapshot, controllerHost, connection });
+            setScreen({ kind: 'room', snapshot, joinBase: join, connection });
           }),
           connection.onStatus((status) => {
             setTimeout(() => saveHostTicket(connection.ticket()), 0);
@@ -88,7 +90,7 @@ export function App() {
         ) : snapshot.phase === 'results' ? (
           <Results snapshot={snapshot} />
         ) : (
-          <Lobby snapshot={snapshot} controllerHost={screen.controllerHost} presses={presses} />
+          <Lobby snapshot={snapshot} joinBase={screen.joinBase} presses={presses} />
         )}
       </>
     );

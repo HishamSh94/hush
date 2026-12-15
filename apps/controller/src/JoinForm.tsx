@@ -1,10 +1,13 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { APP_NAME, JOIN_ERROR_TEXT, PLAYER_NAME_MAX, ROOM_CODE_ALPHABET, ROOM_CODE_LENGTH } from '@hush/shared';
 import type { JoinFailure } from '@hush/sdk';
+import { SERVER_URL } from './site.ts';
 
 export const FAILURE_TEXT: Record<JoinFailure, string> = {
   ...JOIN_ERROR_TEXT,
-  SERVER_UNREACHABLE: "Can't reach the game. Make sure your phone is on the same Wi-Fi as the TV.",
+  SERVER_UNREACHABLE: SERVER_URL
+    ? "Can't reach the game. Check your internet connection and try again."
+    : "Can't reach the game. Make sure your phone is on the same Wi-Fi as the TV.",
 };
 
 interface Props {

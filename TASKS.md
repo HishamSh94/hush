@@ -86,7 +86,8 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
 - [ ] Landing page, privacy policy, terms
 - [x] Name: Hush Party (screens, page titles); domain picked: hushparty.app
 - [x] Hosting comparison and recommendation (docs/HOSTING.md)
-- [ ] Owner buys hushparty.app and creates the hosting accounts
+- [x] One website: home page (Join / Host), TV at /tv/, code ready to go online (docs/HOSTING.md)
+- [ ] Owner buys hushparty.app, then follows docs/HOSTING.md steps 2-4 (Render, Cloudflare Pages)
 - [ ] Deploy server and web apps; domain and HTTPS
 - [ ] Low-end device performance check
 

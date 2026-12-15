@@ -59,6 +59,9 @@
     are shown as 0-9 so they don't stand out. Prompts are very hard, strange or funny TRUE facts.
 17. Bad-word filter (2026-12-15): a short list of words that are offensive in any context (English + Arabic),
     checked on player names and typed answers. Innocent look-alikes (دخول, زبيب, Dickens) are allowed.
+18. One website (2026-12-16, owner): **hushparty.app** opens a home page with *Join a party* and *Host a party*.
+    The TV page lives at hushparty.app/tv/, the QR link is hushparty.app/j/CODE, the game server is
+    play.hushparty.app (Render, Frankfurt). Replaces the earlier idea of a separate tv.hushparty.app.
 
 ## Open questions
 - None right now.

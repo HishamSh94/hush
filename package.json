@@ -1,5 +1,5 @@
 {
-  "name": "hush",
+  "name": "hush-party",
   "private": true,
   "type": "module",
   "workspaces": [
@@ -10,7 +10,9 @@
   "scripts": {
     "dev": "concurrently --names server,host,phone --prefix-colors blue,magenta,green --kill-others-on-fail \"npm run dev -w @hush/server\" \"npm run dev -w @hush/host\" \"npm run dev -w @hush/controller\"",
     "typecheck": "npm run typecheck --workspaces --if-present",
-    "test": "vitest run --passWithNoTests"
+    "test": "vitest run --passWithNoTests",
+    "build:web": "node scripts/build-web.mjs",
+    "start": "npm start -w @hush/server"
   },
   "engines": {
     "node": ">=24"

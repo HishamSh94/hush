@@ -52,18 +52,39 @@ export interface PartyConnection {
   simulateDrop(): void;
 }
 
-/** Where the game server lives: same machine name the page was opened with. */
+let configuredServer: string | null = null;
+
+/**
+ * Online: the pages call this once at start-up with the game server's address
+ * (e.g. https://play.hushparty.app). At home it's not called, and the server is the PC itself.
+ */
+export function configureServer(url: string | null | undefined) {
+  configuredServer = url || null;
+}
+
+/**
+ * Where the game server lives: the configured address, or (at home) the machine name the page
+ * was opened with. A full address (https://…) or just a machine name (port 2567 is added).
+ */
 export function defaultServerHost(): string {
-  return location.hostname;
+  return configuredServer ?? location.hostname;
 }
 
-function sdkFor(serverHost: string) {
-  const secure = typeof location !== 'undefined' && location.protocol === 'https:';
-  return new ColyseusSDK({ hostname: serverHost, port: PORTS.server, secure });
+/** A server given as a full address or as a machine name -> its full address. */
+function serverUrl(server: string): URL {
+  if (server.includes('://')) return new URL(server);
+  const protocol = typeof location !== 'undefined' ? location.protocol : 'http:';
+  return new URL(`${protocol}//${server}:${PORTS.server}`);
 }
 
-export async function fetchServerHealth(serverHost: string = defaultServerHost()): Promise<ServerHealth> {
-  const res = await fetch(`${location.protocol}//${serverHost}:${PORTS.server}/`);
+function sdkFor(server: string) {
+  const url = serverUrl(server);
+  const secure = url.protocol === 'https:';
+  return new ColyseusSDK({ hostname: url.hostname, port: Number(url.port) || (secure ? 443 : 80), secure });
+}
+
+export async function fetchServerHealth(server: string = defaultServerHost()): Promise<ServerHealth> {
+  const res = await fetch(new URL('/', serverUrl(server)));
   if (!res.ok) throw new Error(`Server answered ${res.status}`);
   return (await res.json()) as ServerHealth;
 }
