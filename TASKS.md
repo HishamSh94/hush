@@ -8,7 +8,7 @@ Legend: [ ] todo, [x] done. Update this file at the end of every session.
 - [x] Git installed (2.56.1)
 - [x] Claude Code installed and logged in (using the Claude desktop app, Code tab)
 - [ ] pnpm installed (run: npm install -g pnpm)
-- [ ] Git name and email set (git config --global)
+- [x] Git name and email set (git config --global)
 - [x] Local Git repository created (branch main)
 - [ ] Code editor installed (VS Code, optional but useful for viewing files)
 - [ ] GitHub account + private repository created
