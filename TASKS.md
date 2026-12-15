@@ -24,8 +24,8 @@ Legend: [ ] todo, [x] done. Update this file at the end of every session.
 - [x] Server: join room by code, with errors (not found, full, already started)
 - [x] Party leader = first phone to join; leader starts the game and kicks players; passes to lowest seat
 - [x] Host page shows the code and a QR code (plus live player list with leader badge)
-- [ ] Controller page /j/CODE and manual PIN entry
-- [ ] Player enters name; host shows players live
+- [x] Controller page /j/CODE and manual PIN entry
+- [x] Player enters name; host shows players live
 - [ ] Phone button press appears on the host
 - [ ] Reconnect spike: phone sleeps 30 seconds and rejoins the same seat
 - [ ] Tested on my real phone and real TV or laptop browser
@@ -38,6 +38,7 @@ Legend: [ ] todo, [x] done. Update this file at the end of every session.
 - [ ] Host reconnect (host refresh keeps the room)
 - [ ] Game SDK v0 (init, start, input, tick, end, scoring, content access)
 - [ ] Phase and timer engine, server-authoritative
+- [ ] Show 2-3 visual style options as mockups (TV lobby, phone, question screen); owner picks one
 - [ ] Design system for TV and phone; Arabic and Latin fonts
 - [ ] Game picker with mouse, keyboard and D-pad navigation
 - [ ] Scoreboard and results screens
