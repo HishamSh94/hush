@@ -1,0 +1,60 @@
+# Project rules for Claude
+
+You are helping a non-developer build a commercial party-game platform, step by step.
+Read this file and TASKS.md at the start of every session.
+
+## Product in one paragraph
+Any screen (Google TV app or a browser on a TV/PC) is the HOST. Any phone (mobile app or browser)
+is the CONTROLLER. Players join a room with a QR code or a 4-letter PIN. The platform runs many mini-games
+(quiz, bluff, guess-the-word, reflex, later drawing and team games). Host pays, guests play free.
+Full plan: docs/Party-Game-Platform-Product-Document.pdf
+
+## Language policy
+- Product UI: ENGLISH ONLY.
+- Game content (questions, prompts, words) and player-typed text: ENGLISH AND ARABIC.
+- So: support right-to-left text inside game content (Arabic fonts, per-item text direction, mixed
+  Arabic/Latin strings, Arabic text input). Do NOT build a translated or mirrored UI.
+
+## Tech stack (decided)
+- TypeScript everywhere. pnpm monorepo.
+- Host and controller: React + Vite. Games are DOM/CSS first; PixiJS only when a game needs it.
+- Realtime server: Node + Colyseus. All game code talks to the server only through the Game SDK
+  (packages/sdk) so the transport can be swapped later.
+- Backend (Phase 2): Supabase. Payments (Phase 2): Stripe on web, Google Play Billing in apps.
+- Google TV app (Phase 2): Kotlin shell with WebView around the host web app.
+- Mobile app (Phase 2): Capacitor wrapper around the controller web app.
+
+## Folder layout
+- apps/host        host web app (TV / PC)
+- apps/controller  phone web app (PWA)
+- apps/server      realtime server (rooms, players, game state)
+- packages/sdk     Game SDK: interface every mini-game implements
+- packages/shared  shared types and the host/controller/server message protocol
+- content/en, content/ar  game content files
+- docs             plans and decisions
+
+## How to work with me (the owner)
+1. I am not a developer. Explain what you are doing in plain language before you do it.
+2. Work in SMALL steps. After each step tell me exactly how to run it and what I should see.
+3. Give me exact commands to copy and paste. Say where to run them.
+4. When something fails, I will paste the error or a screenshot. Diagnose it, fix it, and explain briefly.
+5. Never install paid services, create accounts, or change billing for me. Tell me what to do and I will do it.
+6. Ask before big decisions (stack changes, new dependencies with licenses or costs, deleting files).
+7. Commit to git after each working step with a clear message.
+8. At the end of each session: update TASKS.md (tick done items, note what is next) and summarize in 5 lines.
+
+## Engineering rules
+- Server is authoritative for game state, scores and timers. Clients only send inputs.
+- Reconnect is a core feature: a phone that sleeps or loses Wi-Fi must rejoin the same seat automatically.
+- Host UI must work with mouse, keyboard AND TV remote (D-pad focus) from day one.
+- Design for TV: large text, safe margins, readable from 3 meters. Phone: big touch targets.
+- Keep bundles small. Target low-end Google TV devices.
+- Write tests for room logic, reconnect and scoring. Test with fake phones before real phones.
+- Room codes: 4 letters, no ambiguous characters (no O/0, I/1/L).
+- Moderate text: profanity filter for English and Arabic names and answers.
+- Original game formats, names and content only. Never copy other party games.
+- No secrets in the repo. Use .env files and keep them out of git.
+
+## Definition of done for any task
+It runs, I can see it working on my own devices, there is a test where it makes sense,
+it is committed, and TASKS.md is updated.

@@ -1,0 +1,25 @@
+# Decisions log
+
+## Decided
+- Platforms: Host = Google TV app + web portal; Controller = mobile app + web. Mixed rooms supported.
+- Join: QR code and 4-letter PIN.
+- Product: multi-game party platform (quiz, bluff, guess-the-word, reflex; more in Phase 2).
+- Business: commercial. Host pays, guests play free.
+- UI language: English only. Game content: English and Arabic.
+- Stack: TypeScript, React + Vite, Node + Colyseus, Supabase (Phase 2), Kotlin Android TV shell, Capacitor.
+
+## Answered questions (2026-12-15)
+1. Product name: **Hush** (working name). Check trademarks and pick a domain before Step 5 (launch prep).
+2. Launch: **Jordan first, then the wider Middle East.** Host the server in or near the region for low latency.
+3. Arabic content: **simple Modern Standard Arabic** for quiz questions and factual content;
+   **Jordanian / Levantine dialect** for fun games (bluff, guess-the-word).
+4. First game: **Quick Quiz**. Fake Facts second.
+5. Content review: **the owner reviews both Arabic and English**. Claude drafts content and runs automatic
+   checks (spelling, duplicates, profanity) first.
+6. Android TV shell (Phase 2): **built by Claude Code**, tested by the owner on the TCL Google TV
+   (needs free Android Studio and TV developer mode; set up together when we get there).
+7. Phase 1 budget: **up to $20 per month** for hosting and tools (not counting the Claude subscription).
+   Can go higher if really needed. Claude always asks before anything costs money.
+
+## Open questions
+- None right now.

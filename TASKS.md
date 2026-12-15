@@ -1,0 +1,64 @@
+# Phase 1 task list (MVP)
+
+Legend: [ ] todo, [x] done. Update this file at the end of every session.
+
+## Step 0 - Setup (week 1)
+- [x] Claude plan that includes Claude Code (Pro, Max, Team, Enterprise or Console account)
+- [x] Node.js (current LTS) installed (v26.15.0)
+- [x] Git installed (2.56.1)
+- [x] Claude Code installed and logged in (using the Claude desktop app, Code tab)
+- [ ] pnpm installed (run: npm install -g pnpm)
+- [ ] Git name and email set (git config --global)
+- [x] Local Git repository created (branch main)
+- [ ] Code editor installed (VS Code, optional but useful for viewing files)
+- [ ] GitHub account + private repository created
+- [ ] Project folder created from the starter kit, first commit pushed
+- [x] Test devices listed in docs/DEVICES.md (phones, TV or laptop, Wi-Fi)
+- [x] Decisions in docs/DECISIONS.md reviewed and open questions answered
+- [x] Claude Code opened in the project folder and the first prompt run (see docs/FIRST-PROMPT.md)
+
+## Step 1 - Prototype (weeks 2-4)
+- [ ] pnpm monorepo created with host, controller, server, sdk, shared packages
+- [ ] Server: create room with 4-letter code
+- [ ] Server: join room by code, with errors (not found, full, already started)
+- [ ] Host page shows the code and a QR code
+- [ ] Controller page /j/CODE and manual PIN entry
+- [ ] Player enters name; host shows players live
+- [ ] Phone button press appears on the host
+- [ ] Reconnect spike: phone sleeps 30 seconds and rejoins the same seat
+- [ ] Tested on my real phone and real TV or laptop browser
+- [ ] Demo recorded or screenshots saved
+
+## Step 2 - Platform core (weeks 5-10)
+- [ ] Avatars and name filter (English and Arabic)
+- [ ] VIP role and transfer; kick and mute
+- [ ] Host reconnect (host refresh keeps the room)
+- [ ] Game SDK v0 (init, start, input, tick, end, scoring, content access)
+- [ ] Phase and timer engine, server-authoritative
+- [ ] Design system for TV and phone; Arabic and Latin fonts
+- [ ] Game picker with mouse, keyboard and D-pad navigation
+- [ ] Scoreboard and results screens
+- [ ] Analytics events (join funnel, time to join, rematch)
+- [ ] Error tracking
+
+## Step 3 - Games 1 and 2 (weeks 11-15)
+- [ ] Quick Quiz (multiple choice, speed scoring, categories)
+- [ ] Fake Facts (write fake answers, vote, score)
+- [ ] Content schema; first 100 questions per language
+- [ ] Arabic text: input, display, direction, search normalization
+
+## Step 4 - Games 3 and 4 (weeks 16-19)
+- [ ] Clue Card (private clue on phone, timer, teams)
+- [ ] Tap Rush (reflex and latency test)
+- [ ] Sound and music, tutorials for each game
+
+## Step 5 - Content, polish, deploy (weeks 20-22)
+- [ ] Content volume: 300 questions, 100 bluff prompts, 300 clue words per language
+- [ ] Landing page, privacy policy, terms
+- [ ] Deploy server and web apps; domain and HTTPS
+- [ ] Low-end device performance check
+
+## Step 6 - Closed beta (weeks 23-26)
+- [ ] 20+ real sessions with feedback
+- [ ] KPIs: join success above 95%, median join time under 20 s, reconnect above 90%
+- [ ] Bug fixes and go/no-go for Phase 2
