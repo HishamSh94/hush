@@ -1,9 +1,9 @@
 // The party leader's game list. Tapping a game either starts it for everyone or, if the game has
 // choices (e.g. Quick Quiz: language, then category), asks them one screen at a time first.
-import { useState } from 'react';
-import type { GameInfo, PartyConnection } from '@hush/sdk';
-import { TONES, toneClass } from '@hush/theme';
-import { PHONE_GAMES } from './games.ts';
+import { useState } from "react";
+import type { GameInfo, PartyConnection } from "@hush/sdk";
+import { TONES, toneClass } from "@hush/theme";
+import { PHONE_GAMES } from "./games.ts";
 
 interface Setup {
   info: GameInfo;
@@ -11,11 +11,17 @@ interface Setup {
   chosen: Record<string, string>;
 }
 
-export function GamePicker({ connection, playerCount }: { connection: PartyConnection; playerCount: number }) {
+export function GamePicker({
+  connection,
+  playerCount,
+}: {
+  connection: PartyConnection;
+  playerCount: number;
+}) {
   const [setup, setSetup] = useState<Setup | null>(null);
 
   const start = (info: GameInfo, options: Record<string, string>) =>
-    connection.send({ type: 'start', gameId: info.id, options });
+    connection.send({ type: "start", gameId: info.id, options });
 
   if (setup) {
     const options = setup.info.options ?? [];
@@ -38,27 +44,38 @@ export function GamePicker({ connection, playerCount }: { connection: PartyConne
           </p>
         </div>
         <h2 className="setup-question">{option.label}</h2>
-        {option.choices.map((choice, i) => (
-          <button
-            key={choice.id}
-            className={`game-card sticker setup-choice ${toneClass(TONES[i % TONES.length]!)}`}
-            onClick={() => {
-              const chosen = { ...setup.chosen, [option.id]: choice.id };
-              // Last question answered: start the game with all the choices.
-              if (step === options.length - 1) {
-                start(setup.info, chosen);
-                setSetup(null);
-              } else {
-                setSetup({ ...setup, chosen });
-              }
-            }}
-          >
-            <span className="game-name" dir="auto">
-              {choice.label}
-            </span>
-            {choice.hint && <span className="game-tagline">{choice.hint}</span>}
-          </button>
-        ))}
+        {option.choices.map((choice, i) => {
+          // Content names follow the language picked earlier (e.g. Arabic category names after "Arabic").
+          const named =
+            (setup.chosen.language &&
+              choice.byLanguage?.[setup.chosen.language]) ||
+            choice;
+          return (
+            <button
+              key={choice.id}
+              className={`game-card sticker setup-choice ${toneClass(TONES[i % TONES.length]!)}`}
+              onClick={() => {
+                const chosen = { ...setup.chosen, [option.id]: choice.id };
+                // Last question answered: start the game with all the choices.
+                if (step === options.length - 1) {
+                  start(setup.info, chosen);
+                  setSetup(null);
+                } else {
+                  setSetup({ ...setup, chosen });
+                }
+              }}
+            >
+              <span className="game-name" dir="auto">
+                {named.label}
+              </span>
+              {named.hint && (
+                <span className="game-tagline" dir="auto">
+                  {named.hint}
+                </span>
+              )}
+            </button>
+          );
+        })}
       </section>
     );
   }
@@ -74,7 +91,11 @@ export function GamePicker({ connection, playerCount }: { connection: PartyConne
             key={info.id}
             className="game-card sticker"
             disabled={tooFew || tooMany}
-            onClick={() => (info.options?.length ? setSetup({ info, chosen: {} }) : start(info, {}))}
+            onClick={() =>
+              info.options?.length
+                ? setSetup({ info, chosen: {} })
+                : start(info, {})
+            }
           >
             <span className="game-name">{info.name}</span>
             <span className="game-tagline">

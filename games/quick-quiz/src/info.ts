@@ -19,9 +19,14 @@ export const quickQuizInfo: GameInfo = {
       id: 'category',
       label: 'Pick a category',
       choices: [
-        { id: 'football', label: 'Football' },
-        { id: 'general', label: 'General knowledge' },
-        { id: 'mix', label: 'Mix', hint: 'Football and general knowledge' },
+        { id: 'football', label: 'Football', byLanguage: { ar: { label: 'كرة القدم' } } },
+        { id: 'general', label: 'General knowledge', byLanguage: { ar: { label: 'معلومات عامة' } } },
+        {
+          id: 'mix',
+          label: 'Mix',
+          hint: 'Football and general knowledge',
+          byLanguage: { ar: { label: 'منوّعات', hint: 'كرة القدم ومعلومات عامة' } },
+        },
       ],
     },
     {

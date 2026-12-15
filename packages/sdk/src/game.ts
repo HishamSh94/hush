@@ -16,7 +16,18 @@ export interface GameOption {
   /** Question on the leader's phone, e.g. "Which language?" */
   label: string;
   /** The first choice is the default. */
-  choices: readonly { id: string; label: string; hint?: string }[];
+  choices: readonly GameOptionChoice[];
+}
+
+export interface GameOptionChoice {
+  id: string;
+  label: string;
+  hint?: string;
+  /**
+   * Content names in another language, keyed by the choice id of the game's "language" option.
+   * E.g. a category picked after "Arabic" shows { ar: { label: 'كرة القدم' } }.
+   */
+  byLanguage?: Readonly<Record<string, { label: string; hint?: string }>>;
 }
 
 /** The leader's choices, option id -> choice id. Always complete and valid when a game gets them. */

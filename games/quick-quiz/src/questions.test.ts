@@ -2,6 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { hasArabic } from '@hush/shared';
 import { QUESTION_FILES, type Language } from './questions.ts';
+import { quickQuizInfo } from './info.ts';
 
 const QUESTION_MAX = 140;
 const ANSWER_MAX = 40;
@@ -44,4 +45,15 @@ describe.each(files)('content/$language/quick-quiz/$category.json', ({ language,
 it('question ids are unique across all files', () => {
   const ids = files.flatMap(({ file }) => file.questions.map((q) => q.id));
   expect(new Set(ids).size).toBe(ids.length);
+});
+
+describe('category names', () => {
+  it('every category has an Arabic name (shown after the leader picks Arabic)', () => {
+    const categories = quickQuizInfo.options!.find((o) => o.id === 'category')!;
+    for (const choice of categories.choices) {
+      const ar = choice.byLanguage?.ar;
+      expect(ar && hasArabic(ar.label), `${choice.id} needs an Arabic name`).toBe(true);
+      if (choice.hint) expect(ar?.hint && hasArabic(ar.hint), `${choice.id} needs an Arabic hint`).toBe(true);
+    }
+  });
 });
