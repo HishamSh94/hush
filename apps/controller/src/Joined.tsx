@@ -47,7 +47,6 @@ export function Joined({ snapshot, connection, status }: Props) {
       <main className="screen playing">
         {banner}
         <PhoneGame snapshot={snapshot} connection={connection} me={me} isLeader={isLeader} disabled={reconnecting} />
-        {isLeader && <NightToggle connection={connection} night={snapshot.night} />}
       </main>
     );
   }
@@ -57,7 +56,6 @@ export function Joined({ snapshot, connection, status }: Props) {
       <main className="screen">
         {banner}
         <PhoneResults snapshot={snapshot} connection={connection} me={me} isLeader={isLeader} />
-        {isLeader && <NightToggle connection={connection} night={snapshot.night} />}
       </main>
     );
   }

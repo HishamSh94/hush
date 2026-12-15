@@ -51,7 +51,7 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
 - [x] Owner picks a look: B 'Pop Party'
 - [x] Design system for TV and phone (packages/theme); one font for Arabic and Latin; lobby, Quick Tap, results restyled
 - [ ] Owner checks the new look on the real iPhone + TCL TV
-- [x] Night mode: the leader switches it on their phone; TV and all phones follow (also during a game)
+- [x] Night mode: the leader switches it on their phone in the lobby; TV and all phones follow
 - [ ] Bundle the font files with the app instead of loading them from Google Fonts (before launch)
 - [ ] Game picker with mouse, keyboard and D-pad navigation (check TV remote reaches every button)
 - [x] Scoreboard and results screens (TV podium for the top 3)
