@@ -4,8 +4,10 @@ import { Room, ServerError, type Client } from '@colyseus/core';
 import { schema, t, type SchemaType } from '@colyseus/schema';
 import {
   CLOSE_KICKED,
+  MAX_MESSAGES_PER_SECOND,
   MAX_PLAYERS,
   MSG,
+  isButtonId,
   RECONNECT_SECONDS,
   checkPlayerName,
   generateRoomCode,
@@ -65,6 +67,9 @@ export class PartyRoom extends Room<{ state: PartyState }> {
   // The real "room is full" rule is checked in onAuth with a friendly error.
   maxClients = MAX_PLAYERS + 5;
 
+  // Flood protection: a phone sending more than this per second is disconnected.
+  maxMessagesPerSecond = MAX_MESSAGES_PER_SECOND;
+
   state = new PartyState();
 
   /** Session id of the TV that created the room. */
@@ -90,6 +95,22 @@ export class PartyRoom extends Room<{ state: PartyState }> {
       if (!this.state.players.has(targetId)) return;
       this.removePlayer(targetId);
       this.clients.getById(targetId)?.leave(CLOSE_KICKED);
+    });
+
+    // A player pressed a button: tell the TV right away, and echo the phone's
+    // timestamp back so the phone can measure the round trip.
+    this.onMessage(MSG.press, (client, message: { button?: unknown; sentAt?: unknown }) => {
+      if (!this.state.players.has(client.sessionId)) return; // the TV and strangers can't press
+      const button = message?.button;
+      if (!isButtonId(button)) return;
+
+      const host = this.hostSessionId ? this.clients.getById(this.hostSessionId) : undefined;
+      host?.send(MSG.pressed, { playerId: client.sessionId, button, at: Date.now() });
+
+      const sentAt = message.sentAt;
+      if (typeof sentAt === 'number' && Number.isFinite(sentAt)) {
+        client.send(MSG.pressAck, { button, sentAt });
+      }
     });
   }
 

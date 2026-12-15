@@ -79,6 +79,34 @@ html, body, #root { min-height: 100%; height: 100%; margin: 0; }
 .button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 
 /* ---------- Joined ---------- */
+.joined { justify-content: space-between; }
+.joined-head { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+
+/* ---------- Button pad ---------- */
+.pad { width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: 14px; flex: 1; justify-content: center; }
+.pad-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.pad-button {
+  font: inherit;
+  font-size: 64px;
+  font-weight: 800;
+  aspect-ratio: 1;
+  border: none;
+  border-radius: 28px;
+  color: #12101c;
+  cursor: pointer;
+  /* No double-tap zoom, no text selection, no grey flash: it should feel like a game pad. */
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  box-shadow: 0 8px 0 rgba(0, 0, 0, 0.35);
+  transition: transform 60ms, box-shadow 60ms;
+}
+.pad-A { background: var(--accent); }
+.pad-B { background: #7fd6ff; }
+.pad-button:active { transform: translateY(6px); box-shadow: 0 2px 0 rgba(0, 0, 0, 0.35); }
+.pad-button:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+.latency { margin: 0; text-align: center; font-size: 15px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
 .me {
   display: flex;
   align-items: center;

@@ -1,7 +1,7 @@
 // Fake TVs and fake phones joining real rooms on a real (test) server.
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { boot, type ColyseusTestServer } from '@colyseus/testing';
-import { CLOSE_KICKED, MAX_PLAYERS, isValidRoomCode } from '@hush/shared';
+import { CLOSE_KICKED, MAX_MESSAGES_PER_SECOND, MAX_PLAYERS, isValidRoomCode } from '@hush/shared';
 import { createGameServer } from '../app.ts';
 import type { PartyRoom } from './PartyRoom.ts';
 
@@ -204,6 +204,51 @@ describe('party leader', () => {
 
     expect(room.state.players.size).toBe(2);
     expect(room.state.leaderId).toBe(leader.sessionId);
+  });
+});
+
+describe('button presses', () => {
+  it('reach the TV with who pressed which button', async () => {
+    const { tv, code } = await createParty();
+    const phone = await phoneJoin(code, 'Presser');
+    const onTv = tv.waitForMessage('pressed');
+    phone.send('press', { button: 'B', sentAt: 123 });
+    const event = await onTv;
+    expect(event).toMatchObject({ playerId: phone.sessionId, button: 'B' });
+    expect(typeof event.at).toBe('number');
+  });
+
+  it('send a receipt back to the phone with its own timestamp (for round-trip timing)', async () => {
+    const { code } = await createParty();
+    const phone = await phoneJoin(code, 'Timer');
+    const receipt = phone.waitForMessage('pressAck');
+    phone.send('press', { button: 'A', sentAt: 4567.5 });
+    expect(await receipt).toEqual({ button: 'A', sentAt: 4567.5 });
+  });
+
+  it('ignore unknown buttons, and presses from the TV', async () => {
+    const { tv, room, code } = await createParty();
+    const phone = await phoneJoin(code, 'Hacker');
+    let tvGotPress = false;
+    tv.onMessage('pressed', () => (tvGotPress = true));
+
+    phone.send('press', { button: 'Z', sentAt: 1 });
+    await room.waitForNextMessage();
+    phone.send('press', { button: { evil: true } });
+    await room.waitForNextMessage();
+    tv.send('press', { button: 'A', sentAt: 1 });
+    await room.waitForNextMessage();
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    expect(tvGotPress).toBe(false);
+  });
+
+  it(`disconnect a phone that floods more than ${MAX_MESSAGES_PER_SECOND} messages a second`, async () => {
+    const { room, code } = await createParty();
+    const phone = await phoneJoin(code, 'Spammer');
+    const left = new Promise<void>((resolve) => phone.onLeave(() => resolve()));
+    for (let i = 0; i < MAX_MESSAGES_PER_SECOND * 3; i++) phone.send('press', { button: 'A', sentAt: i });
+    await left;
+    await waitUntil(() => room.state.players.get(phone.sessionId)?.connected !== true);
   });
 });
 

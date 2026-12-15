@@ -3,7 +3,9 @@
 import { ColyseusSDK, type Room } from '@colyseus/sdk';
 import {
   JOIN_ERROR_TEXT,
+  MSG,
   PORTS,
+  type ServerEvent,
   checkPlayerName,
   isValidRoomCode,
   normalizeRoomCode,
@@ -26,6 +28,8 @@ export interface PartyConnection {
   onChange(listener: (snapshot: RoomSnapshot) => void): () => void;
   /** Called once when the connection ends for good (close code from the server). */
   onClosed(listener: (code: number) => void): () => void;
+  /** One-off events from the server (button presses for the TV, press receipts for the phone). */
+  onEvent(listener: (event: ServerEvent) => void): () => void;
   send(message: ControllerMessage): void;
   /** Leave on purpose. */
   leave(): Promise<void>;
@@ -137,6 +141,17 @@ function wrap(room: Room<any>): PartyConnection {
     for (const l of closeListeners) l(code);
   });
 
+  const eventListeners = new Set<(e: ServerEvent) => void>();
+  const emit = (event: ServerEvent) => {
+    for (const l of eventListeners) l(event);
+  };
+  room.onMessage(MSG.pressed, (m: Omit<Extract<ServerEvent, { type: 'pressed' }>, 'type'>) =>
+    emit({ type: 'pressed', ...m }),
+  );
+  room.onMessage(MSG.pressAck, (m: Omit<Extract<ServerEvent, { type: 'pressAck' }>, 'type'>) =>
+    emit({ type: 'pressAck', ...m }),
+  );
+
   return {
     code: room.roomId,
     myId: room.sessionId,
@@ -149,6 +164,10 @@ function wrap(room: Room<any>): PartyConnection {
     onClosed(listener) {
       closeListeners.add(listener);
       return () => closeListeners.delete(listener);
+    },
+    onEvent(listener) {
+      eventListeners.add(listener);
+      return () => eventListeners.delete(listener);
     },
     send(message) {
       const { type, ...payload } = message;

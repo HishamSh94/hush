@@ -1,14 +1,18 @@
-import { MAX_PLAYERS, joinUrl, type RoomSnapshot } from '@hush/shared';
+import { MAX_PLAYERS, joinUrl, type ButtonId, type RoomSnapshot } from '@hush/shared';
 import { QrCode } from './QrCode.tsx';
+
+/** Latest press per player id. `count` goes up with every press. */
+export type Presses = Record<string, { button: ButtonId; count: number }>;
 
 interface Props {
   snapshot: RoomSnapshot;
   /** Address phones use to reach the controller app (the PC's home-network address). */
   controllerHost: string;
+  presses: Presses;
 }
 
 /** The TV lobby: big code, QR code, and the players who have joined. */
-export function Lobby({ snapshot, controllerHost }: Props) {
+export function Lobby({ snapshot, controllerHost, presses }: Props) {
   const url = joinUrl(controllerHost, snapshot.code);
   const shortUrl = url.replace(/^https?:\/\//, '').replace(/\/j\/.*$/, '');
   const { players, leaderId } = snapshot;
@@ -46,6 +50,16 @@ export function Lobby({ snapshot, controllerHost }: Props) {
                 </span>
                 {p.id === leaderId && <span className="badge leader">Leader</span>}
                 {!p.connected && <span className="badge">Reconnecting…</span>}
+                {presses[p.id] && (
+                  // The key changes on every press, so the flash animation plays again.
+                  <span
+                    key={presses[p.id]!.count}
+                    className={`press press-${presses[p.id]!.button}`}
+                    aria-label={`pressed ${presses[p.id]!.button}`}
+                  >
+                    {presses[p.id]!.button}
+                  </span>
+                )}
               </li>
             ))}
           </ol>

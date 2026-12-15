@@ -68,7 +68,8 @@ export const JOIN_ERROR_TEXT: Record<JoinError, string> = {
 
 /** Messages a phone may send. `start` and `kick` are accepted from the leader only. */
 export type ControllerMessage =
-  | { type: 'press'; button: ButtonId }
+  /** `sentAt` is the phone's own clock (ms); the server echoes it back so the phone can time the round trip. */
+  | { type: 'press'; button: ButtonId; sentAt: number }
   | { type: 'start' }
   | { type: 'kick'; playerId: string };
 
@@ -76,15 +77,30 @@ export type ControllerMessage =
 export const CLOSE_KICKED = 4001;
 
 /** Buttons available on the prototype controller. */
-export type ButtonId = 'A' | 'B';
+export const BUTTONS = ['A', 'B'] as const;
+export type ButtonId = (typeof BUTTONS)[number];
 
-/** One-off events the server sends to the TV (not part of the room state). */
-export type HostEvent = { type: 'pressed'; playerId: string; button: ButtonId; at: number };
+export function isButtonId(value: unknown): value is ButtonId {
+  return typeof value === 'string' && (BUTTONS as readonly string[]).includes(value);
+}
+
+/** Most messages one phone may send per second. More than this and the server disconnects it. */
+export const MAX_MESSAGES_PER_SECOND = 40;
+
+/**
+ * One-off events from the server (not part of the room state).
+ * - `pressed` goes to the TV: a player pressed a button (`at` = server time in ms).
+ * - `pressAck` goes back to the phone that pressed, echoing its `sentAt`.
+ */
+export type ServerEvent =
+  | { type: 'pressed'; playerId: string; button: ButtonId; at: number }
+  | { type: 'pressAck'; button: ButtonId; sentAt: number };
 
 /** Message type names, shared so nobody mistypes them. */
 export const MSG = {
   press: 'press',
   pressed: 'pressed',
+  pressAck: 'pressAck',
   start: 'start',
   kick: 'kick',
 } as const;

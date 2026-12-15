@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { APP_NAME, type RoomSnapshot } from '@hush/shared';
 import { defaultServerHost, fetchServerHealth, hostParty, type PartyConnection } from '@hush/sdk';
-import { Lobby } from './Lobby.tsx';
+import { Lobby, type Presses } from './Lobby.tsx';
 
 type Screen =
   | { kind: 'connecting' }
@@ -15,6 +15,8 @@ export function App() {
   // Bumping this number creates a fresh room (used by the "New room" button).
   const [attempt, setAttempt] = useState(0);
   const retry = useCallback(() => setAttempt((n) => n + 1), []);
+  /** Each player's latest button press, so their row can flash. */
+  const [presses, setPresses] = useState<Presses>({});
 
   useEffect(() => {
     let cancelled = false;
@@ -34,6 +36,14 @@ export function App() {
           return;
         }
         connection.onChange((snapshot) => setScreen({ kind: 'lobby', snapshot, controllerHost }));
+        connection.onEvent((event) => {
+          if (event.type !== 'pressed') return;
+          // A new `count` restarts the flash animation even when the same button is pressed again.
+          setPresses((all) => ({
+            ...all,
+            [event.playerId]: { button: event.button, count: (all[event.playerId]?.count ?? 0) + 1 },
+          }));
+        });
         connection.onClosed(() => {
           if (!cancelled) setScreen({ kind: 'error', message: 'The connection to the server was lost.' });
         });
@@ -48,7 +58,9 @@ export function App() {
     };
   }, [attempt]);
 
-  if (screen.kind === 'lobby') return <Lobby snapshot={screen.snapshot} controllerHost={screen.controllerHost} />;
+  if (screen.kind === 'lobby') {
+    return <Lobby snapshot={screen.snapshot} controllerHost={screen.controllerHost} presses={presses} />;
+  }
   if (screen.kind === 'error') return <ErrorScreen message={screen.message} onRetry={retry} />;
   return (
     <main className="center">

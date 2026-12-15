@@ -68,7 +68,7 @@ export function App() {
 
   if (screen.kind === 'joined') {
     return screen.snapshot ? (
-      <Joined snapshot={screen.snapshot} myId={screen.connection.myId} />
+      <Joined snapshot={screen.snapshot} connection={screen.connection} />
     ) : (
       <main className="screen">
         <p className="hint">Joining…</p>
