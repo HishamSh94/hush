@@ -66,7 +66,8 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
 - [x] Starter questions: 30 per category per language (120), content checker test
 - [x] Quick Quiz owner feedback: leader picks 10/15/20 questions; reveal 3 s; scoreboard waits for the leader's "Next question" (30 s fallback); A/B test buttons hidden on the leader's lobby
 - [ ] Quick Quiz on the real iPhone + TCL TV (owner)
-- [ ] More categories and questions; avoid repeating questions across games in the same room
+- [x] No repeated questions in a room until a set is used up (games get a per-room memory: ctx.memory)
+- [ ] More categories and questions (owner picks topics)
 - [ ] Fake Facts (write fake answers, vote, score)
 - [ ] Content schema; first 100 questions per language
 - [ ] Arabic text: input, display, direction, search normalization

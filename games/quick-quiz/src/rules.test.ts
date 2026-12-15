@@ -178,6 +178,32 @@ describe('Quick Quiz', () => {
     }
   });
 
+  it('does not repeat questions in a room until the set is used up', () => {
+    const memory = {}; // the room's notebook, shared by the games below
+    const askedIn = (questions: string) => {
+      const t = testGame(quickQuiz, ['Ali'], { options: { language: 'en', category: 'football', questions }, memory, random: [0.3, 0.7, 0.1, 0.9, 0.5] });
+      t.start();
+      t.advance(INTRO_SECONDS * S);
+      const seen: string[] = [];
+      while (!t.ended()) {
+        seen.push(t.view().question);
+        t.advance(READ_SECONDS * S);
+        t.input('Ali', { choice: 0 }); // everyone answered -> reveal
+        t.input('Ali', { next: true }); // -> scores or end
+        if (!t.ended()) t.input('Ali', { next: true }); // -> next question
+      }
+      return seen;
+    };
+    const first = askedIn('10');
+    const second = askedIn('20'); // 30 football questions: 10 + 20 = all new
+    expect(first).toHaveLength(10);
+    expect(second).toHaveLength(20);
+    expect(new Set([...first, ...second]).size).toBe(30);
+    // All 30 used: the next game starts the set over, still 10 different questions.
+    const third = askedIn('10');
+    expect(new Set(third).size).toBe(10);
+  });
+
   it('refuses options that do not exist', () => {
     expect(() => testGame(quickQuiz, ['Ali'], { options: { language: 'fr' } })).toThrow();
   });

@@ -2,6 +2,7 @@
 // Each question: read it (4 s), answer on your phone (20 s, ends early when everyone has answered),
 // see the right answer (3 s), then the scoreboard until the leader taps "Next" (or 30 s).
 // The leader's "Next" also skips the rest of the answer reveal. Right answers score 500 + up to 500 for speed.
+// Questions don't repeat in a room until every question of that set has been asked.
 import type { GameContext, GameRules } from '@hush/sdk/game';
 import { quickQuizInfo } from './info.ts';
 import { directionOf, questionsFor, type Category, type Language, type Question } from './questions.ts';
@@ -38,6 +39,25 @@ function shuffle<T>(ctx: GameContext, items: readonly T[]): T[] {
 function prepare(ctx: GameContext, q: Question): PlayedQuestion {
   const order = shuffle(ctx, [0, 1, 2, 3]);
   return { question: q.question, answers: order.map((i) => q.answers[i]!), correct: order.indexOf(0) };
+}
+
+/**
+ * `count` questions, new ones first: the room remembers what it was asked (ctx.memory.asked).
+ * When fewer new ones are left than needed, it takes all of them, then fills up with old ones.
+ */
+function pick(ctx: GameContext, pool: readonly Question[], count: number): Question[] {
+  const asked = new Set(Array.isArray(ctx.memory.asked) ? (ctx.memory.asked as string[]) : []);
+  const fresh = shuffle(ctx, pool.filter((q) => !asked.has(q.id)));
+  let chosen = fresh.slice(0, count);
+  if (chosen.length < count) {
+    // This set is used up: start it over, skipping the ones just taken.
+    for (const q of pool) asked.delete(q.id);
+    const taken = new Set(chosen.map((q) => q.id));
+    chosen = [...chosen, ...shuffle(ctx, pool.filter((q) => !taken.has(q.id))).slice(0, count - chosen.length)];
+  }
+  for (const q of chosen) asked.add(q.id);
+  ctx.memory.asked = [...asked];
+  return chosen;
 }
 
 export const quickQuiz: GameRules = {
@@ -127,9 +147,7 @@ export const quickQuiz: GameRules = {
 
     return {
       start(ctx) {
-        questions = shuffle(ctx, pool)
-          .slice(0, count)
-          .map((q) => prepare(ctx, q));
+        questions = pick(ctx, pool, count).map((q) => prepare(ctx, q));
         ctx.setPhase('intro', INTRO_SECONDS);
         ctx.setView({ stage: 'intro', title, dir, total: questions.length } satisfies QuizView);
       },

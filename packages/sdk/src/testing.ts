@@ -42,7 +42,7 @@ export interface TestGame {
 export function testGame(
   rules: GameRules,
   names: string[],
-  options: { random?: number[]; options?: Record<string, string> } = {},
+  options: { random?: number[]; options?: Record<string, string>; memory?: Record<string, unknown> } = {},
 ): TestGame {
   const gameOptions = resolveOptions(rules.info, options.options);
   if (!gameOptions) throw new Error('testGame: invalid game options');
@@ -106,7 +106,7 @@ export function testGame(
     onScore: (id, total) => scores.set(id, total),
     onEnd: () => (ended = true),
     onCrash: (error) => (result.crash = error),
-  }, gameOptions);
+  }, gameOptions, options.memory);
 
   return result;
 }

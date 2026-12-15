@@ -273,6 +273,14 @@ export class PartyRoom extends Room<{ state: PartyState }> {
 
   /** The leader's last choices per game, for "Play again". */
   private readonly lastOptions = new Map<string, GameOptions>();
+  /** Each game's notebook for this room (e.g. questions already asked), kept until the room closes. */
+  private readonly memories = new Map<string, Record<string, unknown>>();
+
+  private gameMemory(gameId: string): Record<string, unknown> {
+    let memory = this.memories.get(gameId);
+    if (!memory) this.memories.set(gameId, (memory = {}));
+    return memory;
+  }
 
   private startGame(rules: GameRules, options: GameOptions) {
     for (const p of this.state.players.values()) p.score = 0;
@@ -325,7 +333,7 @@ export class PartyRoom extends Room<{ state: PartyState }> {
         console.error(`[${this.roomId}] game "${rules.info.id}" crashed:`, error);
         this.backToLobby();
       },
-    }, options);
+    }, options, this.gameMemory(rules.info.id));
     this.session = session;
     session.start();
   }

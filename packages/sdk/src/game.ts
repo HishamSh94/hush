@@ -103,6 +103,11 @@ export interface GameContext {
   score(playerId: string): number;
   /** The game is over: the platform shows the final scores. */
   endGame(): void;
+  /**
+   * This game's notebook for the whole room: kept from one play to the next (Play again, or picking
+   * the game again), gone when the room closes. Plain data only. E.g. which questions were asked.
+   */
+  memory: Record<string, unknown>;
 }
 
 /** One running game. Keeps its own state in the closure that `create()` returns. */
@@ -161,9 +166,13 @@ export class GameSession {
   private readonly privateViews = new Map<string, unknown>();
   private running = false;
 
-  constructor(rules: GameRules, host: GameHost, options: GameOptions = {}) {
+  private readonly memory: Record<string, unknown>;
+
+  /** `memory`: the room's notebook for this game (see GameContext.memory); the host keeps it between plays. */
+  constructor(rules: GameRules, host: GameHost, options: GameOptions = {}, memory: Record<string, unknown> = {}) {
     this.rules = rules;
     this.host = host;
+    this.memory = memory;
     this.game = rules.create(options);
     this.ctx = this.makeContext();
   }
@@ -263,6 +272,7 @@ export class GameSession {
         this.stop();
         this.host.onEnd();
       },
+      memory: this.memory,
     };
   }
 }
