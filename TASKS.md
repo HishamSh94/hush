@@ -41,7 +41,7 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect done; next Game S
 - [ ] Party leader: hand leadership to another player; mute; leader picks the game and ends the game
 - [ ] Leader controls on the phone (start, kick, pick game, end game)
 - [x] Host reconnect (host refresh keeps the room; held 60 s; phones show 'Waiting for the TV')
-- [ ] Host reconnect on the real TCL TV: refresh the page, check the code and players stay
+- [x] Host reconnect on the real TCL TV: refresh the page, check the code and players stay (owner confirmed)
 - [ ] Game SDK v0 (init, start, input, tick, end, scoring, content access)
 - [ ] Phase and timer engine, server-authoritative
 - [ ] Show 2-3 visual style options as mockups (TV lobby, phone, question screen); owner picks one
