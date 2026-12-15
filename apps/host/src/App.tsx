@@ -1,6 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { APP_NAME, type RoomSnapshot } from '@hush/shared';
-import { defaultServerHost, fetchServerHealth, hostParty, type PartyConnection } from '@hush/sdk';
+import {
+  defaultServerHost,
+  fetchServerHealth,
+  hostParty,
+  type ConnectionStatus,
+  type PartyConnection,
+} from '@hush/sdk';
 import { Lobby, type Presses } from './Lobby.tsx';
 
 type Screen =
@@ -17,6 +23,8 @@ export function App() {
   const retry = useCallback(() => setAttempt((n) => n + 1), []);
   /** Each player's latest button press, so their row can flash. */
   const [presses, setPresses] = useState<Presses>({});
+  /** The TV's own link to the server. */
+  const [linkStatus, setLinkStatus] = useState<ConnectionStatus>('connected');
 
   useEffect(() => {
     let cancelled = false;
@@ -36,6 +44,7 @@ export function App() {
           return;
         }
         connection.onChange((snapshot) => setScreen({ kind: 'lobby', snapshot, controllerHost }));
+        connection.onStatus(setLinkStatus);
         connection.onEvent((event) => {
           if (event.type !== 'pressed') return;
           // A new `count` restarts the flash animation even when the same button is pressed again.
@@ -59,7 +68,16 @@ export function App() {
   }, [attempt]);
 
   if (screen.kind === 'lobby') {
-    return <Lobby snapshot={screen.snapshot} controllerHost={screen.controllerHost} presses={presses} />;
+    return (
+      <>
+        {linkStatus === 'reconnecting' && (
+          <p className="banner" role="status">
+            Connection lost. Reconnecting…
+          </p>
+        )}
+        <Lobby snapshot={screen.snapshot} controllerHost={screen.controllerHost} presses={presses} />
+      </>
+    );
   }
   if (screen.kind === 'error') return <ErrorScreen message={screen.message} onRetry={retry} />;
   return (

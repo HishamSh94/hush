@@ -27,7 +27,8 @@ Legend: [ ] todo, [x] done. Update this file at the end of every session.
 - [x] Controller page /j/CODE and manual PIN entry
 - [x] Player enters name; host shows players live
 - [x] Phone button press appears on the host (with round-trip time on the phone)
-- [ ] Reconnect spike: phone sleeps 30 seconds and rejoins the same seat
+- [x] Reconnect: phone drops or reloads and rejoins the same seat (seat held 60 s; automated tests + browser check)
+- [ ] Reconnect on the real iPhone: screen off 30 s, then back
 - [ ] Tested on my real phone and real TV or laptop browser
 - [ ] Demo recorded or screenshots saved
 

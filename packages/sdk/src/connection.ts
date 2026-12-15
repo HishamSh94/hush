@@ -5,7 +5,7 @@ import {
   JOIN_ERROR_TEXT,
   MSG,
   PORTS,
-  type ServerEvent,
+  RECONNECT_SECONDS,
   checkPlayerName,
   isValidRoomCode,
   normalizeRoomCode,
@@ -14,13 +14,17 @@ import {
   type PlayerInfo,
   type RoomPhase,
   type RoomSnapshot,
+  type ServerEvent,
   type ServerHealth,
 } from '@hush/shared';
+
+/** `connected` = all good. `reconnecting` = the link dropped and we are getting the seat back. */
+export type ConnectionStatus = 'connected' | 'reconnecting';
 
 export interface PartyConnection {
   /** The room's 4-letter code. */
   readonly code: string;
-  /** This device's id in the room (for a phone: its player id). */
+  /** This device's id in the room (for a phone: its player id). Stays the same after reconnecting. */
   readonly myId: string;
   /** Latest room state, or null until the first update arrives. */
   snapshot(): RoomSnapshot | null;
@@ -30,9 +34,20 @@ export interface PartyConnection {
   onClosed(listener: (code: number) => void): () => void;
   /** One-off events from the server (button presses for the TV, press receipts for the phone). */
   onEvent(listener: (event: ServerEvent) => void): () => void;
+  status(): ConnectionStatus;
+  /** Called when the link drops and when it comes back. */
+  onStatus(listener: (status: ConnectionStatus) => void): () => void;
+  /**
+   * A re-entry ticket for this seat. Save it; after a page reload, `rejoinParty(ticket)`
+   * puts this device back in the same seat (while the server still holds it).
+   * The ticket can change after a reconnect, so read it again on every status change.
+   */
+  ticket(): string;
   send(message: ControllerMessage): void;
-  /** Leave on purpose. */
+  /** Leave on purpose (the seat is given up). */
   leave(): Promise<void>;
+  /** Testing only: cut the connection as if Wi-Fi dropped. Automatic reconnection then kicks in. */
+  simulateDrop(): void;
 }
 
 /** Where the game server lives: same machine name the page was opened with. */
@@ -72,8 +87,10 @@ export class JoinFailedError extends Error {
 
 const JOIN_ERRORS: readonly JoinError[] = Object.keys(JOIN_ERROR_TEXT) as JoinError[];
 
-/** Colyseus error code for "no room with that id". */
+/** Colyseus error code: no room with that id. */
 const UNKNOWN_ROOM = 522;
+/** Colyseus close code meaning "connection lost, please reconnect". */
+const CLOSE_MAY_TRY_RECONNECT = 4010;
 
 /**
  * Turns whatever the network library threw into a JoinFailure.
@@ -111,6 +128,33 @@ export async function joinParty(
   }
 }
 
+/** The room code a ticket belongs to (tickets look like "ABCD:xyz"). */
+export function ticketRoomCode(ticket: string): string {
+  return ticket.split(':')[0] ?? '';
+}
+
+/**
+ * After a page reload: get back into the same seat with a saved ticket.
+ * Returns null if the seat is gone (held too long, kicked, or the room closed);
+ * the phone should then show the normal join form.
+ * Throws JoinFailedError('SERVER_UNREACHABLE') if the server can't be reached at all.
+ */
+export async function rejoinParty(
+  ticket: string,
+  serverHost: string = defaultServerHost(),
+): Promise<PartyConnection | null> {
+  try {
+    const room = await sdkFor(serverHost).reconnect(ticket);
+    return wrap(room);
+  } catch (error) {
+    // The server answered with an error code (e.g. 524 seat expired, 522 room gone): the seat is gone.
+    // No code at all means we never reached the server.
+    const code = (error as { code?: unknown } | null)?.code;
+    if (typeof code === 'number') return null;
+    throw new JoinFailedError('SERVER_UNREACHABLE');
+  }
+}
+
 // ---------- internals ----------
 
 /** Turns the synced state into plain data (players sorted by seat). */
@@ -128,23 +172,44 @@ function toSnapshot(state: any): RoomSnapshot {
   };
 }
 
+/**
+ * Keep retrying for the whole time the server holds the seat:
+ * waits 0.2s, 0.4s, 0.8s, 1.6s, then every 3s, about 25 tries (just over 60 seconds).
+ * minUptime 0: reconnect even if the drop happens right after joining.
+ */
+function tuneReconnection(room: Room<any>) {
+  room.reconnection.minUptime = 0;
+  room.reconnection.maxDelay = 3000;
+  room.reconnection.maxRetries = Math.ceil(RECONNECT_SECONDS / 3) + 5;
+}
+
 function wrap(room: Room<any>): PartyConnection {
+  tuneReconnection(room);
+
   let latest: RoomSnapshot | null = null;
+  let status: ConnectionStatus = 'connected';
   const changeListeners = new Set<(s: RoomSnapshot) => void>();
   const closeListeners = new Set<(code: number) => void>();
+  const statusListeners = new Set<(s: ConnectionStatus) => void>();
+  const eventListeners = new Set<(e: ServerEvent) => void>();
+
+  const setStatus = (next: ConnectionStatus) => {
+    status = next;
+    for (const l of statusListeners) l(next);
+  };
+  const emit = (event: ServerEvent) => {
+    for (const l of eventListeners) l(event);
+  };
 
   room.onStateChange((state) => {
     latest = toSnapshot(state);
     for (const l of changeListeners) l(latest);
   });
+  room.onDrop(() => setStatus('reconnecting'));
+  room.onReconnect(() => setStatus('connected'));
   room.onLeave((code) => {
     for (const l of closeListeners) l(code);
   });
-
-  const eventListeners = new Set<(e: ServerEvent) => void>();
-  const emit = (event: ServerEvent) => {
-    for (const l of eventListeners) l(event);
-  };
   room.onMessage(MSG.pressed, (m: Omit<Extract<ServerEvent, { type: 'pressed' }>, 'type'>) =>
     emit({ type: 'pressed', ...m }),
   );
@@ -169,12 +234,23 @@ function wrap(room: Room<any>): PartyConnection {
       eventListeners.add(listener);
       return () => eventListeners.delete(listener);
     },
+    status: () => status,
+    onStatus(listener) {
+      statusListeners.add(listener);
+      return () => statusListeners.delete(listener);
+    },
+    ticket: () => room.reconnectionToken,
     send(message) {
       const { type, ...payload } = message;
       room.send(type, payload);
     },
     async leave() {
       await room.leave();
+    },
+    simulateDrop() {
+      // Close the socket the way a lost connection looks (Colyseus "may try reconnect", 4010):
+      // the server holds the seat and automatic reconnection kicks in.
+      room.connection.close(CLOSE_MAY_TRY_RECONNECT, 'simulated drop');
     },
   };
 }

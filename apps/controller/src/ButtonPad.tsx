@@ -14,7 +14,7 @@ function median(values: number[]): number {
  * Two big buttons. A press is sent the moment the finger touches (pointerdown),
  * not when it lifts, so it feels instant. Shows the round-trip time to the server.
  */
-export function ButtonPad({ connection }: { connection: PartyConnection }) {
+export function ButtonPad({ connection, disabled = false }: { connection: PartyConnection; disabled?: boolean }) {
   const [roundTrips, setRoundTrips] = useState<number[]>([]);
 
   useEffect(
@@ -28,6 +28,7 @@ export function ButtonPad({ connection }: { connection: PartyConnection }) {
   );
 
   function press(button: ButtonId) {
+    if (disabled) return;
     connection.send({ type: 'press', button, sentAt: performance.now() });
     navigator.vibrate?.(12); // a tiny buzz on Android; iPhones ignore it
   }
@@ -39,6 +40,7 @@ export function ButtonPad({ connection }: { connection: PartyConnection }) {
           <button
             key={button}
             className={`pad-button pad-${button}`}
+            disabled={disabled}
             onPointerDown={(e) => {
               e.preventDefault();
               press(button);

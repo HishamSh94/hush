@@ -38,6 +38,8 @@ async function waitUntil(check: () => boolean, timeoutMs = 2000) {
   }
 }
 
+const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
 /** Runs a join that should fail and returns the error message (our JoinError). */
 async function joinErrorOf(promise: Promise<unknown>): Promise<string> {
   try {
@@ -128,7 +130,7 @@ describe('join errors', () => {
     const { room, code } = await createParty();
     const leader = await phoneJoin(code, 'Early bird');
     leader.send('start');
-    await room.waitForNextMessage();
+    await waitUntil(() => room.state.phase === 'playing');
     expect(room.state.phase).toBe('playing');
     expect(await joinErrorOf(phoneJoin(code, 'Latecomer'))).toBe('GAME_STARTED');
   });
@@ -168,14 +170,12 @@ describe('party leader', () => {
     const other = await phoneJoin(code, 'Other');
 
     other.send('start');
-    await room.waitForNextMessage();
     tv.send('start');
-    await room.waitForNextMessage();
+    await sleep(150); // give the server time to handle (and ignore) both
     expect(room.state.phase).toBe('lobby');
 
     leader.send('start');
-    await room.waitForNextMessage();
-    expect(room.state.phase).toBe('playing');
+    await waitUntil(() => room.state.phase === 'playing');
   });
 
   it('can kick a player, who gets the "kicked" close code and cannot hold the seat', async () => {
@@ -196,11 +196,9 @@ describe('party leader', () => {
     const other = await phoneJoin(code, 'Other');
 
     other.send('kick', { playerId: leader.sessionId });
-    await room.waitForNextMessage();
     leader.send('kick', { playerId: leader.sessionId });
-    await room.waitForNextMessage();
     leader.send('kick', { playerId: 'nobody' });
-    await room.waitForNextMessage();
+    await sleep(150); // give the server time to handle (and ignore) all three
 
     expect(room.state.players.size).toBe(2);
     expect(room.state.leaderId).toBe(leader.sessionId);
@@ -233,12 +231,9 @@ describe('button presses', () => {
     tv.onMessage('pressed', () => (tvGotPress = true));
 
     phone.send('press', { button: 'Z', sentAt: 1 });
-    await room.waitForNextMessage();
     phone.send('press', { button: { evil: true } });
-    await room.waitForNextMessage();
     tv.send('press', { button: 'A', sentAt: 1 });
-    await room.waitForNextMessage();
-    await new Promise((resolve) => setTimeout(resolve, 50));
+    await sleep(150); // give the server time to handle (and ignore) all three
     expect(tvGotPress).toBe(false);
   });
 

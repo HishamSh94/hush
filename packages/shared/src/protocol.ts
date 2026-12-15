@@ -73,8 +73,11 @@ export type ControllerMessage =
   | { type: 'start' }
   | { type: 'kick'; playerId: string };
 
-/** Connection close code a kicked phone receives, so it can show "You were removed". */
-export const CLOSE_KICKED = 4001;
+/**
+ * Connection close code a kicked phone receives, so it can show "You were removed".
+ * (4000-4010 are taken by Colyseus, e.g. 4001 = server shutdown; ours start at 4100.)
+ */
+export const CLOSE_KICKED = 4100;
 
 /** Buttons available on the prototype controller. */
 export const BUTTONS = ['A', 'B'] as const;

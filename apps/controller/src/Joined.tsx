@@ -1,16 +1,28 @@
 import type { RoomSnapshot } from '@hush/shared';
-import type { PartyConnection } from '@hush/sdk';
+import type { ConnectionStatus, PartyConnection } from '@hush/sdk';
 import { ButtonPad } from './ButtonPad.tsx';
 
+interface Props {
+  snapshot: RoomSnapshot;
+  connection: PartyConnection;
+  status: ConnectionStatus;
+}
+
 /** Shown after joining: who you are, your seat, whether you lead the party, and the test buttons. */
-export function Joined({ snapshot, connection }: { snapshot: RoomSnapshot; connection: PartyConnection }) {
+export function Joined({ snapshot, connection, status }: Props) {
   const myId = connection.myId;
   const me = snapshot.players.find((p) => p.id === myId);
   const isLeader = snapshot.leaderId === myId;
   const others = snapshot.players.length - 1;
+  const reconnecting = status === 'reconnecting';
 
   return (
     <main className="screen joined">
+      {reconnecting && (
+        <p className="banner" role="status">
+          Reconnecting… your seat is saved.
+        </p>
+      )}
       <header className="joined-head">
         <p className="eyebrow">Room {snapshot.code}</p>
         {me && (
@@ -31,7 +43,8 @@ export function Joined({ snapshot, connection }: { snapshot: RoomSnapshot; conne
           {isLeader && snapshot.phase === 'lobby' ? " You're the party leader." : ''}
         </p>
       </header>
-      <ButtonPad connection={connection} />
+      {/* Presses while offline would arrive late, so the pad is paused until we're back. */}
+      <ButtonPad connection={connection} disabled={reconnecting} />
     </main>
   );
 }

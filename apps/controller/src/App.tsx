@@ -1,15 +1,24 @@
 import { useCallback, useEffect, useState } from 'react';
 import { APP_NAME, CLOSE_KICKED, type RoomSnapshot } from '@hush/shared';
-import { JoinFailedError, joinParty, type JoinFailure, type PartyConnection } from '@hush/sdk';
+import {
+  JoinFailedError,
+  joinParty,
+  rejoinParty,
+  ticketRoomCode,
+  type ConnectionStatus,
+  type JoinFailure,
+  type PartyConnection,
+} from '@hush/sdk';
 import { JoinForm } from './JoinForm.tsx';
 import { Joined } from './Joined.tsx';
+import { clearTicket, loadTicket, saveTicket } from './ticket.ts';
 
 const NAME_KEY = 'hush.name';
 
 /** The QR code opens /j/ABCD. Anything else starts with an empty code. */
 function codeFromUrl(): string {
   const match = location.pathname.match(/^\/j\/([^/]+)/i);
-  return match ? decodeURIComponent(match[1]!) : '';
+  return match ? decodeURIComponent(match[1]!).toUpperCase() : '';
 }
 
 function savedName(): string {
@@ -20,55 +29,131 @@ function savedName(): string {
   }
 }
 
+/** A saved ticket for the room in the address bar, if any (so a reload puts us back in our seat). */
+function ticketForThisPage(): string | null {
+  const ticket = loadTicket();
+  return ticket && ticketRoomCode(ticket) === codeFromUrl() ? ticket : null;
+}
+
+/**
+ * Started once per page load (outside React, so React's double-run in development
+ * can't send the same ticket twice).
+ */
+let firstRejoin: Promise<PartyConnection | null> | null = null;
+function rejoinOnce(ticket: string) {
+  firstRejoin ??= rejoinParty(ticket).catch(() => null);
+  return firstRejoin;
+}
+
+/** Colyseus gave up retrying, or the socket died abnormally: worth one more try with the ticket. */
+const CLOSE_FAILED_TO_RECONNECT = 4003;
+const CLOSE_ABNORMAL = 1006;
+
 type Screen =
+  | { kind: 'rejoining' }
   | { kind: 'form'; failure: JoinFailure | null; busy: boolean }
-  | { kind: 'joined'; connection: PartyConnection; snapshot: RoomSnapshot | null }
+  | { kind: 'joined'; connection: PartyConnection; snapshot: RoomSnapshot | null; status: ConnectionStatus }
   | { kind: 'ended'; reason: 'kicked' | 'closed' };
 
 export function App() {
-  const [screen, setScreen] = useState<Screen>({ kind: 'form', failure: null, busy: false });
+  const [screen, setScreen] = useState<Screen>(() =>
+    ticketForThisPage() ? { kind: 'rejoining' } : { kind: 'form', failure: null, busy: false },
+  );
   const [code, setCode] = useState(codeFromUrl);
   const [name, setName] = useState(savedName);
 
-  const join = useCallback(async (newCode: string, newName: string) => {
-    setCode(newCode);
-    setName(newName);
-    setScreen({ kind: 'form', failure: null, busy: true });
-    try {
-      const connection = await joinParty(newCode, newName);
-      try {
-        localStorage.setItem(NAME_KEY, newName.trim());
-      } catch {
-        /* private browsing: fine, we just won't remember the name */
-      }
-      // Keep the room in the address bar (so the page shows which room you're in).
-      history.replaceState(null, '', `/j/${connection.code}`);
-      setScreen({ kind: 'joined', connection, snapshot: connection.snapshot() });
-    } catch (error) {
-      const failure = error instanceof JoinFailedError ? error.reason : 'SERVER_UNREACHABLE';
-      setScreen({ kind: 'form', failure, busy: false });
-    }
+  const enter = useCallback((connection: PartyConnection) => {
+    saveTicket(connection.ticket());
+    history.replaceState(null, '', `/j/${connection.code}`);
+    setScreen({ kind: 'joined', connection, snapshot: connection.snapshot(), status: connection.status() });
   }, []);
 
-  // While joined: follow room updates, and notice when we are removed or the room closes.
+  // Page reload with a saved ticket: try to take our seat back first.
+  useEffect(() => {
+    const ticket = ticketForThisPage();
+    if (!ticket) return;
+    void rejoinOnce(ticket).then((connection) => {
+      if (connection) {
+        enter(connection);
+      } else {
+        clearTicket();
+        setScreen({ kind: 'form', failure: null, busy: false });
+      }
+    });
+  }, [enter]);
+
+  const join = useCallback(
+    async (newCode: string, newName: string) => {
+      setCode(newCode);
+      setName(newName);
+      setScreen({ kind: 'form', failure: null, busy: true });
+      try {
+        const connection = await joinParty(newCode, newName);
+        try {
+          localStorage.setItem(NAME_KEY, newName.trim());
+        } catch {
+          /* private browsing: fine, we just won't remember the name */
+        }
+        enter(connection);
+      } catch (error) {
+        const failure = error instanceof JoinFailedError ? error.reason : 'SERVER_UNREACHABLE';
+        setScreen({ kind: 'form', failure, busy: false });
+      }
+    },
+    [enter],
+  );
+
+  // While joined: follow room updates and connection status; handle the end of the connection.
   const connection = screen.kind === 'joined' ? screen.connection : null;
   useEffect(() => {
     if (!connection) return;
-    const offChange = connection.onChange((snapshot) =>
-      setScreen((s) => (s.kind === 'joined' ? { ...s, snapshot } : s)),
-    );
-    const offClosed = connection.onClosed((closeCode) =>
-      setScreen({ kind: 'ended', reason: closeCode === CLOSE_KICKED ? 'kicked' : 'closed' }),
-    );
+    // The ticket changes after every reconnect, and Colyseus only swaps in the new one a moment
+    // after announcing "reconnected". Saving it on every room update keeps the stored one current.
+    const offChange = connection.onChange((snapshot) => {
+      saveTicket(connection.ticket());
+      setScreen((s) => (s.kind === 'joined' && s.connection === connection ? { ...s, snapshot } : s));
+    });
+    const offStatus = connection.onStatus((status) => {
+      setTimeout(() => saveTicket(connection.ticket()), 0);
+      setScreen((s) => (s.kind === 'joined' && s.connection === connection ? { ...s, status } : s));
+    });
+    const offClosed = connection.onClosed(async (closeCode) => {
+      if (closeCode === CLOSE_KICKED) {
+        clearTicket();
+        setScreen({ kind: 'ended', reason: 'kicked' });
+        return;
+      }
+      // Automatic retries ran out (e.g. the phone slept and timers paused): one last try with the ticket.
+      const ticket = loadTicket();
+      if ((closeCode === CLOSE_FAILED_TO_RECONNECT || closeCode === CLOSE_ABNORMAL) && ticket) {
+        setScreen((s) => (s.kind === 'joined' ? { ...s, status: 'reconnecting' } : s));
+        const again = await rejoinParty(ticket).catch(() => null);
+        if (again) return enter(again);
+      }
+      clearTicket();
+      setScreen({ kind: 'ended', reason: 'closed' });
+    });
+    // Development only: type hushDrop() in the browser console to fake a Wi-Fi drop.
+    if (import.meta.env.DEV) (window as unknown as { hushDrop?: () => void }).hushDrop = () => connection.simulateDrop();
     return () => {
       offChange();
+      offStatus();
       offClosed();
     };
-  }, [connection]);
+  }, [connection, enter]);
+
+  if (screen.kind === 'rejoining') {
+    return (
+      <main className="screen">
+        <h1 className="logo">{APP_NAME}</h1>
+        <p className="hint">Getting your seat back…</p>
+      </main>
+    );
+  }
 
   if (screen.kind === 'joined') {
     return screen.snapshot ? (
-      <Joined snapshot={screen.snapshot} connection={screen.connection} />
+      <Joined snapshot={screen.snapshot} connection={screen.connection} status={screen.status} />
     ) : (
       <main className="screen">
         <p className="hint">Joining…</p>

@@ -63,6 +63,9 @@ export function joinError(error: JoinError): ServerError {
 const codesInUse = new Set<string>();
 
 export class PartyRoom extends Room<{ state: PartyState }> {
+  /** How long a dropped phone keeps its seat. Tests shorten it; the game uses RECONNECT_SECONDS. */
+  static reconnectSeconds: number = RECONNECT_SECONDS;
+
   // Extra room above MAX_PLAYERS for the TV and phones mid-reconnect.
   // The real "room is full" rule is checked in onAuth with a friendly error.
   maxClients = MAX_PLAYERS + 5;
@@ -149,7 +152,7 @@ export class PartyRoom extends Room<{ state: PartyState }> {
     // No seat to hold (e.g. the player was kicked): let them go.
     if (!player && !isHost) return;
     if (player) player.connected = false;
-    this.allowReconnection(client, RECONNECT_SECONDS);
+    this.allowReconnection(client, PartyRoom.reconnectSeconds);
   }
 
   onReconnect(client: Client) {
