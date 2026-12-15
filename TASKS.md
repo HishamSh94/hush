@@ -90,7 +90,10 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
 - [x] Clue Card: the leader picks teams and team names; how-to-play on the TV and phones, tips for each role
 - [ ] Clue Card on real phones with friends (owner); owner reviews the Arabic word list
 - [ ] Tap Rush (reflex and latency test)
-- [ ] Sound and music, tutorials for each game
+- [ ] Stopwatch Challenge (timer game, owner idea 2026-12-16): players try to stop a hidden stopwatch at an exact
+      target time; closest wins. Modes: 1 v 1 duel, or team vs team (team score = sum or best of its players)
+- [x] Sound effects on the TV (music later); how-to-play in Clue Card
+- [ ] Music, and how-to-play screens for the other games
 
 ## Step 5 - Content, polish, deploy (weeks 20-22)
 - [ ] Content volume: 300 questions, 100 bluff prompts, 300 clue words per language
@@ -103,6 +106,21 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
 - [ ] Owner tests hushparty.app on the TV + phones over mobile data
 - [ ] Switch Render to Starter (~$7/month, never sleeps) before real parties
 - [ ] Low-end device performance check
+
+## Phase 2 - Player accounts and the Hero plan (owner decision 2026-12-16)
+Players log in; the TV never does. The game is free for 2 players. One Hero in the room unlocks more players.
+- [ ] Player login on the phone: "Continue with Google" and "Sign in with Apple" (Supabase Auth)
+      Owner sets up (I give click-by-click steps): Supabase project (free), Google Cloud sign-in keys (free),
+      Apple Developer account (about $99/year, needed for Sign in with Apple)
+- [ ] TV / host page stays login-free (open the site, get a room code)
+- [ ] Free plan: up to 2 players in a room
+- [ ] Hero plan: one Hero in the room is enough to play with more than 2 players
+- [ ] The Hero becomes the party leader by default, with a "Hero" badge on the TV and phones
+- [ ] "Buy Hero to play with more friends" screen when a 3rd player tries to join a free room
+- [ ] Hero plans: day pass, monthly, yearly (owner picks the prices)
+- [ ] Payments: Stripe on the website; Google Play / Apple in-app purchase inside the phone apps (their store rules)
+      Owner opens the Stripe account; nothing is charged until the owner switches it on
+- [ ] Privacy policy + terms updated for accounts and payments (before charging anyone)
 
 ## Step 6 - Closed beta (weeks 23-26)
 - [ ] 20+ real sessions with feedback

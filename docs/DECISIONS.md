@@ -73,6 +73,10 @@
 21. Sound (2026-12-16, owner): sound effects play on the TV only, never on phones. Made in code from simple
     tones (Web Audio): no sound files, nothing to license. On by default; the leader switches it for the room.
     Countdown ticks only on timers of 10+ seconds; hidden timers (Quick Tap's GO) never tick.
+22. Business model (2026-12-16, owner; replaces "host pays, guests play free"): players log in with Google or
+    Apple on their phone; the TV/host needs no login. Free for 2 players. The "Hero" plan (day pass, monthly,
+    yearly) unlocks more players; one Hero in the room is enough, and the Hero is the party leader by default.
+23. Next game idea (2026-12-16, owner): Stopwatch Challenge, a timer game, 1 v 1 or team vs team.
 
 ## Open questions
 - None right now.
