@@ -7,7 +7,7 @@ Legend: [ ] todo, [x] done. Update this file at the end of every session.
 - [x] Node.js (current LTS) installed (v26.15.0)
 - [x] Git installed (2.56.1)
 - [x] Claude Code installed and logged in (using the Claude desktop app, Code tab)
-- [ ] pnpm installed (run: npm install -g pnpm)
+- [x] Package manager: npm (comes with Node). pnpm dropped, see DECISIONS.md
 - [x] Git name and email set (git config --global)
 - [x] Local Git repository created (branch main)
 - [ ] Code editor installed (VS Code, optional but useful for viewing files)
@@ -18,7 +18,7 @@ Legend: [ ] todo, [x] done. Update this file at the end of every session.
 - [x] Claude Code opened in the project folder and the first prompt run (see docs/FIRST-PROMPT.md)
 
 ## Step 1 - Prototype (weeks 2-4)
-- [ ] pnpm monorepo created with host, controller, server, sdk, shared packages
+- [ ] npm workspaces monorepo created with host, controller, server, sdk, shared packages
 - [ ] Server: create room with 4-letter code
 - [ ] Server: join room by code, with errors (not found, full, already started)
 - [ ] Host page shows the code and a QR code

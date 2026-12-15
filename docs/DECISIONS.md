@@ -6,7 +6,7 @@
 - Product: multi-game party platform (quiz, bluff, guess-the-word, reflex; more in Phase 2).
 - Business: commercial. Host pays, guests play free.
 - UI language: English only. Game content: English and Arabic.
-- Stack: TypeScript, React + Vite, Node + Colyseus, Supabase (Phase 2), Kotlin Android TV shell, Capacitor.
+- Stack: TypeScript, npm workspaces, React + Vite, Node + Colyseus, Supabase (Phase 2), Kotlin Android TV shell, Capacitor.
 
 ## Answered questions (2026-12-15)
 1. Product name: **Hush** (working name). Check trademarks and pick a domain before Step 5 (launch prep).
@@ -20,6 +20,9 @@
    (needs free Android Studio and TV developer mode; set up together when we get there).
 7. Phase 1 budget: **up to $20 per month** for hosting and tools (not counting the Claude subscription).
    Can go higher if really needed. Claude always asks before anything costs money.
+8. Package manager (2026-12-15): **npm workspaces instead of pnpm.** pnpm 12 ships an unsigned
+   pnpm.exe that Windows Smart App Control blocks on the owner's PC. Smart App Control stays ON.
+   npm is signed, already installed, and fine for a 5-package monorepo. Revisit only if installs get slow.
 
 ## Open questions
 - None right now.

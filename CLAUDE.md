@@ -16,7 +16,7 @@ Full plan: docs/Party-Game-Platform-Product-Document.pdf
   Arabic/Latin strings, Arabic text input). Do NOT build a translated or mirrored UI.
 
 ## Tech stack (decided)
-- TypeScript everywhere. pnpm monorepo.
+- TypeScript everywhere. npm workspaces monorepo (not pnpm: see docs/DECISIONS.md).
 - Host and controller: React + Vite. Games are DOM/CSS first; PixiJS only when a game needs it.
 - Realtime server: Node + Colyseus. All game code talks to the server only through the Game SDK
   (packages/sdk) so the transport can be swapped later.
