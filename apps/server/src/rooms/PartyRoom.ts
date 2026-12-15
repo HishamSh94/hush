@@ -301,6 +301,7 @@ export class PartyRoom extends Room<{ state: PartyState }> {
         [...this.state.players.values()]
           .sort((a, b) => a.seat - b.seat)
           .map((p) => ({ id: p.id, name: p.name, seat: p.seat, connected: p.connected })),
+      leaderId: () => this.state.leaderId,
       onPhase: (phase) => {
         this.state.gamePhase = phase.name;
         this.state.phaseEndsAt = phase.endsAt;

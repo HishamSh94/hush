@@ -8,8 +8,16 @@ const LETTERS = ['A', 'B', 'C', 'D'];
 const ORDINAL = ['', '1st', '2nd', '3rd'];
 const placeText = (place: number) => ORDINAL[place] ?? `${place}th`;
 
-export function QuickQuizPhone({ view, privateView, me, send, secondsLeft }: PhoneScreenProps<QuizView | null, QuizPrivate | null>) {
+export function QuickQuizPhone({ view, privateView, me, isLeader, send, secondsLeft }: PhoneScreenProps<QuizView | null, QuizPrivate | null>) {
   if (!view) return <div className="qq-phone" />;
+
+  // The leader moves the game on after each question.
+  const next = (label: string) =>
+    isLeader ? (
+      <button className="button qq-next" onClick={() => send({ next: true } satisfies QuizInput)}>
+        {label}
+      </button>
+    ) : null;
 
   if (view.stage === 'intro') {
     return (
@@ -37,6 +45,7 @@ export function QuickQuizPhone({ view, privateView, me, send, secondsLeft }: Pho
             <span className="qq-result-small">{mine.score.toLocaleString('en')} points</span>
           </div>
         )}
+        {next('Next question') ?? <p className="hint">Waiting for the leader to continue…</p>}
       </div>
     );
   }
@@ -79,6 +88,7 @@ export function QuickQuizPhone({ view, privateView, me, send, secondsLeft }: Pho
             </span>
           )}
         </div>
+        {next(view.number >= view.total ? 'See final results' : 'Show scores')}
       </div>
     );
   }

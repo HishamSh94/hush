@@ -30,6 +30,7 @@ export function PhoneGame({ snapshot, connection, me, isLeader, disabled }: Prop
           secondsLeft={secondsLeft}
           players={snapshot.players}
           me={me}
+          isLeader={isLeader}
           send={(data) => {
             if (!disabled) connection.send({ type: 'input', data });
           }}

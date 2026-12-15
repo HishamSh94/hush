@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { testGame, type TestGame } from '@hush/sdk/testing';
 import { quickQuiz } from './rules.ts';
 import { questionsFor } from './questions.ts';
-import { ANSWER_SECONDS, INTRO_SECONDS, QUESTIONS_PER_GAME, READ_SECONDS, REVEAL_SECONDS, SCORES_SECONDS } from './types.ts';
+import { ANSWER_SECONDS, INTRO_SECONDS, QUESTIONS_PER_GAME, READ_SECONDS, REVEAL_SECONDS, SCORES_MAX_SECONDS } from './types.ts';
 
 const S = 1000;
 
@@ -114,13 +114,68 @@ describe('Quick Quiz', () => {
       if (n < QUESTIONS_PER_GAME) {
         expect(t.view()).toMatchObject({ stage: 'scores', number: n });
         expect(t.view().board[0]).toMatchObject({ id: 'Ali', gained: 1000 });
-        t.advance(SCORES_SECONDS * S);
+        t.advance(SCORES_MAX_SECONDS * S);
       }
     }
     expect(seen.size).toBe(QUESTIONS_PER_GAME);
     expect(t.ended()).toBe(true);
     expect(t.score('Ali')).toBe(10_000);
     expect(t.crash).toBeUndefined();
+  });
+
+  it('the scoreboard waits for the leader\'s Next (no countdown), with a 30 s fallback', () => {
+    const t = play(); // Ali (first player) is the leader in tests
+    toAnswers(t);
+    t.input('Ali', { choice: 0 });
+    t.input('Sara', { choice: 1 });
+    t.advance(REVEAL_SECONDS * S);
+    expect(t.view().stage).toBe('scores');
+    expect(t.phase().endsAt).toBe(0); // no countdown on screen
+    t.advance(10 * S);
+    expect(t.view().stage).toBe('scores'); // still waiting
+    t.input('Sara', { next: true }); // not the leader
+    expect(t.view().stage).toBe('scores');
+    t.input('Ali', { next: true });
+    expect(t.view()).toMatchObject({ stage: 'read', number: 2 });
+
+    // Nobody taps: the game moves on by itself.
+    t.advance(READ_SECONDS * S);
+    t.advance(ANSWER_SECONDS * S);
+    t.advance(REVEAL_SECONDS * S);
+    t.advance(SCORES_MAX_SECONDS * S);
+    expect(t.view()).toMatchObject({ stage: 'read', number: 3 });
+  });
+
+  it('the leader\'s Next skips the rest of the reveal; it does nothing while answering', () => {
+    const t = play();
+    toAnswers(t);
+    t.input('Ali', { next: true }); // answering: ignored, and not taken as an answer
+    expect(t.view()).toMatchObject({ stage: 'answer', answered: 0 });
+    t.input('Ali', { choice: 0 });
+    t.input('Sara', { choice: 0 });
+    expect(t.view().stage).toBe('reveal');
+    t.input('Ali', { next: true });
+    expect(t.view().stage).toBe('scores');
+  });
+
+  it('the leader can pick 15 or 20 questions (all different)', () => {
+    for (const n of [15, 20]) {
+      const t = play({ language: 'ar', category: 'football', questions: String(n) });
+      expect(t.view()).toMatchObject({ stage: 'intro', total: n });
+      t.advance(INTRO_SECONDS * S);
+      const seen = new Set<string>();
+      for (let i = 1; i <= n; i++) {
+        expect(t.view()).toMatchObject({ stage: 'read', number: i, total: n });
+        seen.add(t.view().question);
+        t.advance(READ_SECONDS * S);
+        t.input('Ali', { choice: 0 });
+        t.input('Sara', { choice: 0 });
+        t.input('Ali', { next: true }); // reveal -> scores (or end)
+        if (i < n) t.input('Ali', { next: true }); // scores -> next question
+      }
+      expect(seen.size).toBe(n);
+      expect(t.ended()).toBe(true);
+    }
   });
 
   it('refuses options that do not exist', () => {

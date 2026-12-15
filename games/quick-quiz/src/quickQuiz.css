@@ -177,3 +177,7 @@
 }
 .qq-result-big { font-size: 44px; font-weight: 800; line-height: 1.1; }
 .qq-result-small { font-size: 18px; font-weight: 700; }
+
+/* Leader's "Next" button under the result / scoreboard. */
+.qq-next { width: 100%; max-width: 380px; }
+.qq-board-hint { margin-top: auto; text-align: center; }

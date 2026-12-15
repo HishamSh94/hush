@@ -64,6 +64,7 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
 ## Step 3 - Games 1 and 2 (weeks 11-15)
 - [x] Quick Quiz v1: leader picks language (English/Arabic) then category (Football, General knowledge, Mix); 10 questions; read 4 s, answer 20 s (ends early when all answered), reveal, scoreboard; 500 + up to 500 speed points
 - [x] Starter questions: 30 per category per language (120), content checker test
+- [x] Quick Quiz owner feedback: leader picks 10/15/20 questions; reveal 3 s; scoreboard waits for the leader's "Next question" (30 s fallback); A/B test buttons hidden on the leader's lobby
 - [ ] Quick Quiz on the real iPhone + TCL TV (owner)
 - [ ] More categories and questions; avoid repeating questions across games in the same room
 - [ ] Fake Facts (write fake answers, vote, score)

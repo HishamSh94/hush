@@ -14,6 +14,8 @@ export interface TvScreenProps<View = unknown> {
 export interface PhoneScreenProps<View = unknown, Private = unknown> extends TvScreenProps<View> {
   /** This phone's player. */
   me: PlayerInfo;
+  /** True on the party leader's phone (e.g. to show a "Next" button). */
+  isLeader: boolean;
   /** What only this phone sees (ctx.setPrivateView), or null. */
   privateView: Private | null;
   /** Send a move to the game's rules (arrives in onInput). */

@@ -98,6 +98,8 @@ export function testGame(
       };
     },
     players: () => players,
+    // In tests the first player still in the game is the leader.
+    leaderId: () => players[0]?.id ?? '',
     onPhase: (p) => (phase = p),
     onView: (v) => (view = JSON.parse(JSON.stringify(v))), // like the real network: plain data only
     onPrivateView: (id, v) => privateViews.set(id, JSON.parse(JSON.stringify(v))),

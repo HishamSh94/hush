@@ -45,6 +45,7 @@ export function QuickQuizTv({ view, secondsLeft, players }: TvScreenProps<QuizVi
             </li>
           ))}
         </ol>
+        <p className="qq-note qq-board-hint">The party leader taps Next to continue</p>
       </main>
     );
   }

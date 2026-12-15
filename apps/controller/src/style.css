@@ -79,7 +79,8 @@ html, body, #root { min-height: 100%; }
 :focus-visible { outline: 3px solid var(--coral); outline-offset: 4px; }
 
 /* ---------- Joined (lobby) ---------- */
-.joined { justify-content: space-between; }
+/* Lobby: everything stacks from the top (the A/B pad, when shown, takes the rest of the screen). */
+.joined { justify-content: flex-start; gap: 22px; }
 .joined-head { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; }
 
 /* "You" pill: seat circle, name, Leader tag. */

@@ -99,7 +99,8 @@ export function Joined({ snapshot, connection, status, onRename, onLeave }: Prop
         </p>
       )}
       {/* Presses while offline would arrive late, so the pad is paused until we're back. */}
-      <ButtonPad connection={connection} disabled={reconnecting} />
+      {/* The A/B test buttons: only for players waiting; the leader's screen is for picking a game. */}
+      {!isLeader && <ButtonPad connection={connection} disabled={reconnecting} />}
       {menuOpen && (
         <PlayerMenu
           snapshot={snapshot}

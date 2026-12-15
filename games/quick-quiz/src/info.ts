@@ -24,5 +24,14 @@ export const quickQuizInfo: GameInfo = {
         { id: 'mix', label: 'Mix', hint: 'Football and general knowledge' },
       ],
     },
+    {
+      id: 'questions',
+      label: 'How many questions?',
+      choices: [
+        { id: '10', label: '10 questions', hint: 'About 4 minutes' },
+        { id: '15', label: '15 questions', hint: 'About 6 minutes' },
+        { id: '20', label: '20 questions', hint: 'About 8 minutes' },
+      ],
+    },
   ],
 };

@@ -1,12 +1,17 @@
 // What the Quick Quiz rules show to the screens, and what phones send.
 
+/** Default number of questions; the leader can pick 10, 15 or 20. */
 export const QUESTIONS_PER_GAME = 10;
-/** Seconds: title card, reading the question, answering, showing the answer, scoreboard. */
+/** Seconds: title card, reading the question, answering, showing the right answer. */
 export const INTRO_SECONDS = 4;
 export const READ_SECONDS = 4;
 export const ANSWER_SECONDS = 20;
-export const REVEAL_SECONDS = 5;
-export const SCORES_SECONDS = 5;
+export const REVEAL_SECONDS = 3;
+/**
+ * The scoreboard stays until the leader taps "Next question".
+ * If they don't (phone asleep…), the game moves on by itself after this long.
+ */
+export const SCORES_MAX_SECONDS = 30;
 /** A right answer is worth 500 points, plus up to 500 more for answering fast. */
 export const BASE_POINTS = 500;
 export const SPEED_POINTS = 500;
@@ -47,7 +52,5 @@ export interface QuizPrivate {
   gained?: number;
 }
 
-/** What a phone sends. */
-export interface QuizInput {
-  choice: number;
-}
+/** What a phone sends: an answer, or (leader only) "next". */
+export type QuizInput = { choice: number } | { next: true };

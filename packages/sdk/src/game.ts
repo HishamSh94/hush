@@ -69,6 +69,8 @@ export interface GamePlayer {
 export interface GameContext {
   /** Players in the room right now, by seat. */
   players(): readonly GamePlayer[];
+  /** The party leader's player id ('' if none), e.g. to let only them press "Next". */
+  leaderId(): string;
   /** The current phase. */
   phase(): PhaseInfo;
   /** Server time in ms. Use this, never Date.now(), so tests can control time. */
@@ -119,6 +121,7 @@ export interface GameHost {
   /** Run `fn` after `ms`. Returns a cancel function. */
   setTimer(ms: number, fn: () => void): () => void;
   players(): readonly GamePlayer[];
+  leaderId(): string;
   onPhase(phase: PhaseInfo): void;
   onView(view: unknown): void;
   onPrivateView(playerId: string, view: unknown): void;
@@ -206,6 +209,7 @@ export class GameSession {
   private makeContext(): GameContext {
     return {
       players: () => this.host.players(),
+      leaderId: () => this.host.leaderId(),
       phase: () => this.current,
       now: () => this.host.now(),
       random: () => this.host.random(),

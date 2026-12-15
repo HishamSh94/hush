@@ -1,6 +1,7 @@
-// Quick Quiz: 10 multiple-choice questions in the language and category the leader picked.
+// Quick Quiz: 10, 15 or 20 multiple-choice questions in the language and category the leader picked.
 // Each question: read it (4 s), answer on your phone (20 s, ends early when everyone has answered),
-// see the right answer (5 s), then the scoreboard (5 s). Right answers score 500 + up to 500 for speed.
+// see the right answer (3 s), then the scoreboard until the leader taps "Next" (or 30 s).
+// The leader's "Next" also skips the rest of the answer reveal. Right answers score 500 + up to 500 for speed.
 import type { GameContext, GameRules } from '@hush/sdk/game';
 import { quickQuizInfo } from './info.ts';
 import { directionOf, questionsFor, type Category, type Language, type Question } from './questions.ts';
@@ -11,7 +12,7 @@ import {
   QUESTIONS_PER_GAME,
   READ_SECONDS,
   REVEAL_SECONDS,
-  SCORES_SECONDS,
+  SCORES_MAX_SECONDS,
   SPEED_POINTS,
   type QuizPrivate,
   type QuizView,
@@ -46,6 +47,7 @@ export const quickQuiz: GameRules = {
     const language = options.language as Language;
     const { title, questions: pool } = questionsFor(language, options.category as Category | 'mix');
     const dir = directionOf(language);
+    const count = Number(options.questions) || QUESTIONS_PER_GAME;
 
     let questions: PlayedQuestion[] = [];
     let index = -1;
@@ -112,7 +114,8 @@ export const quickQuiz: GameRules = {
         .players()
         .map((p) => ({ id: p.id, name: p.name, score: ctx.score(p.id), gained: gained.get(p.id) ?? 0 }))
         .sort((a, b) => b.score - a.score);
-      ctx.setPhase('scores', SCORES_SECONDS);
+      // No countdown on screen: the leader moves on with "Next question" (fallback after 30 s).
+      ctx.setPhase('scores', SCORES_MAX_SECONDS, { hideTimer: true });
       ctx.setView({ stage: 'scores', ...counter(), board } satisfies QuizView);
     }
 
@@ -125,37 +128,24 @@ export const quickQuiz: GameRules = {
     return {
       start(ctx) {
         questions = shuffle(ctx, pool)
-          .slice(0, QUESTIONS_PER_GAME)
+          .slice(0, count)
           .map((q) => prepare(ctx, q));
         ctx.setPhase('intro', INTRO_SECONDS);
         ctx.setView({ stage: 'intro', title, dir, total: questions.length } satisfies QuizView);
       },
 
       onPhaseEnd(ctx, phase) {
-        if (phase === 'intro') {
-          nextQuestion(ctx);
-        } else if (phase === 'read') {
-          answerStart = ctx.now();
-          ctx.setPhase('answer', ANSWER_SECONDS);
-          showAnswering(ctx);
-        } else if (phase === 'answer') {
-          reveal(ctx);
-        } else if (phase === 'reveal') {
-          if (index + 1 >= questions.length) ctx.endGame();
-          else showScores(ctx);
-        } else if (phase === 'scores') {
-          nextQuestion(ctx);
-        }
+        advance(ctx, phase);
       },
 
       onInput(ctx, playerId, input) {
-        if (ctx.phase().name !== 'answer' || answers.has(playerId)) return;
-        const choice = (input as { choice?: unknown } | null)?.choice;
-        if (typeof choice !== 'number' || !Number.isInteger(choice) || choice < 0 || choice > 3) return;
-        answers.set(playerId, { choice, at: ctx.now() });
-        tellPhone(ctx, playerId, { number: index + 1, choice });
-        if (everyoneAnswered(ctx)) reveal(ctx);
-        else showAnswering(ctx);
+        // The leader's "Next": skip the rest of the reveal or leave the scoreboard.
+        if ((input as { next?: unknown } | null)?.next === true) {
+          const phase = ctx.phase().name;
+          if (playerId === ctx.leaderId() && (phase === 'reveal' || phase === 'scores')) advance(ctx, phase);
+          return;
+        }
+        answer(ctx, playerId, input);
       },
 
       onPlayerLeft(ctx) {
@@ -164,5 +154,33 @@ export const quickQuiz: GameRules = {
         else showAnswering(ctx);
       },
     };
+
+    /** What comes after a phase (its timer ran out, or the leader tapped "Next"). */
+    function advance(ctx: GameContext, phase: string) {
+      if (phase === 'intro') {
+        nextQuestion(ctx);
+      } else if (phase === 'read') {
+        answerStart = ctx.now();
+        ctx.setPhase('answer', ANSWER_SECONDS);
+        showAnswering(ctx);
+      } else if (phase === 'answer') {
+        reveal(ctx);
+      } else if (phase === 'reveal') {
+        if (index + 1 >= questions.length) ctx.endGame();
+        else showScores(ctx);
+      } else if (phase === 'scores') {
+        nextQuestion(ctx);
+      }
+    }
+
+    function answer(ctx: GameContext, playerId: string, input: unknown) {
+      if (ctx.phase().name !== 'answer' || answers.has(playerId)) return;
+      const choice = (input as { choice?: unknown } | null)?.choice;
+      if (typeof choice !== 'number' || !Number.isInteger(choice) || choice < 0 || choice > 3) return;
+      answers.set(playerId, { choice, at: ctx.now() });
+      tellPhone(ctx, playerId, { number: index + 1, choice });
+      if (everyoneAnswered(ctx)) reveal(ctx);
+      else showAnswering(ctx);
+    }
   },
 };
