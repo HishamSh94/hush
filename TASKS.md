@@ -87,8 +87,10 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
 - [x] Name: Hush Party (screens, page titles); domain picked: hushparty.app
 - [x] Hosting comparison and recommendation (docs/HOSTING.md)
 - [x] One website: home page (Join / Host), TV at /tv/, code ready to go online (docs/HOSTING.md)
-- [ ] Owner buys hushparty.app, then follows docs/HOSTING.md steps 2-4 (Render, Cloudflare Pages)
-- [ ] Deploy server and web apps; domain and HTTPS
+- [x] Owner bought hushparty.app; server on Render (play.hushparty.app, Frankfurt, Free); website on Cloudflare Workers (hushparty.app + www)
+- [x] Deploy server and web apps; domain and HTTPS (2026-12-16; every push to main redeploys both)
+- [ ] Owner tests hushparty.app on the TV + phones over mobile data
+- [ ] Switch Render to Starter (~$7/month, never sleeps) before real parties
 - [ ] Low-end device performance check
 
 ## Step 6 - Closed beta (weeks 23-26)
