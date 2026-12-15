@@ -1,7 +1,7 @@
 // Fake TVs and fake phones joining real rooms on a real (test) server.
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { boot, type ColyseusTestServer } from '@colyseus/testing';
-import { MAX_PLAYERS, isValidRoomCode } from '@hush/shared';
+import { CLOSE_KICKED, MAX_PLAYERS, isValidRoomCode } from '@hush/shared';
 import { createGameServer } from '../app.ts';
 import type { PartyRoom } from './PartyRoom.ts';
 
@@ -125,25 +125,85 @@ describe('join errors', () => {
   });
 
   it('game already started', async () => {
-    const { tv, room, code } = await createParty();
-    await phoneJoin(code, 'Early bird');
-    tv.send('start');
+    const { room, code } = await createParty();
+    const leader = await phoneJoin(code, 'Early bird');
+    leader.send('start');
     await room.waitForNextMessage();
     expect(room.state.phase).toBe('playing');
     expect(await joinErrorOf(phoneJoin(code, 'Latecomer'))).toBe('GAME_STARTED');
   });
 
-  it('a phone cannot start the game, only the TV', async () => {
-    const { room, code } = await createParty();
-    const phone = await phoneJoin(code, 'Sneaky');
-    phone.send('start');
-    await room.waitForNextMessage();
-    expect(room.state.phase).toBe('lobby');
-  });
-
   it('a second TV cannot take over an existing room', async () => {
     const { code } = await createParty();
     expect(await joinErrorOf(colyseus.sdk.joinById(code, { role: 'host' }))).toBe('HOST_TAKEN');
+  });
+});
+
+describe('party leader', () => {
+  it('is the first phone to join', async () => {
+    const { room, code } = await createParty();
+    expect(room.state.leaderId).toBe('');
+    const first = await phoneJoin(code, 'First');
+    await phoneJoin(code, 'Second');
+    expect(room.state.leaderId).toBe(first.sessionId);
+  });
+
+  it('passes to the lowest seat when the leader leaves', async () => {
+    const { room, code } = await createParty();
+    const a = await phoneJoin(code, 'A'); // seat 1, leader
+    const b = await phoneJoin(code, 'B'); // seat 2
+    const c = await phoneJoin(code, 'C'); // seat 3
+    await b.leave();
+    await a.leave();
+    await waitUntil(() => room.state.players.size === 1);
+    expect(room.state.leaderId).toBe(c.sessionId);
+    await c.leave();
+    await waitUntil(() => room.state.players.size === 0);
+    expect(room.state.leaderId).toBe('');
+  });
+
+  it('only the leader can start the game (not other phones, not the TV)', async () => {
+    const { tv, room, code } = await createParty();
+    const leader = await phoneJoin(code, 'Leader');
+    const other = await phoneJoin(code, 'Other');
+
+    other.send('start');
+    await room.waitForNextMessage();
+    tv.send('start');
+    await room.waitForNextMessage();
+    expect(room.state.phase).toBe('lobby');
+
+    leader.send('start');
+    await room.waitForNextMessage();
+    expect(room.state.phase).toBe('playing');
+  });
+
+  it('can kick a player, who gets the "kicked" close code and cannot hold the seat', async () => {
+    const { room, code } = await createParty();
+    const leader = await phoneJoin(code, 'Leader');
+    const victim = await phoneJoin(code, 'Victim');
+    const closeCode = new Promise<number>((resolve) => victim.onLeave((code) => resolve(code)));
+
+    leader.send('kick', { playerId: victim.sessionId });
+    expect(await closeCode).toBe(CLOSE_KICKED);
+    await waitUntil(() => room.state.players.size === 1);
+    expect(room.state.players.has(victim.sessionId)).toBe(false);
+  });
+
+  it('other players cannot kick, and the leader cannot kick themselves', async () => {
+    const { room, code } = await createParty();
+    const leader = await phoneJoin(code, 'Leader');
+    const other = await phoneJoin(code, 'Other');
+
+    other.send('kick', { playerId: leader.sessionId });
+    await room.waitForNextMessage();
+    leader.send('kick', { playerId: leader.sessionId });
+    await room.waitForNextMessage();
+    leader.send('kick', { playerId: 'nobody' });
+    await room.waitForNextMessage();
+
+    expect(room.state.players.size).toBe(2);
+    expect(room.state.leaderId).toBe(leader.sessionId);
   });
 });
 

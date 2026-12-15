@@ -30,6 +30,12 @@ export interface RoomSnapshot {
   code: string;
   phase: RoomPhase;
   players: PlayerInfo[];
+  /**
+   * Id of the party leader: the first phone to join. Only the leader can start the game,
+   * kick players (and later: pick the game, end the game). '' when nobody has joined yet.
+   * If the leader leaves for good, the player in the lowest seat becomes leader.
+   */
+  leaderId: string;
 }
 
 // ---------- Joining ----------
@@ -60,8 +66,14 @@ export const JOIN_ERROR_TEXT: Record<JoinError, string> = {
 
 // ---------- Messages ----------
 
-/** Messages a phone may send. */
-export type ControllerMessage = { type: 'press'; button: ButtonId };
+/** Messages a phone may send. `start` and `kick` are accepted from the leader only. */
+export type ControllerMessage =
+  | { type: 'press'; button: ButtonId }
+  | { type: 'start' }
+  | { type: 'kick'; playerId: string };
+
+/** Connection close code a kicked phone receives, so it can show "You were removed". */
+export const CLOSE_KICKED = 4001;
 
 /** Buttons available on the prototype controller. */
 export type ButtonId = 'A' | 'B';
@@ -73,4 +85,6 @@ export type HostEvent = { type: 'pressed'; playerId: string; button: ButtonId; a
 export const MSG = {
   press: 'press',
   pressed: 'pressed',
+  start: 'start',
+  kick: 'kick',
 } as const;

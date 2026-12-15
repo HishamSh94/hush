@@ -22,6 +22,7 @@ Legend: [ ] todo, [x] done. Update this file at the end of every session.
 - [x] Room code rules (4 letters, no O/I/L, rude words blocked) + name rules + message protocol, with tests
 - [x] Server: create room with 4-letter code
 - [x] Server: join room by code, with errors (not found, full, already started)
+- [x] Party leader = first phone to join; leader starts the game and kicks players; passes to lowest seat
 - [ ] Host page shows the code and a QR code
 - [ ] Controller page /j/CODE and manual PIN entry
 - [ ] Player enters name; host shows players live
@@ -32,7 +33,8 @@ Legend: [ ] todo, [x] done. Update this file at the end of every session.
 
 ## Step 2 - Platform core (weeks 5-10)
 - [ ] Avatars and name filter (English and Arabic)
-- [ ] VIP role and transfer; kick and mute
+- [ ] Party leader: hand leadership to another player; mute; leader picks the game and ends the game
+- [ ] Leader controls on the phone (start, kick, pick game, end game)
 - [ ] Host reconnect (host refresh keeps the room)
 - [ ] Game SDK v0 (init, start, input, tick, end, scoring, content access)
 - [ ] Phase and timer engine, server-authoritative

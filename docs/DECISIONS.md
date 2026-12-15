@@ -25,6 +25,10 @@
    fine for a 5-package monorepo, so we keep npm even though pnpm now runs (see 9).
 9. Smart App Control (2026-12-15): **turned OFF by the owner** on the dev PC. It blocked unsigned native
    build tools (Vite's rolldown, lightningcss, pnpm). Microsoft Defender antivirus stays on.
+10. Party leader (2026-12-15): **the first phone to join is the party leader.** The leader starts the game,
+    kicks players, and (later) picks the game and ends it. The TV does not control the game.
+    If the leader leaves for good, the player in the lowest seat takes over; a sleeping leader keeps the role
+    while their seat is held. Replaces the earlier 'VIP' idea.
 
 ## Open questions
 - None right now.

@@ -3,7 +3,9 @@
 import { Room, ServerError, type Client } from '@colyseus/core';
 import { schema, t, type SchemaType } from '@colyseus/schema';
 import {
+  CLOSE_KICKED,
   MAX_PLAYERS,
+  MSG,
   RECONNECT_SECONDS,
   checkPlayerName,
   generateRoomCode,
@@ -30,6 +32,8 @@ export const PartyState = schema(
     phase: t.string().default('lobby'),
     /** Players by id (the TV is not a player). */
     players: t.map(PlayerState),
+    /** The first phone to join. '' while the room is empty. */
+    leaderId: t.string().default(''),
   },
   'PartyState',
 );
@@ -72,10 +76,20 @@ export class PartyRoom extends Room<{ state: PartyState }> {
     this.roomId = code;
     this.state.code = code;
 
-    // Prototype only: the TV starts the game. Used to test the "game already started" rule.
-    this.onMessage('start', (client) => {
-      if (client.sessionId !== this.hostSessionId) return;
+    // Only the party leader can start the game.
+    this.onMessage(MSG.start, (client) => {
+      if (!this.isLeader(client)) return;
       this.setPhase('playing');
+    });
+
+    // Only the party leader can remove a player (not themselves, not the TV).
+    this.onMessage(MSG.kick, (client, message: { playerId?: unknown }) => {
+      if (!this.isLeader(client)) return;
+      const targetId = message?.playerId;
+      if (typeof targetId !== 'string' || targetId === client.sessionId) return;
+      if (!this.state.players.has(targetId)) return;
+      this.removePlayer(targetId);
+      this.clients.getById(targetId)?.leave(CLOSE_KICKED);
     });
   }
 
@@ -104,11 +118,15 @@ export class PartyRoom extends Room<{ state: PartyState }> {
     player.name = auth.name;
     player.seat = this.lowestFreeSeat();
     this.state.players.set(player.id, player);
+    if (this.state.leaderId === '') this.state.leaderId = player.id;
   }
 
   /** Phone or TV lost connection without saying goodbye: hold the seat for a while. */
   async onDrop(client: Client) {
     const player = this.state.players.get(client.sessionId);
+    const isHost = client.sessionId === this.hostSessionId;
+    // No seat to hold (e.g. the player was kicked): let them go.
+    if (!player && !isHost) return;
     if (player) player.connected = false;
     this.allowReconnection(client, RECONNECT_SECONDS);
   }
@@ -126,11 +144,23 @@ export class PartyRoom extends Room<{ state: PartyState }> {
       this.disconnect();
       return;
     }
-    this.state.players.delete(client.sessionId);
+    this.removePlayer(client.sessionId);
   }
 
   onDispose() {
     codesInUse.delete(this.roomId);
+  }
+
+  private isLeader(client: Client): boolean {
+    return client.sessionId === this.state.leaderId;
+  }
+
+  /** Removes a player; if they were the leader, the lowest seat takes over. */
+  private removePlayer(playerId: string) {
+    this.state.players.delete(playerId);
+    if (this.state.leaderId !== playerId) return;
+    const next = [...this.state.players.values()].sort((a, b) => a.seat - b.seat)[0];
+    this.state.leaderId = next?.id ?? '';
   }
 
   private setPhase(phase: RoomPhase) {
