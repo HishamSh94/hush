@@ -1,0 +1,12 @@
+// Cloudflare settings for the website (hushparty.app). See docs/HOSTING.md.
+// Cloudflare runs "npm run build:web", then "npx wrangler deploy", which uploads apps/controller/dist.
+{
+  "name": "hushparty",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./apps/controller/dist",
+    // /j/ABCD and /join are pages of the phone app: answer them with the home page's index.html.
+    // /tv/ has its own index.html, so the TV page still loads there.
+    "not_found_handling": "single-page-application"
+  }
+}

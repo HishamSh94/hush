@@ -80,19 +80,19 @@ Do the steps in this order. If any page asks for a credit card when it should be
 7. Back in Render, press **Verify** next to the domain. After a few minutes it shows a certificate (HTTPS).
    Check: `https://play.hushparty.app` shows the same `status: ok` text.
 
-### Step 3. Website (Cloudflare Pages)
+### Step 3. Website (Cloudflare Workers, static files)
 
-1. In Cloudflare: **Workers & Pages → Create → Pages → Connect to Git** → GitHub → choose **hush**.
-2. Build settings:
-   - Production branch: `main`
-   - Framework preset: **None**
+Cloudflare's dashboard now offers Workers first (Pages is hidden); `wrangler.jsonc` has the settings.
+
+1. In Cloudflare: **Compute → Workers & Pages → Create application → Import a repository** → GitHub → **hush**.
+2. Settings:
+   - Project name: `hushparty`
    - Build command: `npm run build:web`
-   - Build output directory: `apps/controller/dist`
-   - Root directory: *(leave empty)*
-   - Environment variable: `NODE_VERSION` = `26`
-3. **Save and Deploy**. Wait for "Success" and open the `….pages.dev` address: the home page appears.
-   (Joining from the `.pages.dev` address is refused on purpose: the server only accepts hushparty.app.)
-4. In the Pages project: **Custom domains → Set up a custom domain** → `hushparty.app` → Activate.
+   - Deploy command: `npx wrangler deploy` (already filled in)
+   - Under advanced settings → Build variables: `NODE_VERSION` = `26`
+3. **Deploy**. Wait for Success and open the `….workers.dev` address: the home page appears.
+   (Joining from that address is refused on purpose: the server only accepts hushparty.app.)
+4. In the project: **Settings → Domains & Routes → Add → Custom domain** → `hushparty.app`.
    Do the same for `www.hushparty.app`.
 
 ### Step 4. Try it
