@@ -2,6 +2,12 @@
 
 Legend: [ ] todo, [x] done. Update this file at the end of every session.
 
+## Owner to-do (Hisham, added 2026-12-16)
+- [ ] Play Clue Card with friends on hushparty.app (4+ players) and send notes
+- [ ] Review the Arabic word list: content/ar/clue-card/words.json (words to remove, change or add)
+- [ ] Try the TV remote on the TCL: open hushparty.app, press the arrows and OK
+- [ ] Before a real party: switch Render (hushparty server) to the Starter plan, about $7/month, so it never sleeps
+
 ## Step 0 - Setup (week 1)
 - [x] Claude plan that includes Claude Code (Pro, Max, Team, Enterprise or Console account)
 - [x] Node.js (current LTS) installed (v26.15.0)
