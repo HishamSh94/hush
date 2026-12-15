@@ -21,8 +21,10 @@
 7. Phase 1 budget: **up to $20 per month** for hosting and tools (not counting the Claude subscription).
    Can go higher if really needed. Claude always asks before anything costs money.
 8. Package manager (2026-12-15): **npm workspaces instead of pnpm.** pnpm 12 ships an unsigned
-   pnpm.exe that Windows Smart App Control blocks on the owner's PC. Smart App Control stays ON.
-   npm is signed, already installed, and fine for a 5-package monorepo. Revisit only if installs get slow.
+   pnpm.exe that Windows Smart App Control blocked on the owner's PC. npm is already installed and
+   fine for a 5-package monorepo, so we keep npm even though pnpm now runs (see 9).
+9. Smart App Control (2026-12-15): **turned OFF by the owner** on the dev PC. It blocked unsigned native
+   build tools (Vite's rolldown, lightningcss, pnpm). Microsoft Defender antivirus stays on.
 
 ## Open questions
 - None right now.
