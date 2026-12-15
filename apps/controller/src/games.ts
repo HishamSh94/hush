@@ -1,6 +1,8 @@
 // The games a phone can play. Add new games here (and on the server and TV).
 import type { ComponentType } from 'react';
 import type { GameInfo, PhoneScreenProps } from '@hush/sdk';
+import { quickQuizInfo } from '@hush/game-quick-quiz/info';
+import { QuickQuizPhone } from '@hush/game-quick-quiz/phone';
 import { quickTapInfo } from '@hush/game-quick-tap/info';
 import { QuickTapPhone } from '@hush/game-quick-tap/phone';
 
@@ -10,5 +12,6 @@ export interface PhoneGame {
 }
 
 export const PHONE_GAMES: Record<string, PhoneGame> = {
+  [quickQuizInfo.id]: { info: quickQuizInfo, Phone: QuickQuizPhone },
   [quickTapInfo.id]: { info: quickTapInfo, Phone: QuickTapPhone },
 };

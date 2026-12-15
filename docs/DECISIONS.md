@@ -46,6 +46,11 @@
 14. Night mode (2026-12-15): **one setting for the whole room, switched by the party leader** on their phone,
     in the lobby only (not during games or on results). Dark paper and light text; the four tones stay the same so answer colours
     never change. Starts in day mode for every new room.
+15. Quick Quiz setup (2026-12-15): **the leader picks the language first (English or Arabic), then a category**
+    (Football, General knowledge, or Mix of all). Games declare such choices as 'options' in their info; the
+    server checks them and 'Play again' reuses them. Questions live in content/<language>/quick-quiz/<category>.json
+    (first answer is the right one; the game shuffles). Arabic sets are written for Arab players, not translated
+    one-to-one. The screens' own words (Question 3 of 10, Correct!) stay English, per the language policy.
 
 ## Open questions
 - None right now.

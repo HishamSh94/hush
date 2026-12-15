@@ -34,7 +34,7 @@ Legend: [ ] todo, [x] done. Update this file at the end of every session.
 - [x] Tested on my real phone and real TV or laptop browser (iPhone 17 Pro Max + TCL Google TV in BrowseHere: text readable, AFK works, round trip ~20 ms)
 - [ ] Demo recorded or screenshots saved (optional: drop photos into docs/screenshots/)
 
-Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, timers and Quick Tap done; Pop Party look picked and applied to every screen; next: Quick Quiz.
+Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, timers and Quick Tap done; Pop Party look picked and applied to every screen; Quick Quiz v1 playable (English/Arabic, Football/General/Mix); next: owner tests it on real devices.
 
 ## Step 2 - Platform core (weeks 5-10)
 - [ ] Avatars and name filter (English and Arabic)
@@ -45,7 +45,8 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
 - [x] Host reconnect (host refresh keeps the room; held 60 s; phones show 'Waiting for the TV')
 - [x] Host reconnect on the real TCL TV: refresh the page, check the code and players stay (owner confirmed)
 - [x] Game SDK v0: rules interface (start, input, phase end, player left, end), scoring, private views, test helper
-- [ ] Game SDK: content access (questions/prompts from content/en and content/ar) - with Quick Quiz
+- [x] Game SDK: content access (questions/prompts from content/en and content/ar) - with Quick Quiz
+- [x] Game SDK: game options (the leader picks e.g. language and category before a game; Play again reuses them)
 - [x] Phase and timer engine, server-authoritative (late inputs refused; countdowns use the server clock)
 - [x] Test game 'Quick Tap' (games/quick-tap): picker, play, results, play again
 - [x] Quick Tap on the real iPhone + TCL TV (owner confirmed)
@@ -61,7 +62,10 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
 - [ ] Error tracking
 
 ## Step 3 - Games 1 and 2 (weeks 11-15)
-- [ ] Quick Quiz (multiple choice, speed scoring, categories)
+- [x] Quick Quiz v1: leader picks language (English/Arabic) then category (Football, General knowledge, Mix); 10 questions; read 4 s, answer 20 s (ends early when all answered), reveal, scoreboard; 500 + up to 500 speed points
+- [x] Starter questions: 30 per category per language (120), content checker test
+- [ ] Quick Quiz on the real iPhone + TCL TV (owner)
+- [ ] More categories and questions; avoid repeating questions across games in the same room
 - [ ] Fake Facts (write fake answers, vote, score)
 - [ ] Content schema; first 100 questions per language
 - [ ] Arabic text: input, display, direction, search normalization

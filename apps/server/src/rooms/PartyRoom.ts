@@ -14,7 +14,7 @@ import {
   type JoinError,
   type RoomPhase,
 } from '@hush/shared';
-import { GameSession, type GameRules } from '@hush/sdk/game';
+import { GameSession, resolveOptions, type GameOptions, type GameRules } from '@hush/sdk/game';
 import { GAMES } from '../games.ts';
 
 // ---------- Synced state (sent to every screen automatically) ----------
@@ -104,13 +104,19 @@ export class PartyRoom extends Room<{ state: PartyState }> {
     this.state.code = code;
 
     // Only the party leader can start a game.
-    this.onMessage(MSG.start, (client, message: { gameId?: unknown }) => {
+    // Only the party leader can start a game, with their choices (language, category…).
+    // "Play again" sends no choices: the last ones for that game are used again.
+    this.onMessage(MSG.start, (client, message: { gameId?: unknown; options?: unknown }) => {
       if (!this.isLeader(client) || this.state.phase === 'playing') return; // from the lobby or results ('Play again')
       const rules = typeof message?.gameId === 'string' ? GAMES.get(message.gameId) : undefined;
       if (!rules) return;
       const count = this.state.players.size;
       if (count < rules.info.minPlayers || count > rules.info.maxPlayers) return;
-      this.startGame(rules);
+      const raw = message.options ?? this.lastOptions.get(rules.info.id);
+      const options = resolveOptions(rules.info, raw);
+      if (!options) return;
+      this.lastOptions.set(rules.info.id, options);
+      this.startGame(rules, options);
     });
 
     // Only the party leader can stop a game or leave the results screen.
@@ -265,7 +271,10 @@ export class PartyRoom extends Room<{ state: PartyState }> {
   /** The game being played, or null. */
   private session: GameSession | null = null;
 
-  private startGame(rules: GameRules) {
+  /** The leader's last choices per game, for "Play again". */
+  private readonly lastOptions = new Map<string, GameOptions>();
+
+  private startGame(rules: GameRules, options: GameOptions) {
     for (const p of this.state.players.values()) p.score = 0;
     this.state.gameId = rules.info.id;
     this.state.gamePhase = '';
@@ -315,7 +324,7 @@ export class PartyRoom extends Room<{ state: PartyState }> {
         console.error(`[${this.roomId}] game "${rules.info.id}" crashed:`, error);
         this.backToLobby();
       },
-    });
+    }, options);
     this.session = session;
     session.start();
   }

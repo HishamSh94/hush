@@ -1,0 +1,168 @@
+// Quick Quiz: 10 multiple-choice questions in the language and category the leader picked.
+// Each question: read it (4 s), answer on your phone (20 s, ends early when everyone has answered),
+// see the right answer (5 s), then the scoreboard (5 s). Right answers score 500 + up to 500 for speed.
+import type { GameContext, GameRules } from '@hush/sdk/game';
+import { quickQuizInfo } from './info.ts';
+import { directionOf, questionsFor, type Category, type Language, type Question } from './questions.ts';
+import {
+  ANSWER_SECONDS,
+  BASE_POINTS,
+  INTRO_SECONDS,
+  QUESTIONS_PER_GAME,
+  READ_SECONDS,
+  REVEAL_SECONDS,
+  SCORES_SECONDS,
+  SPEED_POINTS,
+  type QuizPrivate,
+  type QuizView,
+} from './types.ts';
+
+/** A question as played: answers in shuffled order, and where the right one ended up. */
+interface PlayedQuestion {
+  question: string;
+  answers: string[];
+  correct: number;
+}
+
+/** Fisher–Yates shuffle with the game's random numbers (repeatable in tests). */
+function shuffle<T>(ctx: GameContext, items: readonly T[]): T[] {
+  const result = [...items];
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.min(i, Math.floor(ctx.random() * (i + 1)));
+    [result[i], result[j]] = [result[j]!, result[i]!];
+  }
+  return result;
+}
+
+function prepare(ctx: GameContext, q: Question): PlayedQuestion {
+  const order = shuffle(ctx, [0, 1, 2, 3]);
+  return { question: q.question, answers: order.map((i) => q.answers[i]!), correct: order.indexOf(0) };
+}
+
+export const quickQuiz: GameRules = {
+  info: quickQuizInfo,
+
+  create(options) {
+    const language = options.language as Language;
+    const { title, questions: pool } = questionsFor(language, options.category as Category | 'mix');
+    const dir = directionOf(language);
+
+    let questions: PlayedQuestion[] = [];
+    let index = -1;
+    let answerStart = 0;
+    /** This question's answers: player id -> choice and when. */
+    const answers = new Map<string, { choice: number; at: number }>();
+    /** Points won on the last question, for the scoreboard. */
+    const gained = new Map<string, number>();
+
+    const counter = () => ({ number: index + 1, total: questions.length });
+    const current = () => questions[index]!;
+    const tellPhone = (ctx: GameContext, id: string, view: QuizPrivate) => ctx.setPrivateView(id, view);
+
+    function showAnswering(ctx: GameContext) {
+      const view: QuizView = {
+        stage: 'answer',
+        ...counter(),
+        question: current().question,
+        answers: current().answers,
+        dir,
+        answered: answers.size,
+        players: ctx.players().length,
+      };
+      ctx.setView(view);
+    }
+
+    function nextQuestion(ctx: GameContext) {
+      index++;
+      answers.clear();
+      for (const p of ctx.players()) tellPhone(ctx, p.id, { number: index + 1, choice: null });
+      ctx.setPhase('read', READ_SECONDS);
+      ctx.setView({ stage: 'read', ...counter(), question: current().question, dir } satisfies QuizView);
+    }
+
+    function reveal(ctx: GameContext) {
+      const q = current();
+      const counts = [0, 0, 0, 0];
+      gained.clear();
+      for (const p of ctx.players()) {
+        const answer = answers.get(p.id);
+        let points = 0;
+        if (answer) {
+          counts[answer.choice]!++;
+          if (answer.choice === q.correct) {
+            const timeLeft = Math.max(0, answerStart + ANSWER_SECONDS * 1000 - answer.at);
+            points = BASE_POINTS + Math.round((SPEED_POINTS * timeLeft) / (ANSWER_SECONDS * 1000));
+            ctx.addScore(p.id, points);
+          }
+        }
+        gained.set(p.id, points);
+        tellPhone(ctx, p.id, {
+          number: index + 1,
+          choice: answer?.choice ?? null,
+          correct: answer?.choice === q.correct,
+          gained: points,
+        });
+      }
+      ctx.setPhase('reveal', REVEAL_SECONDS);
+      ctx.setView({ stage: 'reveal', ...counter(), question: q.question, answers: q.answers, dir, correct: q.correct, counts } satisfies QuizView);
+    }
+
+    function showScores(ctx: GameContext) {
+      const board = ctx
+        .players()
+        .map((p) => ({ id: p.id, name: p.name, score: ctx.score(p.id), gained: gained.get(p.id) ?? 0 }))
+        .sort((a, b) => b.score - a.score);
+      ctx.setPhase('scores', SCORES_SECONDS);
+      ctx.setView({ stage: 'scores', ...counter(), board } satisfies QuizView);
+    }
+
+    /** Everyone still in the room has answered: no need to wait for the timer. */
+    function everyoneAnswered(ctx: GameContext) {
+      const players = ctx.players();
+      return players.length > 0 && players.every((p) => answers.has(p.id));
+    }
+
+    return {
+      start(ctx) {
+        questions = shuffle(ctx, pool)
+          .slice(0, QUESTIONS_PER_GAME)
+          .map((q) => prepare(ctx, q));
+        ctx.setPhase('intro', INTRO_SECONDS);
+        ctx.setView({ stage: 'intro', title, dir, total: questions.length } satisfies QuizView);
+      },
+
+      onPhaseEnd(ctx, phase) {
+        if (phase === 'intro') {
+          nextQuestion(ctx);
+        } else if (phase === 'read') {
+          answerStart = ctx.now();
+          ctx.setPhase('answer', ANSWER_SECONDS);
+          showAnswering(ctx);
+        } else if (phase === 'answer') {
+          reveal(ctx);
+        } else if (phase === 'reveal') {
+          if (index + 1 >= questions.length) ctx.endGame();
+          else showScores(ctx);
+        } else if (phase === 'scores') {
+          nextQuestion(ctx);
+        }
+      },
+
+      onInput(ctx, playerId, input) {
+        if (ctx.phase().name !== 'answer' || answers.has(playerId)) return;
+        const choice = (input as { choice?: unknown } | null)?.choice;
+        if (typeof choice !== 'number' || !Number.isInteger(choice) || choice < 0 || choice > 3) return;
+        answers.set(playerId, { choice, at: ctx.now() });
+        tellPhone(ctx, playerId, { number: index + 1, choice });
+        if (everyoneAnswered(ctx)) reveal(ctx);
+        else showAnswering(ctx);
+      },
+
+      onPlayerLeft(ctx) {
+        if (ctx.phase().name !== 'answer') return;
+        if (everyoneAnswered(ctx)) reveal(ctx);
+        else showAnswering(ctx);
+      },
+    };
+  },
+};

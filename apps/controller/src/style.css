@@ -308,3 +308,24 @@ button.me:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--i
 .menu-item.danger { color: var(--danger-text); border-color: var(--danger); }
 .player-item { padding-inline-start: 6px; }
 .button.danger { background: var(--danger); color: #fff; }
+
+/* ---------- Game setup (leader's choices, e.g. language and category) ---------- */
+.setup-head { display: flex; align-items: center; gap: 10px; }
+.setup-back {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--ink-faint);
+  border-radius: 50%;
+  background: transparent;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+}
+.setup-question { margin: 0 0 4px; font-size: 28px; font-weight: 800; text-align: start; }
+/* The tone classes colour each choice; text stays dark on them. */
+.game-card.setup-choice { min-height: 84px; justify-content: center; }
+.setup-choice.tone-coral { background: var(--coral); }
+.setup-choice.tone-teal { background: var(--teal); }
+.setup-choice.tone-yellow { background: var(--yellow); }
+.setup-choice.tone-lavender { background: var(--lavender); }

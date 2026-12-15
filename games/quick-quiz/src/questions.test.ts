@@ -1,0 +1,47 @@
+// The content checker: catches mistakes in the question files before players see them.
+import { describe, expect, it } from 'vitest';
+import { hasArabic } from '@hush/shared';
+import { QUESTION_FILES, type Language } from './questions.ts';
+
+const QUESTION_MAX = 140;
+const ANSWER_MAX = 40;
+
+const files = Object.entries(QUESTION_FILES).flatMap(([language, byCategory]) =>
+  Object.entries(byCategory).map(([category, file]) => ({ language: language as Language, category, file })),
+);
+
+describe.each(files)('content/$language/quick-quiz/$category.json', ({ language, file }) => {
+  it('has a title and at least 20 questions', () => {
+    expect(file.title.trim()).not.toBe('');
+    expect(file.questions.length).toBeGreaterThanOrEqual(20);
+  });
+
+  it('every question has text and 4 different, non-empty answers that fit on the TV', () => {
+    for (const q of file.questions) {
+      const where = `question ${q.id}`;
+      expect(q.question.trim(), where).not.toBe('');
+      expect(q.question.length, `${where} is too long`).toBeLessThanOrEqual(QUESTION_MAX);
+      expect(q.answers, where).toHaveLength(4);
+      for (const a of q.answers) {
+        expect(a.trim(), where).not.toBe('');
+        expect(a.length, `${where}: answer "${a}" is too long`).toBeLessThanOrEqual(ANSWER_MAX);
+      }
+      expect(new Set(q.answers.map((a) => a.trim())).size, `${where} has the same answer twice`).toBe(4);
+    }
+  });
+
+  it('question ids are unique and start with the language', () => {
+    const ids = file.questions.map((q) => q.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const id of ids) expect(id.startsWith(`${language}-`), id).toBe(true);
+  });
+
+  it('questions are written in the file\'s language', () => {
+    for (const q of file.questions) expect(hasArabic(q.question), q.id).toBe(language === 'ar');
+  });
+});
+
+it('question ids are unique across all files', () => {
+  const ids = files.flatMap(({ file }) => file.questions.map((q) => q.id));
+  expect(new Set(ids).size).toBe(ids.length);
+});

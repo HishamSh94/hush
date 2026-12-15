@@ -7,7 +7,7 @@
 //   expect(t.score('Ali')).toBe(100);
 
 import type { PhaseInfo } from '@hush/shared';
-import { GameSession, type GamePlayer, type GameRules } from './game.ts';
+import { GameSession, resolveOptions, type GamePlayer, type GameRules } from './game.ts';
 
 interface Timer {
   at: number;
@@ -39,7 +39,13 @@ export interface TestGame {
  * Runs a game with fake players. `random` gives the numbers ctx.random() returns, in order
  * (then repeats the last one); default always 0.5.
  */
-export function testGame(rules: GameRules, names: string[], options: { random?: number[] } = {}): TestGame {
+export function testGame(
+  rules: GameRules,
+  names: string[],
+  options: { random?: number[]; options?: Record<string, string> } = {},
+): TestGame {
+  const gameOptions = resolveOptions(rules.info, options.options);
+  if (!gameOptions) throw new Error('testGame: invalid game options');
   let clock = 1_000_000;
   const timers: Timer[] = [];
   const randoms = [...(options.random ?? [0.5])];
@@ -98,7 +104,7 @@ export function testGame(rules: GameRules, names: string[], options: { random?: 
     onScore: (id, total) => scores.set(id, total),
     onEnd: () => (ended = true),
     onCrash: (error) => (result.crash = error),
-  });
+  }, gameOptions);
 
   return result;
 }

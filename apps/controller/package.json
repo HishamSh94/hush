@@ -10,6 +10,7 @@
     "typecheck": "tsc -p ."
   },
   "dependencies": {
+    "@hush/game-quick-quiz": "*",
     "@hush/game-quick-tap": "*",
     "@hush/sdk": "*",
     "@hush/shared": "*",

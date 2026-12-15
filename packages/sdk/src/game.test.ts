@@ -1,6 +1,6 @@
 // The engine's own rules, checked with a tiny made-up game.
 import { describe, expect, it } from 'vitest';
-import type { GameRules } from './game.ts';
+import { resolveOptions, type GameRules } from './game.ts';
 import { testGame } from './testing.ts';
 
 /** "Count": each phase lasts 10 s; every input scores 1; ends after 2 phases. */
@@ -99,5 +99,34 @@ describe('game engine', () => {
     t.session.stop();
     t.advance(30_000);
     expect(t.view()).toEqual({ round: 1 });
+  });
+});
+
+describe('game options (the leader\'s choices)', () => {
+  const info = {
+    id: 'opt',
+    name: 'Opt',
+    tagline: '',
+    minPlayers: 1,
+    maxPlayers: 4,
+    options: [
+      { id: 'language', label: 'Language', choices: [{ id: 'en', label: 'English' }, { id: 'ar', label: 'Arabic' }] },
+      { id: 'category', label: 'Category', choices: [{ id: 'a', label: 'A' }, { id: 'b', label: 'B' }] },
+    ],
+  };
+
+  it('fills missing choices with the first one', () => {
+    expect(resolveOptions(info, { language: 'ar' })).toEqual({ language: 'ar', category: 'a' });
+    expect(resolveOptions(info, undefined)).toEqual({ language: 'en', category: 'a' });
+  });
+
+  it('refuses values that are not allowed choices', () => {
+    expect(resolveOptions(info, { language: 'fr' })).toBeNull();
+    expect(resolveOptions(info, { category: 7 })).toBeNull();
+  });
+
+  it('ignores unknown keys; games without options get {}', () => {
+    expect(resolveOptions(info, { language: 'en', extra: 'x' })).toEqual({ language: 'en', category: 'a' });
+    expect(resolveOptions({ ...info, options: undefined }, { language: 'en' })).toEqual({});
   });
 });

@@ -1,0 +1,104 @@
+// Quick Quiz on the TV: the question, four coloured answers, the timer, then the right answer and the scoreboard.
+// The question and answers read in their own language's direction; the rest of the screen stays English.
+import type { TvScreenProps } from '@hush/sdk';
+import { TONES, seatTone, toneClass } from '@hush/theme';
+import { placeOf, type QuizView } from './types.ts';
+import './quickQuiz.css';
+
+const LETTERS = ['A', 'B', 'C', 'D'];
+
+export function QuickQuizTv({ view, secondsLeft, players }: TvScreenProps<QuizView | null>) {
+  if (!view) return <main className="qq-tv" />;
+
+  if (view.stage === 'intro') {
+    return (
+      <main className="qq-tv qq-center">
+        <span className="tag qq-game-tag">Quick Quiz</span>
+        <h1 className="qq-title" dir={view.dir}>
+          {view.title}
+        </h1>
+        <p className="qq-note">{view.total} questions · answer on your phone · faster = more points</p>
+      </main>
+    );
+  }
+
+  if (view.stage === 'scores') {
+    const seatOf = (id: string) => players.find((p) => p.id === id)?.seat ?? 1;
+    return (
+      <main className="qq-tv">
+        <header className="qq-bar">
+          <span className="tag qq-counter">
+            Question {view.number} of {view.total}
+          </span>
+        </header>
+        <h1 className="qq-board-title">Scoreboard</h1>
+        <ol className={`qq-board ${view.board.length > 6 ? 'compact' : ''}`}>
+          {view.board.map((row, i) => (
+            <li key={row.id} className={i === 0 ? 'first' : ''}>
+              <span className="qq-place">{placeOf(view.board, row.score)}</span>
+              <span className={`qq-seat ${toneClass(seatTone(seatOf(row.id)))}`}>{seatOf(row.id)}</span>
+              <span className="name" dir="auto">
+                {row.name}
+              </span>
+              {row.gained > 0 && <span className="qq-gained">+{row.gained.toLocaleString('en')}</span>}
+              <span className="qq-score">{row.score.toLocaleString('en')}</span>
+            </li>
+          ))}
+        </ol>
+      </main>
+    );
+  }
+
+  const reveal = view.stage === 'reveal';
+  return (
+    <main className="qq-tv">
+      <header className="qq-bar">
+        <span className="tag qq-counter">
+          Question {view.number} of {view.total}
+        </span>
+        {view.stage === 'answer' && (
+          <>
+            <span className="qq-answered">
+              {view.answered} / {view.players} answered
+            </span>
+            <span className="qq-timer sticker" aria-label={`${secondsLeft} seconds left`}>
+              {secondsLeft}
+            </span>
+          </>
+        )}
+      </header>
+
+      <section className={`qq-question sticker ${view.stage === 'read' ? 'reading' : ''}`}>
+        <p dir={view.dir}>{view.question}</p>
+      </section>
+
+      {view.stage === 'read' ? (
+        <p className="qq-note qq-get-ready">Get ready…</p>
+      ) : (
+        <ol className="qq-answers">
+          {view.answers.map((answer, i) => {
+            const right = reveal && i === view.correct;
+            const dim = reveal && !right;
+            return (
+              <li
+                key={i}
+                className={`qq-answer sticker ${toneClass(TONES[i]!)} ${right ? 'right' : ''} ${dim ? 'dim' : ''}`}
+              >
+                <span className="qq-letter">{LETTERS[i]}</span>
+                <span className="qq-answer-text" dir={view.dir}>
+                  {answer}
+                </span>
+                {reveal && (
+                  <span className="qq-count" aria-label={`${view.counts[i]} picked this`}>
+                    {right && '✓ '}
+                    {view.counts[i]}
+                  </span>
+                )}
+              </li>
+            );
+          })}
+        </ol>
+      )}
+    </main>
+  );
+}

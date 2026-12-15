@@ -1,0 +1,129 @@
+import { describe, expect, it } from 'vitest';
+import { testGame, type TestGame } from '@hush/sdk/testing';
+import { quickQuiz } from './rules.ts';
+import { questionsFor } from './questions.ts';
+import { ANSWER_SECONDS, INTRO_SECONDS, QUESTIONS_PER_GAME, READ_SECONDS, REVEAL_SECONDS, SCORES_SECONDS } from './types.ts';
+
+const S = 1000;
+
+function play(options: Record<string, string> = { language: 'en', category: 'football' }, names = ['Ali', 'Sara']) {
+  const t = testGame(quickQuiz, names, { options });
+  t.start();
+  return t;
+}
+
+/** Where the right answer is on screen now (the files list it first; the game shuffles). */
+function rightChoice(t: TestGame): number {
+  const view = t.view();
+  const all = [...questionsFor('en', 'mix').questions, ...questionsFor('ar', 'mix').questions];
+  const source = all.find((q) => q.question === view.question)!;
+  return view.answers.indexOf(source.answers[0]);
+}
+
+/** From the intro to the first question's answers. */
+function toAnswers(t: TestGame) {
+  t.advance(INTRO_SECONDS * S);
+  t.advance(READ_SECONDS * S);
+  expect(t.view().stage).toBe('answer');
+}
+
+describe('Quick Quiz', () => {
+  it('opens with the category title, then shows the question before the answers', () => {
+    const t = play();
+    expect(t.view()).toMatchObject({ stage: 'intro', title: 'Football', dir: 'ltr', total: QUESTIONS_PER_GAME });
+    t.advance(INTRO_SECONDS * S);
+    expect(t.view()).toMatchObject({ stage: 'read', number: 1, total: 10 });
+    expect(t.view().answers).toBeUndefined();
+    t.advance(READ_SECONDS * S);
+    expect(t.view()).toMatchObject({ stage: 'answer', number: 1, answered: 0, players: 2 });
+    expect(t.view().answers).toHaveLength(4);
+  });
+
+  it('plays in Arabic, right to left, with Arabic questions', () => {
+    const t = play({ language: 'ar', category: 'general' });
+    expect(t.view()).toMatchObject({ stage: 'intro', title: 'معلومات عامة', dir: 'rtl' });
+    toAnswers(t);
+    expect(questionsFor('ar', 'general').questions.some((q) => q.question === t.view().question)).toBe(true);
+  });
+
+  it('mix draws from both categories', () => {
+    const mix = questionsFor('en', 'mix').questions;
+    expect(mix.length).toBe(questionsFor('en', 'football').questions.length + questionsFor('en', 'general').questions.length);
+    expect(play({ language: 'en', category: 'mix' }).view()).toMatchObject({ title: 'Mix' });
+  });
+
+  it('a fast right answer scores close to 1000, a slow one close to 500, a wrong one 0', () => {
+    const t = play({ language: 'en', category: 'football' }, ['Ali', 'Sara', 'Omar']);
+    toAnswers(t);
+    const right = rightChoice(t);
+    t.input('Ali', { choice: right }); // at once: full speed bonus
+    t.advance(15 * S);
+    t.input('Sara', { choice: right }); // 5 s left of 20
+    t.input('Omar', { choice: (right + 1) % 4 });
+    expect(t.view()).toMatchObject({ stage: 'reveal', correct: right });
+    expect([t.score('Ali'), t.score('Sara'), t.score('Omar')]).toEqual([1000, 625, 0]);
+    expect(t.view().counts[right]).toBe(2);
+    expect(t.privateView('Ali')).toMatchObject({ number: 1, choice: right, correct: true, gained: 1000 });
+    expect(t.privateView('Omar')).toMatchObject({ correct: false, gained: 0 });
+  });
+
+  it('waits for everyone, or for the timer; no answer = 0 points', () => {
+    const t = play();
+    toAnswers(t);
+    t.input('Ali', { choice: 0 });
+    expect(t.view()).toMatchObject({ stage: 'answer', answered: 1, players: 2 });
+    expect(t.privateView('Ali')).toEqual({ number: 1, choice: 0 });
+    t.advance(ANSWER_SECONDS * S);
+    expect(t.view().stage).toBe('reveal');
+    expect(t.privateView('Sara')).toMatchObject({ choice: null, correct: false, gained: 0 });
+  });
+
+  it('one answer per question; bad inputs and answers outside the answer time are ignored', () => {
+    const t = play();
+    t.input('Ali', { choice: 0 }); // intro
+    t.advance(INTRO_SECONDS * S);
+    t.input('Ali', { choice: 0 }); // still reading
+    t.advance(READ_SECONDS * S);
+    for (const bad of [null, {}, { choice: 4 }, { choice: -1 }, { choice: 1.5 }, { choice: '1' }]) t.input('Ali', bad);
+    expect(t.view().answered).toBe(0);
+    t.input('Ali', { choice: 2 });
+    t.input('Ali', { choice: 3 }); // changing your mind is not allowed
+    expect(t.privateView('Ali').choice).toBe(2);
+  });
+
+  it('if the only player still answering leaves, the answer is shown at once', () => {
+    const t = play();
+    toAnswers(t);
+    t.input('Ali', { choice: 1 });
+    t.leave('Sara');
+    expect(t.view().stage).toBe('reveal');
+  });
+
+  it('10 different questions with a scoreboard between them, then the game ends', () => {
+    const t = play({ language: 'en', category: 'general' });
+    t.advance(INTRO_SECONDS * S);
+    const seen = new Set<string>();
+    for (let n = 1; n <= QUESTIONS_PER_GAME; n++) {
+      expect(t.view()).toMatchObject({ stage: 'read', number: n });
+      seen.add(t.view().question);
+      t.advance(READ_SECONDS * S);
+      t.input('Ali', { choice: rightChoice(t) });
+      t.input('Sara', { choice: (rightChoice(t) + 1) % 4 });
+      expect(t.view().stage).toBe('reveal');
+      t.advance(REVEAL_SECONDS * S);
+      if (n < QUESTIONS_PER_GAME) {
+        expect(t.view()).toMatchObject({ stage: 'scores', number: n });
+        expect(t.view().board[0]).toMatchObject({ id: 'Ali', gained: 1000 });
+        t.advance(SCORES_SECONDS * S);
+      }
+    }
+    expect(seen.size).toBe(QUESTIONS_PER_GAME);
+    expect(t.ended()).toBe(true);
+    expect(t.score('Ali')).toBe(10_000);
+    expect(t.crash).toBeUndefined();
+  });
+
+  it('refuses options that do not exist', () => {
+    expect(() => testGame(quickQuiz, ['Ali'], { options: { language: 'fr' } })).toThrow();
+  });
+});

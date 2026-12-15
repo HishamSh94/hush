@@ -1,0 +1,179 @@
+/* Quick Quiz screens. Class names start with qq- so they never clash with other games.
+   Colours and the "sticker" outline come from @hush/theme (pop.css), loaded by the app.
+   Answers A–D always use the same four tones: coral, teal, yellow, lavender. */
+
+/* ---------- TV ---------- */
+.qq-tv {
+  height: 100%;
+  padding: 5vh 5vw;
+  display: flex;
+  flex-direction: column;
+  gap: 3vh;
+}
+.qq-center { align-items: center; justify-content: center; text-align: center; }
+.qq-game-tag { font-size: 3vh; padding: 0.3vh 2.4vh; background: var(--teal); color: var(--on-tone); border: var(--line) solid var(--ink); text-transform: none; letter-spacing: 0; }
+.qq-title { margin: 0; font-size: 13vh; font-weight: 800; line-height: 1.15; }
+.qq-note { margin: 0; font-size: 3.6vh; font-weight: 700; color: var(--ink-soft); }
+
+.qq-bar { display: flex; align-items: center; gap: 3vh; min-height: 9vh; }
+.qq-counter { font-size: 2.8vh; padding: 0.3vh 2.2vh; text-transform: none; letter-spacing: 0; }
+.qq-answered { margin-inline-start: auto; font-size: 3vh; font-weight: 700; color: var(--ink-soft); }
+.qq-timer {
+  flex: none;
+  width: 9vh;
+  height: 9vh;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--yellow);
+  color: var(--on-tone);
+  font-size: 4.6vh;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.qq-question {
+  border-radius: 3.6vh;
+  padding: 3vh 4vh;
+  text-align: center;
+}
+.qq-question p { margin: 0; font-size: 6vh; font-weight: 800; line-height: 1.3; }
+/* While reading, the question has the whole screen. */
+.qq-question.reading { flex: 1; display: grid; place-items: center; }
+.qq-question.reading p { font-size: 8vh; }
+.qq-get-ready { text-align: center; }
+
+.qq-answers {
+  flex: 1;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-rows: 1fr;
+  gap: 2.8vh 3vh;
+}
+.qq-answer {
+  display: flex;
+  align-items: center;
+  gap: 2.4vh;
+  min-width: 0;
+  padding: 1.5vh 3vh 1.5vh 1.5vh;
+  border-radius: 3.3vh;
+  transition: opacity 200ms, transform 200ms;
+}
+.qq-letter {
+  flex: none;
+  width: 7vh;
+  height: 7vh;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--cream);
+  display: grid;
+  place-items: center;
+  font-size: 3.8vh;
+  font-weight: 800;
+}
+:root[data-theme='night'] .qq-letter { color: var(--text); }
+/* text-align: start puts Arabic answers on the right and English on the left, each in its own direction. */
+.qq-answer-text { flex: 1; min-width: 0; text-align: start; font-size: 5vh; font-weight: 800; line-height: 1.2; overflow-wrap: anywhere; }
+/* How many players picked this answer: a white pill, so it never reads as part of the answer. */
+.qq-count { flex: none; min-width: 7vh; padding: 0.4vh 1.8vh; border: calc(var(--line) * 0.6) solid var(--ink); border-radius: 99px; background: var(--paper); color: var(--text); text-align: center; font-size: 3.6vh; font-weight: 800; }
+.qq-answer.dim { opacity: 0.3; }
+.qq-answer.right { transform: scale(1.03); }
+
+.qq-board-title { margin: 0; font-size: 7vh; font-weight: 800; text-align: center; }
+.qq-board {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  width: min(80vw, 120vh);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.4vh;
+}
+.qq-board li {
+  display: flex;
+  align-items: center;
+  gap: 2vh;
+  min-height: 7.4vh;
+  padding: 0.6vh 3vh 0.6vh 1vh;
+  border: calc(var(--line) * 0.6) solid var(--ink);
+  border-radius: 99px;
+  background: var(--paper);
+  font-size: 3.9vh;
+  font-weight: 700;
+}
+.qq-board li.first { background: var(--butter); }
+.qq-board .name { flex: 1; }
+.qq-place { flex: none; width: 5vh; text-align: center; font-weight: 800; }
+.qq-seat {
+  flex: none;
+  width: 5.6vh;
+  height: 5.6vh;
+  border: calc(var(--line) * 0.6) solid var(--ink);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 2.8vh;
+  font-weight: 800;
+}
+.qq-gained { flex: none; font-size: 3vh; font-weight: 800; color: var(--on-tone); background: var(--teal); border-radius: 99px; padding: 0 1.6vh; }
+.qq-score { flex: none; min-width: 12vh; text-align: end; font-weight: 800; font-variant-numeric: tabular-nums; }
+.qq-board.compact { gap: 0.8vh; }
+.qq-board.compact li { min-height: 5.6vh; font-size: 3.2vh; }
+.qq-board.compact .qq-seat { width: 4.6vh; height: 4.6vh; font-size: 2.3vh; }
+
+/* ---------- Phone ---------- */
+.qq-phone { flex: 1; width: 100%; display: flex; flex-direction: column; gap: 14px; }
+.qq-phone-center { justify-content: center; align-items: center; text-align: center; }
+/* Centred screens keep the "Question 3 of 10" bar at the top: it pushes down, the last item pushes up. */
+.qq-phone-center > .qq-phone-bar { margin-bottom: auto; }
+.qq-phone-center > .qq-phone-bar ~ :last-child { margin-bottom: auto; }
+.qq-phone-title { margin: 0; font-size: 40px; font-weight: 800; }
+.qq-phone-bar { align-self: stretch; display: flex; align-items: center; justify-content: space-between; min-height: 52px; }
+.qq-phone-timer {
+  width: 52px;
+  height: 52px;
+  border: 4px solid var(--ink);
+  border-radius: 50%;
+  background: var(--yellow);
+  color: var(--on-tone);
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.qq-phone-question { margin: auto 0; font-size: 26px; font-weight: 800; line-height: 1.35; text-align: center; }
+.qq-buttons { flex: 1; display: flex; flex-direction: column; gap: 14px; }
+.qq-button {
+  flex: 1;
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 18px 6px 10px;
+  border-width: 4px;
+  border-radius: 24px;
+  color: var(--on-tone);
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.qq-button:active { transform: translate(4px, 4px); box-shadow: 1px 1px 0 var(--ink); }
+.qq-button .qq-letter { width: 46px; height: 46px; font-size: 22px; }
+.qq-button-text { flex: 1; min-width: 0; text-align: start; font-size: 24px; font-weight: 800; line-height: 1.2; overflow-wrap: anywhere; }
+.qq-result {
+  width: 100%;
+  max-width: 380px;
+  padding: 28px 18px;
+  border-radius: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--on-tone);
+}
+.qq-result-big { font-size: 44px; font-weight: 800; line-height: 1.1; }
+.qq-result-small { font-size: 18px; font-weight: 700; }

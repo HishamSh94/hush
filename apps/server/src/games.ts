@@ -1,5 +1,10 @@
 // Every game the server can run. Add new games here.
 import type { GameRules } from '@hush/sdk/game';
+import { quickQuiz } from '@hush/game-quick-quiz/rules';
 import { quickTap } from '@hush/game-quick-tap/rules';
 
-export const GAMES = new Map<string, GameRules>([[quickTap.info.id, quickTap]]);
+/** In the order the leader's game picker shows them. */
+export const GAMES = new Map<string, GameRules>([
+  [quickQuiz.info.id, quickQuiz],
+  [quickTap.info.id, quickTap],
+]);

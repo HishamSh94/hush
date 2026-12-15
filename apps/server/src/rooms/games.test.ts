@@ -204,3 +204,45 @@ describe('night mode', () => {
     await waitUntil(() => tv.state.night === false);
   });
 });
+
+describe('game options (language, category…)', () => {
+  /** Shows the options it got, then ends after 0.2 s. */
+  const optGame: GameRules = {
+    info: {
+      id: 'test-opt',
+      name: 'Opt',
+      tagline: 'test',
+      minPlayers: 1,
+      maxPlayers: 4,
+      options: [{ id: 'language', label: 'Language', choices: [{ id: 'en', label: 'English' }, { id: 'ar', label: 'Arabic' }] }],
+    },
+    create(options) {
+      return {
+        start(ctx) {
+          ctx.setView({ options });
+          ctx.setPhase('only', 0.2);
+        },
+        onPhaseEnd(ctx) {
+          ctx.endGame();
+        },
+      };
+    },
+  };
+  beforeAll(() => GAMES.set(optGame.info.id, optGame));
+  afterAll(() => GAMES.delete(optGame.info.id));
+
+  it('the leader\'s choices reach the game; Play again reuses them; bad choices are refused', async () => {
+    const { tv, room, leader } = await setup(1);
+    leader.send('start', { gameId: 'test-opt', options: { language: 'fr' } });
+    await sleep(150);
+    expect(room.state.phase).toBe('lobby');
+
+    leader.send('start', { gameId: 'test-opt', options: { language: 'ar' } });
+    await waitUntil(() => tv.state.gameView === JSON.stringify({ options: { language: 'ar' } }));
+    await waitUntil(() => room.state.phase === 'results');
+
+    leader.send('start', { gameId: 'test-opt' }); // "Play again"
+    await waitUntil(() => room.state.phase === 'playing');
+    await waitUntil(() => tv.state.gameView === JSON.stringify({ options: { language: 'ar' } }));
+  });
+});

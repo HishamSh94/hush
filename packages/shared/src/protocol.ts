@@ -105,7 +105,7 @@ export type ControllerMessage =
   /** `sentAt` is the phone's own clock (ms); the server echoes it back so the phone can time the round trip. */
   | { type: 'press'; button: ButtonId; sentAt: number }
   /** Leader only: start a game from the lobby. */
-  | { type: 'start'; gameId: string }
+  | { type: 'start'; gameId: string; options?: Record<string, string> }
   /** Leader only: stop the game, or leave the results screen, and go back to the lobby. */
   | { type: 'lobby' }
   /** A player's move in the current game (the game decides its shape). */

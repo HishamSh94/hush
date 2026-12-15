@@ -34,7 +34,7 @@ Full plan: docs/Party-Game-Platform-Product-Document.pdf
                    CSS variables (var(--ink), var(--coral)…) in every screen and game; no new colours
 - games/<id>       one folder per mini-game: rules.ts (server referee), Tv.tsx, Phone.tsx, info.ts, tests.
                    Register a new game in apps/server/src/games.ts, apps/host/src/games.ts, apps/controller/src/games.ts
-- content/en, content/ar  game content files
+- content/en, content/ar  game content files (format: see content/en/README.md; a test checks every file)
 - docs             plans and decisions
 
 ## How to work with me (the owner)

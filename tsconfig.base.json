@@ -12,6 +12,7 @@
     "erasableSyntaxOnly": true,
     "allowImportingTsExtensions": true,
     "noUncheckedIndexedAccess": true,
+    "resolveJsonModule": true,
     "forceConsistentCasingInFileNames": true
   }
 }

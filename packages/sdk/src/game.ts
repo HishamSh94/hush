@@ -9,6 +9,19 @@
 
 import type { PhaseInfo } from '@hush/shared';
 
+/** One choice the leader makes before a game starts, e.g. the language or the category. */
+export interface GameOption {
+  /** e.g. "language" */
+  id: string;
+  /** Question on the leader's phone, e.g. "Which language?" */
+  label: string;
+  /** The first choice is the default. */
+  choices: readonly { id: string; label: string; hint?: string }[];
+}
+
+/** The leader's choices, option id -> choice id. Always complete and valid when a game gets them. */
+export type GameOptions = Readonly<Record<string, string>>;
+
 /** Shown in the game picker. */
 export interface GameInfo {
   /** Stable id, e.g. "quick-tap". */
@@ -19,6 +32,28 @@ export interface GameInfo {
   tagline: string;
   minPlayers: number;
   maxPlayers: number;
+  /** Choices the leader makes, in order, before the game starts. */
+  options?: readonly GameOption[];
+}
+
+/**
+ * Checks the leader's choices against the game's options. Missing ones get the default (first choice).
+ * Returns null if any value is not one of the allowed choices.
+ */
+export function resolveOptions(info: GameInfo, raw: unknown): GameOptions | null {
+  const given = raw && typeof raw === 'object' ? (raw as Record<string, unknown>) : {};
+  const result: Record<string, string> = {};
+  for (const option of info.options ?? []) {
+    const value = given[option.id];
+    if (value === undefined) {
+      result[option.id] = option.choices[0]!.id;
+    } else if (typeof value === 'string' && option.choices.some((c) => c.id === value)) {
+      result[option.id] = value;
+    } else {
+      return null;
+    }
+  }
+  return result;
 }
 
 /** A player as game rules see them. */
@@ -71,8 +106,8 @@ export interface GameInstance {
 /** What a game's rules file exports. */
 export interface GameRules {
   info: GameInfo;
-  /** Called once per game played, so each play starts fresh. */
-  create(): GameInstance;
+  /** Called once per game played, so each play starts fresh. `options` = the leader's choices. */
+  create(options: GameOptions): GameInstance;
 }
 
 // ---------- The engine ----------
@@ -112,10 +147,10 @@ export class GameSession {
   private readonly privateViews = new Map<string, unknown>();
   private running = false;
 
-  constructor(rules: GameRules, host: GameHost) {
+  constructor(rules: GameRules, host: GameHost, options: GameOptions = {}) {
     this.rules = rules;
     this.host = host;
-    this.game = rules.create();
+    this.game = rules.create(options);
     this.ctx = this.makeContext();
   }
 
