@@ -31,8 +31,10 @@ Legend: [ ] todo, [x] done. Update this file at the end of every session.
 - [x] Reconnect on the real iPhone: screen off 30 s, then back (owner confirmed same seat)
 - [x] AFK flag: TV shows 'AFK' while a player leaves the game page, then 'left N×' (anti-cheat hint)
 - [x] AFK on the real iPhone: switch app, check the TV (owner confirmed)
-- [ ] Tested on my real phone and real TV or laptop browser
-- [ ] Demo recorded or screenshots saved
+- [x] Tested on my real phone and real TV or laptop browser (iPhone 17 Pro Max + TCL Google TV in BrowseHere: text readable, AFK works, round trip ~20 ms)
+- [ ] Demo recorded or screenshots saved (optional: drop photos into docs/screenshots/)
+
+Step 1 status (2026-12-15): DONE. Next: Step 2, starting with Host reconnect, then Game SDK v0 + phase/timer engine.
 
 ## Step 2 - Platform core (weeks 5-10)
 - [ ] Avatars and name filter (English and Arabic)
@@ -43,7 +45,7 @@ Legend: [ ] todo, [x] done. Update this file at the end of every session.
 - [ ] Phase and timer engine, server-authoritative
 - [ ] Show 2-3 visual style options as mockups (TV lobby, phone, question screen); owner picks one
 - [ ] Design system for TV and phone; Arabic and Latin fonts
-- [ ] Game picker with mouse, keyboard and D-pad navigation
+- [ ] Game picker with mouse, keyboard and D-pad navigation (check TV remote reaches every button)
 - [ ] Scoreboard and results screens
 - [ ] Analytics events (join funnel, time to join, rematch)
 - [ ] Error tracking
