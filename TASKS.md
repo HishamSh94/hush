@@ -50,7 +50,7 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
 
 ## Step 2 - Platform core (weeks 5-10)
 - [x] Name filter (English and Arabic bad words; the same filter checks typed answers)
-- [~] Avatars (owner 2026-12-16): NOT emojis. Original character art in the Pop Party look, drawn for us
+- [ ] Avatars (owner 2026-12-16; free ones done, paid ones left): NOT emojis. Original character art in the Pop Party look, drawn for us
       (SVG, readable on the TV from 3 m and on a phone). Player picks one when joining; shown on the TV, scores, results
       - [x] Free: 3 male + 3 female characters, Sticker style (owner picked it 2026-12-16): Curly, Cap & beard,
             Glasses, Long hair, Hijab, Space buns. Picked on the join form or in the player menu; shown in the TV
