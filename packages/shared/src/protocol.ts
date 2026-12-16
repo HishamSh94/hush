@@ -8,6 +8,13 @@ import type { AvatarId } from './avatar.ts';
 import type { PlayerNameProblem } from './playerName.ts';
 
 /** Players per room in the prototype. Games can ask for less later. */
+/** The languages a room can play in (game content: questions, words, prompts). English first: the default. */
+export const ROOM_LANGUAGES = ['en', 'ar'] as const;
+export type RoomLanguage = (typeof ROOM_LANGUAGES)[number];
+export const isRoomLanguage = (value: unknown): value is RoomLanguage => ROOM_LANGUAGES.includes(value as RoomLanguage);
+/** A game option with this id is not asked: it is filled in with the room's language. */
+export const LANGUAGE_OPTION = 'language';
+
 export const MAX_PLAYERS = 10;
 
 /**
@@ -74,6 +81,8 @@ export interface RoomSnapshot {
   hostConnected: boolean;
   /** Night mode (dark colours) for the whole room: TV and every phone. Only the leader switches it. */
   night: boolean;
+  /** The room's language: every game is played in it (questions, words…). Only the leader picks it. */
+  language: RoomLanguage;
   /** Sound effects on the TV. Only the leader switches it (on at the start). */
   sound: boolean;
   /** The game being played or just finished; null in the lobby. */
@@ -132,6 +141,8 @@ export type ControllerMessage =
   | { type: 'makeLeader'; playerId: string }
   /** Leader only: night mode on or off for the whole room. */
   | { type: 'night'; on: boolean }
+  /** Leader only: the language every game is played in. */
+  | { type: 'language'; language: RoomLanguage }
   /** Leader only: pause or resume the running game. */
   | { type: 'pause'; on: boolean }
   /** Leader only: sound effects on the TV on or off. */
@@ -174,6 +185,7 @@ export const MSG = {
   presence: 'presence',
   lobby: 'lobby',
   night: 'night',
+  language: 'language',
   pause: 'pause',
   sound: 'sound',
   rename: 'rename',

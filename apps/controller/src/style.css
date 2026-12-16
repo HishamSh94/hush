@@ -262,6 +262,30 @@ html, body, #root { min-height: 100%; }
 .night-toggle[aria-checked='true'] .switch { background: var(--lavender); }
 .night-toggle[aria-checked='true'] .knob { transform: translateX(20px); background: var(--yellow); }
 
+/* The room's language: two halves, the chosen one filled. */
+.language-toggle {
+  flex: none;
+  display: inline-flex;
+  min-height: 48px;
+  padding: 3px;
+  border: 2px solid var(--ink-faint);
+  border-radius: 99px;
+  background: var(--paper);
+}
+.language-toggle button {
+  min-width: 88px;
+  padding: 0 14px;
+  border: none;
+  border-radius: 99px;
+  background: transparent;
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.language-toggle button.on { background: var(--yellow); color: var(--on-tone); }
+
 /* ---------- Player menu (tap your name) ---------- */
 button.me { cursor: pointer; touch-action: manipulation; }
 button.me:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--ink); }

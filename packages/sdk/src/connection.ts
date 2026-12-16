@@ -9,6 +9,7 @@ import {
   checkPlayerName,
   isAvatarId,
   isValidRoomCode,
+  isRoomLanguage,
   normalizeRoomCode,
   type ControllerMessage,
   type JoinError,
@@ -275,6 +276,7 @@ function toSnapshot(state: any, parseView: (text: string) => unknown, privateVie
     leaderId: state.leaderId ?? '',
     hostConnected: state.hostConnected ?? true,
     night: state.night ?? false,
+    language: isRoomLanguage(state.language) ? state.language : 'en',
     sound: state.sound ?? true,
     game: state.gameId
       ? {

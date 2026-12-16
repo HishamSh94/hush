@@ -15,6 +15,8 @@ import {
   isAvatarId,
   generateRoomCode,
   type JoinError,
+  isRoomLanguage,
+  LANGUAGE_OPTION,
   type RoomPhase,
 } from '@hush/shared';
 import { GameSession, resolveOptions, type GameOptions, type GameRules } from '@hush/sdk/game';
@@ -54,6 +56,8 @@ export const PartyState = schema(
     hostConnected: t.boolean().default(true),
     /** Night mode for the whole room (leader's choice). */
     night: t.boolean().default(false),
+    /** The language every game is played in (leader's choice). */
+    language: t.string().default('en'),
     /** Sound effects on the TV (leader's choice). */
     sound: t.boolean().default(true),
     /** The game being played or just finished ('' in the lobby). */
@@ -135,7 +139,11 @@ export class PartyRoom extends Room<{ state: PartyState }> {
       const count = this.state.players.size;
       if (count < rules.info.minPlayers || count > rules.info.maxPlayers) return;
       const raw = message.options ?? this.lastOptions.get(rules.info.id);
-      const options = resolveOptions(rules.info, raw);
+      // A game's language is the room's: not asked per game.
+      const withLanguage = rules.info.options?.some((o) => o.id === LANGUAGE_OPTION)
+        ? { ...(raw && typeof raw === 'object' ? raw : {}), [LANGUAGE_OPTION]: this.state.language }
+        : raw;
+      const options = resolveOptions(rules.info, withLanguage);
       if (!options) return;
       this.lastOptions.set(rules.info.id, options);
       this.startGame(rules, options);
@@ -158,6 +166,12 @@ export class PartyRoom extends Room<{ state: PartyState }> {
     this.onMessage(MSG.night, (client, message: { on?: unknown }) => {
       if (!this.isLeader(client) || typeof message?.on !== 'boolean') return;
       this.state.night = message.on;
+    });
+
+    // Only the party leader picks the room's language; the next game started uses it.
+    this.onMessage(MSG.language, (client, message: { language?: unknown }) => {
+      if (!this.isLeader(client) || !isRoomLanguage(message?.language)) return;
+      this.state.language = message.language;
     });
 
     // Only the party leader can switch the TV's sound, at any time.

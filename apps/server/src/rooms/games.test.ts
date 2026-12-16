@@ -218,6 +218,23 @@ describe('night mode', () => {
   });
 });
 
+describe('room language', () => {
+  it('only the leader picks it; games with a language option are played in it', async () => {
+    const { tv, room, leader, other } = await setup();
+    expect(room.state.language).toBe('en');
+    other.send('language', { language: 'ar' }); // not the leader: ignored
+    leader.send('language', { language: 'fr' }); // not a room language: ignored
+    await sleep(150);
+    expect(room.state.language).toBe('en');
+    leader.send('language', { language: 'ar' });
+    await waitUntil(() => tv.state.language === 'ar' && other.state.language === 'ar');
+    // The leader's phone sends no language (or an old one): the room's wins.
+    leader.send('start', { gameId: 'quick-quiz', options: { language: 'en', category: 'general' } });
+    await waitUntil(() => room.state.phase === 'playing');
+    expect(JSON.parse(room.state.gameView || 'null')?.dir).toBe('rtl');
+  });
+});
+
 describe('pause', () => {
   it('only the leader pauses; the round waits, moves are ignored; resume finishes it', async () => {
     const { tv, room, leader, other } = await setup();
@@ -263,7 +280,10 @@ describe('game options (language, category…)', () => {
       tagline: 'test',
       minPlayers: 1,
       maxPlayers: 4,
-      options: [{ id: 'language', label: 'Language', choices: [{ id: 'en', label: 'English' }, { id: 'ar', label: 'Arabic' }] }],
+      options: [
+        { id: 'language', label: 'Language', choices: [{ id: 'en', label: 'English' }, { id: 'ar', label: 'Arabic' }] },
+        { id: 'size', label: 'Size', choices: [{ id: 'small', label: 'Small' }, { id: 'big', label: 'Big' }] },
+      ],
     },
     create(options) {
       return {
@@ -282,16 +302,20 @@ describe('game options (language, category…)', () => {
 
   it('the leader\'s choices reach the game; Play again reuses them; bad choices are refused', async () => {
     const { tv, room, leader } = await setup(1);
-    leader.send('start', { gameId: 'test-opt', options: { language: 'fr' } });
+    leader.send('start', { gameId: 'test-opt', options: { size: 'huge' } });
     await sleep(150);
     expect(room.state.phase).toBe('lobby');
 
-    leader.send('start', { gameId: 'test-opt', options: { language: 'ar' } });
-    await waitUntil(() => tv.state.gameView === JSON.stringify({ options: { language: 'ar' } }));
+    // The language is the room's (English here), whatever the phone sends.
+    leader.send('start', { gameId: 'test-opt', options: { size: 'big', language: 'ar' } });
+    await waitUntil(() => tv.state.gameView === JSON.stringify({ options: { language: 'en', size: 'big' } }));
     await waitUntil(() => room.state.phase === 'results');
 
-    leader.send('start', { gameId: 'test-opt' }); // "Play again"
+    // "Play again" after the leader switched the room to Arabic: same size, the new language.
+    leader.send('language', { language: 'ar' });
+    await sleep(100);
+    leader.send('start', { gameId: 'test-opt' });
     await waitUntil(() => room.state.phase === 'playing');
-    await waitUntil(() => tv.state.gameView === JSON.stringify({ options: { language: 'ar' } }));
+    await waitUntil(() => tv.state.gameView === JSON.stringify({ options: { language: 'ar', size: 'big' } }));
   });
 });

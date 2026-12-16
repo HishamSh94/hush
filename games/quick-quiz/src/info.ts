@@ -3,7 +3,7 @@ import type { GameInfo } from '@hush/sdk/game';
 export const quickQuizInfo: GameInfo = {
   id: 'quick-quiz',
   name: 'Quick Quiz',
-  tagline: 'Pick a language and a category. Answer fast for more points.',
+  tagline: 'Pick a category. Answer fast for more points.',
   minPlayers: 1,
   maxPlayers: 10,
   options: [

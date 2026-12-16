@@ -88,6 +88,10 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
       reconnect rate (the Phase 1 goals), rooms, players per room, party length, games started/finished/stopped;
       phones report how joining went; one "[stats]" line per closed room in the Render log
 - [ ] Keep the statistics after a server restart: needs a database (Supabase, with player login)
+- [x] Room language: the leader picks English or العربية once in the lobby; every game uses it (no language
+      question per game; category names shown in the room language; Play again follows a switch)
+- [ ] Website in Arabic and English (owner 2026-12-16): changes the English-only UI rule in CLAUDE.md; decide
+      the details first (see the session notes)
 - [x] Error tracking: phones, TV, server -> Sentry (EU), projects hush-party-web and hush-party-server; own small code, no library; IP storage off in both projects; test errors confirmed
 - [ ] Error tracking later: readable code locations for website errors (source maps uploaded at build; needs a Sentry auth token in Cloudflare)
 

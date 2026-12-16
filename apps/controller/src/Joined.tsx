@@ -5,6 +5,7 @@ import type { ConnectionStatus, PartyConnection } from '@hush/sdk';
 import { ButtonPad } from './ButtonPad.tsx';
 import { GamePicker } from './GamePicker.tsx';
 import { NightToggle } from './NightToggle.tsx';
+import { LanguageToggle } from './LanguageToggle.tsx';
 import { SoundToggle } from './SoundToggle.tsx';
 import { PhoneGame } from './PhoneGame.tsx';
 import { PhoneResults } from './PhoneResults.tsx';
@@ -94,12 +95,13 @@ export function Joined({ snapshot, connection, status, onRename, onAvatar, onLea
       </header>
       {isLeader && (
         <div className="room-switches">
+          <LanguageToggle connection={connection} language={snapshot.language} />
           <NightToggle connection={connection} night={snapshot.night} />
           <SoundToggle connection={connection} sound={snapshot.sound} />
         </div>
       )}
       {isLeader ? (
-        <GamePicker connection={connection} playerCount={snapshot.players.length} />
+        <GamePicker connection={connection} playerCount={snapshot.players.length} language={snapshot.language} />
       ) : (
         <p className="hint">
           Waiting for <bdi>{leaderName}</bdi> to pick a game…

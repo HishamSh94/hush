@@ -2,6 +2,7 @@
 // choices (e.g. Quick Quiz: language, then category), asks them one screen at a time first.
 import { useState } from "react";
 import type { GameInfo, PartyConnection } from "@hush/sdk";
+import { LANGUAGE_OPTION, type RoomLanguage } from "@hush/shared";
 import { TONES, toneClass } from "@hush/theme";
 import { PHONE_GAMES } from "./games.ts";
 
@@ -11,12 +12,18 @@ interface Setup {
   chosen: Record<string, string>;
 }
 
+/** The questions to ask for a game: its options, except the language (the room's language is used). */
+const askedOptions = (info: GameInfo) => (info.options ?? []).filter((o) => o.id !== LANGUAGE_OPTION);
+
 export function GamePicker({
   connection,
   playerCount,
+  language,
 }: {
   connection: PartyConnection;
   playerCount: number;
+  /** The room's language: games are played in it, and content names (e.g. categories) are shown in it. */
+  language: RoomLanguage;
 }) {
   const [setup, setSetup] = useState<Setup | null>(null);
 
@@ -24,7 +31,7 @@ export function GamePicker({
     connection.send({ type: "start", gameId: info.id, options });
 
   if (setup) {
-    const options = setup.info.options ?? [];
+    const options = askedOptions(setup.info);
     const step = options.findIndex((o) => !(o.id in setup.chosen));
     const option = options[step]!;
     const back = () => {
@@ -46,10 +53,7 @@ export function GamePicker({
         <h2 className="setup-question">{option.label}</h2>
         {option.choices.map((choice, i) => {
           // Content names follow the language picked earlier (e.g. Arabic category names after "Arabic").
-          const named =
-            (setup.chosen.language &&
-              choice.byLanguage?.[setup.chosen.language]) ||
-            choice;
+          const named = choice.byLanguage?.[language] ?? choice;
           return (
             <button
               key={choice.id}
@@ -92,7 +96,7 @@ export function GamePicker({
             className="game-card sticker"
             disabled={tooFew || tooMany}
             onClick={() =>
-              info.options?.length
+              askedOptions(info).length
                 ? setSetup({ info, chosen: {} })
                 : start(info, {})
             }
