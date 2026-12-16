@@ -1,0 +1,199 @@
+/* Stopwatch Challenge screens. Class names start with sw- so they never clash with other games.
+   Colours and the "sticker" outline come from @hush/theme (pop.css), loaded by the app. */
+
+/* ---------- TV ---------- */
+.sw-tv {
+  position: relative;
+  height: 100%;
+  padding: 5vh 5vw;
+  display: flex;
+  flex-direction: column;
+  gap: 3vh;
+  overflow: hidden;
+}
+.sw-center { justify-content: center; align-items: center; }
+.sw-bar { display: flex; justify-content: space-between; align-items: center; }
+.sw-counter, .sw-game-tag { font-size: 2.8vh; padding: 0.3vh 2.2vh; text-transform: none; letter-spacing: 0; background: var(--ink); color: var(--cream); }
+
+.sw-how { max-width: 80vw; padding: 4vh 5vh; border-radius: 4vh; background: var(--paper); }
+.sw-how h1 { margin: 2vh 0 1.5vh; font-size: 6vh; line-height: 1.1; }
+.sw-how ol { margin: 0; padding-inline-start: 4vh; display: grid; gap: 1.2vh; font-size: 3.4vh; font-weight: 700; }
+.sw-soon { margin: 2.5vh 0 0; font-size: 3vh; font-weight: 700; color: var(--ink-soft); }
+
+.sw-target {
+  flex: 1;
+  min-height: 0;
+  border-radius: 5vh;
+  background: var(--coral);
+  color: var(--on-tone);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 3vh;
+}
+.sw-label { margin: 0; font-size: 5vh; font-weight: 800; }
+.sw-time { margin: 0; font-size: 26vh; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+.sw-time small { font-size: 9vh; }
+.sw-note { margin: 1vh 0 0; font-size: 3.2vh; font-weight: 700; }
+
+.sw-players { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 1.6vh; justify-content: center; }
+.sw-chip {
+  display: flex;
+  align-items: center;
+  gap: 1.2vh;
+  padding: 1vh 2.2vh;
+  border-radius: 99px;
+  background: var(--paper);
+  font-size: 3vh;
+  font-weight: 700;
+  max-width: 30vw;
+}
+.sw-chip.running { background: var(--butter); }
+.sw-chip.stopped { background: var(--teal); color: var(--on-tone); }
+.sw-dot { flex: none; width: 2.4vh; height: 2.4vh; border-radius: 50%; border: calc(var(--line) * 0.5) solid var(--ink); }
+.sw-state { flex: none; font-size: 2.4vh; opacity: 0.85; }
+
+.sw-banner {
+  border-radius: 4vh;
+  background: var(--yellow);
+  color: var(--on-tone);
+  text-align: center;
+  padding: 2.4vh 3vh;
+  position: relative;
+  z-index: 2;
+}
+.sw-banner-text { margin: 0; font-size: 4.6vh; font-weight: 800; }
+.sw-banner.perfect { background: var(--lavender); animation: sw-pop 600ms cubic-bezier(0.2, 1.6, 0.4, 1) both; }
+.sw-perfect {
+  margin: 0;
+  font-size: 15vh;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: var(--yellow);
+  -webkit-text-stroke: 0.5vh var(--ink);
+  paint-order: stroke fill;
+  text-shadow: 0.8vh 0.8vh 0 var(--ink);
+  animation: sw-wiggle 1.2s ease-in-out 600ms infinite;
+}
+
+.sw-results { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.2vh; position: relative; z-index: 2; overflow: hidden; }
+.sw-row {
+  display: grid;
+  grid-template-columns: 6vh minmax(0, 1fr) 16vh 14vh 13vh;
+  align-items: center;
+  gap: 2vh;
+  padding: 1vh 2.4vh;
+  border-radius: 3vh;
+  background: var(--paper);
+  font-size: 3.4vh;
+  font-weight: 700;
+}
+.sw-row.perfect { background: var(--yellow); color: var(--on-tone); }
+.sw-row.late { opacity: 0.7; }
+.sw-place {
+  width: 5.2vh;
+  height: 5.2vh;
+  border-radius: 50%;
+  border: calc(var(--line) * 0.6) solid var(--ink);
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+}
+.sw-row-time { font-variant-numeric: tabular-nums; text-align: end; }
+.sw-row-off { font-variant-numeric: tabular-nums; text-align: end; color: var(--ink-soft); font-size: 3vh; }
+.sw-row.perfect .sw-row-off { color: inherit; }
+.sw-row-points { text-align: end; font-weight: 800; }
+
+/* Confetti for a PERFECT stop. */
+.sw-confetti { position: absolute; inset: 0; pointer-events: none; z-index: 3; overflow: hidden; }
+.sw-confetti span {
+  position: absolute;
+  top: -4vh;
+  width: 1.4vh;
+  height: 2.6vh;
+  border: 0.25vh solid var(--ink);
+  border-radius: 0.4vh;
+  animation-name: sw-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: 3;
+}
+
+@keyframes sw-fall {
+  to { transform: translateY(115vh) rotate(720deg); }
+}
+@keyframes sw-pop {
+  from { transform: scale(0.4); }
+  to { transform: scale(1); }
+}
+@keyframes sw-wiggle {
+  0%, 100% { transform: rotate(-2deg) scale(1); }
+  50% { transform: rotate(2deg) scale(1.06); }
+}
+
+/* ---------- Phone ---------- */
+.sw-phone {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 16px;
+  text-align: center;
+}
+.sw-phone-title { margin: 8px 0 0; font-size: 28px; }
+.sw-phone-how { padding: 16px 18px; border-radius: 22px; background: var(--paper); text-align: start; }
+.sw-phone-how h2 { margin: 0 0 8px; font-size: 20px; }
+.sw-phone-how ul { margin: 0; padding-inline-start: 20px; display: grid; gap: 6px; font-weight: 600; }
+.sw-phone-note { margin: 0; font-size: 18px; font-weight: 700; color: var(--ink-soft); }
+.sw-phone-target { margin: 8px 0 0; font-size: 22px; font-weight: 700; }
+.sw-phone-target strong { font-size: 34px; font-variant-numeric: tabular-nums; }
+
+/* The one big round red button. */
+.sw-red {
+  width: min(72vw, 46vh, 320px);
+  aspect-ratio: 1;
+  margin: 12px 0;
+  border-radius: 50%;
+  border: var(--line) solid var(--ink);
+  background: var(--danger);
+  color: #fff;
+  font: inherit;
+  font-size: 44px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  box-shadow: 0 calc(var(--lift) * 2) 0 var(--ink);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  transition: transform 60ms, box-shadow 60ms;
+}
+.sw-red:active:not(:disabled) { transform: translateY(calc(var(--lift) * 1.6)); box-shadow: 0 calc(var(--lift) * 0.4) 0 var(--ink); }
+.sw-red.running { animation: sw-pulse 1.4s ease-in-out infinite; }
+.sw-red.stopped { background: var(--ink-faint); color: var(--paper); box-shadow: none; font-size: 30px; cursor: default; }
+.sw-red:focus-visible { outline: 4px solid var(--yellow); outline-offset: 6px; }
+
+@keyframes sw-pulse {
+  0%, 100% { box-shadow: 0 calc(var(--lift) * 2) 0 var(--ink), 0 0 0 0 rgba(215, 38, 61, 0.45); }
+  50% { box-shadow: 0 calc(var(--lift) * 2) 0 var(--ink), 0 0 0 18px rgba(215, 38, 61, 0); }
+}
+
+.sw-mine { width: 100%; max-width: 360px; box-sizing: border-box; padding: 22px 18px; border-radius: 22px; background: var(--paper); display: grid; gap: 4px; }
+.sw-mine.perfect { background: var(--yellow); color: var(--on-tone); animation: sw-pop 600ms cubic-bezier(0.2, 1.6, 0.4, 1) both; }
+.sw-mine p { margin: 0; }
+.sw-mine-target { font-size: 18px; font-weight: 700; color: var(--ink-soft); }
+.sw-mine.perfect .sw-mine-target { color: inherit; }
+.sw-mine-perfect { font-size: 44px; font-weight: 800; line-height: 1.1; }
+.sw-mine-time { font-size: 30px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.sw-mine-off { font-size: 20px; font-weight: 700; }
+.sw-mine-points { font-size: 24px; font-weight: 800; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sw-confetti { display: none; }
+  .sw-perfect, .sw-red.running, .sw-banner.perfect, .sw-mine.perfect { animation: none; }
+}

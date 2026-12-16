@@ -6,6 +6,7 @@ Legend: [ ] todo, [x] done. Update this file at the end of every session.
 - [ ] Play Clue Card with friends on hushparty.app (4+ players) and send notes
 - [ ] Review the Arabic word list: content/ar/clue-card/words.json (words to remove, change or add)
 - [ ] Try the TV remote on the TCL: open hushparty.app, press the arrows and OK
+- [ ] Play Stopwatch Challenge on the TV + phone (solo or with friends) and send notes
 - [ ] Listen to the new TV sounds (TCL or PC speakers): too loud, too quiet, any annoying?
 - [ ] Before a real party: switch Render (hushparty server) to the Starter plan, about $7/month, so it never sleeps
 
@@ -96,8 +97,10 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
 - [x] Clue Card: the leader picks teams and team names; how-to-play on the TV and phones, tips for each role
 - [ ] Clue Card on real phones with friends (owner); owner reviews the Arabic word list
 - [ ] Tap Rush (reflex and latency test)
-- [ ] Stopwatch Challenge (timer game, owner idea 2026-12-16): players try to stop a hidden stopwatch at an exact
-      target time; closest wins. Modes: 1 v 1 duel, or team vs team (team score = sum or best of its players)
+- [x] Stopwatch Challenge v1 (games/stopwatch): free for all, solo works too; 5/10/15 rounds; target 1.00-20.00 s;
+      one round red button (tap = start, tap = stop), no clock anywhere; points by distance (1000 - 40 per 0.1 s),
+      exact to the hundredth = PERFECT (1500 + confetti + fanfare); past 25 s = stopped at 25.00, 0 points
+- [ ] Stopwatch Challenge on real phones (owner)
 - [x] Sound effects on the TV (music later); how-to-play in Clue Card
 - [ ] Music, and how-to-play screens for the other games
 

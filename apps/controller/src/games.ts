@@ -9,6 +9,8 @@ import { quickQuizInfo } from '@hush/game-quick-quiz/info';
 import { QuickQuizPhone } from '@hush/game-quick-quiz/phone';
 import { quickTapInfo } from '@hush/game-quick-tap/info';
 import { QuickTapPhone } from '@hush/game-quick-tap/phone';
+import { stopwatchInfo } from '@hush/game-stopwatch/info';
+import { StopwatchPhone } from '@hush/game-stopwatch/phone';
 
 export interface PhoneGame {
   info: GameInfo;
@@ -19,5 +21,6 @@ export const PHONE_GAMES: Record<string, PhoneGame> = {
   [quickQuizInfo.id]: { info: quickQuizInfo, Phone: QuickQuizPhone },
   [fakeFactsInfo.id]: { info: fakeFactsInfo, Phone: FakeFactsPhone },
   [clueCardInfo.id]: { info: clueCardInfo, Phone: ClueCardPhone },
+  [stopwatchInfo.id]: { info: stopwatchInfo, Phone: StopwatchPhone },
   [quickTapInfo.id]: { info: quickTapInfo, Phone: QuickTapPhone },
 };

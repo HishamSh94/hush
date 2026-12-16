@@ -76,7 +76,9 @@
 22. Business model (2026-12-16, owner; replaces "host pays, guests play free"): players log in with Google or
     Apple on their phone; the TV/host needs no login. Free for 2 players. The "Hero" plan (day pass, monthly,
     yearly) unlocks more players; one Hero in the room is enough, and the Hero is the party leader by default.
-23. Next game idea (2026-12-16, owner): Stopwatch Challenge, a timer game, 1 v 1 or team vs team.
+23. Stopwatch Challenge (2026-12-16, owner): free for all (no 1 v 1 / teams), solo allowed. Target 1.00-20.00 s,
+    hidden stopwatch, one red button: first tap starts, second stops (the phone measures, so no network delay).
+    Points by distance; exact to the hundredth = PERFECT celebration; 25 s limit = 25.00 and 0 points; 5/10/15 rounds.
 24. Avatars (2026-12-16, owner): no emojis. Original drawn characters: 3 male + 3 female free, and
     3 male + 3 female paid "epic" ones (cooler, special effects) that players buy.
     Price (owner, same day): 1 USD each, sold one at a time; not part of the Hero plan.
