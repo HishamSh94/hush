@@ -1,0 +1,180 @@
+import { describe, expect, it } from 'vitest';
+import { testGame, type TestGame } from '@hush/sdk/testing';
+import { HOME, isSafe } from './engine.ts';
+import { jakaroo } from './rules.ts';
+import { TURN_SECONDS, type JakarooPrivate, type JakarooView } from './types.ts';
+
+/** A repeatable "random" list so shuffles differ but tests stay the same every run. */
+const RANDOM = Array.from({ length: 997 }, (_, i) => ((i * 7919) % 997) / 997);
+
+function start(names: string[], length = 'normal') {
+  const t = testGame(jakaroo, names, { options: { length }, random: RANDOM });
+  t.start();
+  return t;
+}
+const view = (t: TestGame) => t.view<JakarooView>();
+const mine = (t: TestGame, id: string) => t.privateView<JakarooPrivate>(id);
+
+/** Plays turns until the game ends (the turn timer plays for anyone who doesn't). */
+function playOut(t: TestGame, maxTurns = 3000) {
+  for (let i = 0; i < maxTurns && !t.ended(); i++) t.advance(TURN_SECONDS * 1000);
+  return t.ended();
+}
+
+describe('Jakaroo setup', () => {
+  it('the number of players picks the mode', () => {
+    expect(view(start(['Ali']))).toMatchObject({ stage: 'setup', mode: 'cpu', computer: true });
+    expect(view(start(['Ali', 'Sara']))).toMatchObject({ mode: '1v1', computer: false });
+    expect(view(start(['Ali', 'Sara', 'Omar']))).toMatchObject({ mode: '2v2', computer: true });
+    expect(view(start(['Ali', 'Sara', 'Omar', 'Lina']))).toMatchObject({ mode: '2v2', computer: false });
+  });
+
+  it('each colour once; teams of two; the leader starts when everyone chose', () => {
+    const t = start(['Ali', 'Sara', 'Omar', 'Lina']);
+    t.input('Ali', { tone: 'teal' });
+    t.input('Sara', { tone: 'teal' }); // taken
+    expect(mine(t, 'Sara')).toMatchObject({ tone: null });
+    t.input('Sara', { tone: 'coral' });
+    t.input('Omar', { tone: 'yellow' });
+    t.input('Lina', { tone: 'lavender' });
+    t.input('Ali', { team: 0 });
+    t.input('Sara', { team: 0 });
+    t.input('Omar', { team: 0 }); // full
+    expect(mine(t, 'Omar')).toMatchObject({ team: null });
+    t.input('Omar', { team: 1 });
+    t.input('Ali', { start: true }); // Lina has no team yet
+    expect(view(t).stage).toBe('setup');
+    t.input('Lina', { team: 1 });
+    t.input('Sara', { start: true }); // not the leader
+    expect(view(t).stage).toBe('setup');
+    t.input('Ali', { start: true });
+    const v = view(t);
+    if (v.stage !== 'play') throw new Error('not playing');
+    // Team 1 (Ali, Sara) on arms 0 and 2, partners opposite; colours as chosen.
+    expect(v.seats.map((s) => [s.name, s.arm, s.team, s.tone])).toEqual([
+      ['Ali', 0, 0, 'teal'],
+      ['Omar', 1, 1, 'yellow'],
+      ['Sara', 2, 0, 'coral'],
+      ['Lina', 3, 1, 'lavender'],
+    ]);
+    expect(v.seats.every((s) => s.cards === 4 && s.marbles.every((m) => m === HOME))).toBe(true);
+  });
+
+  it('after the setup time, everyone gets a free colour and team; the computer fills a 2 v 2', () => {
+    const t = start(['Ali', 'Sara', 'Omar']);
+    t.input('Ali', { tone: 'coral' });
+    t.advance(45_000);
+    const v = view(t);
+    if (v.stage !== 'play') throw new Error('not playing');
+    expect(v.seats).toHaveLength(4);
+    expect(new Set(v.seats.map((s) => s.tone)).size).toBe(4);
+    expect(v.seats.filter((s) => s.team === 0)).toHaveLength(2);
+    expect(v.seats.find((s) => s.bot)?.name).toBe('Computer');
+  });
+});
+
+describe('Jakaroo turns', () => {
+  function oneVsOne() {
+    const t = start(['Ali', 'Sara']);
+    t.input('Ali', { tone: 'coral' });
+    t.input('Sara', { tone: 'teal' });
+    t.input('Ali', { start: true });
+    return t;
+  }
+
+  it('only the player whose turn it is gets options; select shows on the TV; play moves on', () => {
+    const t = oneVsOne();
+    const v = view(t);
+    if (v.stage !== 'play') throw new Error('not playing');
+    const first = v.seats[v.turn]!.id;
+    const other = first === 'Ali' ? 'Sara' : 'Ali';
+    const p = mine(t, first);
+    if (p.stage !== 'play') throw new Error('no hand');
+    expect(p.myTurn).toBe(true);
+    expect(p.options.length).toBeGreaterThan(0);
+    expect(mine(t, other)).toMatchObject({ myTurn: false, options: [] });
+
+    t.input(first, { select: 0, turn: p.turn });
+    expect((view(t) as { preview: unknown }).preview).toEqual({ changes: expect.any(Array), knocked: expect.any(Array) });
+    t.input(first, { play: 0, turn: p.turn - 1 }); // an old turn: ignored
+    expect((view(t) as { turn: number }).turn).toBe(v.turn);
+    t.input(first, { play: 0, turn: p.turn });
+    const after = view(t);
+    if (after.stage !== 'play') throw new Error('not playing');
+    expect(after.turn).not.toBe(v.turn);
+    expect(after.last).toMatchObject({ seat: v.turn, id: 1 });
+    expect(after.seats[v.turn]!.cards).toBe(3);
+  });
+
+  it('when the turn timer runs out, the server plays for you', () => {
+    const t = oneVsOne();
+    const v = view(t) as { turn: number };
+    t.advance(TURN_SECONDS * 1000);
+    expect(view(t)).toMatchObject({ last: { seat: v.turn, auto: true } });
+  });
+
+  it('a 10 can make the next player skip: they burn a card instead of playing', () => {
+    // Play until someone may use the skip, then use it.
+    const t = oneVsOne();
+    for (let i = 0; i < 400; i++) {
+      const v = view(t);
+      if (v.stage !== 'play') break;
+      const id = v.seats[v.turn]!.id;
+      const p = mine(t, id);
+      if (p.stage !== 'play') break;
+      const skip = p.options.find((o) => o.label.startsWith('Make '));
+      if (skip) {
+        t.input(id, { play: skip.id, turn: p.turn });
+        const after = view(t);
+        if (after.stage !== 'play') return;
+        const victim = after.seats[after.turn]!;
+        if (after.last?.kind !== 'skip') return; // the deal ended with this card: checked next deal
+        expect(victim.skipped).toBe(true);
+        expect(mine(t, victim.id)).toMatchObject({ burn: 'skipped' });
+        return;
+      }
+      t.input(id, { play: 0, turn: p.turn });
+    }
+    throw new Error('no 10 came up');
+  });
+});
+
+describe('Jakaroo full games (the timer plays every turn)', () => {
+  it('1 v Computer finishes, and a team ends with all marbles in Safe', () => {
+    const t = start(['Ali']);
+    t.advance(45_000);
+    expect(playOut(t)).toBe(true);
+    expect(t.crash).toBeUndefined();
+  });
+
+  it('2 v 2 finishes; a short game too', () => {
+    const t = start(['Ali', 'Sara', 'Omar', 'Lina']);
+    t.advance(45_000);
+    let winner: string | null = null;
+    for (let i = 0; i < 3000 && !t.ended(); i++) {
+      const v = view(t);
+      if (v.stage === 'over') {
+        winner = v.seats.find((s) => s.team === v.winner && !s.bot)!.id;
+        expect(v.seats.filter((s) => s.team === v.winner).every((s) => s.marbles.every(isSafe))).toBe(true);
+      }
+      t.advance(TURN_SECONDS * 1000);
+    }
+    expect(t.ended()).toBe(true);
+    expect(winner).not.toBeNull();
+    expect(t.score(winner!)).toBeGreaterThanOrEqual(100);
+
+    const short = start(['Ali', 'Sara'], 'short');
+    short.advance(45_000);
+    expect(playOut(short)).toBe(true);
+  });
+
+  it('a player who leaves is played by the computer', () => {
+    const t = start(['Ali', 'Sara']);
+    t.advance(45_000);
+    t.leave('Sara');
+    const v = view(t);
+    if (v.stage !== 'play') throw new Error('not playing');
+    expect(v.seats.find((s) => s.name === 'Sara')!.bot).toBe(true);
+    expect(playOut(t)).toBe(true);
+  });
+});

@@ -18,7 +18,8 @@
     "@hush/game-stopwatch": "*",
     "@hush/game-tap-rush": "*",
     "@hush/sdk": "*",
-    "@hush/shared": "*"
+    "@hush/shared": "*",
+    "@hush/game-jakaroo": "*"
   },
   "devDependencies": {
     "@colyseus/sdk": "^0.18.10",

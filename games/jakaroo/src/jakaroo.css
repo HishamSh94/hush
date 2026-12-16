@@ -1,0 +1,138 @@
+/* Jakaroo screens. Class names start with jk- so they never clash with other games.
+   Colours and the "sticker" outline come from @hush/theme (pop.css), loaded by the app. */
+
+/* ---------- TV: setup ---------- */
+.jk-tv { position: relative; height: 100%; overflow: hidden; }
+.jk-setup { padding: 4vh 5vw; display: grid; grid-template-columns: 1.1fr 1fr; grid-template-rows: auto 1fr; gap: 3vh 4vw; }
+.jk-setup-head { grid-column: 1 / -1; }
+.jk-setup-head h1 { margin: 0; font-size: 8vh; line-height: 1; }
+.jk-how { padding: 3vh 3.5vh; border-radius: 4vh; align-self: start; }
+.jk-how h2 { margin: 0 0 1.5vh; font-size: 4vh; }
+.jk-how ul { margin: 0; padding-inline-start: 3.5vh; display: grid; gap: 1.2vh; font-size: 2.9vh; font-weight: 700; }
+.jk-pickers { display: flex; flex-direction: column; gap: 2vh; }
+.jk-pick-title { margin: 0; font-size: 3.6vh; font-weight: 800; }
+.jk-choices { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.6vh; }
+.jk-choice { display: flex; justify-content: space-between; align-items: center; gap: 2vh; padding: 1.6vh 2.4vh; border-radius: 3vh; font-size: 3.6vh; font-weight: 800; }
+.jk-choice .tag { font-size: 2.2vh; }
+.jk-pick-note { margin: 0; font-size: 3vh; font-weight: 700; color: var(--ink-soft); }
+
+/* ---------- TV: the board ---------- */
+.jk-table { display: flex; align-items: center; justify-content: center; gap: 3vw; padding: 2vh 3vw; }
+.jk-board-wrap { position: relative; height: 96vh; aspect-ratio: 1; flex-shrink: 0; }
+.jk-board { width: 100%; height: 100%; display: block; overflow: visible; }
+
+.jk-marble { transition: transform 0.7s cubic-bezier(0.3, 1.4, 0.5, 1); }
+.jk-marble.moved > circle:nth-child(2) { stroke-width: 6; }
+.jk-marble.picked > circle:nth-child(2) { stroke-width: 7; animation: jk-pulse 0.8s ease-in-out infinite alternate; }
+.jk-marble.doomed { animation: jk-shake 0.3s linear infinite; }
+.jk-target { fill: none; stroke: var(--ink); stroke-width: 5; stroke-dasharray: 9 7; animation: jk-spin 4s linear infinite; transform-box: fill-box; transform-origin: center; }
+.jk-glow { animation: jk-glow 1s ease-in-out infinite alternate; }
+.jk-played { animation: jk-drop 0.35s ease-out; }
+.jk-played-rank { font-size: 60px; font-weight: 800; }
+.jk-played-suit { font-size: 22px; font-weight: 800; }
+
+@keyframes jk-pulse { from { opacity: 1; } to { opacity: 0.55; } }
+@keyframes jk-shake { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+@keyframes jk-spin { to { transform: rotate(360deg); } }
+@keyframes jk-glow { from { stroke-width: 6; } to { stroke-width: 12; } }
+@keyframes jk-drop { from { opacity: 0; transform: translate(500px, 460px) rotate(-6deg) scale(1.3); } }
+
+/* Name and avatar beside each Safe lane. */
+.jk-label {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  gap: 0.8vh;
+  padding: 0.5vh 1.2vh 0.5vh 0.6vh;
+  border-radius: 99px;
+  max-width: 19%;
+  border-width: 0.5vh;
+  box-shadow: 0.4vh 0.4vh 0 var(--ink);
+}
+.jk-label.turn { outline: 0.5vh solid var(--ink); outline-offset: 0.3vh; }
+.jk-label-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.1; }
+.jk-label .name { font-size: 2.3vh; font-weight: 800; }
+.jk-label-cards { font-size: 1.6vh; font-weight: 700; color: var(--ink-soft); white-space: nowrap; }
+
+/* Side panel */
+.jk-side { flex: 1; max-width: 46vh; display: flex; flex-direction: column; gap: 2.2vh; }
+.jk-side-title { margin: 0; font-size: 6vh; line-height: 1; }
+.jk-teams { display: grid; gap: 1.6vh; }
+.jk-team { padding: 1.4vh 2vh; border-radius: 2.6vh; }
+.jk-team.won { background: var(--yellow); }
+.jk-team-name { margin: 0 0 0.6vh; font-size: 2.4vh; font-weight: 800; color: var(--ink-soft); }
+.jk-team-row { margin: 0; display: flex; align-items: center; gap: 1vh; font-size: 2.6vh; font-weight: 800; }
+.jk-team-row .name { flex: 1; }
+.jk-dot { width: 2.4vh; height: 2.4vh; border-radius: 50%; border: 0.4vh solid var(--ink); flex-shrink: 0; }
+.jk-safe-count { font-size: 2vh; color: var(--ink-soft); white-space: nowrap; }
+.jk-turn { padding: 2vh; border-radius: 3vh; text-align: center; }
+.jk-turn-label { margin: 0; font-size: 2.4vh; font-weight: 800; }
+.jk-turn-name { display: block; font-size: 5vh; font-weight: 800; line-height: 1.1; }
+.jk-turn-time { margin: 0.6vh 0 0; font-size: 3vh; font-weight: 800; }
+.jk-win { margin: 0; font-size: 5.4vh; font-weight: 800; }
+.jk-last { margin: 0; font-size: 2.8vh; font-weight: 700; animation: jk-fade 0.4s ease-out; }
+.jk-auto { color: var(--ink-soft); }
+@keyframes jk-fade { from { opacity: 0; transform: translateY(1vh); } }
+
+/* ---------- Phone ---------- */
+.jk-phone { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
+.jk-phone h1 { margin: 0; font-size: 30px; }
+.jk-phone-note { margin: 0; font-size: 17px; font-weight: 700; color: var(--ink-soft); }
+.jk-tones { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; max-width: 380px; }
+.jk-tone {
+  min-height: 72px;
+  border-radius: 20px;
+  border: 3px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  font-size: 17px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.jk-tone[aria-pressed='true'] { outline: 4px solid var(--ink); outline-offset: 3px; }
+.jk-tone:disabled { opacity: 0.35; box-shadow: none; cursor: default; }
+.jk-teams-pick { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; max-width: 380px; }
+.jk-team-pick { min-height: 64px; border-radius: 18px; font-size: 17px; font-weight: 800; }
+.jk-team-pick[aria-pressed='true'] { background: var(--yellow); }
+.jk-team-members { display: block; font-size: 13px; font-weight: 700; color: var(--ink-soft); }
+
+.jk-status { display: flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 800; }
+.jk-status .jk-dot { width: 22px; height: 22px; border-width: 3px; }
+.jk-hand { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; width: 100%; max-width: 400px; }
+.jk-card {
+  aspect-ratio: 5 / 7;
+  border-radius: 14px;
+  border: 3px solid var(--ink);
+  background: var(--paper);
+  box-shadow: 3px 3px 0 var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink);
+  font-weight: 800;
+  line-height: 1;
+}
+.jk-card.red { color: var(--coral); }
+.jk-card-rank { font-size: 32px; }
+.jk-card-suit { font-size: 22px; margin-top: 4px; }
+.jk-hand-btn { padding: 0; border: none; background: none; cursor: pointer; }
+.jk-hand-btn:disabled { cursor: default; }
+.jk-hand-btn:disabled .jk-card { opacity: 0.4; box-shadow: none; }
+.jk-hand-btn[aria-pressed='true'] .jk-card { transform: translateY(-10px); background: var(--butter); }
+.jk-options { display: grid; gap: 10px; width: 100%; max-width: 400px; }
+.jk-option {
+  min-height: 56px;
+  padding: 10px 14px;
+  border-radius: 16px;
+  border: 3px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 800;
+  text-align: start;
+  cursor: pointer;
+}
+.jk-option[aria-pressed='true'] { background: var(--yellow); box-shadow: 3px 3px 0 var(--ink); }
+.jk-options-title { margin: 0; font-size: 16px; font-weight: 800; }
+.jk-win-phone { font-size: 34px; font-weight: 800; margin: 0; }

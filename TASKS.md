@@ -111,7 +111,11 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
 - [ ] Tap Rush on real phones with friends (owner)
 - [x] Jakaroo design v2 with the owner's answers (docs/games/jakaroo-design.md), board drawn in Pop Party style
 - [x] Pause for every game: Pause beside End game on the leader's phone; timers, game clock and moves stop; Paused card on TV and phones; Resume (Game SDK); 6 tests
-- [ ] Jakaroo v1: rules + computer player + tests, TV board, phone cards; 2v2, 1v1, 1 v Computer; normal and short game
+- [x] Jakaroo v1 (games/jakaroo): colour + team pick, board on the TV with names/avatars by each Safe, cards on phones,
+      every card rule, J asks which marbles (one swap = automatic), 30 s turn (server plays for you), computer player;
+      1 player = v Computer, 2 = 1 v 1, 3-4 = 2 v 2; normal/short; 30 tests
+- [ ] Jakaroo on real devices (owner): 1 v Computer, then 1 v 1 and 2 v 2 with friends; send notes
+- [ ] Jakaroo later: marbles hop square by square (now they slide), sounds per card
 - [ ] Before the Play Store launch: check "Jakaroo" is not a registered trademark for games (owner)
 - [x] Stopwatch Challenge v1 (games/stopwatch): free for all, solo works too; 5/10/15 rounds; target 1.00-20.00 s;
       one round red button (tap = start, tap = stop), no clock anywhere; points by distance (1000 - 40 per 0.1 s),

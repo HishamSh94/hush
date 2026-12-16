@@ -5,6 +5,7 @@ import { fakeFacts } from '@hush/game-fake-facts/rules';
 import { quickQuiz } from '@hush/game-quick-quiz/rules';
 import { tapRush } from '@hush/game-tap-rush/rules';
 import { stopwatch } from '@hush/game-stopwatch/rules';
+import { jakaroo } from '@hush/game-jakaroo/rules';
 
 /** In the order the leader's game picker shows them. */
 export const GAMES = new Map<string, GameRules>([
@@ -12,5 +13,6 @@ export const GAMES = new Map<string, GameRules>([
   [fakeFacts.info.id, fakeFacts],
   [clueCard.info.id, clueCard],
   [stopwatch.info.id, stopwatch],
+  [jakaroo.info.id, jakaroo],
   [tapRush.info.id, tapRush],
 ]);

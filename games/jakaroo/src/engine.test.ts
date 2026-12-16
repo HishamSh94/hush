@@ -1,0 +1,214 @@
+import { describe, expect, it } from 'vitest';
+import {
+  ARM,
+  HOME,
+  SAFE,
+  TRACK,
+  baseOf,
+  controlled,
+  legalMoves,
+  movesForCard,
+  newDeck,
+  nextSeat,
+  stepsToSafe,
+  tipOf,
+  type Board,
+  type Card,
+  type Rank,
+} from './engine.ts';
+
+/** 2 v 2: seat 0 = Ali (arm 0, team 0), 1 = Sara (arm 1, team 1), 2 = Omar (arm 2, team 0), 3 = Lina (arm 3, team 1). */
+function board(marbles: Record<number, number[]> = {}, holes = 4): Board {
+  const names = ['Ali', 'Sara', 'Omar', 'Lina'];
+  return {
+    holes,
+    seats: names.map((name, i) => ({
+      id: name,
+      name,
+      arm: i,
+      team: (i % 2) as 0 | 1,
+      marbles: marbles[i] ?? [HOME, HOME, HOME, HOME],
+    })),
+  };
+}
+const card = (rank: Rank): Card => ({ rank, suit: 'S' });
+const moves = (b: Board, seat: number, rank: Rank) => movesForCard(b, seat, card(rank), 0);
+/** Where each marble lands, for the first moved marble, per move. */
+const targets = (b: Board, seat: number, rank: Rank) => moves(b, seat, rank).map((m) => m.changes[0]?.to);
+
+describe('Jakaroo board', () => {
+  it('76 squares; Base and tip of each arm; 69 squares from Base to the Safe entrance', () => {
+    expect(TRACK).toBe(4 * ARM);
+    expect(baseOf(0)).toBe(14);
+    expect(tipOf(0)).toBe(7);
+    expect(stepsToSafe(baseOf(0), 0)).toBe(70); // 69 to the tip, +1 into the first hole
+    expect(newDeck()).toHaveLength(52);
+  });
+});
+
+describe('cards', () => {
+  it('A and K bring a marble out onto the Base; not while your own marble is there', () => {
+    const b = board();
+    expect(moves(b, 0, 'A').map((m) => m.kind)).toEqual(['out']);
+    expect(moves(b, 0, 'K')[0]!.changes[0]).toMatchObject({ from: HOME, to: baseOf(0) });
+    const blocked = board({ 0: [baseOf(0), HOME, HOME, HOME] });
+    expect(moves(blocked, 0, 'A').some((m) => m.kind === 'out')).toBe(false);
+  });
+
+  it('bringing out onto someone else\'s marble on your Base knocks it out', () => {
+    const b = board({ 0: [HOME, HOME, HOME, HOME], 1: [baseOf(0), HOME, HOME, HOME] });
+    expect(moves(b, 0, 'A')[0]!.knocked).toEqual([{ seat: 1, marble: 0 }]);
+  });
+
+  it('A moves 1 or 11; Q 12; plain cards their number; 4 goes back', () => {
+    const b = board({ 0: [20, HOME, HOME, HOME] });
+    expect(targets(b, 0, 'A').sort()).toEqual([baseOf(0), 21, 31]); // or bring out a waiting marble
+    expect(targets(b, 0, 'Q')).toEqual([32]);
+    expect(targets(b, 0, '8')).toEqual([28]);
+    expect(targets(b, 0, '4')).toEqual([16]);
+  });
+
+  it('4 goes back past square 0 and past your own Base; never into Safe', () => {
+    const b = board({ 0: [2, baseOf(0) + 1, HOME, HOME] });
+    expect(targets(b, 0, '4').sort((x, y) => x! - y!)).toEqual([11, 74]);
+  });
+
+  it('10: move 10, or make the next player skip', () => {
+    const b = board({ 0: [20, HOME, HOME, HOME] });
+    const m = moves(b, 0, '10');
+    expect(m.map((x) => x.kind)).toEqual(['forward', 'skip']);
+    expect(m[1]!.skip).toBe(1);
+    expect(nextSeat(b, 3)).toBe(0);
+  });
+});
+
+describe('passing and blocking', () => {
+  it('passes opponents and partners, never your own marble', () => {
+    const b = board({ 0: [20, 23, HOME, HOME], 1: [25, HOME, HOME, HOME], 2: [26, HOME, HOME, HOME] });
+    // marble on 20 can't pass the own marble on 23
+    expect(moves(b, 0, '8').map((m) => m.changes[0])).toEqual([{ seat: 0, marble: 1, from: 23, to: 31 }]);
+  });
+
+  it('no half moves: a marble on its own Base blocks the way, the card can\'t move that marble', () => {
+    const sarasBase = baseOf(1); // 33
+    const b = board({ 0: [sarasBase - 3, HOME, HOME, HOME], 1: [sarasBase, HOME, HOME, HOME] });
+    expect(moves(b, 0, '8')).toEqual([]);
+    expect(targets(b, 0, '2')).toEqual([sarasBase - 1]);
+    expect(legalMoves(b, 0, [card('8')]).map((m) => m.kind)).toEqual(['burn']);
+  });
+
+  it('a marble on its own Base can\'t be landed on, swapped or moved by others with a 5', () => {
+    const sarasBase = baseOf(1);
+    const b = board({ 0: [sarasBase - 5, 40, HOME, HOME], 1: [sarasBase, HOME, HOME, HOME] });
+    expect(moves(b, 0, '5').some((m) => m.changes[0]!.seat === 1)).toBe(false);
+    expect(moves(b, 0, 'J')).toEqual([]);
+  });
+
+  it('landing on an opponent or your partner knocks it out', () => {
+    const b = board({ 0: [20, HOME, HOME, HOME], 1: [28, HOME, HOME, HOME], 2: [23, HOME, HOME, HOME] });
+    expect(moves(b, 0, '8')[0]!.knocked).toEqual([{ seat: 1, marble: 0 }]);
+    expect(moves(b, 0, '3')[0]!.knocked).toEqual([{ seat: 2, marble: 0 }]);
+  });
+
+  it('the King moving 13 knocks out every marble it passes', () => {
+    const b = board({ 0: [20, HOME, HOME, HOME], 1: [22, 25, HOME, HOME], 2: [33 - 1, HOME, HOME, HOME] });
+    const k = moves(b, 0, 'K').find((m) => m.kind === 'forward')!;
+    expect(k.changes[0]!.to).toBe(33);
+    expect(k.knocked).toEqual([
+      { seat: 1, marble: 0 },
+      { seat: 1, marble: 1 },
+      { seat: 2, marble: 0 },
+    ]);
+  });
+});
+
+describe('Safe lane', () => {
+  const tip = tipOf(0); // 7
+
+  it('only from your own tip, with the exact count', () => {
+    const b = board({ 0: [tip - 1, HOME, HOME, HOME] }); // 2 from the tip -> hole 0
+    expect(targets(b, 0, '2')).toEqual([SAFE + 0]);
+    expect(targets(b, 0, '5')).toEqual([SAFE + 3]);
+    expect(targets(b, 0, '6')).toEqual([]); // past the end of the lane
+  });
+
+  it('marbles already inside count: you can\'t pass them', () => {
+    const b = board({ 0: [tip - 1, SAFE + 3, SAFE + 2, HOME] });
+    expect(targets(b, 0, '2')).toContain(SAFE + 0);
+    expect(targets(b, 0, '3')).toContain(SAFE + 1);
+    expect(targets(b, 0, '4').includes(SAFE + 2)).toBe(false);
+    expect(targets(b, 0, '5').includes(SAFE + 3)).toBe(false);
+  });
+
+  it('a marble in Safe moves deeper with an exact card; short game has 2 holes', () => {
+    const b = board({ 0: [SAFE + 0, HOME, HOME, HOME] });
+    expect(targets(b, 0, '3')).toEqual([SAFE + 3]);
+    const short = board({ 0: [SAFE + 0, HOME] }, 2);
+    expect(targets(short, 0, '2')).toEqual([]);
+  });
+
+  it('other players pass your tip without entering', () => {
+    const b = board({ 1: [tip - 1, HOME, HOME, HOME] });
+    expect(targets(b, 1, '3')).toEqual([tip + 2]);
+  });
+});
+
+describe('the 5', () => {
+  it('moves any marble on the track: yours, your partner\'s, an opponent\'s', () => {
+    const b = board({ 0: [20, HOME, HOME, HOME], 1: [40, HOME, HOME, HOME], 2: [60, HOME, HOME, HOME] });
+    expect(moves(b, 0, '5').map((m) => [m.changes[0]!.seat, m.changes[0]!.to])).toEqual([
+      [0, 25],
+      [1, 45],
+      [2, 65],
+    ]);
+  });
+
+  it('pushes your partner into Safe, never an opponent', () => {
+    const omarTip = tipOf(2);
+    const saraTip = tipOf(1);
+    const b = board({ 0: [20, HOME, HOME, HOME], 1: [saraTip - 1, HOME, HOME, HOME], 2: [omarTip - 1, HOME, HOME, HOME] });
+    const five = moves(b, 0, '5');
+    expect(five.find((m) => m.changes[0]!.seat === 2)!.changes[0]!.to).toBe(SAFE + 3);
+    expect(five.some((m) => m.changes[0]!.seat === 1)).toBe(false);
+  });
+});
+
+describe('the Jack', () => {
+  it('swaps your marble with any other player\'s marble on the track', () => {
+    const b = board({ 0: [20, 21, HOME, HOME], 1: [40, SAFE, HOME, HOME], 2: [HOME, HOME, HOME, 50] });
+    const j = moves(b, 0, 'J').map((m) => m.changes.map((c) => `${c.seat}:${c.from}->${c.to}`).join(' '));
+    expect(j).toEqual(['0:20->40 1:40->20', '0:20->50 2:50->20', '0:21->40 1:40->21', '0:21->50 2:50->21']);
+  });
+});
+
+describe('the 7', () => {
+  it('one marble 7, or split between two marbles', () => {
+    const b = board({ 0: [20, 40, HOME, HOME] });
+    const seven = moves(b, 0, '7');
+    expect(seven.filter((m) => m.kind === 'forward').map((m) => m.changes[0]!.to)).toEqual([27, 47]);
+    const splits = seven.filter((m) => m.kind === 'split');
+    expect(splits).toHaveLength(6); // 1+6 … 6+1, each split once
+    expect(splits[0]!.changes.map((c) => c.to)).toEqual([21, 46]);
+  });
+
+  it('both parts must be legal', () => {
+    // second marble is 2 in front of the first: the first can only use 1, the second anything
+    const b = board({ 0: [20, 22, HOME, HOME], 1: [24, HOME, HOME, HOME] });
+    const sara = baseOf(1);
+    const blocked = board({ 0: [sara - 3, sara + 1, HOME, HOME], 1: [sara, HOME, HOME, HOME] });
+    expect(moves(blocked, 0, '7').some((m) => m.changes.some((c) => c.marble === 0 && c.to > sara))).toBe(false);
+    expect(moves(b, 0, '7').length).toBeGreaterThan(0);
+  });
+});
+
+describe('partners', () => {
+  it('once all your marbles are in Safe, your cards move your partner\'s marbles', () => {
+    const b = board({ 0: [SAFE, SAFE + 1, SAFE + 2, SAFE + 3], 2: [HOME, HOME, 50, HOME] });
+    expect(controlled(b, 0)).toEqual([2]);
+    expect(moves(b, 0, 'A').map((m) => m.changes[0])).toEqual([
+      { seat: 2, marble: 0, from: HOME, to: baseOf(2) },
+      { seat: 2, marble: 2, from: 50, to: 51 },
+      { seat: 2, marble: 2, from: 50, to: 61 },
+    ]);
+  });
+});

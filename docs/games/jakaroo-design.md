@@ -20,7 +20,11 @@ example position). Pop Party style: butter board, ink outlines, hard shadows, on
   out of Home lands here.
 - **Safe lane:** the coloured holes up the middle of each arm. A marble goes round the whole board
   (69 squares from its Base to its own tip), then from its own tip turns into its Safe lane.
-- **Marbles are numbered 1 to 4** on the TV (1 to 2 in a short game), so the phones can name them.
+- **Marbles have no numbers.** Each player's marbles have their own colour. **Each player picks their
+  colour** at the start (coral, teal, yellow or lavender; first come, first served).
+- **Beside each Safe lane:** the name and avatar of the player who owns it.
+- A phone names a marble by where it is ("Your marble (12 from Safe)", "Omar's marble (on Base)").
+  Tapping an option highlights that marble and its landing square on the TV before you press Play.
 
 ## 2. Modes and options
 
@@ -37,7 +41,11 @@ The party leader picks these in the game options:
 | **Normal** (about 20 to 35 min with 4 players) | 4 | 4 |
 | **Short** | 2 | 2 (the two holes nearest the tip; the other two are not drawn) |
 
-- Teams for 2 v 2 come from the leader's team picker the platform already has.
+- **The mode follows the number of players:** 1 player = 1 v Computer, 2 = 1 v 1, 4 = 2 v 2,
+  3 = 2 v 2 with the computer as the fourth player.
+- **Start of the game:** each player picks a colour on their phone, and in 2 v 2 also a team (two per
+  team). The leader taps Start when everyone has chosen; after 45 seconds anyone who hasn't chosen gets
+  a free colour and team. Team 1 sits on two opposite arms, Team 2 on the other two.
 - 2 v 2 needs 4 players, so on the free plan (2 players) a room plays 1 v 1 or 1 v Computer;
   2 v 2 needs a Hero in the room (docs/DECISIONS.md #22).
 
@@ -154,14 +162,15 @@ The party leader picks these in the game options:
 
 - **Your cards** (up to 4), big, at the bottom. Cards with no legal move are dimmed.
 - **Tap a card, then pick the move** from big buttons the server prepares, written as a result:
-  - "Marble 2: forward 8"
-  - "Marble 1: forward 8, knocks out Omar's Marble 3!"
-  - "Bring a marble out"
-  - (10) "Move 10" / "Make Sara skip a turn"
-  - (5) "Your Marble 2: forward 5" / "Ali's Marble 3 (partner): into Safe" / "Omar's Marble 1: forward 5"
-  - (J) "Swap your Marble 3 with Omar's Marble 1"
-  - (7) "Marble 1: 7" / "Marble 1: 4 + Marble 2: 3" / … every legal split
-  - (K) "Marble 4: forward 13, knocks out 2 marbles!"
+  - "Your marble (on Base): forward 8"
+  - "Your marble (30 from Safe): forward 8, knocks out Omar's marble!"
+  - "Bring out a marble"
+  - (10) "Your marble (20 from Safe): forward 10" / "Make Omar skip a turn"
+  - (5) "Your marble (9 from Safe): forward 5" / "Ali's marble (3 from Safe): into Safe!" / "Omar's marble (40 from Safe): forward 5"
+  - (J) first "Which of your marbles?", then "Swap with…" (each step skipped when there is only one
+    choice; if only one swap is possible at all, tapping the J swaps straight away)
+  - (7) "Your marble (7 from Safe): into Safe!" / "Your marble (on Base) 4 + your marble (50 from Safe) 3" / … every legal split
+  - (K) "Your marble (60 from Safe): forward 13, knocks out 2 marbles!"
 - While a button is pressed, the TV highlights that marble and where it would land. One tap on
   **Play** sends it.
 - Nothing legal: "No move possible: choose a card to burn."

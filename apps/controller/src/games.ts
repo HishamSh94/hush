@@ -11,6 +11,8 @@ import { tapRushInfo } from '@hush/game-tap-rush/info';
 import { TapRushPhone } from '@hush/game-tap-rush/phone';
 import { stopwatchInfo } from '@hush/game-stopwatch/info';
 import { StopwatchPhone } from '@hush/game-stopwatch/phone';
+import { jakarooInfo } from '@hush/game-jakaroo/info';
+import { JakarooPhone } from '@hush/game-jakaroo/phone';
 
 export interface PhoneGame {
   info: GameInfo;
@@ -22,5 +24,6 @@ export const PHONE_GAMES: Record<string, PhoneGame> = {
   [fakeFactsInfo.id]: { info: fakeFactsInfo, Phone: FakeFactsPhone },
   [clueCardInfo.id]: { info: clueCardInfo, Phone: ClueCardPhone },
   [stopwatchInfo.id]: { info: stopwatchInfo, Phone: StopwatchPhone },
+  [jakarooInfo.id]: { info: jakarooInfo, Phone: JakarooPhone },
   [tapRushInfo.id]: { info: tapRushInfo, Phone: TapRushPhone },
 };
