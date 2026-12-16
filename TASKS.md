@@ -45,7 +45,13 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
 
 ## Step 2 - Platform core (weeks 5-10)
 - [x] Name filter (English and Arabic bad words; the same filter checks typed answers)
-- [ ] Avatars
+- [ ] Avatars (owner 2026-12-16): NOT emojis. Original character art in the Pop Party look, drawn for us
+      (SVG, readable on the TV from 3 m and on a phone). Player picks one when joining; shown on the TV, scores, results
+      - Free: 3 male + 3 female characters
+      - Paid (players buy them): 3 male + 3 female EPIC characters, clearly cooler than the free ones
+        (e.g. special outfits, glow, animated details on the TV). Bought avatars stay with the player's account
+      - Owner to decide later: price per avatar or a pack; does Hero include them?
+      - Free avatars can ship first; paid ones need player login + payments (Phase 2)
 - [x] Party leader: hand leadership to another player (player menu); leader picks the game and ends the game
 - [ ] Party leader: mute a player
 - [x] Leader controls on the phone: pick game, start, end game, play again, remove a player
