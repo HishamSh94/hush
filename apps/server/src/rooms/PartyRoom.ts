@@ -60,6 +60,8 @@ export const PartyState = schema(
     /** The game's current phase name, and when it ends (server ms; 0 = no countdown shown). */
     gamePhase: t.string().default(''),
     phaseEndsAt: t.float64().default(0),
+    /** The leader paused the running game. */
+    paused: t.boolean().default(false),
     /** The game's shared view, as JSON text (each game decides its shape). */
     gameView: t.string().default(''),
   },
@@ -131,6 +133,13 @@ export class PartyRoom extends Room<{ state: PartyState }> {
     this.onMessage(MSG.lobby, (client) => {
       if (!this.isLeader(client)) return;
       this.backToLobby();
+    });
+
+    // Only the party leader can pause or resume the running game.
+    this.onMessage(MSG.pause, (client, message: { on?: unknown }) => {
+      if (!this.isLeader(client) || typeof message?.on !== 'boolean' || !this.session) return;
+      const changed = message.on ? this.session.pause() : this.session.resume();
+      if (changed) this.state.paused = message.on;
     });
 
     // Only the party leader can switch night mode, at any time (also during a game).
@@ -310,6 +319,7 @@ export class PartyRoom extends Room<{ state: PartyState }> {
     this.state.gamePhase = '';
     this.state.phaseEndsAt = 0;
     this.state.gameView = '';
+    this.state.paused = false;
     this.setPhase('playing');
 
     const timers = new Set<ReturnType<typeof setTimeout>>();
@@ -347,6 +357,7 @@ export class PartyRoom extends Room<{ state: PartyState }> {
         if (player) player.score = total;
       },
       onEnd: () => {
+        this.state.paused = false;
         this.state.gamePhase = '';
         this.state.phaseEndsAt = 0;
         this.setPhase('results');
@@ -368,6 +379,7 @@ export class PartyRoom extends Room<{ state: PartyState }> {
     this.state.gamePhase = '';
     this.state.phaseEndsAt = 0;
     this.state.gameView = '';
+    this.state.paused = false;
     this.setPhase('lobby');
   }
 

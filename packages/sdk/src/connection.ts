@@ -234,6 +234,7 @@ function toSnapshot(state: any, parseView: (text: string) => unknown, privateVie
       ? {
           id: state.gameId,
           phase: { name: state.gamePhase ?? '', endsAt: state.phaseEndsAt ?? 0 },
+          paused: state.paused ?? false,
           view: parseView(state.gameView ?? ''),
         }
       : null,

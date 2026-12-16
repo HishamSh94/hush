@@ -84,7 +84,10 @@ export interface GameContext {
   leaderId(): string;
   /** The current phase. */
   phase(): PhaseInfo;
-  /** Server time in ms. Use this, never Date.now(), so tests can control time. */
+  /**
+   * The game's clock in ms. Use this, never Date.now(), so tests can control time.
+   * It stands still while the leader has paused the game.
+   */
   now(): number;
   /** Random number 0..1. Use this, never Math.random(), so tests can be repeated exactly. */
   random(): number;
@@ -151,7 +154,8 @@ export interface GameHost {
  * Runs one game for one room. The platform rules it enforces for every game:
  * - inputs only from players in the room, only while the game runs, never after the phase timer ran out;
  * - one timer at a time (a new phase cancels the old timer);
- * - a crash in game code ends the game instead of the room.
+ * - a crash in game code ends the game instead of the room;
+ * - the leader can pause: the phase timer and the game clock stop, and inputs are ignored until resume.
  */
 export class GameSession {
   readonly rules: GameRules;
@@ -165,6 +169,12 @@ export class GameSession {
   private readonly scores = new Map<string, number>();
   private readonly privateViews = new Map<string, unknown>();
   private running = false;
+  /** Pause: when it started (host time; 0 = not paused) and all earlier pauses added up. */
+  private pausedAt = 0;
+  private pausedTotal = 0;
+  /** While paused: ms left on the phase timer (0 = none), and whether its countdown was hidden. */
+  private pausedLeft = 0;
+  private hiddenTimer = false;
 
   private readonly memory: Record<string, unknown>;
 
@@ -181,13 +191,45 @@ export class GameSession {
     return this.running;
   }
 
+  get isPaused(): boolean {
+    return this.pausedAt > 0;
+  }
+
+  /** The leader paused: stop the phase timer and the game clock. False if there is nothing to pause. */
+  pause(): boolean {
+    if (!this.running || this.isPaused) return false;
+    const now = this.host.now();
+    this.pausedAt = now;
+    this.pausedLeft = this.deadline > 0 ? Math.max(1, this.deadline - now) : 0;
+    this.cancelTimer?.();
+    this.cancelTimer = null;
+    this.deadline = 0;
+    // No countdown on the screens while paused.
+    if (this.current.endsAt > 0) this.host.onPhase((this.current = { ...this.current, endsAt: 0 }));
+    return true;
+  }
+
+  /** The leader resumed: the timer goes on with the time it had left. */
+  resume(): boolean {
+    if (!this.running || !this.isPaused) return false;
+    this.pausedTotal += this.host.now() - this.pausedAt;
+    this.pausedAt = 0;
+    const left = this.pausedLeft;
+    this.pausedLeft = 0;
+    if (left > 0) {
+      this.armTimer(left, this.current.name);
+      if (!this.hiddenTimer) this.host.onPhase((this.current = { ...this.current, endsAt: this.deadline }));
+    }
+    return true;
+  }
+
   start() {
     this.running = true;
     this.guard(() => this.game.start(this.ctx));
   }
 
   input(playerId: string, data: unknown) {
-    if (!this.running || !this.game.onInput) return;
+    if (!this.running || this.isPaused || !this.game.onInput) return;
     if (!this.host.players().some((p) => p.id === playerId)) return;
     // Too late: the timer ran out (the server may not have moved on yet, by a few ms).
     if (this.deadline > 0 && this.host.now() >= this.deadline) return;
@@ -208,7 +250,21 @@ export class GameSession {
   /** Stop without showing results (leader pressed "End game", or the room closed). */
   stop() {
     this.running = false;
+    this.pausedAt = 0;
+    this.pausedLeft = 0;
     this.clearTimer();
+  }
+
+  /** Starts the phase timer: after `ms`, the game's onPhaseEnd(name), if still in that phase. */
+  private armTimer(ms: number, name: string) {
+    const phase = this.current;
+    this.deadline = this.host.now() + ms;
+    this.cancelTimer = this.host.setTimer(ms, () => {
+      if (!this.running || this.current.name !== phase.name || this.deadline === 0) return;
+      this.cancelTimer = null;
+      this.deadline = 0;
+      this.guard(() => this.game.onPhaseEnd?.(this.ctx, name));
+    });
   }
 
   private clearTimer() {
@@ -231,25 +287,21 @@ export class GameSession {
       players: () => this.host.players(),
       leaderId: () => this.host.leaderId(),
       phase: () => this.current,
-      now: () => this.host.now(),
+      now: () => (this.isPaused ? this.pausedAt : this.host.now()) - this.pausedTotal,
       random: () => this.host.random(),
       setPhase: (name, seconds, options) => {
         if (!this.running) return;
         this.clearTimer();
         const ms = seconds && seconds > 0 ? Math.round(seconds * 1000) : 0;
-        if (ms > 0) {
-          this.deadline = this.host.now() + ms;
-          this.cancelTimer = this.host.setTimer(ms, () => {
-            // Only if we are still in this phase (setPhase cancels, but be safe).
-            if (!this.running || this.current !== phase) return;
-            this.cancelTimer = null;
-            this.deadline = 0;
-            this.guard(() => this.game.onPhaseEnd?.(this.ctx, name));
-          });
-        }
-        const phase: PhaseInfo = { name, endsAt: ms > 0 && !options?.hideTimer ? this.deadline : 0 };
-        this.current = phase;
-        this.host.onPhase(phase);
+        this.hiddenTimer = options?.hideTimer === true;
+        this.current = { name, endsAt: 0 };
+        if (ms > 0 && this.isPaused) this.pausedLeft = ms; // e.g. a player left while paused: starts on resume
+        else if (ms > 0) {
+          this.pausedLeft = 0;
+          this.armTimer(ms, name);
+          if (!this.hiddenTimer) this.current = { name, endsAt: this.deadline };
+        } else this.pausedLeft = 0;
+        this.host.onPhase(this.current);
       },
       setView: (view) => {
         if (this.running) this.host.onView(view);

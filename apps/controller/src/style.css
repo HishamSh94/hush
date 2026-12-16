@@ -189,6 +189,20 @@ html, body, #root { min-height: 100%; }
   color: var(--ink-soft);
   cursor: pointer;
 }
+.leader-bar { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.pause-card {
+  width: 100%;
+  max-width: 380px;
+  padding: 18px 16px;
+  border-radius: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+.pause-card .hint { margin: 0; }
+.pause-title { margin: 0; font-size: 34px; font-weight: 800; }
 .end-game.armed { background: var(--danger); border-color: var(--ink); color: #fff; }
 
 /* ---------- Results ---------- */

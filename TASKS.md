@@ -110,7 +110,7 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
       GO!, Traps (fake words), Your colour, Tap race, Exactly N; solo works
 - [ ] Tap Rush on real phones with friends (owner)
 - [x] Jakaroo design v2 with the owner's answers (docs/games/jakaroo-design.md), board drawn in Pop Party style
-- [ ] Pause for every game: leader menu Pause/Resume, all timers and the computer stop (Game SDK)
+- [x] Pause for every game: Pause beside End game on the leader's phone; timers, game clock and moves stop; Paused card on TV and phones; Resume (Game SDK); 6 tests
 - [ ] Jakaroo v1: rules + computer player + tests, TV board, phone cards; 2v2, 1v1, 1 v Computer; normal and short game
 - [ ] Before the Play Store launch: check "Jakaroo" is not a registered trademark for games (owner)
 - [x] Stopwatch Challenge v1 (games/stopwatch): free for all, solo works too; 5/10/15 rounds; target 1.00-20.00 s;

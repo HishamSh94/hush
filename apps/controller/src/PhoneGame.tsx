@@ -1,4 +1,4 @@
-// While a game runs: the game's own phone screen, plus "End game" for the leader.
+// While a game runs: the game's own phone screen, plus "Pause" and "End game" for the leader.
 import { useEffect, useState } from 'react';
 import type { PlayerInfo, RoomSnapshot } from '@hush/shared';
 import type { PartyConnection } from '@hush/sdk';
@@ -20,9 +20,23 @@ export function PhoneGame({ snapshot, connection, me, isLeader, disabled }: Prop
   const entry = game ? PHONE_GAMES[game.id] : undefined;
   if (!game || !entry) return <p className="hint">Loading the game…</p>;
   const { Phone } = entry;
+  const paused = game.paused;
+  const pause = (on: boolean) => connection.send({ type: 'pause', on });
   return (
     <>
-      <div className={`game-area ${disabled ? 'paused' : ''}`}>
+      {paused && (
+        <section className="pause-card sticker" role="status">
+          <p className="pause-title">Paused</p>
+          {isLeader ? (
+            <button className="button" onClick={() => pause(false)}>
+              Resume
+            </button>
+          ) : (
+            <p className="hint">The party leader paused the game.</p>
+          )}
+        </section>
+      )}
+      <div className={`game-area ${disabled || paused ? 'paused' : ''}`}>
         <Phone
           view={game.view}
           privateView={snapshot.privateView}
@@ -32,11 +46,20 @@ export function PhoneGame({ snapshot, connection, me, isLeader, disabled }: Prop
           me={me}
           isLeader={isLeader}
           send={(data) => {
-            if (!disabled) connection.send({ type: 'input', data });
+            if (!disabled && !paused) connection.send({ type: 'input', data });
           }}
         />
       </div>
-      {isLeader && <EndGameButton onEnd={() => connection.send({ type: 'lobby' })} />}
+      {isLeader && (
+        <div className="leader-bar">
+          {!paused && (
+            <button className="end-game" onClick={() => pause(true)}>
+              Pause
+            </button>
+          )}
+          <EndGameButton onEnd={() => connection.send({ type: 'lobby' })} />
+        </div>
+      )}
     </>
   );
 }

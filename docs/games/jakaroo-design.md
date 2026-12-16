@@ -131,7 +131,7 @@ The party leader picks these in the game options:
 
 ## 4. Pause (every game, new for the platform)
 
-- The leader's menu (the ••• button) gets **Pause**, in every game.
+- **Pause** sits beside **End game** on the leader's phone, in every game (built 2026-12-17).
 - Paused: every timer stops (turn timers, phase timers, the computer player), the TV shows a big
   "Paused" card, phones show "Paused by the leader" and can't send moves.
 - The leader taps **Resume**: the timers continue from where they stopped.

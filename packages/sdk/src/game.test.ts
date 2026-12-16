@@ -130,3 +130,73 @@ describe('game options (the leader\'s choices)', () => {
     expect(resolveOptions({ ...info, options: undefined }, { language: 'en' })).toEqual({});
   });
 });
+
+describe('pause (leader)', () => {
+  it('stops the timer and the clock; resume goes on with the time that was left', () => {
+    const t = testGame(count, ['Ali']);
+    t.start();
+    t.advance(4_000);
+    expect(t.session.pause()).toBe(true);
+    expect(t.session.isPaused).toBe(true);
+    expect(t.phase()).toEqual({ name: 'round', endsAt: 0 }); // no countdown while paused
+    t.advance(60_000);
+    expect(t.view()).toEqual({ round: 1 }); // nothing happened during the pause
+    expect(t.session.resume()).toBe(true);
+    expect(t.phase()).toEqual({ name: 'round', endsAt: t.now() + 6_000 });
+    t.advance(5_999);
+    expect(t.view()).toEqual({ round: 1 });
+    t.advance(1);
+    expect(t.view()).toEqual({ round: 2 });
+  });
+
+  it('ignores moves while paused; pausing twice or resuming when not paused does nothing', () => {
+    const t = testGame(count, ['Ali']);
+    t.start();
+    expect(t.session.resume()).toBe(false);
+    t.session.pause();
+    expect(t.session.pause()).toBe(false);
+    t.input('Ali', 'tap');
+    expect(t.score('Ali')).toBe(0);
+    t.session.resume();
+    t.input('Ali', 'tap');
+    expect(t.score('Ali')).toBe(1);
+  });
+
+  it('a hidden timer stays hidden after resume', () => {
+    const t = testGame(count, ['Ali']);
+    t.start();
+    t.advance(10_000); // round 2 has a hidden timer
+    t.advance(3_000);
+    t.session.pause();
+    t.session.resume();
+    expect(t.phase()).toEqual({ name: 'round', endsAt: 0 });
+    t.advance(6_999);
+    expect(t.ended()).toBe(false);
+    t.advance(1);
+    expect(t.ended()).toBe(true);
+  });
+
+  it("the game's clock does not count the pause", () => {
+    let seen: number[] = [];
+    const clocked: GameRules = {
+      info: { id: 'clocked', name: 'Clocked', tagline: 'test', minPlayers: 1, maxPlayers: 2 },
+      create: () => ({
+        start(ctx) {
+          seen = [ctx.now()];
+        },
+        onInput(ctx) {
+          seen.push(ctx.now());
+        },
+      }),
+    };
+    const t = testGame(clocked, ['Ali']);
+    t.start();
+    t.advance(1_000);
+    t.session.pause();
+    t.advance(30_000);
+    t.session.resume();
+    t.advance(500);
+    t.input('Ali', 'x');
+    expect(seen[1]! - seen[0]!).toBe(1_500);
+  });
+});

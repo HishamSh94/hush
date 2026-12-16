@@ -24,5 +24,17 @@ export function GameScreen({ snapshot, connection }: { snapshot: RoomSnapshot; c
     );
   }
   const { Tv } = entry;
-  return <Tv view={game.view} phase={game.phase} secondsLeft={secondsLeft} players={snapshot.players} />;
+  return (
+    <>
+      <Tv view={game.view} phase={game.phase} secondsLeft={secondsLeft} players={snapshot.players} />
+      {game.paused && (
+        <div className="pause-cover" role="status">
+          <section className="pause-card sticker">
+            <p className="pause-title">Paused</p>
+            <p className="subtitle">The party leader can resume on their phone.</p>
+          </section>
+        </div>
+      )}
+    </>
+  );
 }

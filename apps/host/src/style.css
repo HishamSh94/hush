@@ -246,3 +246,14 @@
 .podium-who .name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* Nothing on the results screen may be squeezed: the avatars made it fuller. */
 .results > * { flex-shrink: 0; }
+
+/* ---------- Pause (leader) ---------- */
+.pause-cover { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; }
+.pause-cover::before { content: ''; position: absolute; inset: 0; background: var(--cream); opacity: 0.85; }
+.pause-cover .pause-card {
+  position: relative;
+  padding: 5vh 8vh;
+  border-radius: 5vh;
+  text-align: center;
+}
+.pause-title { margin: 0 0 1.5vh; font-size: 12vh; font-weight: 800; line-height: 1; }

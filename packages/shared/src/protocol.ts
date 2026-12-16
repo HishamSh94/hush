@@ -54,6 +54,8 @@ export interface PhaseInfo {
 export interface GameSnapshot {
   id: string;
   phase: PhaseInfo;
+  /** The leader paused the game: timers stand still, moves are ignored, screens show "Paused". */
+  paused: boolean;
   /** What the game shows on the TV and every phone (the game decides its shape). */
   view: unknown;
 }
@@ -130,6 +132,8 @@ export type ControllerMessage =
   | { type: 'makeLeader'; playerId: string }
   /** Leader only: night mode on or off for the whole room. */
   | { type: 'night'; on: boolean }
+  /** Leader only: pause or resume the running game. */
+  | { type: 'pause'; on: boolean }
   /** Leader only: sound effects on the TV on or off. */
   | { type: 'sound'; on: boolean }
   /** Sent when the game page is hidden / shown again on the phone. */
@@ -170,6 +174,7 @@ export const MSG = {
   presence: 'presence',
   lobby: 'lobby',
   night: 'night',
+  pause: 'pause',
   sound: 'sound',
   rename: 'rename',
   avatar: 'avatar',

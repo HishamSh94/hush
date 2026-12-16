@@ -218,6 +218,42 @@ describe('night mode', () => {
   });
 });
 
+describe('pause', () => {
+  it('only the leader pauses; the round waits, moves are ignored; resume finishes it', async () => {
+    const { tv, room, leader, other } = await setup();
+    leader.send('pause', { on: true }); // no game running: nothing to pause
+    await sleep(100);
+    expect(room.state.paused).toBe(false);
+
+    leader.send('start', { gameId: 'test-fast' });
+    await waitUntil(() => room.state.phase === 'playing');
+    other.send('pause', { on: true }); // not the leader: ignored
+    await sleep(50);
+    expect(room.state.paused).toBe(false);
+
+    leader.send('pause', { on: true });
+    await waitUntil(() => tv.state.paused === true && tv.state.phaseEndsAt === 0);
+    other.send('input', { data: 'tap' });
+    await sleep(500); // longer than the 0.3 s round
+    expect(room.state.phase).toBe('playing');
+    expect(room.state.players.get(other.sessionId)!.score).toBe(0);
+
+    leader.send('pause', { on: false });
+    await waitUntil(() => tv.state.paused === false && tv.state.phaseEndsAt > 0);
+    await waitUntil(() => room.state.phase === 'results');
+  });
+
+  it('going back to the lobby clears the pause', async () => {
+    const { room, leader } = await setup();
+    leader.send('start', { gameId: 'test-fast' });
+    await waitUntil(() => room.state.phase === 'playing');
+    leader.send('pause', { on: true });
+    await waitUntil(() => room.state.paused === true);
+    leader.send('lobby', {});
+    await waitUntil(() => room.state.phase === 'lobby' && room.state.paused === false);
+  });
+});
+
 describe('game options (language, category…)', () => {
   /** Shows the options it got, then ends after 0.2 s. */
   const optGame: GameRules = {
