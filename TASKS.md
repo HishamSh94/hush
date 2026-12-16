@@ -8,7 +8,7 @@ Legend: [ ] todo, [x] done. Update this file at the end of every session.
 - [ ] On the TCL (BrowseHere): open hushparty.app; it should go straight to the TV page now. Tell me if it still shows the phone page
 - [ ] Test again: lock a phone mid-game for 30 s, unlock: it should rejoin by itself within a few seconds (seats now held 3 min)
 - [ ] Test again: Stopwatch solo; the Next round button now waits 1.5 s before it can be tapped
-- [ ] Sentry: delete the 4 test issues (Issues page, tick all, Delete): they hold your IP from before IP protection was on
+- [x] Sentry: delete the 4 test issues (Issues page, tick all, Delete): they hold your IP from before IP protection was on
 - [ ] Play Tap Rush (replaced Quick Tap) and send notes
 - [ ] Pick your avatar on your phone and tell me what you think of the characters
 - [ ] Play Stopwatch Challenge on the TV + phone (solo or with friends) and send notes
