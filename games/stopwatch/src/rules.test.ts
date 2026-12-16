@@ -37,7 +37,7 @@ describe('Stopwatch Challenge', () => {
     t.input('Ali', { start: 1 });
     t.input('Sara', { start: 1 });
     t.input('Omar', { start: 1 });
-    expect(t.view().players.map((p: { state: string }) => p.state)).toEqual(['running', 'running', 'running']);
+    expect(t.view().players.map((p: { state: string }) => p.state)).toEqual(['counting', 'counting', 'counting']);
     t.advance(12_000);
     t.input('Ali', { stop: 1, ms: 10_500 }); // exactly 10.50
     t.input('Sara', { stop: 1, ms: 10_754 }); // 0.25 late
@@ -52,6 +52,18 @@ describe('Stopwatch Challenge', () => {
       ['Omar', 900, -150, 400],
     ]);
     expect([t.score('Ali'), t.score('Sara'), t.score('Omar')]).toEqual([1500, 900, 400]);
+  });
+
+  it('the TV never shows who has stopped (a clue about the target)', () => {
+    const t = play(['Ali', 'Sara']);
+    expect(t.view().players.map((p: { state: string }) => p.state)).toEqual(['waiting', 'waiting']);
+    t.input('Ali', { start: 1 });
+    t.input('Sara', { start: 1 });
+    const before = JSON.stringify(t.view());
+    t.advance(3_000);
+    t.input('Ali', { stop: 1, ms: 3_000 });
+    expect(JSON.stringify(t.view())).toBe(before); // nothing changed for the TV
+    expect(t.privateView('Ali')).toEqual({ round: 1, state: 'stopped' }); // only Ali's phone knows
   });
 
   it('points: 40 fewer per 0.1 s off, never below 0', () => {

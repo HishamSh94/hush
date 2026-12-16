@@ -33,6 +33,12 @@ export function seconds(cs: number): string {
 
 export type WatchState = 'waiting' | 'running' | 'stopped';
 
+/**
+ * What the TV shows for a player during a round. Never whether they stopped: that would be a clue
+ * about the target time for everyone still counting.
+ */
+export type TvState = 'waiting' | 'counting';
+
 export interface RoundResult {
   id: string;
   name: string;
@@ -56,8 +62,8 @@ export interface Counter {
 /** Shared view: the TV and every phone see this. */
 export type StopwatchView =
   | { stage: 'intro'; total: number }
-  /** A round: the target time and who is waiting / counting / done (never their times). */
-  | ({ stage: 'play'; target: number; players: { id: string; name: string; state: WatchState }[] } & Counter)
+  /** A round: the target time and who has started (never who stopped, never their times). */
+  | ({ stage: 'play'; target: number; players: { id: string; name: string; state: TvState }[] } & Counter)
   /** The results, closest first. `perfect` = names of players who hit it exactly. */
   | ({ stage: 'reveal'; target: number; results: RoundResult[]; perfect: string[] } & Counter);
 

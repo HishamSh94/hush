@@ -50,8 +50,7 @@
   font-weight: 700;
   max-width: 30vw;
 }
-.sw-chip.running { background: var(--butter); }
-.sw-chip.stopped { background: var(--teal); color: var(--on-tone); }
+.sw-chip.counting { background: var(--butter); }
 .sw-dot { flex: none; width: 2.4vh; height: 2.4vh; border-radius: 50%; border: calc(var(--line) * 0.5) solid var(--ink); }
 .sw-state { flex: none; font-size: 2.4vh; opacity: 0.85; }
 
@@ -153,7 +152,7 @@
 .sw-phone-target { margin: 8px 0 0; font-size: 22px; font-weight: 700; }
 .sw-phone-target strong { font-size: 34px; font-variant-numeric: tabular-nums; }
 
-/* The one big round red button. */
+/* The one big round button: green START, red STOP. */
 .sw-red {
   width: min(72vw, 46vh, 320px);
   aspect-ratio: 1;
@@ -174,6 +173,8 @@
   transition: transform 60ms, box-shadow 60ms;
 }
 .sw-red:active:not(:disabled) { transform: translateY(calc(var(--lift) * 1.6)); box-shadow: 0 calc(var(--lift) * 0.4) 0 var(--ink); }
+/* Green to start; red (pulsing) while your stopwatch runs; grey once stopped. */
+.sw-red.waiting { background: var(--go); color: var(--on-tone); }
 .sw-red.running { animation: sw-pulse 1.4s ease-in-out infinite; }
 .sw-red.stopped { background: var(--ink-faint); color: var(--paper); box-shadow: none; font-size: 30px; cursor: default; }
 .sw-red:focus-visible { outline: 4px solid var(--yellow); outline-offset: 6px; }

@@ -3,18 +3,18 @@
 import type { TvScreenProps } from '@hush/sdk';
 import { useSoundCue } from '@hush/sdk/sound';
 import { seatTone, toneClass } from '@hush/theme';
-import { seconds, type RoundResult, type StopwatchView, type WatchState } from './types.ts';
+import { seconds, type RoundResult, type StopwatchView, type TvState } from './types.ts';
 import './stopwatch.css';
 
 export const HOW_TO_PLAY = [
   'The TV shows a target time, like 7.35 seconds',
-  'Tap the red button on your phone to start your secret stopwatch',
-  'Tap it again when you think the target time has passed. No clock anywhere: count in your head!',
+  'Tap the green START button on your phone to start your secret stopwatch',
+  'It turns red: tap STOP when you think the target time has passed. No clock anywhere: count in your head!',
   'The closer you stop, the more points. Exactly right to the hundredth = PERFECT bonus',
   'Still running after 25 seconds? It stops for you, with 0 points',
 ];
 
-const STATE_LABEL: Record<WatchState, string> = { waiting: 'Ready', running: 'Counting…', stopped: 'Stopped ✓' };
+const STATE_LABEL: Record<TvState, string> = { waiting: 'Ready', counting: 'Counting…' };
 
 /** "+0.25 s" / "−1.50 s" (a real minus sign). */
 export function offText(offCs: number): string {
@@ -67,11 +67,9 @@ function ResultRow({ result, place, seat }: { result: RoundResult; place: number
 }
 
 export function StopwatchTv({ view, secondsLeft, players }: TvScreenProps<StopwatchView | null>) {
-  // Sounds: a new target, each stop, then the results (a fanfare for a PERFECT).
+  // Sounds: a new target, then the results (a fanfare for a PERFECT). No sound on a stop: that would be a clue.
   const play = view?.stage === 'play' ? view : null;
-  const stoppedCount = play ? play.players.filter((p) => p.state === 'stopped').length : 0;
   useSoundCue('whoosh', play ? play.round : null);
-  useSoundCue('tick', play && stoppedCount > 0 ? `${play.round}-${stoppedCount}` : null);
   const reveal = view?.stage === 'reveal' ? view : null;
   useSoundCue('fanfare', reveal && reveal.perfect.length > 0 ? reveal.round : null);
   useSoundCue('reveal', reveal && reveal.perfect.length === 0 ? reveal.round : null);
@@ -106,7 +104,7 @@ export function StopwatchTv({ view, secondsLeft, players }: TvScreenProps<Stopwa
             {seconds(view.target)}
             <small> s</small>
           </p>
-          <p className="sw-note">Tap the red button to start, tap again to stop. Count in your head!</p>
+          <p className="sw-note">Green to start, red to stop. Count in your head!</p>
         </section>
         <ul className="sw-players">
           {view.players.map((p) => (

@@ -41,7 +41,8 @@ export const stopwatch: GameRules = {
         round,
         total,
         target,
-        players: ctx.players().map((p) => ({ id: p.id, name: p.name, state: stateOf(p.id) })),
+        // Started or not, never stopped or not: a stop is a clue about the target for the others.
+        players: ctx.players().map((p) => ({ id: p.id, name: p.name, state: startedAt.has(p.id) ? 'counting' : 'waiting' })),
       } satisfies StopwatchView);
     }
 
@@ -86,8 +87,7 @@ export const stopwatch: GameRules = {
 
     function stop(ctx: GameContext, id: string, cs: number) {
       stopped.set(id, Math.min(cs, LIMIT_CS));
-      tell(ctx, id);
-      showPlay(ctx);
+      tell(ctx, id); // only this phone learns it stopped; the TV view stays the same
       if (ctx.players().every((p) => stopped.has(p.id))) reveal(ctx);
     }
 
