@@ -5,5 +5,6 @@
 // - testing.ts: test helper for game rules (import from '@hush/sdk/testing').
 
 export * from './connection.ts';
+export { reportProblem, startErrorReporting } from './errorReporting.ts';
 export type { GameInfo, GameOption, GameOptionChoice, GameRules } from './game.ts';
 export type { PhoneScreenProps, TvScreenProps } from './screens.ts';

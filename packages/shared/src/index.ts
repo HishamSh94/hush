@@ -34,3 +34,4 @@ export interface ServerHealth {
 export function joinUrl(controllerHost: string, code: string, port: number = PORTS.controller): string {
   return `http://${controllerHost}:${port}/j/${code}`;
 }
+export * from './errorReport.ts';

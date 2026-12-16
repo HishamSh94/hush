@@ -4,6 +4,7 @@ import {
   JoinFailedError,
   joinParty,
   rejoinParty,
+  reportProblem,
   ticketRoomCode,
   type ConnectionStatus,
   type JoinFailure,
@@ -194,11 +195,13 @@ export function App() {
         } else if (again) {
           connection.abandon();
           enter(again);
+          reportProblem('Phone rescued its seat after a stuck reconnect', 'warning');
         } else if (++refusals >= 2 && Date.now() - stuckSince > SEAT_GONE_AFTER_MS) {
           // Refused again and again: the seat really is gone.
           connection.abandon();
           clearTicket();
           setScreen({ kind: 'ended', reason: 'closed' });
+          reportProblem('Phone lost its seat: the server refused the ticket', 'warning');
         }
       } catch {
         /* server unreachable (no Wi-Fi yet): try again on the next tick */

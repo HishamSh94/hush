@@ -6,7 +6,7 @@ import { APP_NAME, SITE } from '@hush/shared';
 import { SiteFooter } from './SiteFooter.tsx';
 
 import { CONTACT_EMAIL } from './site.ts';
-const LAST_UPDATED = '16 December 2026';
+const LAST_UPDATED = '17 December 2026';
 const MIN_AGE = 7;
 
 const mail = <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>;
@@ -42,6 +42,7 @@ export function PrivacyPolicy() {
       <ul>
         <li>You don't need an account to play.</li>
         <li>No ads, no tracking, no analytics, and no cookies for any of those.</li>
+        <li>If the game breaks, it sends us an error report so we can fix it. It never includes your name or answers.</li>
         <li>We never sell or share your information for advertising.</li>
         <li>Your name and answers exist only while your game room is open. Then they are gone.</li>
       </ul>
@@ -73,6 +74,15 @@ export function PrivacyPolicy() {
         and may keep short-lived logs under their own policies. We don't use this information to identify you.
       </p>
 
+      <h3>Error reports</h3>
+      <p>
+        When something goes wrong (the page crashes, or a phone can't get its seat back), the game sends an
+        error report so we can fix it. A report contains the error and where in the game's code it happened,
+        the page (with the room code removed), whether it came from a phone, the TV or the server, and your
+        browser type (for example "Chrome on Android"). It never contains your name, your answers or anything
+        you typed, and we ask our provider not to store IP addresses. Reports are kept for up to 90 days.
+      </p>
+
       <h2>Who helps us run the game</h2>
       <ul>
         <li>
@@ -81,10 +91,13 @@ export function PrivacyPolicy() {
         <li>
           <strong>Render</strong> runs the game server, in Frankfurt, Germany.
         </li>
+        <li>
+          <strong>Sentry</strong> receives the error reports described above.
+        </li>
       </ul>
       <p>
         These providers may process data in countries other than yours. The site loads no fonts, scripts or images
-        from anyone else.
+        from anyone else; error reports are sent straight from the page to Sentry.
       </p>
 
       <h2>Children</h2>

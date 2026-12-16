@@ -1,7 +1,7 @@
 // The shared look loads first, so app and game styles can build on it.
 import '@hush/theme/pop.css';
 import { StrictMode, type ReactNode } from 'react';
-import { configureServer } from '@hush/sdk';
+import { configureServer, reportProblem, startErrorReporting } from '@hush/sdk';
 import { createRoot } from 'react-dom/client';
 import { App } from './App.tsx';
 import { Landing } from './Landing.tsx';
@@ -11,6 +11,8 @@ import { SERVER_URL, isPhoneLike, isTvLike, tvUrl } from './site.ts';
 
 // Online: talk to the game server at its own address. At home: the PC itself.
 configureServer(SERVER_URL);
+// Crashes on the real website go to Sentry (never at home).
+startErrorReporting('phone', import.meta.env.PROD);
 
 /**
  * Which page to show:
@@ -32,4 +34,4 @@ function page(): ReactNode {
 // A TV opening hushparty.app goes straight to the TV page (the remote is awkward on a web page).
 const toTv = import.meta.env.PROD && (location.pathname === '/' || location.pathname === '') && isTvLike();
 if (toTv) location.replace(tvUrl());
-else createRoot(document.getElementById('root')!).render(<StrictMode>{page()}</StrictMode>);
+else createRoot(document.getElementById('root')!, { onUncaughtError: (error) => reportProblem(error) }).render(<StrictMode>{page()}</StrictMode>);

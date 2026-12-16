@@ -8,6 +8,7 @@ Legend: [ ] todo, [x] done. Update this file at the end of every session.
 - [ ] On the TCL (BrowseHere): open hushparty.app; it should go straight to the TV page now. Tell me if it still shows the phone page
 - [ ] Test again: lock a phone mid-game for 30 s, unlock: it should rejoin by itself within a few seconds (seats now held 3 min)
 - [ ] Test again: Stopwatch solo; the Next round button now waits 1.5 s before it can be tapped
+- [ ] Create a free Sentry account (steps in the chat, 2026-12-17) and send me the DSN address; error reports switch on after that
 - [ ] Play Tap Rush (replaced Quick Tap) and send notes
 - [ ] Pick your avatar on your phone and tell me what you think of the characters
 - [ ] Play Stopwatch Challenge on the TV + phone (solo or with friends) and send notes
@@ -84,7 +85,7 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
 - [ ] Owner tries the arrows + OK on the TCL TV remote at hushparty.app
 - [x] Scoreboard and results screens (TV podium for the top 3)
 - [ ] Analytics events (join funnel, time to join, rematch)
-- [ ] Error tracking
+- [~] Error tracking: built (phones, TV, server -> Sentry, own small code, no library; privacy policy updated). Off until the owner sends the Sentry DSN; then put it in packages/shared/src/errorReport.ts (SENTRY_DSN)
 
 ## Step 3 - Games 1 and 2 (weeks 11-15)
 - [x] Quick Quiz v1: leader picks language (English/Arabic) then category (Football, General knowledge, Mix); 10 questions; read 4 s, answer 20 s (ends early when all answered), reveal, scoreboard; 500 + up to 500 speed points

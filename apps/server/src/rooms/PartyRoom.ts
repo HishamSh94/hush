@@ -18,6 +18,7 @@ import {
 } from '@hush/shared';
 import { GameSession, resolveOptions, type GameOptions, type GameRules } from '@hush/sdk/game';
 import { GAMES } from '../games.ts';
+import { reportServerProblem } from '../errorReporting.ts';
 
 // ---------- Synced state (sent to every screen automatically) ----------
 
@@ -352,6 +353,7 @@ export class PartyRoom extends Room<{ state: PartyState }> {
       },
       onCrash: (error) => {
         console.error(`[${this.roomId}] game "${rules.info.id}" crashed:`, error);
+        void reportServerProblem(error, `game:${rules.info.id}`, { game: rules.info.id });
         this.backToLobby();
       },
     }, options, this.gameMemory(rules.info.id));
