@@ -1,6 +1,6 @@
 // Sends crashes from the phone and TV pages to Sentry (format: @hush/shared errorReport.ts).
 // Off at home (npm run dev) and while SENTRY_DSN is empty.
-import { ReportLimiter, SENTRY_DSN, buildEnvelope, parseDsn, type ReportApp, type ReportLevel, type SentryTarget } from '@hush/shared';
+import { ReportLimiter, SENTRY_DSN_WEB, buildEnvelope, parseDsn, type ReportApp, type ReportLevel, type SentryTarget } from '@hush/shared';
 
 let app: ReportApp | null = null;
 let target: SentryTarget | null = null;
@@ -10,7 +10,7 @@ const limiter = new ReportLimiter(10);
 /** Call once at start-up. `enabled`: only on the real website (import.meta.env.PROD). */
 export function startErrorReporting(which: ReportApp, enabled: boolean) {
   if (!enabled || app) return;
-  target = parseDsn(SENTRY_DSN);
+  target = parseDsn(SENTRY_DSN_WEB);
   if (!target) return;
   app = which;
   addEventListener('error', (event) => {

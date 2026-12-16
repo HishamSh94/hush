@@ -1,8 +1,8 @@
 // Sends server crashes, and games whose rules crashed, to Sentry (format: @hush/shared errorReport.ts).
 // Only on the real server (Render sets RENDER=true) and only when SENTRY_DSN is filled in.
-import { ReportLimiter, SENTRY_DSN, buildEnvelope, parseDsn, type ReportLevel } from '@hush/shared';
+import { ReportLimiter, SENTRY_DSN_SERVER, buildEnvelope, parseDsn, type ReportLevel } from '@hush/shared';
 
-const target = process.env.RENDER ? parseDsn(SENTRY_DSN) : null;
+const target = process.env.RENDER ? parseDsn(SENTRY_DSN_SERVER) : null;
 /** At most 50 reports an hour, each problem once an hour. */
 let limiter = new ReportLimiter(50);
 setInterval(() => (limiter = new ReportLimiter(50)), 60 * 60 * 1000).unref();
@@ -31,9 +31,14 @@ export async function reportServerProblem(
 
 /** A crash the server can't recover from: report it, then stop (Render starts a fresh server). */
 export function reportCrashesThenExit() {
+  const realExit = process.exit.bind(process);
   const fatal = (error: unknown) => {
     console.error('Server crashed:', error);
-    void reportServerProblem(error, 'server').finally(() => process.exit(1));
+    const sent = reportServerProblem(error, 'server');
+    // The game library (Colyseus) also listens for crashes and stops the server straight away:
+    // hold any stop until the report is out (reportServerProblem gives up after 3 s).
+    process.exit = ((code?: number) => void sent.finally(() => realExit(code))) as typeof process.exit;
+    void sent.finally(() => realExit(1));
   };
   process.on('uncaughtException', fatal);
   process.on('unhandledRejection', fatal);

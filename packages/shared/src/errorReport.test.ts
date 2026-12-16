@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ReportLimiter, buildEnvelope, cleanPath, parseDsn, parseStack } from './errorReport.ts';
+import { ReportLimiter, SENTRY_DSN_SERVER, SENTRY_DSN_WEB, buildEnvelope, cleanPath, parseDsn, parseStack } from './errorReport.ts';
 
 const DSN = 'https://abc123@o42.ingest.de.sentry.io/7';
 
@@ -8,6 +8,8 @@ describe('error reports', () => {
     expect(parseDsn(DSN)).toEqual({ url: 'https://o42.ingest.de.sentry.io/api/7/envelope/?sentry_version=7&sentry_key=abc123', dsn: DSN });
     expect(parseDsn('')).toBeNull();
     expect(parseDsn('not a dsn')).toBeNull();
+    expect(parseDsn(SENTRY_DSN_WEB)).not.toBeNull();
+    expect(parseDsn(SENTRY_DSN_SERVER)).not.toBeNull();
   });
 
   it('reads Chrome and Safari stack traces, oldest call first', () => {

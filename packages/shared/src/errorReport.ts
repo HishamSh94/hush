@@ -5,10 +5,14 @@
 // the app (phone / tv / server) and the browser type. Never player names, answers or IP addresses.
 
 /**
- * The project's Sentry address (its "DSN"). Empty = reporting is off.
- * Not a secret: Sentry designs it to be public, it only allows sending reports.
+ * Where reports go: the Sentry projects' addresses ("DSN"), data stored in the EU.
+ * Not secrets: Sentry designs them to be public, they only allow sending reports.
+ * Empty = reporting is off.
  */
-export const SENTRY_DSN = '';
+/** Phones and the TV (Sentry project hush-party-web). */
+export const SENTRY_DSN_WEB = 'https://74945742f9d17ac6cced07e0e2f72e38@o4512611855499264.ingest.de.sentry.io/4512611875553360';
+/** The game server (Sentry project hush-party-server). */
+export const SENTRY_DSN_SERVER = 'https://1830a85e44d000324fa73293e60ed1a5@o4512611855499264.ingest.de.sentry.io/4512611875684432';
 
 export type ReportApp = 'phone' | 'tv' | 'server';
 export type ReportLevel = 'error' | 'warning';
