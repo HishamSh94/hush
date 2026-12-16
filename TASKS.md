@@ -122,6 +122,15 @@ Players log in; the TV never does. The game is free for 2 players. One Hero in t
       Owner opens the Stripe account; nothing is charged until the owner switches it on
 - [ ] Privacy policy + terms updated for accounts and payments (before charging anyone)
 
+## Phase 2 - Owner admin dashboard (owner 2026-12-16)
+A private page at hushparty.app/admin, only for the owner.
+- [ ] Locked: only the owner's own Google/Apple login gets in (everyone else sees "not allowed"); no password in the code
+- [ ] Players and logins: new sign-ups, daily/monthly active players, Google vs Apple, search a player
+- [ ] Money: Hero sales by plan (day / month / year), revenue after store and Stripe fees, active subscriptions, cancellations
+- [ ] Play statistics: rooms opened, games played per game, players per room, join success, average party length
+- [ ] Give Hero to a player (search by name or email): an on/off toggle per player, optional end date, for testing and gifts
+- [ ] A list of every Hero given by hand (who, when, until when), so gifts are never mixed up with real sales
+
 ## Phase 2 - Apps (required, owner 2026-12-16)
 The apps wrap the same website, so every game and fix reaches the apps too.
 - [ ] Google TV app: Kotlin shell with a full-screen WebView around hushparty.app/tv; TV remote works; app icon and TV banner
