@@ -66,6 +66,9 @@ export function Landing() {
                 Start a party on this screen
               </a>
               <p className="hint">Players: open hushparty.app on your phone, or scan the code on the TV.</p>
+              <a className="switch-link" href="/join">
+                Join a game from this device instead
+              </a>
             </>
           )}
         </div>

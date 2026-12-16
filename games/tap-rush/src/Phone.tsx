@@ -1,6 +1,7 @@
 // Tap Rush on the phone: one big tap button. The phone never shows GO or the colours: watch the TV!
 import { useEffect, useState } from 'react';
 import type { PhoneScreenProps } from '@hush/sdk';
+import { useTapGuard } from '@hush/sdk/tap-guard';
 import { toneClass } from '@hush/theme';
 import { CHALLENGE_INFO, type TapRushInput, type TapRushPrivate, type TapRushView } from './types.ts';
 import { COLOUR_NAME, HOW_TO_PLAY } from './Tv.tsx';
@@ -12,6 +13,8 @@ export function TapRushPhone({ view, privateView, me, isLeader, send }: PhoneScr
   // Tap race: this phone counts its own taps (the TV shows everyone's).
   const [count, setCount] = useState(0);
   useEffect(() => setCount(0), [round]);
+  // The Next button appears where the TAP button was: ignore the finger still lifting from it.
+  const nextReady = useTapGuard(view?.stage === 'result' ? round : null);
 
   if (!view) return <div className="tr-phone" />;
 
@@ -83,7 +86,7 @@ export function TapRushPhone({ view, privateView, me, isLeader, send }: PhoneScr
           )}
         </section>
         {isLeader && (
-          <button className="button" onClick={() => send_({ next: true })}>
+          <button className="button" disabled={!nextReady} onClick={() => send_({ next: true })}>
             {last ? 'See final results' : 'Next round'}
           </button>
         )}

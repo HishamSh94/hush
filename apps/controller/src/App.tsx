@@ -64,6 +64,11 @@ function rejoinOnce(ticket: string) {
   return firstRejoin;
 }
 
+/** Reconnecting this long without success: get the seat back with the ticket instead. */
+const STUCK_AFTER_MS = 5000;
+/** The server refused the ticket for this long: the seat is gone (it can refuse briefly while it notices the drop). */
+const SEAT_GONE_AFTER_MS = 20_000;
+
 /** Colyseus gave up retrying, or the socket died abnormally: worth one more try with the ticket. */
 const CLOSE_FAILED_TO_RECONNECT = 4003;
 const CLOSE_ABNORMAL = 1006;
@@ -161,12 +166,67 @@ export function App() {
       clearTicket();
       setScreen({ kind: 'ended', reason: 'closed' });
     });
+    // Watchdog: a reconnect try can hang forever after the phone wakes up (the library then waits on it).
+    // Stuck for a few seconds, or the screen just came back on? Get the seat back with the saved ticket,
+    // the same thing a page refresh does.
+    let stuckSince: number | null = null;
+    let kickNow = false;
+    let refusals = 0;
+    let trying = false;
+    const unstick = async () => {
+      if (connection.status() !== 'reconnecting') {
+        stuckSince = null;
+        refusals = 0;
+        return;
+      }
+      if (document.hidden || trying) return;
+      stuckSince ??= Date.now();
+      if (!kickNow && Date.now() - stuckSince < STUCK_AFTER_MS) return;
+      kickNow = false;
+      const ticket = loadTicket();
+      if (!ticket) return;
+      trying = true;
+      try {
+        const again = await rejoinParty(ticket);
+        if (connection.status() !== 'reconnecting') {
+          // The connection came back by itself meanwhile: keep it.
+          if (again) void again.leave().catch(() => undefined);
+        } else if (again) {
+          connection.abandon();
+          enter(again);
+        } else if (++refusals >= 2 && Date.now() - stuckSince > SEAT_GONE_AFTER_MS) {
+          // Refused again and again: the seat really is gone.
+          connection.abandon();
+          clearTicket();
+          setScreen({ kind: 'ended', reason: 'closed' });
+        }
+      } catch {
+        /* server unreachable (no Wi-Fi yet): try again on the next tick */
+      } finally {
+        trying = false;
+      }
+    };
+    const tick = setInterval(() => void unstick(), 2000);
+    const onWake = () => {
+      // Coming back from sleep: don't wait for the stuck try.
+      if (!document.hidden && connection.status() === 'reconnecting') kickNow = true;
+      void unstick();
+    };
+    document.addEventListener('visibilitychange', onWake);
+    addEventListener('online', onWake);
+    addEventListener('pageshow', onWake);
     // Development only: type hushDrop() in the browser console to fake a Wi-Fi drop.
     if (import.meta.env.DEV) (window as unknown as { hushDrop?: () => void }).hushDrop = () => connection.simulateDrop();
+    // hushHang(): the same, but the first retry hangs (as when a phone wakes up); the watchdog should recover.
+    if (import.meta.env.DEV) (window as unknown as { hushHang?: () => void }).hushHang = () => connection.simulateStuckDrop();
     return () => {
       offChange();
       offStatus();
       offClosed();
+      clearInterval(tick);
+      document.removeEventListener('visibilitychange', onWake);
+      removeEventListener('online', onWake);
+      removeEventListener('pageshow', onWake);
     };
   }, [connection, enter]);
 

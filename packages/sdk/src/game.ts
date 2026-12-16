@@ -276,3 +276,10 @@ export class GameSession {
     };
   }
 }
+
+/**
+ * Ghost taps: a game button that reacts on touch can end a round at once, and the finger lifting a
+ * moment later lands on the Next button that appeared in its place. Rules ignore the leader's "next"
+ * this long after showing results; phones keep the Next button disabled as long (useTapGuard).
+ */
+export const TAP_GUARD_MS = 1500;

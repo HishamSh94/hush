@@ -5,7 +5,9 @@ Legend: [ ] todo, [x] done. Update this file at the end of every session.
 ## Owner to-do (Hisham, added 2026-12-16)
 - [ ] Play Clue Card with friends on hushparty.app (4+ players) and send notes
 - [ ] Review the Arabic word list: content/ar/clue-card/words.json (words to remove, change or add)
-- [ ] Try the TV remote on the TCL: open hushparty.app, press the arrows and OK
+- [ ] On the TCL (BrowseHere): open hushparty.app; it should go straight to the TV page now. Tell me if it still shows the phone page
+- [ ] Test again: lock a phone mid-game for 30 s, unlock: it should rejoin by itself within a few seconds (seats now held 3 min)
+- [ ] Test again: Stopwatch solo; the Next round button now waits 1.5 s before it can be tapped
 - [ ] Play Tap Rush (replaced Quick Tap) and send notes
 - [ ] Pick your avatar on your phone and tell me what you think of the characters
 - [ ] Play Stopwatch Challenge on the TV + phone (solo or with friends) and send notes
@@ -152,6 +154,7 @@ A private page at hushparty.app/admin, only for the owner.
 ## Phase 2 - Apps (required, owner 2026-12-16)
 The apps wrap the same website, so every game and fix reaches the apps too.
 - [ ] Google TV app: Kotlin shell with a full-screen WebView around hushparty.app/tv; TV remote works; app icon and TV banner
+      (the real fix for the remote: TV browsers like BrowseHere turn the arrows into a mouse cursor)
 - [ ] Google TV app: test on the owner's TCL TV, then publish on Google Play (Android TV / Google TV section)
 - [ ] Phone app for Android: Capacitor wrapper around the player page; Google login; publish on Google Play
 - [ ] Phone app for iPhone: Capacitor wrapper; Sign in with Apple; publish on the App Store

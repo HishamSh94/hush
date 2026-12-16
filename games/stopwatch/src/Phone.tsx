@@ -3,6 +3,7 @@
 // until the results. After 25 seconds it stops itself.
 import { useEffect, useRef, useState } from 'react';
 import type { PhoneScreenProps } from '@hush/sdk';
+import { useTapGuard } from '@hush/sdk/tap-guard';
 import { LIMIT_CS, seconds, type StopwatchInput, type StopwatchPrivate, type StopwatchView, type WatchState } from './types.ts';
 import { HOW_TO_PLAY, offText } from './Tv.tsx';
 import './stopwatch.css';
@@ -21,6 +22,8 @@ export function StopwatchPhone({ view, privateView, me, isLeader, send }: PhoneS
   const order: WatchState[] = ['waiting', 'running', 'stopped'];
   const state = order[Math.max(order.indexOf(server), order.indexOf(mine))]!;
   const playing = view?.stage === 'play';
+  // The Next button appears where STOP was: ignore the finger still lifting from it.
+  const nextReady = useTapGuard(view?.stage === 'reveal' ? round : null);
 
   const send_ = (input: StopwatchInput) => send(input);
 
@@ -101,7 +104,7 @@ export function StopwatchPhone({ view, privateView, me, isLeader, send }: PhoneS
           )}
         </section>
         {isLeader && (
-          <button className="button" onClick={() => send_({ next: true })}>
+          <button className="button" disabled={!nextReady} onClick={() => send_({ next: true })}>
             {last ? 'See final results' : 'Next round'}
           </button>
         )}

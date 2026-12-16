@@ -11,13 +11,26 @@ export function tvUrl(): string {
 }
 
 /**
- * A phone or tablet (touch screen first), as opposed to a computer or TV.
- * Computers and TVs have a mouse or a remote as their main pointer, so they are not "coarse".
+ * A TV by its browser's own description (Android TV / Google TV, Fire TV, Bravia, Tizen, webOS…).
+ * These go straight to the TV page: on a TV the remote is awkward, so no extra page in between.
+ */
+export function isTvLike(): boolean {
+  return /Android ?TV|Google ?TV|GoogleTV|BRAVIA|AFT[A-Z]|SmartTV|SMART-TV|HbbTV|Tizen|Web0S|webOS|CrKey|NetCast|TV Safari|; ?TV[;)]/i.test(
+    navigator.userAgent,
+  );
+}
+
+/**
+ * A phone (touch screen first, small screen), as opposed to a computer, tablet or TV.
+ * Some TV browsers say they are phones, so the screen size decides: no phone is 500 px on its short side,
+ * every TV is at least 540.
  */
 export function isPhoneLike(): boolean {
+  if (isTvLike()) return false;
   const touchFirst = window.matchMedia?.('(pointer: coarse)').matches ?? false;
-  const mobileBrowser = /Mobi|iPhone|iPod/i.test(navigator.userAgent);
-  return touchFirst || mobileBrowser;
+  const mobileBrowser = /Mobi|iPhone|iPod|Android/i.test(navigator.userAgent);
+  const shortSide = Math.min(screen.width, screen.height);
+  return (touchFirst || mobileBrowser) && shortSide < 500;
 }
 
 /** Public contact address (privacy questions and support), shown on the site. */

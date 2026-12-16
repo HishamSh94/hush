@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { testGame } from '@hush/sdk/testing';
+import { TAP_GUARD_MS } from '@hush/sdk/game';
 import { stopwatch } from './rules.ts';
 import { pointsFor } from './types.ts';
 
@@ -137,10 +138,27 @@ describe('Stopwatch Challenge', () => {
       t.advance(1_000);
       t.input('Ali', { stop: round, ms: 1_000 });
       expect(t.view().stage).toBe('reveal');
-      if (round % 2) t.input('Ali', { next: true });
+      if (round % 2) {
+        t.advance(TAP_GUARD_MS);
+        t.input('Ali', { next: true });
+      }
       else t.advance(12_000);
     }
     expect(t.ended()).toBe(true);
+  });
+
+  it('a Next right as the results appear is ignored (the finger lifting from STOP)', () => {
+    const t = play(['Ali']);
+    t.input('Ali', { start: 1 });
+    t.advance(2_000);
+    t.input('Ali', { stop: 1, ms: 2_000 });
+    expect(t.view().stage).toBe('reveal');
+    t.advance(300);
+    t.input('Ali', { next: true }); // ghost tap
+    expect(t.view()).toMatchObject({ stage: 'reveal', round: 1 });
+    t.advance(TAP_GUARD_MS);
+    t.input('Ali', { next: true }); // a real tap
+    expect(t.view()).toMatchObject({ stage: 'play', round: 2 });
   });
 
   it('a player who leaves mid-round does not hold up the others', () => {

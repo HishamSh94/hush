@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { testGame, type TestGame } from '@hush/sdk/testing';
+import { TAP_GUARD_MS } from '@hush/sdk/game';
 import { tapRush } from './rules.ts';
 import { CHALLENGES, type Challenge } from './types.ts';
 
@@ -17,6 +18,7 @@ function play(names = ['Ali', 'Sara', 'Omar'], rounds = '5') {
 
 /** Ends the current round's results and the next announce. */
 function nextRound(t: TestGame) {
+  t.advance(TAP_GUARD_MS); // a Next right as the results appear is ignored (ghost tap)
   t.input('Ali', { next: true });
   t.advance(4_000);
 }

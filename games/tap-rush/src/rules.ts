@@ -1,7 +1,7 @@
 // Tap Rush: every round is a surprise reflex challenge (see CHALLENGE_INFO). Players watch the TV and tap
 // their phone. The first round is always GO! (the simplest); after that the challenges come in a shuffled
 // order, each kind once before any repeats.
-import type { GameContext, GamePlayer, GameRules } from '@hush/sdk/game';
+import { TAP_GUARD_MS, type GameContext, type GamePlayer, type GameRules } from '@hush/sdk/game';
 import { TONES, seatTone, type Tone } from '@hush/theme';
 import { tapRushInfo } from './info.ts';
 import {
@@ -48,6 +48,8 @@ export const tapRush: GameRules = {
     let steps: Step[] = [];
     let step = 0;
     let goAt = 0;
+    /** When the results appeared (a "next" right after is a ghost tap from the TAP button). */
+    let resultAt = 0;
     const out = new Map<string, string>(); // id -> what they tapped on ('' = blank screen)
     const reactions = new Map<string, number>(); // id -> ms after GO
 
@@ -258,6 +260,7 @@ export const tapRush: GameRules = {
       }
       for (const row of rows) if (row.points > 0) ctx.addScore(row.id, row.points);
       ctx.setPhase('result', RESULT_SECONDS);
+      resultAt = ctx.now();
       ctx.setView({ stage: 'result', ...counter(), rows, ...(target ? { target } : {}) } satisfies TapRushView);
     }
 
@@ -329,7 +332,8 @@ export const tapRush: GameRules = {
         const input = (raw ?? {}) as { tap?: unknown; next?: unknown };
         const phase = ctx.phase().name;
         if (input.next === true) {
-          if (playerId === ctx.leaderId() && (phase === 'intro' || phase === 'result')) next(ctx);
+          const tooSoon = phase === 'result' && ctx.now() - resultAt < TAP_GUARD_MS;
+          if (playerId === ctx.leaderId() && (phase === 'intro' || phase === 'result') && !tooSoon) next(ctx);
           return;
         }
         if (input.tap !== round) return;

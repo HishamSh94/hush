@@ -7,7 +7,7 @@ import { App } from './App.tsx';
 import { Landing } from './Landing.tsx';
 import { PrivacyPolicy, TermsOfUse } from './Legal.tsx';
 import './style.css';
-import { SERVER_URL, isPhoneLike } from './site.ts';
+import { SERVER_URL, isPhoneLike, isTvLike, tvUrl } from './site.ts';
 
 // Online: talk to the game server at its own address. At home: the PC itself.
 configureServer(SERVER_URL);
@@ -16,7 +16,7 @@ configureServer(SERVER_URL);
  * Which page to show:
  *   /privacy, /terms   the legal pages
  *   /about             the landing page
- *   /                  online on a computer or TV: the landing page ("Start a party on this screen");
+ *   /                  online on a TV: straight to the TV page; on a computer or tablet: the landing page
  *                      on a phone (and always at home on port 5174): the join form
  *   anything else      the phone app (/j/ABCD from the QR code, …)
  */
@@ -29,4 +29,7 @@ function page(): ReactNode {
   return <App />;
 }
 
-createRoot(document.getElementById('root')!).render(<StrictMode>{page()}</StrictMode>);
+// A TV opening hushparty.app goes straight to the TV page (the remote is awkward on a web page).
+const toTv = import.meta.env.PROD && (location.pathname === '/' || location.pathname === '') && isTvLike();
+if (toTv) location.replace(tvUrl());
+else createRoot(document.getElementById('root')!).render(<StrictMode>{page()}</StrictMode>);

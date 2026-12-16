@@ -51,6 +51,13 @@ export interface PartyConnection {
   leave(): Promise<void>;
   /** Testing only: cut the connection as if Wi-Fi dropped. Automatic reconnection then kicks in. */
   simulateDrop(): void;
+  /** Testing only: cut the connection and make the first retry hang, as it can when a phone wakes up. */
+  simulateStuckDrop(): void;
+  /**
+   * Give up on this connection without leaving the seat: stop its own reconnect attempts and listeners.
+   * Used when the page gets the seat back another way (rejoinParty with the ticket).
+   */
+  abandon(): void;
 }
 
 let configuredServer: string | null = null;
@@ -268,8 +275,9 @@ function clockSync(room: Room<any>) {
 
 /**
  * Keep retrying for the whole time the server holds the seat:
- * waits 0.2s, 0.4s, 0.8s, 1.6s, then every 3s, about 25 tries (just over 60 seconds).
+ * waits 0.2s, 0.4s, 0.8s, 1.6s, then every 3s, until just after the seat would be given away.
  * minUptime 0: reconnect even if the drop happens right after joining.
+ * (A try can hang when a phone wakes up; the phone page then gets the seat back with rejoinParty.)
  */
 function tuneReconnection(room: Room<any>) {
   room.reconnection.minUptime = 0;
@@ -357,6 +365,29 @@ function wrap(room: Room<any>): PartyConnection {
     },
     async leave() {
       await room.leave();
+    },
+    abandon() {
+      changeListeners.clear();
+      closeListeners.clear();
+      statusListeners.clear();
+      eventListeners.clear();
+      room.reconnection.enabled = false;
+      clearTimeout((room as unknown as { retryTimeout?: ReturnType<typeof setTimeout> }).retryTimeout);
+      try {
+        room.removeAllListeners();
+        room.connection.close();
+      } catch {
+        /* already closed */
+      }
+    },
+    simulateStuckDrop() {
+      const connection = room.connection as unknown as { reconnect: (...args: unknown[]) => unknown };
+      const reconnect = connection.reconnect.bind(connection);
+      // The first retry goes nowhere and never answers; later ones (if any) work again.
+      connection.reconnect = () => {
+        connection.reconnect = reconnect;
+      };
+      room.connection.close(CLOSE_MAY_TRY_RECONNECT, 'simulated stuck drop');
     },
     simulateDrop() {
       // Close the socket the way a lost connection looks (Colyseus "may try reconnect", 4010):

@@ -10,8 +10,11 @@ import type { PlayerNameProblem } from './playerName.ts';
 /** Players per room in the prototype. Games can ask for less later. */
 export const MAX_PLAYERS = 10;
 
-/** How long a disconnected phone keeps its seat before it is given away. */
-export const RECONNECT_SECONDS = 60;
+/**
+ * How long a disconnected phone keeps its seat before it is given away.
+ * 3 minutes: long enough for a locked phone or a quick trip to the kitchen (owner, 2026-12-16).
+ */
+export const RECONNECT_SECONDS = 180;
 
 // ---------- Room state (server -> everyone, kept in sync automatically) ----------
 

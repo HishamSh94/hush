@@ -2,7 +2,7 @@
 // once to start a secret stopwatch, and again to stop it when they think the target time has passed.
 // No clock is shown anywhere. Closest gets the most points; exactly right (to the hundredth) = PERFECT.
 // A stopwatch still running after 25 seconds is stopped for the player: 25.00 s, 0 points.
-import type { GameContext, GameRules } from '@hush/sdk/game';
+import { TAP_GUARD_MS, type GameContext, type GameRules } from '@hush/sdk/game';
 import { stopwatchInfo } from './info.ts';
 import {
   INTRO_SECONDS,
@@ -28,6 +28,8 @@ export const stopwatch: GameRules = {
     const total = Number(options.rounds) || 5;
     let round = 0;
     let target = 0;
+    /** When the results appeared (a "next" right after is a ghost tap from the STOP button). */
+    let revealAt = 0;
     /** Server time each player tapped START this round. */
     const startedAt = new Map<string, number>();
     /** Each player's stopped time this round (centiseconds). */
@@ -75,6 +77,7 @@ export const stopwatch: GameRules = {
       // Closest first; anyone stopped for (25 s or never started) last.
       results.sort((a, b) => Number(a.timedOut) - Number(b.timedOut) || Math.abs(a.offCs) - Math.abs(b.offCs));
       ctx.setPhase('reveal', REVEAL_SECONDS);
+      revealAt = ctx.now();
       ctx.setView({
         stage: 'reveal',
         round,
@@ -113,7 +116,8 @@ export const stopwatch: GameRules = {
 
         // The leader skips the how-to-play or the results.
         if (input.next === true) {
-          if (playerId === ctx.leaderId() && (phase === 'intro' || phase === 'reveal')) next(ctx);
+          const tooSoon = phase === 'reveal' && ctx.now() - revealAt < TAP_GUARD_MS;
+          if (playerId === ctx.leaderId() && (phase === 'intro' || phase === 'reveal') && !tooSoon) next(ctx);
           return;
         }
         if (phase !== 'play') return;
