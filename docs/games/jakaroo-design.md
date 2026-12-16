@@ -1,4 +1,4 @@
-# Jakaroo: design (version 2, with the owner's answers, 2026-12-17)
+# Jakaroo: design (version 3, with the owner's answers, 2026-12-17)
 
 Our own version of the traditional marbles-and-cards race played across the Arab world. Own board,
 own look, own rule choices: nothing is copied from any app. Name chosen by the owner: **Jakaroo**.
@@ -50,7 +50,9 @@ The party leader picks these in the game options:
 - On your turn you **must** play a card. You can't skip.
 - **No legal move with any card: you burn one card** (you choose it; it is thrown away face up,
   nothing moves). If any card has a legal move, you must play a card with a move.
-- Turn timer: 30 seconds. When it runs out, the server burns one of your cards for you.
+- Turn timer: 30 seconds. When it runs out, **the server plays for you**: it picks one of your cards
+  and its move the same way the computer player would (section 6). Only if no card has a legal move
+  does it burn a card.
 
 ### What every card does
 
@@ -63,7 +65,7 @@ The party leader picks these in the game options:
 | **10** | **Either** move 10, **or** the next player loses their next turn and must burn one card |
 | **9, 8, 6, 3, 2** | Move that many squares forward |
 | **7** | Move 7, which you may split between **two** of your marbles (for example 4 + 3) |
-| **5** | Move **any** marble on the track 5 forward: yours, your partner's or an opponent's |
+| **5** | Move **any** marble on the track 5 forward: yours, your partner's or an opponent's (only yours and your partner's can be pushed into Safe) |
 | **4** | Move one of your marbles **backwards** 4 |
 
 - When a card can be used more than one way (A, K, 10, 7, 5), the phone asks which.
@@ -74,6 +76,11 @@ The party leader picks these in the game options:
 - Your marble **can't pass your own marble** (forwards or backwards), and can't finish on it.
 - **A marble on its own Base blocks everyone:** no marble can pass it or land on it, and it can't
   be swapped or moved by others, until its owner moves it off.
+- **There are no half moves.** A card moves a marble its full count or not at all. If the count
+  would take a marble past a blocking marble (your own, or one on its Base), that card **can't be
+  used on that marble**: it doesn't stop on the square before. Example: a marble on its Base is 3
+  squares ahead of yours and you hold an 8: the 8 can't move that marble. If no card in your hand
+  can move any marble, you burn a card.
 - You can't bring a marble out while one of your own marbles is on your Base. If someone else's
   marble is on your Base (passing through), bringing yours out knocks it out.
 
@@ -87,11 +94,13 @@ The party leader picks these in the game options:
 
 ### The special cards in detail
 
-- **5 on someone else's marble:** it only moves that marble along the track. It can't move a marble
-  that stands on its own Base (protected), can't move marbles in Home or Safe, and **never pushes a
-  marble into its Safe lane** (if 5 would take it past its own tip, that move isn't allowed).
-  The marble follows its owner's blocking rule (it can't pass its owner's other marbles) and knocks
-  out what it lands on.
+- **5 on another marble:** the moved marble follows its owner's rules (it can't pass its owner's
+  other marbles or any marble on its Base) and knocks out what it lands on. It can't move a marble
+  that stands on its own Base (protected), or marbles in Home or Safe.
+  - **Your own or your partner's marble:** the 5 can push it into its Safe lane, with the exact count
+    like any move.
+  - **An opponent's marble:** the 5 can **never** push it into its Safe lane; if 5 would take it past
+    its own tip, that move isn't allowed.
 - **10 skip:** the next player in turn order (always an opponent) loses their next turn and burns a
   card of their choice. If their hand is empty, the skip carries to their first turn of the next deal.
 - **J swap:** both marbles must be on the track, not in Home or Safe, and neither may be on its own
@@ -149,7 +158,7 @@ The party leader picks these in the game options:
   - "Marble 1: forward 8, knocks out Omar's Marble 3!"
   - "Bring a marble out"
   - (10) "Move 10" / "Make Sara skip a turn"
-  - (5) "Your Marble 2: forward 5" / "Omar's Marble 1: forward 5"
+  - (5) "Your Marble 2: forward 5" / "Ali's Marble 3 (partner): into Safe" / "Omar's Marble 1: forward 5"
   - (J) "Swap your Marble 3 with Omar's Marble 1"
   - (7) "Marble 1: 7" / "Marble 1: 4 + Marble 2: 3" / … every legal split
   - (K) "Marble 4: forward 13, knocks out 2 marbles!"
@@ -163,6 +172,7 @@ The party leader picks these in the game options:
 
 - Runs inside the game's rules on the server (no new service, no cost), with a 1 to 2 second pause
   so everyone sees its move on the TV.
+- The same choice is used when a person's turn timer runs out (the server plays for them).
 - Picks among its legal moves by simple priorities: get a marble into Safe; knock out an opponent's
   marble close to its Safe; bring a marble out; make the safest move; avoid stopping just in front
   of an opponent's marble; use the 10 skip when the opponent is close to finishing; burn its weakest
@@ -178,9 +188,9 @@ The party leader picks these in the game options:
 - Reconnect: a phone that sleeps gets its hand and its turn back.
 - The board is SVG, sized for the TV (readable from 3 m); no PixiJS needed.
 - Tests: every card; passing and blocking (own marbles, Base); knock-outs including the King sweep;
-  the 5 on other marbles (never into Safe, not off a Base); swaps; the 7 split; exact Safe entry with
+  no half moves; the 5 on other marbles (partner's into Safe yes, opponent's never, not off a Base); swaps; the 7 split; exact Safe entry with
   marbles already inside; the 10 skip and burning; partner play after finishing; short game; the win;
-  pause; the computer never making an illegal move; full games of computer against computer.
+  pause; the timeout move; the computer never making an illegal move; full games of computer against computer.
 
 ## 8. Build order
 
