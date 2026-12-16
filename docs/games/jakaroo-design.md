@@ -1,0 +1,197 @@
+# Jakaroo: design (version 2, with the owner's answers, 2026-12-17)
+
+Our own version of the traditional marbles-and-cards race played across the Arab world. Own board,
+own look, own rule choices: nothing is copied from any app. Name chosen by the owner: **Jakaroo**.
+
+![The board](jakaroo-board.svg)
+
+The board above is drawn by `jakaroo-board.mjs` from the same layout the game will use (it shows an
+example position). Pop Party style: butter board, ink outlines, hard shadows, one tone per seat
+(seat 1 coral, 2 teal, 3 yellow, 4 lavender).
+
+## 1. The board
+
+- A round board with an octagon in the middle (the last played card shows there) and four arms.
+- **Track:** 76 squares in one loop, played **clockwise** (the small arrows at the arm tips).
+  Each seat's part: 7 squares up the arm, the **tip**, 7 squares down, 4 squares around the middle
+  to the next arm.
+- **Home:** each player's marbles start in the round pocket in the corner beside their arm.
+- **Base:** the big coloured square at the bottom of the arm, next to the pocket. A marble that comes
+  out of Home lands here.
+- **Safe lane:** the coloured holes up the middle of each arm. A marble goes round the whole board
+  (69 squares from its Base to its own tip), then from its own tip turns into its Safe lane.
+- **Marbles are numbered 1 to 4** on the TV (1 to 2 in a short game), so the phones can name them.
+
+## 2. Modes and options
+
+The party leader picks these in the game options:
+
+| Mode | Players | Seats |
+|---|---|---|
+| **2 v 2** | 4 people; partners sit opposite (coral + yellow against teal + lavender) | all four arms |
+| **1 v 1** | 2 people; opponents sit opposite (coral against yellow) | two opposite arms |
+| **1 v Computer** | 1 person against the computer, opposite | two opposite arms |
+
+| Length | Marbles each | Safe holes |
+|---|---|---|
+| **Normal** (about 20 to 35 min with 4 players) | 4 | 4 |
+| **Short** | 2 | 2 (the two holes nearest the tip; the other two are not drawn) |
+
+- Teams for 2 v 2 come from the leader's team picker the platform already has.
+- 2 v 2 needs 4 players, so on the free plan (2 players) a room plays 1 v 1 or 1 v Computer;
+  2 v 2 needs a Hero in the room (docs/DECISIONS.md #22).
+
+## 3. Cards and turns
+
+- A normal 52-card deck, no jokers, shuffled by the server.
+- **Each deal: 4 cards to every player.** Turns go clockwise, one card per turn, until all hands are
+  empty; then a new deal. When the deck runs out, the played cards are shuffled back in. The first
+  player moves one seat clockwise every deal.
+- On your turn you **must** play a card. You can't skip.
+- **No legal move with any card: you burn one card** (you choose it; it is thrown away face up,
+  nothing moves). If any card has a legal move, you must play a card with a move.
+- Turn timer: 30 seconds. When it runs out, the server burns one of your cards for you.
+
+### What every card does
+
+| Card | Effect |
+|---|---|
+| **A** | Bring a marble out of Home onto your Base, **or** move 1, **or** move 11 |
+| **K** | Bring a marble out of Home onto your Base, **or** move 13 and **knock out every marble it passes** (see below) |
+| **Q** | Move 12 |
+| **J** | Swap one of your marbles on the track with any other marble on the track (partner's or opponent's) |
+| **10** | **Either** move 10, **or** the next player loses their next turn and must burn one card |
+| **9, 8, 6, 3, 2** | Move that many squares forward |
+| **7** | Move 7, which you may split between **two** of your marbles (for example 4 + 3) |
+| **5** | Move **any** marble on the track 5 forward: yours, your partner's or an opponent's |
+| **4** | Move one of your marbles **backwards** 4 |
+
+- When a card can be used more than one way (A, K, 10, 7, 5), the phone asks which.
+
+### Passing and blocking (owner's rule)
+
+- Your marble **can pass** any opponent's or partner's marble.
+- Your marble **can't pass your own marble** (forwards or backwards), and can't finish on it.
+- **A marble on its own Base blocks everyone:** no marble can pass it or land on it, and it can't
+  be swapped or moved by others, until its owner moves it off.
+- You can't bring a marble out while one of your own marbles is on your Base. If someone else's
+  marble is on your Base (passing through), bringing yours out knocks it out.
+
+### Knocking out
+
+- Finish your move on a square with an opponent's **or partner's** marble: that marble goes back to
+  its Home.
+- **The King moving 13** also knocks out **every** opponent's or partner's marble it passes. Like
+  every move, it still can't pass your own marble or a marble on its own Base, so the King can't
+  be used through those.
+
+### The special cards in detail
+
+- **5 on someone else's marble:** it only moves that marble along the track. It can't move a marble
+  that stands on its own Base (protected), can't move marbles in Home or Safe, and **never pushes a
+  marble into its Safe lane** (if 5 would take it past its own tip, that move isn't allowed).
+  The marble follows its owner's blocking rule (it can't pass its owner's other marbles) and knocks
+  out what it lands on.
+- **10 skip:** the next player in turn order (always an opponent) loses their next turn and burns a
+  card of their choice. If their hand is empty, the skip carries to their first turn of the next deal.
+- **J swap:** both marbles must be on the track, not in Home or Safe, and neither may be on its own
+  Base. You can't swap two of your own marbles.
+- **7 split:** each part is a separate move with all the rules above; both parts must be legal.
+  If you can only use part of it, the 7 can't be played that way.
+- **4 backwards:** going backwards never enters a Safe lane. A marble can go back past its own Base
+  (if no marble stands on that Base).
+
+### Entering Safe (owner's rule)
+
+- A marble enters its Safe lane only from **its own tip**, with the **exact** count: it must end on
+  a free hole of the lane.
+- **Marbles already in the lane count:** a marble can't pass its own marbles, so the farthest hole it
+  can reach is the one before the first taken hole. Example: the two deepest holes are taken; a
+  marble 1 square before the tip needs exactly a 2 (first hole) or a 3 (second hole); a 4 or 5
+  can't move that marble.
+- A marble that reaches its own tip never goes round again: it waits there or enters the lane.
+- A marble inside the lane may move deeper with an exact card.
+
+### Finishing and partners
+
+- When all your marbles are in Safe, you keep playing: your cards now move **your partner's**
+  marbles as if they were yours (including bringing them out with A or K).
+- **The game ends** when one team has all its marbles in Safe (2 v 2: 8 marbles, or 4 in a short
+  game; 1 v 1: 4, or 2 in a short game). That team wins.
+- Results: the winners, plus fun lines such as each player's knock-outs ("Sara knocked out 5 marbles").
+
+## 4. Pause (every game, new for the platform)
+
+- The leader's menu (the ••• button) gets **Pause**, in every game.
+- Paused: every timer stops (turn timers, phase timers, the computer player), the TV shows a big
+  "Paused" card, phones show "Paused by the leader" and can't send moves.
+- The leader taps **Resume**: the timers continue from where they stopped.
+- Built into the Game SDK's engine, so every game gets it without changes of its own.
+
+## 5. Screens
+
+### TV (host)
+
+- The board, big, in the middle, with player names and avatars beside their arms and the team names
+  at the top.
+- **Whose turn:** that player's arm glows, with the turn timer next to the name.
+- The **last played card** sits in the centre octagon, big, in the player's tone.
+- **Moves animate:** the marble hops square by square, with a sound; a knock-out sends the marble
+  flying back to its Home with a bigger sound; a King "sweep" knocks out marbles one after another.
+- **Never shows anyone's cards**, only how many each player holds (small card backs).
+- "Skipped!" and "Burned a card" show as a short banner over the player's name.
+
+### Phone (controller)
+
+- **Your cards** (up to 4), big, at the bottom. Cards with no legal move are dimmed.
+- **Tap a card, then pick the move** from big buttons the server prepares, written as a result:
+  - "Marble 2: forward 8"
+  - "Marble 1: forward 8, knocks out Omar's Marble 3!"
+  - "Bring a marble out"
+  - (10) "Move 10" / "Make Sara skip a turn"
+  - (5) "Your Marble 2: forward 5" / "Omar's Marble 1: forward 5"
+  - (J) "Swap your Marble 3 with Omar's Marble 1"
+  - (7) "Marble 1: 7" / "Marble 1: 4 + Marble 2: 3" / … every legal split
+  - (K) "Marble 4: forward 13, knocks out 2 marbles!"
+- While a button is pressed, the TV highlights that marble and where it would land. One tap on
+  **Play** sends it.
+- Nothing legal: "No move possible: choose a card to burn."
+- Not your turn: your cards stay visible (dimmed) so you can plan, plus "Waiting for Sara…".
+- The phone never shows the board: the TV is the board, and old small phones stay fast.
+
+## 6. Computer player
+
+- Runs inside the game's rules on the server (no new service, no cost), with a 1 to 2 second pause
+  so everyone sees its move on the TV.
+- Picks among its legal moves by simple priorities: get a marble into Safe; knock out an opponent's
+  marble close to its Safe; bring a marble out; make the safest move; avoid stopping just in front
+  of an opponent's marble; use the 10 skip when the opponent is close to finishing; burn its weakest
+  card when it must.
+- One level ("Normal") for now.
+
+## 7. How it fits the platform
+
+- Folder `games/jakaroo/`: `rules.ts` (server referee: deck, turns, every legal move, the computer),
+  `Tv.tsx`, `Phone.tsx`, `info.ts`, tests. Registered in the three `games.ts` files.
+- The server works out every legal move for the player whose turn it is and sends it only to that
+  phone. The phone picks one; the server checks it again.
+- Reconnect: a phone that sleeps gets its hand and its turn back.
+- The board is SVG, sized for the TV (readable from 3 m); no PixiJS needed.
+- Tests: every card; passing and blocking (own marbles, Base); knock-outs including the King sweep;
+  the 5 on other marbles (never into Safe, not off a Base); swaps; the 7 split; exact Safe entry with
+  marbles already inside; the 10 skip and burning; partner play after finishing; short game; the win;
+  pause; the computer never making an illegal move; full games of computer against computer.
+
+## 8. Build order
+
+1. Pause for every game (Game SDK + leader menu + TV/phone "Paused"), with tests.
+2. Jakaroo rules (server) and the computer player, with tests, before any screen.
+3. TV board and animations.
+4. Phone cards and move buttons.
+5. Play-test: 1 v Computer first, then 1 v 1, then 2 v 2 with robots, then the owner on real devices.
+
+## Note on the name
+
+"Jakaroo" is the name of a traditional game, like Ludo, so it should be free to use. Before the Play
+Store launch (Phase 2) the owner should still check that nobody has registered it as a trademark for
+games.

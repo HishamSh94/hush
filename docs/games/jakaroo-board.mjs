@@ -99,7 +99,7 @@ for (let q = 0; q < 4; q++) {
   svg += '\n';
 }
 svg += '</svg>\n';
-// Run from the project folder: node docs/games/marbles-board.mjs
+// Run from the project folder: node docs/games/jakaroo-board.mjs
 fs.mkdirSync('docs/games', { recursive: true });
-fs.writeFileSync('docs/games/marbles-board.svg', svg);
+fs.writeFileSync('docs/games/jakaroo-board.svg', svg);
 console.log('track squares:', track.length, '· Base to own safe entry:', (19 - 14) + 3 * 19 + 7, 'steps');
