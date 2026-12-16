@@ -79,6 +79,7 @@
 23. Next game idea (2026-12-16, owner): Stopwatch Challenge, a timer game, 1 v 1 or team vs team.
 24. Avatars (2026-12-16, owner): no emojis. Original drawn characters: 3 male + 3 female free, and
     3 male + 3 female paid "epic" ones (cooler, special effects) that players buy.
+    Price (owner, same day): 1 USD each, sold one at a time; not part of the Hero plan.
 
 ## Open questions
 - None right now.

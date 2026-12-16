@@ -50,7 +50,7 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
       - Free: 3 male + 3 female characters
       - Paid (players buy them): 3 male + 3 female EPIC characters, clearly cooler than the free ones
         (e.g. special outfits, glow, animated details on the TV). Bought avatars stay with the player's account
-      - Owner to decide later: price per avatar or a pack; does Hero include them?
+      - Price: 1 USD per epic avatar, bought one at a time. NOT included in the Hero plan (sold separately)
       - Free avatars can ship first; paid ones need player login + payments (Phase 2)
 - [x] Party leader: hand leadership to another player (player menu); leader picks the game and ends the game
 - [ ] Party leader: mute a player
