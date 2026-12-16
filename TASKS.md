@@ -57,7 +57,6 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
       - Price: 1 USD per epic avatar, bought one at a time. NOT included in the Hero plan (sold separately)
       - Free avatars can ship first; paid ones need player login + payments (Phase 2)
 - [x] Party leader: hand leadership to another player (player menu); leader picks the game and ends the game
-- [ ] Party leader: mute a player
 - [x] Leader controls on the phone: pick game, start, end game, play again, remove a player
 - [x] Player menu (tap your name in the lobby): change name, make someone else leader, remove a player, leave the room
 - [x] Host reconnect (host refresh keeps the room; held 60 s; phones show 'Waiting for the TV')
@@ -106,9 +105,8 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
       one round red button (tap = start, tap = stop), no clock anywhere; points by distance (1000 - 40 per 0.1 s),
       exact to the hundredth = PERFECT (1500 + confetti + fanfare); past 25 s = stopped at 25.00, 0 points
 - [ ] Stopwatch Challenge on real phones (owner)
-- [x] Sound effects on the TV (music later); how-to-play in Clue Card
+- [x] Sound effects on the TV; how-to-play in Clue Card
 - [x] How-to-play in every game (Quick Quiz and Fake Facts added: 20 s, the leader can skip with Let's play)
-- [ ] Background music
 
 ## Step 5 - Content, polish, deploy (weeks 20-22)
 - [ ] Content volume: 300 questions, 100 bluff prompts, 300 clue words per language

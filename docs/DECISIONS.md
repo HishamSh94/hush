@@ -81,6 +81,7 @@
     Points by distance; exact to the hundredth = PERFECT celebration; 25 s limit = 25.00 and 0 points; 5/10/15 rounds.
 25. Tap Rush replaces Quick Tap (2026-12-16, owner): Tap Rush becomes a mixed reflex game (Quick Tap's GO round is
     one of its challenges). Quick Tap leaves the game list once Tap Rush is ready.
+26. Dropped (2026-12-16, owner): "mute a player" for the party leader, and background music. Sound effects stay.
 24. Avatars (2026-12-16, owner): no emojis. Original drawn characters: 3 male + 3 female free, and
     3 male + 3 female paid "epic" ones (cooler, special effects) that players buy.
     Price (owner, same day): 1 USD each, sold one at a time; not part of the Hero plan.
