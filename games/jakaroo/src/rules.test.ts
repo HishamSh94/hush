@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { testGame, type TestGame } from '@hush/sdk/testing';
 import { HOME, isSafe } from './engine.ts';
 import { jakaroo } from './rules.ts';
-import { TURN_SECONDS, type JakarooPrivate, type JakarooView } from './types.ts';
+import { SETUP_SECONDS, TURN_SECONDS, type JakarooPrivate, type JakarooView } from './types.ts';
 
 /** A repeatable "random" list so shuffles differ but tests stay the same every run. */
 const RANDOM = Array.from({ length: 997 }, (_, i) => ((i * 7919) % 997) / 997);
@@ -176,5 +176,39 @@ describe('Jakaroo full games (the timer plays every turn)', () => {
     if (v.stage !== 'play') throw new Error('not playing');
     expect(v.seats.find((s) => s.name === 'Sara')!.bot).toBe(true);
     expect(playOut(t)).toBe(true);
+  });
+});
+
+describe('Jakaroo deals', () => {
+  it('one deck lasts three deals: 4, 4, then 5 cards each; each deal starts with the next player', () => {
+    const t = start(['Ali', 'Sara', 'Omar', 'Lina']);
+    t.advance(SETUP_SECONDS * 1000); // everyone gets a colour and team
+    const sizes: number[] = [];
+    const starters: number[] = [];
+    let seen = 0;
+    for (let i = 0; i < 400 && sizes.length < 6 && !t.ended(); i++) {
+      const v = view(t);
+      if (v.stage === 'play' && v.deal !== seen) {
+        seen = v.deal;
+        sizes.push(v.seats[v.turn]!.cards);
+        expect(v.starter).toBe(v.turn);
+        starters.push(v.seats[v.turn]!.arm);
+      }
+      t.advance(TURN_SECONDS * 1000);
+    }
+    expect(sizes).toEqual([4, 4, 5, 4, 4, 5]);
+    for (let d = 1; d < starters.length; d++) expect(starters[d]).toBe((starters[d - 1]! + 1) % 4);
+  });
+
+  it('a random player starts the first deal', () => {
+    const firsts = new Set<number>();
+    for (let k = 0; k < 12; k++) {
+      const t = testGame(jakaroo, ['Ali', 'Sara'], { options: { length: 'normal' }, random: RANDOM.slice(k * 37) });
+      t.start();
+      t.advance(SETUP_SECONDS * 1000);
+      const v = view(t);
+      if (v.stage === 'play') firsts.add(v.turn);
+    }
+    expect(firsts.size).toBe(2);
   });
 });

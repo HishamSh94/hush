@@ -47,6 +47,8 @@ export interface LastPlay {
   kind: MoveKind;
   changes: Change[];
   knocked: MarbleRef[];
+  /** The track squares the knocked marbles were on (for the knock-out effect). */
+  hitAt: number[];
   /** e.g. "Ali played 8", "Sara burned a card". */
   text: string;
   /** Set for 'skip': who loses a turn. */
@@ -64,7 +66,10 @@ export type JakarooView =
       seats: SeatView[];
       /** Seat whose turn it is. */
       turn: number;
+      /** Deals so far (1 = the first). A deck lasts three deals: 4, 4, then 5 cards each. */
       deal: number;
+      /** The seat that started this deal. */
+      starter: number;
       last: LastPlay | null;
       /** The marbles the player is looking at on their phone (highlighted on the TV). */
       preview: { changes: Change[]; knocked: MarbleRef[] } | null;

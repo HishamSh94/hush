@@ -1,61 +1,70 @@
-// Where everything sits on the board drawing (a 1000 x 1000 square, centre 500,500).
-// Same layout as docs/games/jakaroo-board.svg. Arm 0 points up; arms go clockwise.
+// Where everything sits on the board drawing (a 1000 x 1000 square, centre 500,500), modelled on a
+// real wooden Jakaroo board: an octagon; each player has 19 squares, the unnumbered Base in a corner,
+// then 1 to 18: three squares inwards, a straight row, out to the edge, along the edge to the next
+// Base. The four Safe holes branch off just before the player's own Base.
+// Arm 0 is the left side; arms go clockwise (left, top, right, bottom). Everything is the left side,
+// turned a quarter for each next arm.
 import { ARM, HOME, SAFE, TRACK } from './engine.ts';
 
 export const SIZE = 1000;
 const C = SIZE / 2;
-const GAP = 40; // between holes
+/** Octagon: distance from the centre to the middle of each side. */
+export const BOARD_INNER = 465;
+/** Hole spacing: straight steps and diagonal steps both 40. */
+const V = 40;
+const U = V / Math.SQRT2;
 
 export type Point = readonly [number, number];
 
-/** A point on arm `arm`: u = sideways (-1 left, +1 right facing outward), r = distance from the centre. */
-export function onArm(arm: number, u: number, r: number): Point {
-  const a = (arm * Math.PI) / 2;
-  const x = u * GAP;
-  const y = -r;
-  return [C + x * Math.cos(a) - y * Math.sin(a), C + x * Math.sin(a) + y * Math.cos(a)];
+/** Turns a left-side point (relative to the centre) to arm `arm`, clockwise on screen. */
+function turn(arm: number, [dx, dy]: Point): Point {
+  let x = dx;
+  let y = dy;
+  for (let i = 0; i < ((arm % 4) + 4) % 4; i++) [x, y] = [-y, x];
+  return [C + x, C + y];
 }
 
-const COLUMN = [190, 230, 270, 310, 350, 390, 430];
-
-/** The 76 track squares, in playing order. */
-export const TRACK_POINTS: Point[] = (() => {
-  const points: Point[] = [];
-  for (let arm = 0; arm < 4; arm++) {
-    for (const r of COLUMN) points.push(onArm(arm, -1, r));
-    points.push(onArm(arm, 0, 430));
-    for (const r of [...COLUMN].reverse()) points.push(onArm(arm, 1, r));
-    const from = onArm(arm, 1, 190);
-    const to = onArm((arm + 1) % 4, -1, 190);
-    for (let i = 1; i <= 4; i++) {
-      const t = i / 5;
-      const mx = from[0] + (to[0] - from[0]) * t;
-      const my = from[1] + (to[1] - from[1]) * t;
-      const dx = mx - C;
-      const dy = my - C;
-      const d = Math.hypot(dx, dy);
-      const bow = 18 * Math.sin(Math.PI * t);
-      points.push([mx + (dx / d) * bow, my + (dy / d) * bow]);
-    }
-  }
-  if (points.length !== TRACK || points.length !== 4 * ARM) throw new Error('board layout');
+/** The left side's 19 squares, relative to the centre: Base, then 1 to 18. */
+const LEFT: Point[] = (() => {
+  // The Base position that makes the four sides join up (see the steps below).
+  let x = -8 * U - 3 * V;
+  let y = 5 * U + 3 * V;
+  const points: Point[] = [[x, y]];
+  const step = (dx: number, dy: number, n: number) => {
+    for (let i = 0; i < n; i++) points.push([(x += dx), (y += dy)]);
+  };
+  step(U, -U, 4); // 1-4: inwards
+  step(0, -V, 6); // 5-10: the straight row
+  step(-U, -U, 5); // 11-15: out to the edge
+  step(U, -U, 3); // 16-18: along the edge, towards the next Base
   return points;
 })();
 
-/** Safe hole `hole` (0 = next to the tip) of an arm's lane. */
-export const lanePoint = (arm: number, hole: number): Point => onArm(arm, 0, 390 - hole * 40);
+/** The 76 track squares, in playing order: arm a's Base is square a * 19. */
+export const TRACK_POINTS: Point[] = (() => {
+  const points: Point[] = [];
+  for (let arm = 0; arm < 4; arm++) for (const p of LEFT) points.push(turn(arm, p));
+  if (points.length !== TRACK || LEFT.length !== ARM) throw new Error('board layout');
+  return points;
+})();
 
-/** The Home pocket: in the corner after the arm. */
-export function pocketPoint(arm: number): Point {
-  const a = (arm * Math.PI) / 2 + Math.PI / 4;
-  return [C + 330 * Math.sin(a), C - 330 * Math.cos(a)];
+/** The number printed beside a square (Bases have none). */
+export const squareNumber = (square: number) => square % ARM;
+
+/** Safe hole `hole` (0 = the first one) of an arm's lane, starting beside the square before its Base. */
+export function lanePoint(arm: number, hole: number): Point {
+  const [bx, by] = LEFT[0]!;
+  return turn(arm, [bx + 3 * U + hole * U, by + U - hole * U]);
 }
+
+/** The Home pocket with the marbles: beside the straight row, close to the Base. */
+export const pocketPoint = (arm: number): Point => turn(arm, [-372, 60]);
 
 /** Spot `i` of `count` marbles in a Home pocket. */
 export function homeSpot(arm: number, i: number, count: number): Point {
   const [x, y] = pocketPoint(arm);
-  if (count <= 2) return [x + (i === 0 ? -22 : 22), y];
-  return [x + (i % 2 ? 22 : -22), y + (i < 2 ? -22 : 22)];
+  if (count <= 2) return [x + (i === 0 ? -20 : 20), y];
+  return [x + (i % 2 ? 20 : -20), y + (i < 2 ? -20 : 20)];
 }
 
 /** Where a marble is drawn. */
@@ -65,5 +74,18 @@ export function marblePoint(arm: number, pos: number, index: number, count: numb
   return TRACK_POINTS[pos]!;
 }
 
-/** The name label beside each Safe lane (on the side away from its own pocket). */
-export const labelPoint = (arm: number): Point => onArm(arm, -3.9, 392);
+/** The player's name and avatar: under the Home pocket (on the bottom side, beside it: no room below). */
+export function labelPoint(arm: number): Point {
+  const [x, y] = pocketPoint(arm);
+  return arm % 4 === 3 ? [x - 165, y] : [x, y + 92];
+}
+
+/** The octagon's corners. */
+export const OCTAGON: Point[] = Array.from({ length: 8 }, (_, i) => {
+  const a = Math.PI / 8 + (i * Math.PI) / 4;
+  const r = BOARD_INNER / Math.cos(Math.PI / 8);
+  return [C + r * Math.cos(a), C + r * Math.sin(a)];
+});
+
+/** The tray in the middle, where the played card lands. */
+export const TRAY: Point[] = OCTAGON.map(([x, y]) => [C + (x - C) * 0.34, C + (y - C) * 0.34]);

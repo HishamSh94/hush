@@ -6,7 +6,7 @@ import { toneClass, type Tone } from '@hush/theme';
 import { Avatar } from '@hush/theme/avatar';
 import type { PlayerInfo } from '@hush/shared';
 import { HOME, SAFE, baseOf } from './engine.ts';
-import { SIZE, TRACK_POINTS, labelPoint, lanePoint, marblePoint, pocketPoint, type Point } from './layout.ts';
+import { OCTAGON, SIZE, TRACK_POINTS, TRAY, labelPoint, lanePoint, marblePoint, pocketPoint, squareNumber, type Point } from './layout.ts';
 import { SUIT_SYMBOL, TEAM_NAMES, type Card, type JakarooView, type LastPlay, type SeatView } from './types.ts';
 import './jakaroo.css';
 
@@ -32,7 +32,7 @@ export function CardFace({ card, className = '' }: { card: Card; className?: str
 }
 
 export function JakarooTv({ view, players, secondsLeft }: TvScreenProps<JakarooView | null>) {
-  useSoundCue(view && view.stage !== 'setup' && view.last ? (view.last.knocked.length ? 'buzz' : 'whoosh') : 'whoosh', view && view.stage !== 'setup' ? (view.last?.id ?? null) : null);
+  useSoundCue(view && view.stage !== 'setup' && view.last ? (view.last.knocked.length ? 'bonk' : 'whoosh') : 'whoosh', view && view.stage !== 'setup' ? (view.last?.id ?? null) : null);
   useSoundCue('fanfare', view?.stage === 'over' ? 'over' : null);
   if (!view) return <div className="jk-tv" />;
   if (view.stage === 'setup') return <Setup view={view} secondsLeft={secondsLeft} />;
@@ -101,8 +101,12 @@ function Table({ view, players, secondsLeft }: { view: PlayView; players: Player
         ) : (
           turn && (
             <section className={`jk-turn sticker ${toneClass(turn.tone)}`}>
-              <p className="jk-turn-label">{turn.bot ? 'Playing' : 'Your turn'}</p>
-              <bdi className="jk-turn-name name">{turn.name}</bdi>
+              <p className="jk-turn-label">
+                Deal {((view.deal - 1) % 3) + 1} of 3 · {[4, 4, 5][(view.deal - 1) % 3]} cards each · {view.seats[view.starter]?.name} started
+              </p>
+              <p className="jk-turn-name name">
+                <bdi>{turn.name}</bdi>&rsquo;s turn
+              </p>
               {!turn.bot && secondsLeft !== null && <p className="jk-turn-time">{secondsLeft} s</p>}
             </section>
           )
@@ -155,17 +159,14 @@ function Board({ view, avatarOf }: { view: PlayView; avatarOf: (id: string) => s
   const previewMoving = new Set(preview?.changes.map((c) => movingKey(c.seat, c.marble)));
   const previewKnocked = new Set(preview?.knocked.map((k) => movingKey(k.seat, k.marble)));
 
-  const oct = Array.from({ length: 8 }, (_, i) => {
-    const a = (i * Math.PI) / 4 + Math.PI / 8;
-    return `${500 + 135 * Math.cos(a)},${500 + 135 * Math.sin(a)}`;
-  }).join(' ');
+  const pts = (p: Point[]) => p.map(([x, y]) => `${x},${y}`).join(' ');
 
   return (
     <div className="jk-board-wrap">
       <svg className="jk-board" viewBox={`0 0 ${SIZE} ${SIZE}`} role="img" aria-label="Jakaroo board">
-        <circle cx={512} cy={514} r={480} fill="var(--ink)" />
-        <circle cx={500} cy={500} r={480} fill="var(--butter)" stroke="var(--ink)" strokeWidth={8} />
-        <polygon points={oct} fill="var(--cream)" stroke="var(--ink)" strokeWidth={6} strokeLinejoin="round" />
+        <polygon points={pts(OCTAGON)} fill="var(--ink)" transform="translate(10 12)" strokeLinejoin="round" />
+        <polygon points={pts(OCTAGON)} fill="var(--butter)" stroke="var(--ink)" strokeWidth={8} strokeLinejoin="round" />
+        <polygon points={pts(TRAY)} fill="var(--cream)" stroke="var(--ink)" strokeWidth={6} strokeLinejoin="round" />
 
         {[0, 1, 2, 3].map((arm) => {
           const owner = seatByArm.get(arm);
@@ -173,8 +174,8 @@ function Board({ view, avatarOf }: { view: PlayView; avatarOf: (id: string) => s
           const fill = owner ? tone(owner.seat.tone) : 'var(--paper)';
           return (
             <g key={`arm${arm}`} opacity={owner ? 1 : 0.35}>
-              <circle cx={px + 6} cy={py + 7} r={62} fill="var(--ink)" />
-              <circle cx={px} cy={py} r={62} fill={fill} stroke="var(--ink)" strokeWidth={6} className={owner?.index === turnSeat ? 'jk-glow' : ''} />
+              <circle cx={px + 6} cy={py + 7} r={58} fill="var(--ink)" />
+              <circle cx={px} cy={py} r={58} fill={fill} stroke="var(--ink)" strokeWidth={6} className={owner?.index === turnSeat ? 'jk-glow' : ''} />
               {Array.from({ length: view.holes }, (_, h) => {
                 const [x, y] = lanePoint(arm, h);
                 return <circle key={h} cx={x} cy={y} r={15} fill={fill} fillOpacity={0.45} stroke="var(--ink)" strokeWidth={4} />;
@@ -186,9 +187,15 @@ function Board({ view, avatarOf }: { view: PlayView; avatarOf: (id: string) => s
         {TRACK_POINTS.map(([x, y], i) => {
           const baseArm = [0, 1, 2, 3].find((a) => baseOf(a) === i);
           const owner = baseArm === undefined ? undefined : seatByArm.get(baseArm);
-          if (owner) return <circle key={i} cx={x} cy={y} r={21} fill={tone(owner.seat.tone)} stroke="var(--ink)" strokeWidth={5} />;
-          const tip = i % 19 === 7;
-          return <circle key={i} cx={x} cy={y} r={13} fill={tip ? 'var(--cream)' : 'var(--paper)'} stroke="var(--ink)" strokeWidth={tip ? 5 : 4} />;
+          // The Base: the unnumbered corner square, in its owner's colour.
+          if (baseArm !== undefined)
+            return <circle key={i} cx={x} cy={y} r={19} fill={owner ? tone(owner.seat.tone) : 'var(--cream)'} stroke="var(--ink)" strokeWidth={5} />;
+          return (
+            <g key={i}>
+              <circle cx={x} cy={y} r={15} fill="var(--paper)" stroke="var(--ink)" strokeWidth={4} />
+              <text x={x} y={y} className="jk-num">{squareNumber(i)}</text>
+            </g>
+          );
         })}
 
         {/* Where the previewed move lands. */}
@@ -205,18 +212,34 @@ function Board({ view, avatarOf }: { view: PlayView; avatarOf: (id: string) => s
             const [x, y] = marblePoint(s.arm, pos, homeIndex, s.marbles.length);
             const key = movingKey(seat, marble);
             const moved = last?.changes.some((c) => c.seat === seat && c.marble === marble);
+            const hit = last?.knocked.some((k) => k.seat === seat && k.marble === marble);
             return (
               <g
                 key={key}
-                className={`jk-marble ${previewMoving.has(key) ? 'picked' : ''} ${previewKnocked.has(key) ? 'doomed' : ''} ${moved ? 'moved' : ''}`}
+                className={`jk-marble ${previewMoving.has(key) ? 'picked' : ''} ${previewKnocked.has(key) ? 'doomed' : ''} ${moved ? 'moved' : ''} ${hit ? 'hit' : ''}`}
                 style={{ transform: `translate(${x}px, ${y}px)` }}
               >
+                <g key={hit ? `hit${last!.id}` : 'still'} className="jk-marble-body">
                 <circle cx={3} cy={4} r={19} fill="var(--ink)" />
                 <circle r={19} fill={tone(s.tone)} stroke="var(--ink)" strokeWidth={4} />
                 <circle cx={-6} cy={-7} r={6} fill="var(--paper)" opacity={0.7} />
+                </g>
               </g>
             );
           });
+        })}
+
+        {/* Knock-out! A star bursts where the marble was hit; the marble itself flies back Home spinning. */}
+        {last?.hitAt?.map((square, i) => {
+          const [x, y] = TRACK_POINTS[square] ?? [0, 0];
+          return (
+            <g key={`hit${last.id}.${i}`} transform={`translate(${x} ${y})`}>
+              <g className="jk-pow" style={{ animationDelay: `${i * 0.15}s` }}>
+                <polygon points={STAR} fill="var(--yellow)" stroke="var(--ink)" strokeWidth={5} strokeLinejoin="round" />
+                <text className="jk-pow-text">POW!</text>
+              </g>
+            </g>
+          );
         })}
 
         {last && view.stage === 'play' && <PlayedCard card={last.card} at={[500, 500]} id={last.id} />}
@@ -242,6 +265,13 @@ function Board({ view, avatarOf }: { view: PlayView; avatarOf: (id: string) => s
     </div>
   );
 }
+
+/** A spiky star for the knock-out burst. */
+const STAR = Array.from({ length: 20 }, (_, i) => {
+  const a = (i * Math.PI) / 10;
+  const r = i % 2 ? 34 : 62;
+  return `${(r * Math.cos(a)).toFixed(1)},${(r * Math.sin(a)).toFixed(1)}`;
+}).join(' ');
 
 function PlayedCard({ card, at, id }: { card: Card; at: Point; id: number }) {
   return (

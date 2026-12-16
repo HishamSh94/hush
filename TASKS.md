@@ -115,7 +115,10 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
       every card rule, J asks which marbles (one swap = automatic), 30 s turn (server plays for you), computer player;
       1 player = v Computer, 2 = 1 v 1, 3-4 = 2 v 2; normal/short; 30 tests
 - [ ] Jakaroo on real devices (owner): 1 v Computer, then 1 v 1 and 2 v 2 with friends; send notes
-- [ ] Jakaroo later: marbles hop square by square (now they slide), sounds per card
+- [x] Jakaroo v1.1: board like a real wooden board (octagon, 1-18 per side, Base in the corner), name +
+      avatar under each Home pocket, deals 4-4-5 per deck, random first player, "Omar's turn" on TV and
+      phones, tap any card to see what it does, POW! knock-out with a bonk-and-boing sound
+- [ ] Jakaroo later: marbles hop square by square (now they slide)
 - [ ] Before the Play Store launch: check "Jakaroo" is not a registered trademark for games (owner)
 - [x] Stopwatch Challenge v1 (games/stopwatch): free for all, solo works too; 5/10/15 rounds; target 1.00-20.00 s;
       one round red button (tap = start, tap = stop), no clock anywhere; points by distance (1000 - 40 per 0.1 s),

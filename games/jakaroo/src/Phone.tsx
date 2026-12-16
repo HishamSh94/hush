@@ -8,6 +8,19 @@ import { TEAM_NAMES, type JakarooInput, type JakarooPrivate, type JakarooView, t
 import { CardFace } from './Tv.tsx';
 import './jakaroo.css';
 
+/** What each card does, shown when the player taps it. */
+const CARD_HELP: Record<string, string> = {
+  A: 'Bring a marble out onto your Base, or move 1 or 11',
+  K: 'Bring a marble out, or move 13 and knock out every marble it passes',
+  Q: 'Move 12',
+  J: 'Swap one of your marbles with another marble on the track',
+  '10': 'Move 10, or make the next player skip their turn (they burn a card)',
+  '7': 'Move 7, or split the 7 between two of your marbles',
+  '5': 'Move any marble 5: yours, your partner\'s or an opponent\'s',
+  '4': 'Move 4 backwards',
+};
+const cardHelp = (rank: string) => CARD_HELP[rank] ?? `Move ${rank}`;
+
 const TONE_NAME: Record<Tone, string> = { coral: 'Coral', teal: 'Teal', yellow: 'Yellow', lavender: 'Lavender' };
 
 export function JakarooPhone({ view, privateView, me, isLeader, send }: PhoneScreenProps<JakarooView | null, JakarooPrivate>) {
@@ -89,7 +102,7 @@ export function JakarooPhone({ view, privateView, me, isLeader, send }: PhoneScr
     <div className="jk-phone">
       <p className="jk-status">
         <span className="jk-dot" style={{ background: `var(--${seat.tone})` }} />
-        {hand.myTurn ? 'Your turn' : `Waiting for ${turnName}…`}
+        {hand.myTurn ? 'Your turn!' : <><bdi>{turnName}</bdi>&rsquo;s turn</>}
       </p>
       <Turn hand={hand} send={send_} />
     </div>
@@ -110,8 +123,9 @@ function Turn({ hand, send }: { hand: Extract<JakarooPrivate, { stage: 'play' }>
 
   function tapCard(c: number) {
     const opts = optionsFor(c);
-    if (opts.length === 0) return;
     setJMine(null);
+    // Not your turn, or this card can't move anything now: just show what it does.
+    if (!hand.myTurn || opts.length === 0) return setCard(card === c ? null : c);
     // A J with only one possible swap: swap straight away.
     if (opts.length === 1 && opts[0]!.kind === 'swap') return send({ play: opts[0]!.id, turn: hand.turn });
     setCard(c);
@@ -139,7 +153,7 @@ function Turn({ hand, send }: { hand: Extract<JakarooPrivate, { stage: 'play' }>
             key={`${hand.turn}-${i}`}
             className="jk-hand-btn"
             aria-pressed={card === i}
-            disabled={!hand.myTurn || optionsFor(i).length === 0}
+            data-unplayable={hand.myTurn && optionsFor(i).length === 0}
             onClick={() => tapCard(i)}
             aria-label={`${c.rank} of ${c.suit}`}
           >
@@ -147,7 +161,13 @@ function Turn({ hand, send }: { hand: Extract<JakarooPrivate, { stage: 'play' }>
           </button>
         ))}
       </div>
-      {!hand.myTurn && <p className="jk-phone-note">Plan your move: your cards stay here.</p>}
+      {card !== null && hand.hand[card] && (
+        <div className="jk-card-help">
+          <strong>{hand.hand[card]!.rank}</strong> {cardHelp(hand.hand[card]!.rank)}
+          {hand.myTurn && opts.length === 0 && <span className="jk-card-help-no">This card can't move any marble right now.</span>}
+        </div>
+      )}
+      {!hand.myTurn && card === null && <p className="jk-phone-note">Tap a card to see what it does. Your cards stay here.</p>}
 
       {hand.myTurn && card !== null && swaps.length > 0 && (
         <div className="jk-options">
@@ -180,7 +200,7 @@ function Turn({ hand, send }: { hand: Extract<JakarooPrivate, { stage: 'play' }>
         </div>
       )}
 
-      {hand.myTurn && card !== null && swaps.length === 0 && opts.length > 1 && (
+      {hand.myTurn && card !== null && swaps.length === 0 && opts.length > 0 && opts[0]!.kind !== 'burn' && (
         <div className="jk-options">
           {opts.map((o) => (
             <button key={o.id} className="jk-option" aria-pressed={hand.selected === o.id} onClick={() => select(o)}>
@@ -195,7 +215,7 @@ function Turn({ hand, send }: { hand: Extract<JakarooPrivate, { stage: 'play' }>
           {selected.kind === 'burn' ? 'Burn this card' : 'Play'}
         </button>
       )}
-      {hand.myTurn && card === null && <p className="jk-phone-note">Tap a card</p>}
+      {hand.myTurn && card === null && <p className="jk-phone-note">Tap a card to see what it can do</p>}
     </>
   );
 }

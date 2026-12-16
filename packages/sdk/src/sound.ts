@@ -25,7 +25,9 @@ export type SoundName =
   /** Time ran out. */
   | 'timeUp'
   /** The winner (final results). */
-  | 'fanfare';
+  | 'fanfare'
+  /** A cartoon bonk and boing: a piece knocked off the board. */
+  | 'bonk';
 
 export type SoundState = 'off' | 'locked' | 'ready';
 
@@ -124,6 +126,15 @@ function whoosh(ctx: AudioContext, out: AudioNode, at: number, length: number, l
 const C5 = 523.25, E5 = 659.25, G5 = 783.99, C6 = 1046.5, E6 = 1318.5, G4 = 392, B6 = 1975.5;
 
 const SOUNDS: Record<SoundName, (ctx: AudioContext, out: AudioNode) => void> = {
+  bonk: (ctx, out) => {
+    // Bonk: a short knock that drops in pitch.
+    tone(ctx, out, 260, 0, 0.12, 'square', 0.22, 70);
+    tone(ctx, out, 520, 0, 0.06, 'triangle', 0.2, 180);
+    // Boi-oi-oing: a wobbly spring sliding up and down.
+    [[300, 900], [900, 380], [380, 760], [760, 330], [330, 620], [620, 260]].forEach(([from, to], i) =>
+      tone(ctx, out, from!, 0.1 + i * 0.075, 0.09, 'sine', 0.28 - i * 0.03, to),
+    );
+  },
   tick: (ctx, out) => tone(ctx, out, 1100, 0, 0.05, 'square', 0.08),
   tickLast: (ctx, out) => tone(ctx, out, 1500, 0, 0.07, 'square', 0.12),
   join: (ctx, out) => {

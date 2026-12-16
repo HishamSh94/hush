@@ -54,6 +54,9 @@ export const jakaroo: GameRules = {
     let deck: Card[] = [];
     let discard: Card[] = [];
     let deal = 0;
+    /** Who started the first deal (an index in clockwise order). */
+    let firstStarter = 0;
+    let dealStarter = 0;
     let turnSeat = 0;
     let turnId = 0;
     let moves: Move[] = [];
@@ -154,6 +157,9 @@ export const jakaroo: GameRules = {
 
     // ---------- Cards ----------
 
+    /** Cards per player in the three deals of one deck. */
+    const DEAL_SIZES = [4, 4, 5];
+
     function shuffle(cards: Card[], ctx: GameContext): Card[] {
       const a = [...cards];
       for (let i = a.length - 1; i > 0; i--) {
@@ -163,18 +169,23 @@ export const jakaroo: GameRules = {
       return a;
     }
 
-    /** 4 cards each. The first player moves one seat clockwise every deal. */
+    /**
+     * One full 52-card deck lasts three deals: 4 cards each, 4 each, then 5 each. Then a freshly
+     * shuffled deck and again. A random player starts the first deal; each next deal starts with the
+     * next player clockwise.
+     */
     function newDeal(ctx: GameContext) {
       const b = board!;
-      const need = 4 * b.seats.length;
-      if (deal === 0) deck = shuffle(newDeck(), ctx);
-      else if (deck.length < need) {
-        deck = shuffle([...deck, ...discard], ctx);
+      const round = deal % DEAL_SIZES.length;
+      if (round === 0) {
+        deck = shuffle(newDeck(), ctx);
         discard = [];
       }
-      hands = b.seats.map(() => deck.splice(0, 4));
+      hands = b.seats.map(() => deck.splice(0, DEAL_SIZES[round]!));
       const order = b.seats.map((s, i) => ({ i, arm: s.arm })).sort((x, y) => x.arm - y.arm);
-      turnSeat = order[deal % order.length]!.i;
+      if (deal === 0) firstStarter = Math.floor(ctx.random() * order.length);
+      turnSeat = order[(firstStarter + deal) % order.length]!.i;
+      dealStarter = turnSeat;
       deal++;
       startTurn(ctx);
     }
@@ -202,7 +213,7 @@ export const jakaroo: GameRules = {
     }
 
     function show(ctx: GameContext) {
-      ctx.setView({ stage: 'play', mode, holes, seats: seatViews(), turn: turnSeat, deal, last, preview: preview() } satisfies JakarooView);
+      ctx.setView({ stage: 'play', mode, holes, seats: seatViews(), turn: turnSeat, deal, starter: dealStarter, last, preview: preview() } satisfies JakarooView);
       board!.seats.forEach((s, i) => {
         if (s.id === CPU_ID) return;
         const mine = i === turnSeat;
@@ -250,6 +261,7 @@ export const jakaroo: GameRules = {
       discard.push(card);
       if (move.kind === 'skip') skipped.add(move.skip!);
       if (burnReason === 'skipped') skipped.delete(seat);
+      const hitAt = move.knocked.map((k) => b.seats[k.seat]!.marbles[k.marble]!);
       applyMove(b, move);
       knocks[seat] = (knocks[seat] ?? 0) + move.knocked.filter((k) => b.seats[k.seat]!.team !== b.seats[seat]!.team).length;
       const name = b.seats[seat]!.name;
@@ -261,7 +273,7 @@ export const jakaroo: GameRules = {
           : move.kind === 'skip'
             ? `${name} made ${b.seats[move.skip!]!.name} skip a turn`
             : `${name} played ${card.rank}`;
-      last = { id: ++playCount, seat, card, kind: move.kind, changes: move.changes, knocked: move.knocked, text, ...(move.skip !== undefined ? { skip: move.skip } : {}), ...(auto ? { auto } : {}) };
+      last = { id: ++playCount, seat, card, kind: move.kind, changes: move.changes, knocked: move.knocked, hitAt, text, ...(move.skip !== undefined ? { skip: move.skip } : {}), ...(auto ? { auto } : {}) };
 
       for (const team of [0, 1] as const) {
         if (teamDone(b, team)) return finish(ctx, team);

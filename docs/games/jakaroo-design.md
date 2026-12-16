@@ -15,11 +15,15 @@ example position). Pop Party style: butter board, ink outlines, hard shadows, on
 - **Track:** 76 squares in one loop, played **clockwise** (the small arrows at the arm tips).
   Each seat's part: 7 squares up the arm, the **tip**, 7 squares down, 4 squares around the middle
   to the next arm.
-- **Home:** each player's marbles start in the round pocket in the corner beside their arm.
-- **Base:** the big coloured square at the bottom of the arm, next to the pocket. A marble that comes
-  out of Home lands here.
-- **Safe lane:** the coloured holes up the middle of each arm. A marble goes round the whole board
-  (69 squares from its Base to its own tip), then from its own tip turns into its Safe lane.
+- **The board follows a real wooden Jakaroo board:** an octagon; each player's side has 19 squares:
+  the **Base** (unnumbered, in a corner), then squares 1 to 18 (three inwards, a straight row, out to
+  the edge, along the edge to the next player's Base).
+- **Home:** each player's marbles start in the round pocket beside their side, close to the Base,
+  with the player's name and avatar under it.
+- **Base:** the coloured corner square. A marble that comes out of Home lands here.
+- **Safe lane:** four holes that branch off just before the player's own Base (from the previous
+  player's square 18). A marble goes round the whole board (75 squares from its Base), then turns
+  into its Safe lane instead of passing its own Base again.
 - **Marbles have no numbers.** Each player's marbles have their own colour. **Each player picks their
   colour** at the start (coral, teal, yellow or lavender; first come, first served).
 - **Beside each Safe lane:** the name and avatar of the player who owns it.
@@ -52,9 +56,13 @@ The party leader picks these in the game options:
 ## 3. Cards and turns
 
 - A normal 52-card deck, no jokers, shuffled by the server.
-- **Each deal: 4 cards to every player.** Turns go clockwise, one card per turn, until all hands are
-  empty; then a new deal. When the deck runs out, the played cards are shuffled back in. The first
-  player moves one seat clockwise every deal.
+- **One 52-card deck lasts three deals: 4 cards each, then 4, then 5.** Then a fresh shuffled deck and
+  again. Turns go clockwise, one card per turn, until all hands are empty; then the next deal.
+  **A random player starts the first deal**; each next deal starts with the next player clockwise.
+  The TV and phones show whose turn it is ("Omar's turn") and the deal ("Deal 2 of 3").
+- **Tapping any card on the phone shows what it does**, even when it isn't your turn.
+- **Knock-out:** a POW! star bursts where the marble was hit, the marble spins back Home, with a
+  cartoon bonk-and-boing sound.
 - On your turn you **must** play a card. You can't skip.
 - **No legal move with any card: you burn one card** (you choose it; it is thrown away face up,
   nothing moves). If any card has a legal move, you must play a card with a move.

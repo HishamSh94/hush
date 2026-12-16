@@ -37,11 +37,13 @@ const moves = (b: Board, seat: number, rank: Rank) => movesForCard(b, seat, card
 const targets = (b: Board, seat: number, rank: Rank) => moves(b, seat, rank).map((m) => m.changes[0]?.to);
 
 describe('Jakaroo board', () => {
-  it('76 squares; Base and tip of each arm; 69 squares from Base to the Safe entrance', () => {
+  it('76 squares; Base in the corner, Safe entrance just before it; 75 squares from Base to the entrance', () => {
     expect(TRACK).toBe(4 * ARM);
-    expect(baseOf(0)).toBe(14);
-    expect(tipOf(0)).toBe(7);
-    expect(stepsToSafe(baseOf(0), 0)).toBe(70); // 69 to the tip, +1 into the first hole
+    expect(baseOf(0)).toBe(0);
+    expect(baseOf(1)).toBe(19);
+    expect(tipOf(0)).toBe(75);
+    expect(tipOf(1)).toBe(18);
+    expect(stepsToSafe(baseOf(0), 0)).toBe(76); // 75 to the entrance, +1 into the first hole
     expect(newDeck()).toHaveLength(52);
   });
 });
@@ -69,8 +71,8 @@ describe('cards', () => {
   });
 
   it('4 goes back past square 0 and past your own Base; never into Safe', () => {
-    const b = board({ 0: [2, baseOf(0) + 1, HOME, HOME] });
-    expect(targets(b, 0, '4').sort((x, y) => x! - y!)).toEqual([11, 74]);
+    const b = board({ 0: [2, 40, HOME, HOME] });
+    expect(targets(b, 0, '4').sort((x, y) => x! - y!)).toEqual([36, 74]);
   });
 
   it('10: move 10, or make the next player skip', () => {
@@ -149,7 +151,7 @@ describe('Safe lane', () => {
 
   it('other players pass your tip without entering', () => {
     const b = board({ 1: [tip - 1, HOME, HOME, HOME] });
-    expect(targets(b, 1, '3')).toEqual([tip + 2]);
+    expect(targets(b, 1, '3')).toEqual([(tip + 2) % TRACK]);
   });
 });
 

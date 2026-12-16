@@ -6,16 +6,19 @@
 
 /** Track squares in the loop, played clockwise. */
 export const TRACK = 76;
-/** Each arm's part of the track: 7 up, the tip, 7 down, 4 around the middle. */
+/** Each arm's part of the track: its Base (unnumbered, in a corner), then squares 1 to 18. */
 export const ARM = 19;
-/** A marble's position: HOME, a track square 0..75, or SAFE + hole (0 = the hole next to the tip). */
+/** A marble's position: HOME, a track square 0..75, or SAFE + hole (0 = the first hole, next to the Safe entrance). */
 export const HOME = -1;
 export const SAFE = 100;
 
-/** The square a marble lands on when it comes out (bottom of the arm, beside the Home pocket). */
-export const baseOf = (arm: number) => arm * ARM + 14;
-/** The arm's tip: from here a marble turns into its Safe lane. */
-export const tipOf = (arm: number) => arm * ARM + 7;
+/** The square a marble lands on when it comes out: the corner square at the start of the arm. */
+export const baseOf = (arm: number) => arm * ARM;
+/**
+ * The Safe entrance: the square just before the player's own Base (the previous player's 18).
+ * From here a marble turns into its Safe lane instead of going round again.
+ */
+export const tipOf = (arm: number) => (arm * ARM + TRACK - 1) % TRACK;
 export const isTrack = (pos: number) => pos >= 0 && pos < TRACK;
 export const isSafe = (pos: number) => pos >= SAFE;
 
