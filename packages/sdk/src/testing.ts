@@ -1,6 +1,6 @@
 // Test helper for game rules: fake players and a fake clock you move forward by hand.
 // Example:
-//   const t = testGame(quickTap, ['Ali', 'Sara']);
+//   const t = testGame(tapRush, ['Ali', 'Sara']);
 //   t.start();
 //   t.advance(5000);              // 5 seconds pass
 //   t.input('Ali', { tap: true });

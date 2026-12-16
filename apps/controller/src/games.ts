@@ -7,8 +7,8 @@ import { fakeFactsInfo } from '@hush/game-fake-facts/info';
 import { FakeFactsPhone } from '@hush/game-fake-facts/phone';
 import { quickQuizInfo } from '@hush/game-quick-quiz/info';
 import { QuickQuizPhone } from '@hush/game-quick-quiz/phone';
-import { quickTapInfo } from '@hush/game-quick-tap/info';
-import { QuickTapPhone } from '@hush/game-quick-tap/phone';
+import { tapRushInfo } from '@hush/game-tap-rush/info';
+import { TapRushPhone } from '@hush/game-tap-rush/phone';
 import { stopwatchInfo } from '@hush/game-stopwatch/info';
 import { StopwatchPhone } from '@hush/game-stopwatch/phone';
 
@@ -22,5 +22,5 @@ export const PHONE_GAMES: Record<string, PhoneGame> = {
   [fakeFactsInfo.id]: { info: fakeFactsInfo, Phone: FakeFactsPhone },
   [clueCardInfo.id]: { info: clueCardInfo, Phone: ClueCardPhone },
   [stopwatchInfo.id]: { info: stopwatchInfo, Phone: StopwatchPhone },
-  [quickTapInfo.id]: { info: quickTapInfo, Phone: QuickTapPhone },
+  [tapRushInfo.id]: { info: tapRushInfo, Phone: TapRushPhone },
 };

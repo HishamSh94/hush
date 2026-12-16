@@ -7,8 +7,8 @@ import { fakeFactsInfo } from '@hush/game-fake-facts/info';
 import { FakeFactsTv } from '@hush/game-fake-facts/tv';
 import { quickQuizInfo } from '@hush/game-quick-quiz/info';
 import { QuickQuizTv } from '@hush/game-quick-quiz/tv';
-import { quickTapInfo } from '@hush/game-quick-tap/info';
-import { QuickTapTv } from '@hush/game-quick-tap/tv';
+import { tapRushInfo } from '@hush/game-tap-rush/info';
+import { TapRushTv } from '@hush/game-tap-rush/tv';
 import { stopwatchInfo } from '@hush/game-stopwatch/info';
 import { StopwatchTv } from '@hush/game-stopwatch/tv';
 
@@ -22,5 +22,5 @@ export const TV_GAMES: Record<string, TvGame> = {
   [fakeFactsInfo.id]: { info: fakeFactsInfo, Tv: FakeFactsTv },
   [clueCardInfo.id]: { info: clueCardInfo, Tv: ClueCardTv },
   [stopwatchInfo.id]: { info: stopwatchInfo, Tv: StopwatchTv },
-  [quickTapInfo.id]: { info: quickTapInfo, Tv: QuickTapTv },
+  [tapRushInfo.id]: { info: tapRushInfo, Tv: TapRushTv },
 };

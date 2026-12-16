@@ -129,7 +129,7 @@ describe('join errors', () => {
   it('game already started', async () => {
     const { room, code } = await createParty();
     const leader = await phoneJoin(code, 'Early bird');
-    leader.send('start', { gameId: 'quick-tap' });
+    leader.send('start', { gameId: 'tap-rush' });
     await waitUntil(() => room.state.phase === 'playing');
     expect(room.state.phase).toBe('playing');
     expect(await joinErrorOf(phoneJoin(code, 'Latecomer'))).toBe('GAME_STARTED');
@@ -169,12 +169,12 @@ describe('party leader', () => {
     const leader = await phoneJoin(code, 'Leader');
     const other = await phoneJoin(code, 'Other');
 
-    other.send('start', { gameId: 'quick-tap' });
-    tv.send('start', { gameId: 'quick-tap' });
+    other.send('start', { gameId: 'tap-rush' });
+    tv.send('start', { gameId: 'tap-rush' });
     await sleep(150); // give the server time to handle (and ignore) both
     expect(room.state.phase).toBe('lobby');
 
-    leader.send('start', { gameId: 'quick-tap' });
+    leader.send('start', { gameId: 'tap-rush' });
     await waitUntil(() => room.state.phase === 'playing');
   });
 

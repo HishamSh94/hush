@@ -6,6 +6,7 @@ Legend: [ ] todo, [x] done. Update this file at the end of every session.
 - [ ] Play Clue Card with friends on hushparty.app (4+ players) and send notes
 - [ ] Review the Arabic word list: content/ar/clue-card/words.json (words to remove, change or add)
 - [ ] Try the TV remote on the TCL: open hushparty.app, press the arrows and OK
+- [ ] Play Tap Rush (replaced Quick Tap) and send notes
 - [ ] Play Stopwatch Challenge on the TV + phone (solo or with friends) and send notes
 - [ ] Listen to the new TV sounds (TCL or PC speakers): too loud, too quiet, any annoying?
 - [ ] Before a real party: switch Render (hushparty server) to the Starter plan, about $7/month, so it never sleeps
@@ -96,10 +97,9 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
 - [x] Clue Card v1: teams, secret word on the clue giver's phone, Got it / Skip / Buzz, 159 English + 174 Arabic words
 - [x] Clue Card: the leader picks teams and team names; how-to-play on the TV and phones, tips for each role
 - [ ] Clue Card on real phones with friends (owner); owner reviews the Arabic word list
-- [ ] Tap Rush (owner 2026-12-16): a mixed reflex game that REPLACES Quick Tap. Each round a different quick
-      challenge, e.g. wait for GO (today's Quick Tap), tap only on your colour, fake "GO?" / "NO!" traps,
-      tap race (most taps in 5 s), tap exactly N times. When Tap Rush is ready: remove Quick Tap from the game
-      list and move the server tests that use it to Tap Rush
+- [x] Tap Rush v1 (games/tap-rush), replaced Quick Tap: 5/10/15 rounds, a surprise challenge each round:
+      GO!, Traps (fake words), Your colour, Tap race, Exactly N; solo works
+- [ ] Tap Rush on real phones with friends (owner)
 - [x] Stopwatch Challenge v1 (games/stopwatch): free for all, solo works too; 5/10/15 rounds; target 1.00-20.00 s;
       one round red button (tap = start, tap = stop), no clock anywhere; points by distance (1000 - 40 per 0.1 s),
       exact to the hundredth = PERFECT (1500 + confetti + fanfare); past 25 s = stopped at 25.00, 0 points

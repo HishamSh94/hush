@@ -82,7 +82,7 @@ describe('starting a game', () => {
 
     const crowd = await setup(4);
     crowd.leader.send('start', { gameId: 'test-fast' }); // max 3
-    crowd.other.send('start', { gameId: 'quick-tap' }); // not the leader
+    crowd.other.send('start', { gameId: 'tap-rush' }); // not the leader
 
     await sleep(150);
     expect(solo.room.state.phase).toBe('lobby');

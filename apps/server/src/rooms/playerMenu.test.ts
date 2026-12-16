@@ -49,7 +49,7 @@ describe('changing your name', () => {
     await sleep(150);
     expect(room.state.players.get(other.sessionId)!.name).toBe('Omar');
 
-    leader.send('start', { gameId: 'quick-tap' });
+    leader.send('start', { gameId: 'tap-rush' });
     await waitUntil(() => room.state.phase === 'playing');
     other.send('rename', { name: 'Sneaky' });
     await sleep(150);

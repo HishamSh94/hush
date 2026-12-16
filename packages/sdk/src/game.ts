@@ -35,7 +35,7 @@ export type GameOptions = Readonly<Record<string, string>>;
 
 /** Shown in the game picker. */
 export interface GameInfo {
-  /** Stable id, e.g. "quick-tap". */
+  /** Stable id, e.g. "tap-rush". */
   id: string;
   /** Name shown on the TV and phones. */
   name: string;
