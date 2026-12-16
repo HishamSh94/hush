@@ -41,7 +41,8 @@ export function PrivacyPolicy() {
       <h2>The short version</h2>
       <ul>
         <li>You don't need an account to play.</li>
-        <li>No ads, no tracking, no analytics, and no cookies for any of those.</li>
+        <li>No ads, no tracking, and no cookies for any of those.</li>
+        <li>We count how games go (for example how long joining takes) as plain numbers that never include who you are.</li>
         <li>If the game breaks, it sends us an error report so we can fix it. It never includes your name or answers.</li>
         <li>We never sell or share your information for advertising.</li>
         <li>Your name and answers exist only while your game room is open. Then they are gone.</li>
@@ -81,6 +82,15 @@ export function PrivacyPolicy() {
         the page (with the room code removed), whether it came from a phone, the TV or the server, and your
         browser type (for example "Chrome on Android"). It never contains your name, your answers or anything
         you typed, and we ask our provider not to store IP addresses. Reports are kept for up to 90 days.
+      </p>
+
+      <h3>Play statistics</h3>
+      <p>
+        To check the game works well, our server counts things like rooms opened, games played, how many players
+        were in a room, and whether phones got back in after losing the connection. After you join a room, your
+        phone also tells our server how long joining took and how many tries it needed (or, if you gave up, the
+        last problem it showed). These are counts only: no name, no answers, no room code, no IP address, nothing
+        that identifies you or your phone. They stay on our game server and are not shared with anyone.
       </p>
 
       <h2>Who helps us run the game</h2>

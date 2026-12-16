@@ -4,7 +4,7 @@
 // Base. The four Safe holes branch off just before the player's own Base.
 // Arm 0 (the first player) is at the bottom; arms go clockwise: bottom, left, top, right, so the
 // second arm in 1 v 1 sits opposite at the top. Everything is drawn as the left side, then turned.
-import { ARM, HOME, SAFE, TRACK } from './engine.ts';
+import { ARM, HOME, SAFE, TRACK, isSafe, tipOf, type MoveKind } from './engine.ts';
 
 export const SIZE = 1000;
 const C = SIZE / 2;
@@ -92,3 +92,21 @@ export const OCTAGON: Point[] = Array.from({ length: 8 }, (_, i) => {
 
 /** The tray in the middle, where the played card lands. */
 export const TRAY: Point[] = OCTAGON.map(([x, y]) => [C + (x - C) * 0.34, C + (y - C) * 0.34]);
+
+/**
+ * The squares a marble hops over, from where it was to where it lands (both included), so the TV can
+ * hop it square by square. A marble that comes out of Home or swaps places just slides: [from, to].
+ */
+export function hopPath(arm: number, from: number, to: number, kind: MoveKind): number[] {
+  if (from === HOME || to === HOME || kind === 'out' || kind === 'swap') return [from, to];
+  const path = [from];
+  let pos = from;
+  const dir = kind === 'back' ? -1 : 1;
+  for (let i = 0; i < 40 && pos !== to; i++) {
+    if (isSafe(pos)) pos += 1;
+    else if (dir === 1 && pos === tipOf(arm) && isSafe(to)) pos = SAFE;
+    else pos = (pos + dir + TRACK) % TRACK;
+    path.push(pos);
+  }
+  return pos === to ? path : [from, to];
+}

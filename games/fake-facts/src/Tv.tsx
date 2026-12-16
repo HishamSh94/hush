@@ -1,6 +1,7 @@
 // Fake Facts on the TV: the fact with a gap, who has written, the answers to vote on,
 // then every answer at once (the real one marked, who wrote and who picked each), and the scoreboard.
 // The fact and the answers read in their own language's direction; the rest of the screen stays English.
+import { Avatar } from '@hush/theme/avatar';
 import type { TvScreenProps } from '@hush/sdk';
 import { useSoundCue } from '@hush/sdk/sound';
 import type { PlayerInfo } from '@hush/shared';
@@ -65,6 +66,7 @@ export function FakeFactsTv({ view, secondsLeft, players }: TvScreenProps<FactsV
   useSoundCue('reveal', view?.stage === 'reveal' ? view.number : null);
   if (!view) return <main className="ff-tv" />;
   const seatOf = (id: string) => players.find((p) => p.id === id)?.seat ?? 1;
+  const avatarOf = (id: string) => players.find((p) => p.id === id)?.avatar;
 
   if (view.stage === 'intro') {
     return (
@@ -181,7 +183,7 @@ export function FakeFactsTv({ view, secondsLeft, players }: TvScreenProps<FactsV
                 <span className="ff-voters">
                   {item.voters.map((v) => (
                     <span key={v.id} className="ff-voter">
-                      <span className={`ff-voter-dot ${toneClass(seatTone(seatOf(v.id)))}`} />
+                      <Avatar avatar={avatarOf(v.id)} size="3.4vh" decorative />
                       <bdi>{v.name}</bdi>
                     </span>
                   ))}
@@ -204,6 +206,7 @@ export function FakeFactsTv({ view, secondsLeft, players }: TvScreenProps<FactsV
           <li key={row.id} className={i === 0 ? 'first' : ''}>
             <span className="ff-place">{placeOf(view.board, row.score)}</span>
             <span className={`ff-seat ${toneClass(seatTone(seatOf(row.id)))}`}>{seatOf(row.id)}</span>
+            <Avatar avatar={avatarOf(row.id)} size="5vh" decorative />
             <span className="name" dir="auto">
               {row.name}
             </span>
@@ -226,6 +229,7 @@ function Seats({ players, done }: { players: PlayerInfo[]; done: string[] }) {
         return (
           <li key={p.id} className={`ff-seat-chip ${wrote ? 'done' : ''}`}>
             <span className={`ff-seat ${toneClass(seatTone(p.seat))}`}>{wrote ? '✓' : p.seat}</span>
+            <Avatar avatar={p.avatar} size="4vh" decorative />
             <bdi className="name">{p.name}</bdi>
           </li>
         );

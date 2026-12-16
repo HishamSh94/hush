@@ -145,3 +145,5 @@
 .cc-move:active { transform: translate(2px, 2px); }
 .cc-tips { margin: 0; padding: 0 0 0 20px; display: grid; gap: 6px; text-align: start; font-size: 16px; font-weight: 600; line-height: 1.35; }
 .cc-panel .cc-tips { color: var(--on-tone); }
+.cc-member { display: flex; align-items: center; gap: 1.2vh; min-width: 0; }
+.cc-member bdi { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

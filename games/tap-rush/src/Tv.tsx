@@ -1,4 +1,5 @@
 // Tap Rush on the TV: everything players react to happens here (GO, fake words, colours, numbers).
+import { Avatar } from '@hush/theme/avatar';
 import type { TvScreenProps } from '@hush/sdk';
 import { useSoundCue } from '@hush/sdk/sound';
 import type { PlayerInfo } from '@hush/shared';
@@ -31,6 +32,7 @@ function ColourKey({ players }: { players: PlayerInfo[] }) {
     <ul className="tr-key">
       {players.map((p) => (
         <li key={p.id} className={`tr-key-chip sticker ${toneClass(seatTone(p.seat))}`}>
+          <Avatar avatar={p.avatar} size="4vh" decorative />
           <bdi className="name">{p.name}</bdi>
           <span>{COLOUR_NAME[seatTone(p.seat)]}</span>
         </li>
@@ -133,7 +135,10 @@ export function TapRushTv({ view, secondsLeft, players }: TvScreenProps<TapRushV
               const seat = players.find((p) => p.id === x.id)?.seat ?? 1;
               return (
                 <li key={x.id}>
-                  <bdi className="name tr-bar-name">{x.name}</bdi>
+                  <span className="tr-bar-who">
+                    <Avatar avatar={players.find((p) => p.id === x.id)?.avatar} size="4vh" decorative />
+                    <bdi className="name tr-bar-name">{x.name}</bdi>
+                  </span>
                   <span className="tr-bar-track">
                     <span className={`tr-bar-fill ${toneClass(seatTone(seat))}`} style={{ width: `${(x.count / most) * 100}%` }} />
                   </span>
@@ -171,6 +176,7 @@ export function TapRushTv({ view, secondsLeft, players }: TvScreenProps<TapRushV
           return (
             <li key={row.id} className={`tr-row sticker ${row.place === 1 && row.points > 0 ? 'first' : ''}`}>
               <span className={`tr-place ${toneClass(seatTone(seat))}`}>{row.place}</span>
+              <Avatar avatar={players.find((p) => p.id === row.id)?.avatar} size="5vh" decorative />
               <bdi className="name">{row.name}</bdi>
               <span className="tr-detail">{row.detail}</span>
               <span className="tr-points">+{row.points}</span>

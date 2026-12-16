@@ -21,9 +21,10 @@
 .jk-board-wrap { position: relative; height: 96vh; aspect-ratio: 1; flex-shrink: 0; }
 .jk-board { width: 100%; height: 100%; display: block; overflow: visible; }
 
-.jk-marble { transition: transform 0.7s cubic-bezier(0.3, 1.4, 0.5, 1); }
-.jk-marble.moved > circle:nth-child(2) { stroke-width: 6; }
-.jk-marble.picked > circle:nth-child(2) { stroke-width: 7; animation: jk-pulse 0.8s ease-in-out infinite alternate; }
+/* Marbles that a play moves hop along their path (Tv.tsx); others (e.g. Home re-arranging) glide. */
+.jk-marble.glide { transition: transform 0.35s ease-out; }
+.jk-marble.moved .jk-marble-body > circle:nth-child(2) { stroke-width: 6; }
+.jk-marble.picked .jk-marble-body > circle:nth-child(2) { stroke-width: 7; animation: jk-pulse 0.8s ease-in-out infinite alternate; }
 .jk-marble.doomed { animation: jk-shake 0.3s linear infinite; }
 .jk-target { fill: none; stroke: var(--ink); stroke-width: 5; stroke-dasharray: 9 7; animation: jk-spin 4s linear infinite; transform-box: fill-box; transform-origin: center; }
 .jk-glow { animation: jk-glow 1s ease-in-out infinite alternate; }

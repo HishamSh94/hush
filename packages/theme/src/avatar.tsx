@@ -100,8 +100,8 @@ const DRAWINGS: Record<AvatarId, { bg: string; art: string }> = {
 };
 
 interface Props {
-  /** An avatar id; anything unknown shows the first avatar. */
-  avatar: string;
+  /** An avatar id; anything unknown or missing (e.g. the computer player) shows the first avatar. */
+  avatar: string | undefined;
   /** Width and height (any CSS length). Default 1em, so it follows the text size. */
   size?: string | number;
   /** Screen readers: say the avatar's name (default), or nothing when the name next to it is enough. */

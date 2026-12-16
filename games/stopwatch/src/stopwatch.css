@@ -81,7 +81,7 @@
 .sw-results { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.2vh; position: relative; z-index: 2; overflow: hidden; }
 .sw-row {
   display: grid;
-  grid-template-columns: 6vh minmax(0, 1fr) 16vh 14vh 13vh;
+  grid-template-columns: 6vh 5vh minmax(0, 1fr) 16vh 14vh 13vh;
   align-items: center;
   gap: 2vh;
   padding: 1vh 2.4vh;

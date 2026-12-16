@@ -1,5 +1,6 @@
 // Stopwatch Challenge on the TV: how to play, the target time with who is counting, then the results
 // (closest first) with a big celebration for anyone who hit it exactly.
+import { Avatar } from '@hush/theme/avatar';
 import type { TvScreenProps } from '@hush/sdk';
 import { useSoundCue } from '@hush/sdk/sound';
 import { seatTone, toneClass } from '@hush/theme';
@@ -52,10 +53,11 @@ function Confetti() {
   );
 }
 
-function ResultRow({ result, place, seat }: { result: RoundResult; place: number; seat: number }) {
+function ResultRow({ result, place, seat, avatar }: { result: RoundResult; place: number; seat: number; avatar?: string }) {
   return (
     <li className={`sw-row sticker ${result.perfect ? 'perfect' : ''} ${result.timedOut ? 'late' : ''}`}>
       <span className={`sw-place ${toneClass(seatTone(seat))}`}>{place}</span>
+      <Avatar avatar={avatar} size="5vh" decorative />
       <bdi className="name sw-row-name">{result.name}</bdi>
       <span className="sw-row-time">{result.missed ? 'Did not start' : `${seconds(result.cs)} s`}</span>
       <span className="sw-row-off">
@@ -76,6 +78,7 @@ export function StopwatchTv({ view, secondsLeft, players }: TvScreenProps<Stopwa
 
   if (!view) return <main className="sw-tv" />;
   const seatOf = (id: string) => players.find((p) => p.id === id)?.seat ?? 1;
+  const avatarOf = (id: string) => players.find((p) => p.id === id)?.avatar;
 
   if (view.stage === 'intro') {
     return (
@@ -109,7 +112,7 @@ export function StopwatchTv({ view, secondsLeft, players }: TvScreenProps<Stopwa
         <ul className="sw-players">
           {view.players.map((p) => (
             <li key={p.id} className={`sw-chip sticker ${p.state}`}>
-              <span className={`sw-dot ${toneClass(seatTone(seatOf(p.id)))}`} aria-hidden="true" />
+              <Avatar avatar={avatarOf(p.id)} size="4vh" decorative />
               <bdi className="name">{p.name}</bdi>
               <span className="sw-state">{STATE_LABEL[p.state]}</span>
             </li>
@@ -148,7 +151,7 @@ export function StopwatchTv({ view, secondsLeft, players }: TvScreenProps<Stopwa
       </section>
       <ol className="sw-results">
         {rows.map(({ result, place }) => (
-          <ResultRow key={result.id} result={result} place={place} seat={seatOf(result.id)} />
+          <ResultRow key={result.id} result={result} place={place} seat={seatOf(result.id)} avatar={avatarOf(result.id)} />
         ))}
       </ol>
     </main>

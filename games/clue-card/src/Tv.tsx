@@ -1,6 +1,8 @@
 // Clue Card on the TV: the two teams, who gives clues next, the timer and how many words the team got,
 // then the turn's words for everyone to see. The TV never shows the secret word during a turn
 // (the guessers are looking at it).
+import { Avatar } from '@hush/theme/avatar';
+import type { PlayerInfo } from '@hush/shared';
 import type { TvScreenProps } from '@hush/sdk';
 import { useSoundCue } from '@hush/sdk/sound';
 import { BUZZ_POINTS, GOT_POINTS, type CardResult, type ClueView, type TeamInfo } from './types.ts';
@@ -24,7 +26,7 @@ export const HOW_TO_PLAY = [
 ];
 
 /** The two teams with their players. */
-export function TeamPanels({ teams }: { teams: TeamInfo[] }) {
+export function TeamPanels({ teams, players = [] }: { teams: TeamInfo[]; players?: PlayerInfo[] }) {
   return (
     <div className="cc-teams">
       {teams.map((team) => (
@@ -34,7 +36,8 @@ export function TeamPanels({ teams }: { teams: TeamInfo[] }) {
           </h2>
           <ul>
             {team.members.map((m) => (
-              <li key={m.id}>
+              <li key={m.id} className="cc-member">
+                <Avatar avatar={players.find((p) => p.id === m.id)?.avatar} size="4.2vh" decorative />
                 <bdi>{m.name}</bdi>
               </li>
             ))}
@@ -71,7 +74,7 @@ function Header({ view, right }: { view: { turn: number; total: number }; right?
   );
 }
 
-export function ClueCardTv({ view, secondsLeft }: TvScreenProps<ClueView | null>) {
+export function ClueCardTv({ view, secondsLeft, players }: TvScreenProps<ClueView | null>) {
   // Sounds: the turn starts, each Got it / Skip / Buzz, and the turn's end.
   const turn = view?.stage === 'turn' ? view : null;
   useSoundCue('start', turn ? turn.turn : null);
@@ -86,7 +89,7 @@ export function ClueCardTv({ view, secondsLeft }: TvScreenProps<ClueView | null>
       <main className="cc-tv cc-center">
         <span className="tag cc-game-tag">Clue Card</span>
         <h1 className="cc-setup-title">Picking teams</h1>
-        <TeamPanels teams={view.teams} />
+        <TeamPanels teams={view.teams} players={players} />
         <p className="cc-note">
           {view.ready
             ? 'The party leader can rename the teams, then taps Start game'
@@ -119,7 +122,7 @@ export function ClueCardTv({ view, secondsLeft }: TvScreenProps<ClueView | null>
               seconds a turn · the team with the most words wins
             </p>
           </section>
-          <TeamPanels teams={view.teams} />
+          <TeamPanels teams={view.teams} players={players} />
         </div>
       </main>
     );

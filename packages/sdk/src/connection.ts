@@ -12,6 +12,7 @@ import {
   normalizeRoomCode,
   type ControllerMessage,
   type JoinError,
+  type JoinReport,
   type PlayerInfo,
   type RoomPhase,
   type RoomSnapshot,
@@ -148,17 +149,62 @@ export async function joinParty(
   serverHost: string = defaultServerHost(),
   avatar?: string,
 ): Promise<PartyConnection> {
-  if (!isValidRoomCode(code)) throw new JoinFailedError('INVALID_CODE');
+  joinTracker.tried(serverHost);
+  if (!isValidRoomCode(code)) throw joinTracker.failed(new JoinFailedError('INVALID_CODE'));
   const cleanName = checkPlayerName(name);
-  if (!cleanName.ok) throw new JoinFailedError(cleanName.problem);
+  if (!cleanName.ok) throw joinTracker.failed(new JoinFailedError(cleanName.problem));
 
   try {
     const room = await sdkFor(serverHost).joinById(normalizeRoomCode(code), { name: cleanName.name, avatar });
+    joinTracker.joined();
     return wrap(room);
   } catch (error) {
-    throw new JoinFailedError(toJoinFailure(error));
+    throw joinTracker.failed(new JoinFailedError(toJoinFailure(error)));
   }
 }
+
+/**
+ * Play statistics: once per page visit, tells the server how joining went (counts only, no name):
+ * joined after how long and how many tries, or gave up (closed the page without getting in).
+ * Rejoining a saved seat after a reload doesn't count.
+ */
+const joinTracker = (() => {
+  let tries = 0;
+  let lastError: string | undefined;
+  let server: string | null = null;
+  let sent = false;
+  const send = (report: JoinReport) => {
+    if (sent || !server || typeof navigator === 'undefined') return;
+    sent = true;
+    try {
+      const url = new URL('/stats/join', serverUrl(server)).toString();
+      // Plain text: no extra "may I?" request; sendBeacon still delivers while the page closes.
+      const body = new Blob([JSON.stringify(report)], { type: 'text/plain' });
+      if (!navigator.sendBeacon?.(url, body)) void fetch(url, { method: 'POST', body, keepalive: true, mode: 'no-cors' }).catch(() => {});
+    } catch {
+      // Statistics must never get in the way of playing.
+    }
+  };
+  if (typeof addEventListener === 'function') {
+    addEventListener('pagehide', () => {
+      if (tries > 0) send({ ok: false, tries, ...(lastError ? { error: lastError } : {}) });
+    });
+  }
+  return {
+    tried(serverHost: string) {
+      server = serverHost;
+      tries++;
+    },
+    failed(error: JoinFailedError) {
+      lastError = error.reason;
+      return error;
+    },
+    joined() {
+      const ms = typeof performance !== 'undefined' ? Math.round(performance.now()) : undefined;
+      send({ ok: true, tries, ...(ms !== undefined ? { ms } : {}), ...(lastError ? { error: lastError } : {}) });
+    },
+  };
+})();
 
 /** The room code a ticket belongs to (tickets look like "ABCD:xyz"). */
 export function ticketRoomCode(ticket: string): string {

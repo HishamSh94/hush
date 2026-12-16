@@ -1,5 +1,6 @@
 // One party = one room. The TV (host) creates it; phones join it by its 4-letter code.
 // The server is the boss: it decides who sits where, and what phase the room is in.
+import { logRoom, stats } from '../stats.ts';
 import { Room, ServerError, type Client } from '@colyseus/core';
 import { schema, t, type SchemaType } from '@colyseus/schema';
 import {
@@ -107,7 +108,18 @@ export class PartyRoom extends Room<{ state: PartyState }> {
   /** Session id of the TV that created the room. */
   private hostSessionId: string | undefined;
 
+  // For the play statistics (counts only).
+  private openedAt = Date.now();
+  private mostPlayers = 0;
+  private gamesPlayed: string[] = [];
+  /** A game is being played (not yet at its results). */
+  private gameRunning = false;
+  /** Players who lost connection and haven't come back yet. */
+  private readonly droppedIds = new Set<string>();
+
   onCreate() {
+    stats.roomOpened();
+    this.openedAt = Date.now();
     const code = generateRoomCode((c) => codesInUse.has(c));
     codesInUse.add(code);
     this.roomId = code;
@@ -230,9 +242,13 @@ export class PartyRoom extends Room<{ state: PartyState }> {
     }
 
     const name = checkPlayerName(options.name ?? '');
-    if (!name.ok) throw joinError(name.problem);
-    if (this.state.phase !== 'lobby') throw joinError('GAME_STARTED');
-    if (this.state.players.size >= MAX_PLAYERS) throw joinError('ROOM_FULL');
+    const refuse = (error: Parameters<typeof joinError>[0]) => {
+      stats.joinRefused(error);
+      return joinError(error);
+    };
+    if (!name.ok) throw refuse(name.problem);
+    if (this.state.phase !== 'lobby') throw refuse('GAME_STARTED');
+    if (this.state.players.size >= MAX_PLAYERS) throw refuse('ROOM_FULL');
     // An unknown avatar is not an error: the player just gets a free one.
     return { role: 'player' as const, name: name.name, avatar: isAvatarId(options.avatar) ? options.avatar : null };
   }
@@ -250,6 +266,8 @@ export class PartyRoom extends Room<{ state: PartyState }> {
     player.seat = this.lowestFreeSeat();
     this.state.players.set(player.id, player);
     if (this.state.leaderId === '') this.state.leaderId = player.id;
+    stats.joinAccepted();
+    this.mostPlayers = Math.max(this.mostPlayers, this.state.players.size);
   }
 
   /** After a join or reconnect: send the phone its private game view again. */
@@ -265,6 +283,8 @@ export class PartyRoom extends Room<{ state: PartyState }> {
     // No seat to hold (e.g. the player was kicked): let them go.
     if (!player && !isHost) return;
     if (player) {
+      stats.dropped();
+      this.droppedIds.add(player.id);
       player.connected = false;
       // Losing the connection usually means the player left the page (e.g. switched app on iPhone).
       this.setAway(player, true);
@@ -277,6 +297,7 @@ export class PartyRoom extends Room<{ state: PartyState }> {
   onReconnect(client: Client) {
     const player = this.state.players.get(client.sessionId);
     if (player) player.connected = true;
+    if (player && this.droppedIds.delete(player.id)) stats.reconnected();
     if (client.sessionId === this.hostSessionId) this.state.hostConnected = true;
     this.resendPrivateView(client);
   }
@@ -289,11 +310,15 @@ export class PartyRoom extends Room<{ state: PartyState }> {
       this.disconnect();
       return;
     }
+    if (this.droppedIds.delete(client.sessionId)) stats.lostAfterDrop();
     this.removePlayer(client.sessionId);
   }
 
   onDispose() {
+    if (this.gameRunning) stats.gameStopped(this.state.gameId);
+    this.gameRunning = false;
     this.session?.stop();
+    logRoom({ minutes: Math.round((Date.now() - this.openedAt) / 6000) / 10, maxPlayers: this.mostPlayers, games: this.gamesPlayed });
     codesInUse.delete(this.roomId);
   }
 
@@ -321,6 +346,9 @@ export class PartyRoom extends Room<{ state: PartyState }> {
     this.state.gameView = '';
     this.state.paused = false;
     this.setPhase('playing');
+    stats.gameStarted(rules.info.id);
+    this.gameRunning = true;
+    this.gamesPlayed.push(rules.info.id);
 
     const timers = new Set<ReturnType<typeof setTimeout>>();
     const session = new GameSession(rules, {
@@ -357,6 +385,8 @@ export class PartyRoom extends Room<{ state: PartyState }> {
         if (player) player.score = total;
       },
       onEnd: () => {
+        stats.gameFinished(rules.info.id);
+        this.gameRunning = false;
         this.state.paused = false;
         this.state.gamePhase = '';
         this.state.phaseEndsAt = 0;
@@ -365,6 +395,8 @@ export class PartyRoom extends Room<{ state: PartyState }> {
       onCrash: (error) => {
         console.error(`[${this.roomId}] game "${rules.info.id}" crashed:`, error);
         void reportServerProblem(error, `game:${rules.info.id}`, { game: rules.info.id });
+        stats.gameCrashed(rules.info.id);
+        this.gameRunning = false;
         this.backToLobby();
       },
     }, options, this.gameMemory(rules.info.id));
@@ -373,6 +405,9 @@ export class PartyRoom extends Room<{ state: PartyState }> {
   }
 
   private backToLobby() {
+    // The leader stopped a game before its end.
+    if (this.gameRunning) stats.gameStopped(this.state.gameId);
+    this.gameRunning = false;
     this.session?.stop();
     this.session = null;
     this.state.gameId = '';

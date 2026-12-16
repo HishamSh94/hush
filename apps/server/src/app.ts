@@ -5,6 +5,7 @@ import { APP_NAME, type ServerHealth } from '@hush/shared';
 import { findLanAddress } from './lanAddress.ts';
 import { allowOriginFor, parseAllowedOrigins } from './origins.ts';
 import { PartyRoom } from './rooms/PartyRoom.ts';
+import { joinReportEndpoint, statsJsonEndpoint, statsPageEndpoint } from './stats.ts';
 
 /** Online: our own website(s). At home: null, anyone on the Wi-Fi. */
 const allowedOrigins = parseAllowedOrigins(process.env.ALLOWED_ORIGINS);
@@ -37,6 +38,6 @@ export function createGameServer() {
     rooms: {
       party: defineRoom(PartyRoom),
     },
-    routes: createRouter({ health }),
+    routes: createRouter({ health, statsPageEndpoint, statsJsonEndpoint, joinReportEndpoint }),
   });
 }

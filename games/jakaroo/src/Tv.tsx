@@ -1,3 +1,4 @@
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 // Jakaroo on the TV: colour and team picking, then the board with every marble, whose turn it is
 // and the last card played. Nobody's cards are ever shown here: they are on the phones.
 import type { TvScreenProps } from '@hush/sdk';
@@ -6,7 +7,7 @@ import { toneClass, type Tone } from '@hush/theme';
 import { Avatar } from '@hush/theme/avatar';
 import type { PlayerInfo } from '@hush/shared';
 import { HOME, SAFE, baseOf } from './engine.ts';
-import { OCTAGON, SIZE, TRACK_POINTS, TRAY, labelPoint, lanePoint, marblePoint, pocketPoint, squareNumber, type Point } from './layout.ts';
+import { OCTAGON, SIZE, TRACK_POINTS, TRAY, hopPath, labelPoint, lanePoint, marblePoint, pocketPoint, squareNumber, type Point } from './layout.ts';
 import { SUIT_SYMBOL, TEAM_NAMES, type Card, type JakarooView, type LastPlay, type SeatView } from './types.ts';
 import './jakaroo.css';
 
@@ -32,7 +33,11 @@ export function CardFace({ card, className = '' }: { card: Card; className?: str
 }
 
 export function JakarooTv({ view, players, secondsLeft }: TvScreenProps<JakarooView | null>) {
-  useSoundCue(view && view.stage !== 'setup' && view.last ? (view.last.knocked.length ? 'bonk' : 'whoosh') : 'whoosh', view && view.stage !== 'setup' ? (view.last?.id ?? null) : null);
+  const last = view && view.stage !== 'setup' ? view.last : null;
+  // A move whooshes at once; a knock-out bonks when the marble lands on its victim.
+  const bonkId = useDelayed(last?.knocked.length ? last.id : null, last ? arrivalDelay(view as PlayView, last) : 0);
+  useSoundCue('whoosh', last && !last.knocked.length ? last.id : null);
+  useSoundCue('bonk', bonkId);
   useSoundCue('fanfare', view?.stage === 'over' ? 'over' : null);
   if (!view) return <div className="jk-tv" />;
   if (view.stage === 'setup') return <Setup view={view} secondsLeft={secondsLeft} />;
@@ -217,20 +222,37 @@ function Board({ view, avatarOf }: { view: PlayView; avatarOf: (id: string) => s
             const homeIndex = homeOrder.findIndex((m) => m.i === marble);
             const [x, y] = marblePoint(s.arm, pos, homeIndex, s.marbles.length);
             const key = movingKey(seat, marble);
-            const moved = last?.changes.some((c) => c.seat === seat && c.marble === marble);
-            const hit = last?.knocked.some((k) => k.seat === seat && k.marble === marble);
+            const change = last?.changes.find((c) => c.seat === seat && c.marble === marble);
+            const hitIndex = last?.knocked.findIndex((k) => k.seat === seat && k.marble === marble) ?? -1;
+            // How this marble moves on the last play: hops along its path, or flies Home when knocked out.
+            let motion: Motion | null = null;
+            if (last && change) {
+              const path = hopPath(s.arm, change.from, change.to, last.kind).map((p) =>
+                p === HOME ? pocketPoint(s.arm) : marblePoint(s.arm, p, 0, 1),
+              );
+              const order = last.changes.indexOf(change);
+              motion = { id: last.id, points: path, hop: path.length > 2 || last.kind === 'forward' || last.kind === 'back' || last.kind === 'split', delay: order * hopTime(1) };
+            } else if (last && hitIndex >= 0) {
+              const from = TRACK_POINTS[last.hitAt?.[hitIndex] ?? -1];
+              if (from) motion = { id: last.id, points: [from, [x, y]], hop: false, delay: arrivalDelay(view, last) };
+            }
             return (
-              <g
+              <Marble
                 key={key}
-                className={`jk-marble ${previewMoving.has(key) ? 'picked' : ''} ${previewKnocked.has(key) ? 'doomed' : ''} ${moved ? 'moved' : ''} ${hit ? 'hit' : ''}`}
-                style={{ transform: `translate(${x}px, ${y}px)` }}
+                at={[x, y]}
+                motion={motion}
+                className={`${previewMoving.has(key) ? 'picked' : ''} ${previewKnocked.has(key) ? 'doomed' : ''} ${change ? 'moved' : ''} ${hitIndex >= 0 ? 'hit' : ''}`}
               >
-                <g key={hit ? `hit${last!.id}` : 'still'} className="jk-marble-body">
-                <circle cx={3} cy={4} r={19} fill="var(--ink)" />
-                <circle r={19} fill={tone(s.tone)} stroke="var(--ink)" strokeWidth={4} />
-                <circle cx={-6} cy={-7} r={6} fill="var(--paper)" opacity={0.7} />
+                <g
+                  key={hitIndex >= 0 ? `hit${last!.id}` : 'still'}
+                  className="jk-marble-body"
+                  style={hitIndex >= 0 ? { animationDelay: `${arrivalDelay(view, last!)}ms` } : undefined}
+                >
+                  <circle cx={3} cy={4} r={19} fill="var(--ink)" />
+                  <circle r={19} fill={tone(s.tone)} stroke="var(--ink)" strokeWidth={4} />
+                  <circle cx={-6} cy={-7} r={6} fill="var(--paper)" opacity={0.7} />
                 </g>
-              </g>
+              </Marble>
             );
           });
         })}
@@ -240,7 +262,7 @@ function Board({ view, avatarOf }: { view: PlayView; avatarOf: (id: string) => s
           const [x, y] = TRACK_POINTS[square] ?? [0, 0];
           return (
             <g key={`hit${last.id}.${i}`} transform={`translate(${x} ${y})`}>
-              <g className="jk-pow" style={{ animationDelay: `${i * 0.15}s` }}>
+              <g className="jk-pow" style={{ animationDelay: `${arrivalDelay(view, last) + i * 150}ms` }}>
                 <polygon points={STAR} fill="var(--yellow)" stroke="var(--ink)" strokeWidth={5} strokeLinejoin="round" />
                 <text className="jk-pow-text">POW!</text>
               </g>
@@ -269,6 +291,80 @@ function Board({ view, avatarOf }: { view: PlayView; avatarOf: (id: string) => s
         );
       })}
     </div>
+  );
+}
+
+/** `value`, but only `ms` after it changes (null at once). */
+function useDelayed<T>(value: T | null, ms: number): T | null {
+  const [shown, setShown] = useState<T | null>(null);
+  useEffect(() => {
+    if (value === null) return setShown(null);
+    if (ms <= 0) return setShown(value);
+    const timer = setTimeout(() => setShown(value), ms);
+    return () => clearTimeout(timer);
+  }, [value, ms]);
+  return shown;
+}
+
+/** When the moving marble arrives (the knock-out happens then). */
+function arrivalDelay(view: PlayView, last: LastPlay): number {
+  const c = last.changes[0];
+  const seat = c ? view.seats[c.seat] : undefined;
+  if (!c || !seat) return 0;
+  const steps = hopPath(seat.arm, c.from, c.to, last.kind).length - 1;
+  return last.kind === 'out' || last.kind === 'swap' ? SLIDE_MS * 0.6 : hopTime(steps);
+}
+
+/** Hops: quick, but every square is seen. Long moves speed up so none takes much more than a second. */
+const HOP_MS = 95;
+const MAX_HOPS_MS = 1300;
+const SLIDE_MS = 450;
+export const hopTime = (steps: number) => (steps <= 0 ? 0 : Math.min(steps * HOP_MS, MAX_HOPS_MS));
+
+interface Motion {
+  /** The play this motion belongs to (each play animates once). */
+  id: number;
+  points: Point[];
+  /** Hop square by square, or slide straight. */
+  hop: boolean;
+  delay: number;
+}
+
+const reducedMotion = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const at = ([x, y]: Point, scale = 1) => `translate(${x}px, ${y}px) scale(${scale})`;
+
+/** One marble. It sits at `at`; when a play moves it, it hops along the path (or slides) to get there. */
+function Marble({ at: [x, y], motion, className, children }: { at: Point; motion: Motion | null; className: string; children: React.ReactNode }) {
+  const ref = useRef<SVGGElement>(null);
+  const played = useRef<number | null>(null);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el || !motion || played.current === motion.id || reducedMotion() || typeof el.animate !== 'function') return;
+    played.current = motion.id;
+    const { points } = motion;
+    if (points.length < 2) return;
+    let frames: Keyframe[];
+    let duration: number;
+    if (motion.hop) {
+      // Up and down for every square: scale grows halfway between two squares (a little jump).
+      frames = [];
+      const steps = points.length - 1;
+      points.forEach((p, i) => {
+        frames.push({ transform: at(p), offset: i / steps });
+        const next = points[i + 1];
+        if (next) frames.push({ transform: at([(p[0] + next[0]) / 2, (p[1] + next[1]) / 2], 1.3), offset: (i + 0.5) / steps });
+      });
+      duration = hopTime(steps);
+    } else {
+      frames = [{ transform: at(points[0]!) }, { transform: at(points[points.length - 1]!, 1) }];
+      duration = SLIDE_MS;
+    }
+    el.animate(frames, { duration, delay: motion.delay, easing: motion.hop ? 'linear' : 'cubic-bezier(0.3, 1.3, 0.5, 1)', fill: 'backwards' });
+  }, [motion]);
+  return (
+    <g ref={ref} className={`jk-marble ${motion ? '' : 'glide'} ${className}`} style={{ transform: `translate(${x}px, ${y}px)` }}>
+      {children}
+    </g>
   );
 }
 

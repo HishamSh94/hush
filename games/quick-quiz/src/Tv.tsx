@@ -1,5 +1,6 @@
 // Quick Quiz on the TV: the question, four coloured answers, the timer, then the right answer and the scoreboard.
 // The question and answers read in their own language's direction; the rest of the screen stays English.
+import { Avatar } from '@hush/theme/avatar';
 import type { TvScreenProps } from '@hush/sdk';
 import { useSoundCue } from '@hush/sdk/sound';
 import { TONES, seatTone, toneClass } from '@hush/theme';
@@ -43,6 +44,7 @@ export function QuickQuizTv({ view, secondsLeft, players }: TvScreenProps<QuizVi
 
   if (view.stage === 'scores') {
     const seatOf = (id: string) => players.find((p) => p.id === id)?.seat ?? 1;
+    const avatarOf = (id: string) => players.find((p) => p.id === id)?.avatar;
     return (
       <main className="qq-tv">
         <header className="qq-bar">
@@ -56,6 +58,7 @@ export function QuickQuizTv({ view, secondsLeft, players }: TvScreenProps<QuizVi
             <li key={row.id} className={i === 0 ? 'first' : ''}>
               <span className="qq-place">{placeOf(view.board, row.score)}</span>
               <span className={`qq-seat ${toneClass(seatTone(seatOf(row.id)))}`}>{seatOf(row.id)}</span>
+              <Avatar avatar={avatarOf(row.id)} size="5vh" decorative />
               <span className="name" dir="auto">
                 {row.name}
               </span>

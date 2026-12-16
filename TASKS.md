@@ -58,7 +58,7 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
       - [x] Free: 3 male + 3 female characters, Sticker style (owner picked it 2026-12-16): Curly, Cap & beard,
             Glasses, Long hair, Hijab, Space buns. Picked on the join form or in the player menu; shown in the TV
             lobby (with a seat-colour dot), on the podium and results, and on the phone. Drawings: packages/theme/src/avatar.tsx
-      - [ ] Show avatars inside the games too (answer lists, Tap Rush / Stopwatch results rows)
+      - [x] Show avatars inside the games too: scoreboards, results rows, voters, team lists, colour key
       - Paid (players buy them): 3 male + 3 female EPIC characters, clearly cooler than the free ones
         (e.g. special outfits, glow, animated details on the TV). Bought avatars stay with the player's account
       - Price: 1 USD per epic avatar, bought one at a time. NOT included in the Hero plan (sold separately)
@@ -84,7 +84,10 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
 - [x] TV remote: arrow keys move a big highlight between the TV page's buttons and links (apps/host/src/remote.ts)
 - [ ] Owner tries the arrows + OK on the TCL TV remote at hushparty.app
 - [x] Scoreboard and results screens (TV podium for the top 3)
-- [ ] Analytics events (join funnel, time to join, rematch)
+- [x] Play statistics at play.hushparty.app/stats (counts only, no names): join success, median join time,
+      reconnect rate (the Phase 1 goals), rooms, players per room, party length, games started/finished/stopped;
+      phones report how joining went; one "[stats]" line per closed room in the Render log
+- [ ] Keep the statistics after a server restart: needs a database (Supabase, with player login)
 - [x] Error tracking: phones, TV, server -> Sentry (EU), projects hush-party-web and hush-party-server; own small code, no library; IP storage off in both projects; test errors confirmed
 - [ ] Error tracking later: readable code locations for website errors (source maps uploaded at build; needs a Sentry auth token in Cloudflare)
 
@@ -122,7 +125,8 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
       your Safe entrance (the only way past it), Safe tests
 - [x] Night mode readable everywhere: every game checked on TV and phone (all text 4.5:1 or more);
       playing cards stay white; theme rule: text never in --ink
-- [ ] Jakaroo later: marbles hop square by square (now they slide)
+- [x] Jakaroo: marbles hop square by square (about 0.1 s a square, long moves capped near 1.3 s); the knocked
+      marble flies Home, the POW and bonk come when the hitter lands
 - [ ] Before the Play Store launch: check "Jakaroo" is not a registered trademark for games (owner)
 - [x] Stopwatch Challenge v1 (games/stopwatch): free for all, solo works too; 5/10/15 rounds; target 1.00-20.00 s;
       one round red button (tap = start, tap = stop), no clock anywhere; points by distance (1000 - 40 per 0.1 s),
