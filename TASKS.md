@@ -109,6 +109,9 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
 - [x] Tap Rush v1 (games/tap-rush), replaced Quick Tap: 5/10/15 rounds, a surprise challenge each round:
       GO!, Traps (fake words), Your colour, Tap race, Exactly N; solo works
 - [ ] Tap Rush on real phones with friends (owner)
+- [x] Marble race with cards (our own take on the traditional marbles-and-cards game): design + board drawn (docs/games/marbles-design.md)
+- [ ] Marbles: owner answers the 6 questions at the end of the design (name, the 5, pairs, knocking out partners, King, length)
+- [ ] Marbles v1: rules + computer player + tests, TV board, phone cards; modes 2v2, 1v1, 1 v Computer
 - [x] Stopwatch Challenge v1 (games/stopwatch): free for all, solo works too; 5/10/15 rounds; target 1.00-20.00 s;
       one round red button (tap = start, tap = stop), no clock anywhere; points by distance (1000 - 40 per 0.1 s),
       exact to the hundredth = PERFECT (1500 + confetti + fanfare); past 25 s = stopped at 25.00, 0 points
