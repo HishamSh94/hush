@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { APP_NAME, JOIN_ERROR_TEXT, PLAYER_NAME_MAX, ROOM_CODE_ALPHABET, ROOM_CODE_LENGTH } from '@hush/shared';
+import type { AvatarId } from '@hush/shared';
 import type { JoinFailure } from '@hush/sdk';
+import { AvatarPicker } from './AvatarPicker.tsx';
 import { SERVER_URL, tvUrl } from './site.ts';
 import { SiteFooter } from './SiteFooter.tsx';
 
@@ -14,9 +16,10 @@ export const FAILURE_TEXT: Record<JoinFailure, string> = {
 interface Props {
   initialCode: string;
   initialName: string;
+  initialAvatar: AvatarId | null;
   busy: boolean;
   failure: JoinFailure | null;
-  onJoin: (code: string, name: string) => void;
+  onJoin: (code: string, name: string, avatar: AvatarId | null) => void;
 }
 
 /** Keeps only letters that can appear in a room code, in capitals. */
@@ -29,9 +32,10 @@ function cleanCodeInput(text: string): string {
     .slice(0, ROOM_CODE_LENGTH);
 }
 
-export function JoinForm({ initialCode, initialName, busy, failure, onJoin }: Props) {
+export function JoinForm({ initialCode, initialName, initialAvatar, busy, failure, onJoin }: Props) {
   const [code, setCode] = useState(cleanCodeInput(initialCode));
   const [name, setName] = useState(initialName);
+  const [avatar, setAvatar] = useState(initialAvatar);
   const codeInput = useRef<HTMLInputElement>(null);
   const nameInput = useRef<HTMLInputElement>(null);
 
@@ -44,7 +48,7 @@ export function JoinForm({ initialCode, initialName, busy, failure, onJoin }: Pr
 
   function submit(event: FormEvent) {
     event.preventDefault();
-    if (!busy) onJoin(code, name);
+    if (!busy) onJoin(code, name, avatar);
   }
 
   const ready = code.length === ROOM_CODE_LENGTH && name.trim().length > 0;
@@ -91,6 +95,13 @@ export function JoinForm({ initialCode, initialName, busy, failure, onJoin }: Pr
           />
           <span className="help">English or Arabic, up to {PLAYER_NAME_MAX} characters</span>
         </label>
+
+        <div className="field">
+          <span className="label" id="avatar-label">
+            Pick your character
+          </span>
+          <AvatarPicker value={avatar} onPick={setAvatar} label="Pick your character" />
+        </div>
 
         {failure && (
           <p className="alert" role="alert">

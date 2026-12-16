@@ -4,6 +4,7 @@
 // Golden rule: the server decides everything (who is in the room, scores, timers).
 // Phones and the TV only send inputs and draw what the server tells them.
 
+import type { AvatarId } from './avatar.ts';
 import type { PlayerNameProblem } from './playerName.ts';
 
 /** Players per room in the prototype. Games can ask for less later. */
@@ -21,6 +22,8 @@ export interface PlayerInfo {
   /** Stable id for this seat. Survives reconnects. */
   id: string;
   name: string;
+  /** The drawn character the player picked (AVATARS in avatar.ts). */
+  avatar: AvatarId;
   /** Seat number 1..MAX_PLAYERS, in join order. */
   seat: number;
   /** False while the phone is asleep or offline (seat is being held). */
@@ -80,6 +83,8 @@ export interface RoomSnapshot {
 export interface JoinRequest {
   code: string;
   name: string;
+  /** Optional: the server picks a free one when missing or unknown. */
+  avatar?: string;
 }
 
 /** Why a join was refused. The phone shows a friendly message for each. */
@@ -116,6 +121,8 @@ export type ControllerMessage =
   | { type: 'kick'; playerId: string }
   /** Change your own name (lobby only). Same rules as joining. */
   | { type: 'rename'; name: string }
+  /** Change your own avatar (any time). */
+  | { type: 'avatar'; avatar: AvatarId }
   /** Leader only: hand the leader role to another player. */
   | { type: 'makeLeader'; playerId: string }
   /** Leader only: night mode on or off for the whole room. */
@@ -162,6 +169,7 @@ export const MSG = {
   night: 'night',
   sound: 'sound',
   rename: 'rename',
+  avatar: 'avatar',
   makeLeader: 'makeLeader',
   input: 'input',
   /** Server -> one phone: its private view (JSON text). */

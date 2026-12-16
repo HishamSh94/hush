@@ -1,13 +1,15 @@
 // Opens when a player taps their own name in the lobby.
 // Everyone: change name, leave. The party leader also: hand over the leader role, remove a player.
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { PLAYER_NAME_MAX, checkPlayerName, type PlayerInfo, type RoomSnapshot } from '@hush/shared';
+import { PLAYER_NAME_MAX, checkPlayerName, type AvatarId, type PlayerInfo, type RoomSnapshot } from '@hush/shared';
+import { Avatar } from '@hush/theme/avatar';
+import { AvatarPicker } from './AvatarPicker.tsx';
 import type { PartyConnection } from '@hush/sdk';
-import { seatTone, toneClass } from '@hush/theme';
 
 type View =
   | { kind: 'menu' }
   | { kind: 'rename' }
+  | { kind: 'avatar' }
   | { kind: 'pick'; action: 'leader' | 'remove' }
   | { kind: 'confirmRemove'; player: PlayerInfo }
   | { kind: 'confirmLeave' };
@@ -18,11 +20,12 @@ interface Props {
   isLeader: boolean;
   connection: PartyConnection;
   onRename: (name: string) => void;
+  onAvatar: (avatar: AvatarId) => void;
   onLeave: () => void;
   onClose: () => void;
 }
 
-export function PlayerMenu({ snapshot, me, isLeader, connection, onRename, onLeave, onClose }: Props) {
+export function PlayerMenu({ snapshot, me, isLeader, connection, onRename, onAvatar, onLeave, onClose }: Props) {
   const [view, setView] = useState<View>({ kind: 'menu' });
   const others = snapshot.players.filter((p) => p.id !== me.id);
   const sheet = useRef<HTMLDivElement>(null);
@@ -46,6 +49,9 @@ export function PlayerMenu({ snapshot, me, isLeader, connection, onRename, onLea
         <button className="menu-item" onClick={() => setView({ kind: 'rename' })}>
           Change name
         </button>
+        <button className="menu-item" onClick={() => setView({ kind: 'avatar' })}>
+          Change character
+        </button>
         {isLeader && others.length > 0 && (
           <>
             <button className="menu-item" onClick={() => setView({ kind: 'pick', action: 'leader' })}>
@@ -64,6 +70,13 @@ export function PlayerMenu({ snapshot, me, isLeader, connection, onRename, onLea
   } else if (view.kind === 'rename') {
     title = 'Change name';
     body = <RenameForm current={me.name} onSave={(name) => (onRename(name), onClose())} />;
+  } else if (view.kind === 'avatar') {
+    title = 'Change character';
+    body = (
+      <div className="menu-list">
+        <AvatarPicker value={me.avatar} onPick={(avatar) => (onAvatar(avatar), onClose())} label="Pick your character" />
+      </div>
+    );
   } else if (view.kind === 'pick') {
     title = view.action === 'leader' ? 'Who should lead?' : 'Remove who?';
     body = (
@@ -81,7 +94,7 @@ export function PlayerMenu({ snapshot, me, isLeader, connection, onRename, onLea
               }
             }}
           >
-            <span className={`seat ${toneClass(seatTone(p.seat))}`}>{p.seat}</span>
+            <Avatar avatar={p.avatar} size={40} decorative />
             <span className="name" dir="auto">
               {p.name}
             </span>

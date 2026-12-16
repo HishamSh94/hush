@@ -7,6 +7,7 @@ Legend: [ ] todo, [x] done. Update this file at the end of every session.
 - [ ] Review the Arabic word list: content/ar/clue-card/words.json (words to remove, change or add)
 - [ ] Try the TV remote on the TCL: open hushparty.app, press the arrows and OK
 - [ ] Play Tap Rush (replaced Quick Tap) and send notes
+- [ ] Pick your avatar on your phone and tell me what you think of the characters
 - [ ] Play Stopwatch Challenge on the TV + phone (solo or with friends) and send notes
 - [ ] Listen to the new TV sounds (TCL or PC speakers): too loud, too quiet, any annoying?
 - [ ] Turn on hello@hushparty.app (free): Cloudflare dashboard > hushparty.app > Email > Email Routing > forward hello@ to your inbox
@@ -49,9 +50,12 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
 
 ## Step 2 - Platform core (weeks 5-10)
 - [x] Name filter (English and Arabic bad words; the same filter checks typed answers)
-- [ ] Avatars (owner 2026-12-16): NOT emojis. Original character art in the Pop Party look, drawn for us
+- [~] Avatars (owner 2026-12-16): NOT emojis. Original character art in the Pop Party look, drawn for us
       (SVG, readable on the TV from 3 m and on a phone). Player picks one when joining; shown on the TV, scores, results
-      - Free: 3 male + 3 female characters
+      - [x] Free: 3 male + 3 female characters, Sticker style (owner picked it 2026-12-16): Curly, Cap & beard,
+            Glasses, Long hair, Hijab, Space buns. Picked on the join form or in the player menu; shown in the TV
+            lobby (with a seat-colour dot), on the podium and results, and on the phone. Drawings: packages/theme/src/avatar.tsx
+      - [ ] Show avatars inside the games too (answer lists, Tap Rush / Stopwatch results rows)
       - Paid (players buy them): 3 male + 3 female EPIC characters, clearly cooler than the free ones
         (e.g. special outfits, glow, animated details on the TV). Bought avatars stay with the player's account
       - Price: 1 USD per epic avatar, bought one at a time. NOT included in the Hero plan (sold separately)

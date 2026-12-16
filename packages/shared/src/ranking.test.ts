@@ -5,6 +5,7 @@ import { rankPlayers } from './ranking.ts';
 const player = (name: string, seat: number, score: number): PlayerInfo => ({
   id: name,
   name,
+  avatar: 'curly',
   seat,
   score,
   connected: true,

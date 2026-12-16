@@ -187,11 +187,11 @@
 .podium-points { font-size: 3.6vh; font-weight: 700; }
 .spot-1 { width: 37.5vh; }
 .spot-1 .name { font-size: 5vh; }
-.spot-1 .podium-block { height: 32vh; }
+.spot-1 .podium-block { height: 28vh; }
 .spot-1 .podium-place { font-size: 10vh; }
 .spot-1 .podium-points { font-size: 4.2vh; font-weight: 800; }
-.spot-2 .podium-block { height: 23.6vh; }
-.spot-3 .podium-block { height: 18vh; }
+.spot-2 .podium-block { height: 21vh; }
+.spot-3 .podium-block { height: 16vh; }
 .spot-3 .podium-place { font-size: 6.6vh; }
 .results-rest { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 1.4vh 2vh; max-width: 90vw; }
 .rest-pill {
@@ -228,3 +228,21 @@
 
 /* Lobby: sound needs one press on this page first (a browser rule). */
 .sound-hint { margin: 0; padding: 0.8vh 2vh; border-radius: 99px; background: var(--butter); border: calc(var(--line) * 0.5) solid var(--ink); font-size: 2.6vh; font-weight: 700; }
+
+/* ---------- Avatars ---------- */
+.seat-avatar { position: relative; flex: none; width: 7.4vh; height: 7.4vh; }
+.players.compact .seat-avatar { width: 5.6vh; height: 5.6vh; }
+.seat-dot {
+  position: absolute;
+  right: -0.4vh;
+  bottom: -0.4vh;
+  width: 2.4vh;
+  height: 2.4vh;
+  border-radius: 50%;
+  border: calc(var(--line) * 0.6) solid var(--ink);
+}
+.players.compact .seat-dot { width: 1.9vh; height: 1.9vh; }
+.podium-who { display: flex; align-items: center; gap: 1.2vh; max-width: 100%; min-width: 0; }
+.podium-who .name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Nothing on the results screen may be squeezed: the avatars made it fuller. */
+.results > * { flex-shrink: 0; }

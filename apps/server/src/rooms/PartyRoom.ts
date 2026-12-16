@@ -10,6 +10,8 @@ import {
   isButtonId,
   RECONNECT_SECONDS,
   checkPlayerName,
+  freeAvatar,
+  isAvatarId,
   generateRoomCode,
   type JoinError,
   type RoomPhase,
@@ -23,6 +25,8 @@ export const PlayerState = schema(
   {
     id: t.string(),
     name: t.string(),
+    /** The drawn character the player picked (an AvatarId). */
+    avatar: t.string().default('curly'),
     seat: t.uint8(),
     connected: t.boolean().default(true),
     /** Not looking at the game page right now (shown as AFK on the TV). */
@@ -64,7 +68,7 @@ export type PartyState = SchemaType<typeof PartyState>;
 
 // ---------- Join options ----------
 
-export type JoinOptions = { role: 'host' } | { role?: 'player'; name?: string };
+export type JoinOptions = { role: 'host' } | { role?: 'player'; name?: string; avatar?: unknown };
 
 /** Close / error codes. The phone shows friendly text based on the message (a JoinError). */
 const ERROR_STATUS: Record<JoinError, number> = {
@@ -148,6 +152,12 @@ export class PartyRoom extends Room<{ state: PartyState }> {
       if (name.ok) player.name = name.name;
     });
 
+    // A player picks another avatar (any time; only real avatar ids count).
+    this.onMessage(MSG.avatar, (client, message: { avatar?: unknown }) => {
+      const player = this.state.players.get(client.sessionId);
+      if (player && isAvatarId(message?.avatar)) player.avatar = message.avatar;
+    });
+
     // The party leader hands the role to another player (not the TV, not themselves).
     this.onMessage(MSG.makeLeader, (client, message: { playerId?: unknown }) => {
       if (!this.isLeader(client)) return;
@@ -213,10 +223,11 @@ export class PartyRoom extends Room<{ state: PartyState }> {
     if (!name.ok) throw joinError(name.problem);
     if (this.state.phase !== 'lobby') throw joinError('GAME_STARTED');
     if (this.state.players.size >= MAX_PLAYERS) throw joinError('ROOM_FULL');
-    return { role: 'player' as const, name: name.name };
+    // An unknown avatar is not an error: the player just gets a free one.
+    return { role: 'player' as const, name: name.name, avatar: isAvatarId(options.avatar) ? options.avatar : null };
   }
 
-  onJoin(client: Client, _options: JoinOptions, auth: { role: 'host' } | { role: 'player'; name: string }) {
+  onJoin(client: Client, _options: JoinOptions, auth: { role: 'host' } | { role: 'player'; name: string; avatar: string | null }) {
     if (auth.role === 'host') {
       this.hostSessionId = client.sessionId;
       return;
@@ -225,6 +236,7 @@ export class PartyRoom extends Room<{ state: PartyState }> {
     const player = new PlayerState();
     player.id = client.sessionId;
     player.name = auth.name;
+    player.avatar = auth.avatar ?? freeAvatar([...this.state.players.values()].map((p) => p.avatar));
     player.seat = this.lowestFreeSeat();
     this.state.players.set(player.id, player);
     if (this.state.leaderId === '') this.state.leaderId = player.id;

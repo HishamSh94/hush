@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import type { RoomSnapshot } from '@hush/shared';
-import { seatTone, toneClass } from '@hush/theme';
+import type { AvatarId, RoomSnapshot } from '@hush/shared';
+import { Avatar } from '@hush/theme/avatar';
 import type { ConnectionStatus, PartyConnection } from '@hush/sdk';
 import { ButtonPad } from './ButtonPad.tsx';
 import { GamePicker } from './GamePicker.tsx';
@@ -16,11 +16,12 @@ interface Props {
   connection: PartyConnection;
   status: ConnectionStatus;
   onRename: (name: string) => void;
+  onAvatar: (avatar: AvatarId) => void;
   onLeave: () => void;
 }
 
 /** Everything after joining: the lobby, the game being played, and the results. */
-export function Joined({ snapshot, connection, status, onRename, onLeave }: Props) {
+export function Joined({ snapshot, connection, status, onRename, onAvatar, onLeave }: Props) {
   usePresence(connection, status);
   const [menuOpen, setMenuOpen] = useState(false);
   const myId = connection.myId;
@@ -76,7 +77,7 @@ export function Joined({ snapshot, connection, status, onRename, onLeave }: Prop
         <p className="eyebrow">Room {snapshot.code}</p>
         {/* Tap your name for options: change name, leader tools, leave. */}
         <button className="me" onClick={() => setMenuOpen(true)} aria-haspopup="dialog">
-          <span className={`seat ${toneClass(seatTone(me.seat))}`}>{me.seat}</span>
+          <Avatar avatar={me.avatar} size={44} decorative />
           <span className="name" dir="auto">
             {me.name}
           </span>
@@ -114,6 +115,7 @@ export function Joined({ snapshot, connection, status, onRename, onLeave }: Prop
           isLeader={isLeader}
           connection={connection}
           onRename={onRename}
+          onAvatar={onAvatar}
           onLeave={onLeave}
           onClose={() => setMenuOpen(false)}
         />

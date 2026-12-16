@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { APP_NAME, CLOSE_KICKED, type RoomSnapshot } from '@hush/shared';
+import { APP_NAME, CLOSE_KICKED, isAvatarId, type AvatarId, type RoomSnapshot } from '@hush/shared';
 import {
   JoinFailedError,
   joinParty,
@@ -15,6 +15,7 @@ import { clearTicket, loadTicket, saveTicket } from './ticket.ts';
 import { useNightMode } from './useNightMode.ts';
 
 const NAME_KEY = 'hush.name';
+const AVATAR_KEY = 'hush.avatar';
 
 /** The QR code opens /j/ABCD. Anything else starts with an empty code. */
 function codeFromUrl(): string {
@@ -27,6 +28,23 @@ function savedName(): string {
     return localStorage.getItem(NAME_KEY) ?? '';
   } catch {
     return '';
+  }
+}
+
+function savedAvatar(): AvatarId | null {
+  try {
+    const saved = localStorage.getItem(AVATAR_KEY);
+    return isAvatarId(saved) ? saved : null;
+  } catch {
+    return null;
+  }
+}
+
+function rememberAvatar(avatar: AvatarId) {
+  try {
+    localStorage.setItem(AVATAR_KEY, avatar);
+  } catch {
+    /* private browsing: fine, we just won't remember it */
   }
 }
 
@@ -62,6 +80,7 @@ export function App() {
   );
   const [code, setCode] = useState(codeFromUrl);
   const [name, setName] = useState(savedName);
+  const [avatar, setAvatar] = useState(savedAvatar);
   // Night mode follows the room; outside a room (join form, "room closed") it's day.
   useNightMode(screen.kind === 'joined' && screen.snapshot?.night === true);
 
@@ -89,12 +108,14 @@ export function App() {
   }, [enter]);
 
   const join = useCallback(
-    async (newCode: string, newName: string) => {
+    async (newCode: string, newName: string, newAvatar: AvatarId | null) => {
       setCode(newCode);
       setName(newName);
+      setAvatar(newAvatar);
       setScreen({ kind: 'form', failure: null, busy: true });
       try {
-        const connection = await joinParty(newCode, newName);
+        const connection = await joinParty(newCode, newName, undefined, newAvatar ?? undefined);
+        if (newAvatar) rememberAvatar(newAvatar);
         try {
           localStorage.setItem(NAME_KEY, newName.trim());
         } catch {
@@ -169,6 +190,11 @@ export function App() {
         /* private browsing */
       }
     };
+    const changeAvatar = (newAvatar: AvatarId) => {
+      joined.connection.send({ type: 'avatar', avatar: newAvatar });
+      setAvatar(newAvatar);
+      rememberAvatar(newAvatar);
+    };
     const leave = async () => {
       leaving.current = true;
       clearTicket();
@@ -184,6 +210,7 @@ export function App() {
         connection={screen.connection}
         status={screen.status}
         onRename={rename}
+        onAvatar={changeAvatar}
         onLeave={() => void leave()}
       />
     ) : (
@@ -220,6 +247,7 @@ export function App() {
       key={code === '' ? 'empty' : 'filled'}
       initialCode={code}
       initialName={name}
+      initialAvatar={avatar}
       busy={screen.busy}
       failure={screen.failure}
       onJoin={join}

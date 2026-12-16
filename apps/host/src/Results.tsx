@@ -1,6 +1,7 @@
 // After a game: a podium for the top three, everyone else below. Same score = same place.
 import { rankPlayers, type RoomSnapshot } from '@hush/shared';
 import { useSoundCue } from '@hush/sdk/sound';
+import { Avatar } from '@hush/theme/avatar';
 import { TV_GAMES } from './games.ts';
 
 /** Podium order on screen: 2nd on the left, 1st in the middle, 3rd on the right. */
@@ -35,8 +36,11 @@ export function Results({ snapshot }: { snapshot: RoomSnapshot }) {
           if (!p) return null;
           return (
             <li key={p.id} className={`podium-spot spot-${index + 1}`}>
-              <span className="name" dir="auto">
-                {p.name}
+              <span className="podium-who">
+                <Avatar avatar={p.avatar} size={index === 0 ? '8vh' : '6.4vh'} decorative />
+                <span className="name" dir="auto">
+                  {p.name}
+                </span>
               </span>
               <div className={`podium-block sticker ${PODIUM_TONE[index]}`}>
                 <span className="podium-place">{p.place}</span>
@@ -51,6 +55,7 @@ export function Results({ snapshot }: { snapshot: RoomSnapshot }) {
           {rest.map((p) => (
             <li key={p.id} className="rest-pill">
               <span className="rest-place">{p.place}</span>
+              <Avatar avatar={p.avatar} size="4.6vh" decorative />
               <span className="name" dir="auto">
                 {p.name}
               </span>

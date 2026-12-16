@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { APP_NAME, MAX_PLAYERS, type ButtonId, type RoomSnapshot } from '@hush/shared';
 import { TONES, seatTone, toneClass } from '@hush/theme';
 import { useSoundCue } from '@hush/sdk/sound';
+import { Avatar } from '@hush/theme/avatar';
 import { QrCode } from './QrCode.tsx';
 import { playerPageUrl } from './site.ts';
 
@@ -76,7 +77,11 @@ export function Lobby({ snapshot, joinBase, presses, soundLocked }: Props) {
               if (!p.connected || p.away) classes.push('dim');
               return (
                 <li key={p.id} className={classes.join(' ')}>
-                  <span className={`seat ${toneClass(seatTone(p.seat))}`}>{p.seat}</span>
+                  {/* The avatar, with a dot in the seat colour (games use seat colours). */}
+                  <span className="seat-avatar">
+                    <Avatar avatar={p.avatar} size="100%" decorative />
+                    <span className={`seat-dot ${toneClass(seatTone(p.seat))}`} aria-hidden="true" />
+                  </span>
                   {/* Each name gets its own direction from its first letter:
                       "هِشام" reads right-to-left, "Ali علي" stays left-to-right. */}
                   <span className="name" dir="auto">

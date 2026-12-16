@@ -33,6 +33,30 @@ async function waitUntil(check: () => boolean, timeoutMs = 3000) {
 }
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
+describe('avatars', () => {
+  it('keeps the avatar picked when joining; a missing or unknown one gets a free avatar', async () => {
+    const tv = await colyseus.sdk.create('party', { role: 'host' });
+    const room = colyseus.getRoomById<PartyRoom>(tv.roomId);
+    const sara = await colyseus.sdk.joinById(tv.roomId, { name: 'Sara', avatar: 'hijab' });
+    const omar = await colyseus.sdk.joinById(tv.roomId, { name: 'Omar' });
+    const ali = await colyseus.sdk.joinById(tv.roomId, { name: 'Ali', avatar: 'dragon' });
+    const avatarOf = (c: { sessionId: string }) => room.state.players.get(c.sessionId)?.avatar;
+    expect(avatarOf(sara)).toBe('hijab');
+    expect(avatarOf(omar)).toBe('curly'); // first one nobody has
+    expect(avatarOf(ali)).toBe('cap'); // next free one
+  });
+
+  it('changes your avatar any time; only real avatars count', async () => {
+    const { room, other } = await setup();
+    other.send('avatar', { avatar: 'buns' });
+    await waitUntil(() => room.state.players.get(other.sessionId)?.avatar === 'buns');
+    other.send('avatar', { avatar: '<svg>' });
+    other.send('avatar', { avatar: 7 });
+    await sleep(100);
+    expect(room.state.players.get(other.sessionId)?.avatar).toBe('buns');
+  });
+});
+
 describe('changing your name', () => {
   it('works in the lobby, with the same clean-up as joining', async () => {
     const { tv, room, other } = await setup();

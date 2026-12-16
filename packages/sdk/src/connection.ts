@@ -7,6 +7,7 @@ import {
   PORTS,
   RECONNECT_SECONDS,
   checkPlayerName,
+  isAvatarId,
   isValidRoomCode,
   normalizeRoomCode,
   type ControllerMessage,
@@ -138,13 +139,14 @@ export async function joinParty(
   code: string,
   name: string,
   serverHost: string = defaultServerHost(),
+  avatar?: string,
 ): Promise<PartyConnection> {
   if (!isValidRoomCode(code)) throw new JoinFailedError('INVALID_CODE');
   const cleanName = checkPlayerName(name);
   if (!cleanName.ok) throw new JoinFailedError(cleanName.problem);
 
   try {
-    const room = await sdkFor(serverHost).joinById(normalizeRoomCode(code), { name: cleanName.name });
+    const room = await sdkFor(serverHost).joinById(normalizeRoomCode(code), { name: cleanName.name, avatar });
     return wrap(room);
   } catch (error) {
     throw new JoinFailedError(toJoinFailure(error));
@@ -204,6 +206,7 @@ function toSnapshot(state: any, parseView: (text: string) => unknown, privateVie
     players.push({
       id: p.id,
       name: p.name,
+      avatar: isAvatarId(p.avatar) ? p.avatar : 'curly',
       seat: p.seat,
       connected: p.connected,
       away: p.away ?? false,
