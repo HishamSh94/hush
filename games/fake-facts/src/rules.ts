@@ -284,9 +284,9 @@ export const fakeFacts: GameRules = {
         if (!input || typeof input !== 'object') return;
         const data = input as { next?: unknown; fake?: unknown; vote?: unknown };
         if (data?.next === true) {
-          // The leader's "Next": leave the reveal early, or leave the scoreboard.
+          // The leader's "Next": skip the how-to-play, leave the reveal early, or leave the scoreboard.
           const phase = ctx.phase().name;
-          if (playerId === ctx.leaderId() && (phase === 'reveal' || phase === 'scores')) advance(ctx, phase);
+          if (playerId === ctx.leaderId() && (phase === 'intro' || phase === 'reveal' || phase === 'scores')) advance(ctx, phase);
         } else if ('fake' in data) {
           write(ctx, playerId, input);
         } else if ('vote' in data) {

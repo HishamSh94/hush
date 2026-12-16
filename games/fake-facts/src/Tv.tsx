@@ -50,6 +50,14 @@ function Timer({ seconds }: { seconds: number | null }) {
   );
 }
 
+export const HOW_TO_PLAY = [
+  'The TV shows a strange but TRUE fact, with a word missing',
+  'On your phone, write a fake answer that sounds real',
+  'All the answers appear together. Vote for the one you think is the real one (not your own!)',
+  `+${TRUTH_POINTS} points for finding the real answer`,
+  `+${FOOL_POINTS} points for every friend who picks your fake`,
+];
+
 export function FakeFactsTv({ view, secondsLeft, players }: TvScreenProps<FactsView | null>) {
   // Sounds: a new fact to fake, voting opens, then the truth is shown.
   useSoundCue('whoosh', view?.stage === 'write' ? view.number : null);
@@ -61,20 +69,26 @@ export function FakeFactsTv({ view, secondsLeft, players }: TvScreenProps<FactsV
   if (view.stage === 'intro') {
     return (
       <main className="ff-tv ff-center">
-        <span className="tag ff-game-tag">Fake Facts</span>
-        <h1 className="ff-title" dir={view.dir}>
-          {view.title}
-        </h1>
-        <ol className="ff-how">
-          <li>Write a fake answer that sounds real</li>
-          <li>Vote for the answer you think is real</li>
-          <li>
-            +{TRUTH_POINTS} for finding it · +{FOOL_POINTS} for every friend you fool
-          </li>
-        </ol>
-        <p className="ff-note">
-          {view.total} rounds{view.doubleLast && ' · double points in the last round!'}
-        </p>
+        <section className="ff-how-card sticker">
+          <span className="tag ff-game-tag">
+            Fake Facts · {view.title !== 'Fake Facts' && (
+              <>
+                <bdi dir={view.dir}>{view.title}</bdi> ·{' '}
+              </>
+            )}
+            {view.total} rounds
+          </span>
+          <h1>How to play</h1>
+          <ol className="ff-how">
+            {HOW_TO_PLAY.map((line) => (
+              <li key={line}>{line}</li>
+            ))}
+          </ol>
+          <p className="ff-note">
+            {view.doubleLast && 'Double points in the last round! '}
+            {secondsLeft !== null && `First fact in ${secondsLeft}…`}
+          </p>
+        </section>
       </main>
     );
   }

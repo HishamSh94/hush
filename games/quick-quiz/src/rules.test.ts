@@ -39,6 +39,14 @@ describe('Quick Quiz', () => {
     expect(t.view().answers).toHaveLength(4);
   });
 
+  it('shows how to play; only the party leader can skip it', () => {
+    const t = play();
+    t.input('Sara', { next: true }); // not the leader
+    expect(t.view().stage).toBe('intro');
+    t.input('Ali', { next: true });
+    expect(t.view()).toMatchObject({ stage: 'read', number: 1 });
+  });
+
   it('plays in Arabic, right to left, with Arabic questions', () => {
     const t = play({ language: 'ar', category: 'general' });
     expect(t.view()).toMatchObject({ stage: 'intro', title: 'معلومات عامة', dir: 'rtl' });

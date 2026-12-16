@@ -157,10 +157,10 @@ export const quickQuiz: GameRules = {
       },
 
       onInput(ctx, playerId, input) {
-        // The leader's "Next": skip the rest of the reveal or leave the scoreboard.
+        // The leader's "Next": skip the how-to-play or the rest of the reveal, or leave the scoreboard.
         if ((input as { next?: unknown } | null)?.next === true) {
           const phase = ctx.phase().name;
-          if (playerId === ctx.leaderId() && (phase === 'reveal' || phase === 'scores')) advance(ctx, phase);
+          if (playerId === ctx.leaderId() && (phase === 'intro' || phase === 'reveal' || phase === 'scores')) advance(ctx, phase);
           return;
         }
         answer(ctx, playerId, input);

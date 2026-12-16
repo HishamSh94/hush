@@ -2,6 +2,7 @@
 import type { PhoneScreenProps } from '@hush/sdk';
 import { TONES, toneClass } from '@hush/theme';
 import { placeOf, type QuizInput, type QuizPrivate, type QuizView } from './types.ts';
+import { HOW_TO_PLAY } from './Tv.tsx';
 import './quickQuiz.css';
 
 const LETTERS = ['A', 'B', 'C', 'D'];
@@ -26,7 +27,21 @@ export function QuickQuizPhone({ view, privateView, me, isLeader, send, secondsL
         <p className="qq-phone-title" dir={view.dir}>
           {view.title}
         </p>
-        <p className="hint">Watch the TV. Answer here, fast!</p>
+        <section className="qq-phone-how sticker">
+          <h2>How to play</h2>
+          <ul>
+            {HOW_TO_PLAY.map((line) => (
+              <li key={line}>{line}</li>
+            ))}
+          </ul>
+        </section>
+        {isLeader ? (
+          <button className="button" onClick={() => send({ next: true })}>
+            Let's play
+          </button>
+        ) : (
+          <p className="hint">The first question is coming…</p>
+        )}
       </div>
     );
   }

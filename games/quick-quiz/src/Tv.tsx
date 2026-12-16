@@ -3,10 +3,18 @@
 import type { TvScreenProps } from '@hush/sdk';
 import { useSoundCue } from '@hush/sdk/sound';
 import { TONES, seatTone, toneClass } from '@hush/theme';
-import { placeOf, type QuizView } from './types.ts';
+import { BASE_POINTS, SPEED_POINTS, placeOf, type QuizView } from './types.ts';
 import './quickQuiz.css';
 
 const LETTERS = ['A', 'B', 'C', 'D'];
+
+export const HOW_TO_PLAY = [
+  'A question appears on the TV, then 4 answers',
+  'Tap your answer on your phone. No changing your mind!',
+  `Right answer: ${BASE_POINTS} points, plus up to ${SPEED_POINTS} more the faster you are`,
+  'Wrong or no answer: 0 points',
+  'After each question, the scoreboard. The party leader taps Next to go on',
+];
 
 export function QuickQuizTv({ view, secondsLeft, players }: TvScreenProps<QuizView | null>) {
   // Sounds: a new question, then the right answer shown.
@@ -17,11 +25,18 @@ export function QuickQuizTv({ view, secondsLeft, players }: TvScreenProps<QuizVi
   if (view.stage === 'intro') {
     return (
       <main className="qq-tv qq-center">
-        <span className="tag qq-game-tag">Quick Quiz</span>
-        <h1 className="qq-title" dir={view.dir}>
-          {view.title}
-        </h1>
-        <p className="qq-note">{view.total} questions · answer on your phone · faster = more points</p>
+        <section className="qq-how sticker">
+          <span className="tag qq-game-tag">
+            Quick Quiz · <bdi dir={view.dir}>{view.title}</bdi> · {view.total} questions
+          </span>
+          <h1>How to play</h1>
+          <ol>
+            {HOW_TO_PLAY.map((line) => (
+              <li key={line}>{line}</li>
+            ))}
+          </ol>
+          {secondsLeft !== null && <p className="qq-note">First question in {secondsLeft}…</p>}
+        </section>
       </main>
     );
   }

@@ -3,7 +3,7 @@ import { useState } from 'react';
 import type { PhoneScreenProps } from '@hush/sdk';
 import { visibleLength } from '@hush/shared';
 import { TONES, toneClass } from '@hush/theme';
-import { Fact } from './Tv.tsx';
+import { Fact, HOW_TO_PLAY } from './Tv.tsx';
 import { FAKE_MAX, placeOf, type FactsInput, type FactsPrivate, type FactsView, type FakeProblem } from './types.ts';
 import './fakeFacts.css';
 
@@ -37,11 +37,25 @@ export function FakeFactsPhone({ view, privateView, me, isLeader, send, secondsL
   if (view.stage === 'intro') {
     return (
       <div className="ff-phone ff-phone-center">
-        <span className="tag ff-game-tag">Fake Facts</span>
+        {view.title !== 'Fake Facts' && <span className="tag ff-game-tag">Fake Facts</span>}
         <p className="ff-phone-title" dir={view.dir}>
           {view.title}
         </p>
-        <p className="hint">Fool your friends with a fake answer, then find the real one.</p>
+        <section className="ff-phone-how sticker">
+          <h2>How to play</h2>
+          <ul>
+            {HOW_TO_PLAY.map((line) => (
+              <li key={line}>{line}</li>
+            ))}
+          </ul>
+        </section>
+        {isLeader ? (
+          <button className="button" onClick={() => send({ next: true })}>
+            Let's play
+          </button>
+        ) : (
+          <p className="hint">The first fact is coming…</p>
+        )}
       </div>
     );
   }

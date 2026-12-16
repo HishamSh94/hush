@@ -105,7 +105,8 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
       exact to the hundredth = PERFECT (1500 + confetti + fanfare); past 25 s = stopped at 25.00, 0 points
 - [ ] Stopwatch Challenge on real phones (owner)
 - [x] Sound effects on the TV (music later); how-to-play in Clue Card
-- [ ] Music, and how-to-play screens for the other games
+- [x] How-to-play in every game (Quick Quiz and Fake Facts added: 20 s, the leader can skip with Let's play)
+- [ ] Background music
 
 ## Step 5 - Content, polish, deploy (weeks 20-22)
 - [ ] Content volume: 300 questions, 100 bluff prompts, 300 clue words per language

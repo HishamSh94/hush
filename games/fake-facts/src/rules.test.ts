@@ -24,6 +24,15 @@ const indexOf = (t: TestGame, text: string) => (t.view().choices as string[]).in
 const truthIndex = (t: TestGame) => indexOf(t, promptOf(t).answer);
 
 describe('Fake Facts', () => {
+  it('shows how to play; only the party leader can skip it', () => {
+    const t = testGame(fakeFacts, ['Ali', 'Sara', 'Omar'], { options: OPTIONS });
+    t.start();
+    t.input('Sara', { next: true }); // not the leader
+    expect(t.view().stage).toBe('intro');
+    t.input('Ali', { next: true });
+    expect(t.view()).toMatchObject({ stage: 'write', number: 1 });
+  });
+
   it('intro, then everyone writes; voting starts as soon as all fakes are in', () => {
     const t = testGame(fakeFacts, ['Ali', 'Sara', 'Omar'], { options: OPTIONS });
     t.start();

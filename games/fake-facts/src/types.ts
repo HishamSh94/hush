@@ -1,7 +1,8 @@
 // What the Fake Facts rules show to the screens, and what phones send.
 
 /** Seconds: title card, voting, the reveal (the leader can skip it). Writing time is the leader's choice (15/30/40). */
-export const INTRO_SECONDS = 6;
+/** How-to-play before the first round (the leader can skip it). */
+export const INTRO_SECONDS = 20;
 export const VOTE_SECONDS = 20;
 export const REVEAL_SECONDS = 12;
 /** The scoreboard waits for the leader's "Next round"; after this long it moves on by itself. */

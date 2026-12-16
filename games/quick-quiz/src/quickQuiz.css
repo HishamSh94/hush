@@ -181,3 +181,11 @@
 /* Leader's "Next" button under the result / scoreboard. */
 .qq-next { width: 100%; max-width: 380px; }
 .qq-board-hint { margin-top: auto; text-align: center; }
+
+/* How to play (TV and phone) */
+.qq-how { max-width: 84vw; padding: 4vh 5vh; border-radius: 4vh; background: var(--paper); text-align: start; }
+.qq-how h1 { margin: 2vh 0 1.5vh; font-size: 6vh; line-height: 1.1; }
+.qq-how ol { margin: 0 0 2vh; padding-inline-start: 4vh; display: grid; gap: 1.2vh; font-size: 3.4vh; font-weight: 700; }
+.qq-phone-how { width: 100%; max-width: 380px; box-sizing: border-box; padding: 16px 18px; border-radius: 22px; background: var(--paper); text-align: start; }
+.qq-phone-how h2 { margin: 0 0 8px; font-size: 20px; }
+.qq-phone-how ul { margin: 0; padding-inline-start: 20px; display: grid; gap: 6px; font-weight: 600; }
