@@ -122,6 +122,18 @@ Players log in; the TV never does. The game is free for 2 players. One Hero in t
       Owner opens the Stripe account; nothing is charged until the owner switches it on
 - [ ] Privacy policy + terms updated for accounts and payments (before charging anyone)
 
+## Phase 2 - Apps (required, owner 2026-12-16)
+The apps wrap the same website, so every game and fix reaches the apps too.
+- [ ] Google TV app: Kotlin shell with a full-screen WebView around hushparty.app/tv; TV remote works; app icon and TV banner
+- [ ] Google TV app: test on the owner's TCL TV, then publish on Google Play (Android TV / Google TV section)
+- [ ] Phone app for Android: Capacitor wrapper around the player page; Google login; publish on Google Play
+- [ ] Phone app for iPhone: Capacitor wrapper; Sign in with Apple; publish on the App Store
+      Building iPhone apps needs a Mac (Xcode), or a cloud build service; decide before starting
+- [ ] Hero plan inside the apps: Google Play Billing (Android) and Apple in-app purchase (iPhone), as the stores require
+- [ ] Store pages: name, icon, screenshots, description, age rating, privacy details
+- [ ] Owner sets up (I give click-by-click steps): Google Play developer account ($25 one time),
+      Apple Developer account (about $99/year, the same one as Sign in with Apple)
+
 ## Step 6 - Closed beta (weeks 23-26)
 - [ ] 20+ real sessions with feedback
 - [ ] KPIs: join success above 95%, median join time under 20 s, reconnect above 90%
