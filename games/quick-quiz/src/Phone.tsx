@@ -2,14 +2,14 @@
 import type { PhoneScreenProps } from '@hush/sdk';
 import { TONES, toneClass } from '@hush/theme';
 import { placeOf, type QuizInput, type QuizPrivate, type QuizView } from './types.ts';
-import { HOW_TO_PLAY } from './Tv.tsx';
+import { TEXT } from './Tv.tsx';
+import { useTexts } from '@hush/sdk/language';
 import './quickQuiz.css';
 
-const LETTERS = ['A', 'B', 'C', 'D'];
-const ORDINAL = ['', '1st', '2nd', '3rd'];
-const placeText = (place: number) => ORDINAL[place] ?? `${place}th`;
 
 export function QuickQuizPhone({ view, privateView, me, isLeader, send, secondsLeft }: PhoneScreenProps<QuizView | null, QuizPrivate | null>) {
+  const t = useTexts(TEXT);
+  const LETTERS = t.letters;
   if (!view) return <div className="qq-phone" />;
 
   // The leader moves the game on after each question.
@@ -23,24 +23,24 @@ export function QuickQuizPhone({ view, privateView, me, isLeader, send, secondsL
   if (view.stage === 'intro') {
     return (
       <div className="qq-phone qq-phone-center">
-        <span className="tag qq-game-tag">Quick Quiz</span>
+        <span className="tag qq-game-tag">{t.name}</span>
         <p className="qq-phone-title" dir={view.dir}>
           {view.title}
         </p>
         <section className="qq-phone-how sticker">
-          <h2>How to play</h2>
+          <h2>{t.how}</h2>
           <ul>
-            {HOW_TO_PLAY.map((line) => (
+            {t.howToPlay.map((line) => (
               <li key={line}>{line}</li>
             ))}
           </ul>
         </section>
         {isLeader ? (
           <button className="button" onClick={() => send({ next: true })}>
-            Let's play
+            {t.letsPlay}
           </button>
         ) : (
-          <p className="hint">The first question is coming…</p>
+          <p className="hint">{t.coming}</p>
         )}
       </div>
     );
@@ -52,15 +52,15 @@ export function QuickQuizPhone({ view, privateView, me, isLeader, send, secondsL
     return (
       <div className="qq-phone qq-phone-center">
         <p className="eyebrow">
-          After question {view.number} of {view.total}
+          {t.after(view.number, view.total)}
         </p>
         {mine && (
           <div className="qq-result sticker tone-lavender">
-            <span className="qq-result-big">You're {placeText(place)}</span>
-            <span className="qq-result-small">{mine.score.toLocaleString('en')} points</span>
+            <span className="qq-result-big">{t.place(place)}</span>
+            <span className="qq-result-small">{t.points(mine.score)}</span>
           </div>
         )}
-        {next('Next question') ?? <p className="hint">Waiting for the leader to continue…</p>}
+        {next(t.nextQuestion) ?? <p className="hint">{t.waitLeader}</p>}
       </div>
     );
   }
@@ -68,7 +68,7 @@ export function QuickQuizPhone({ view, privateView, me, isLeader, send, secondsL
   const header = (
     <header className="qq-phone-bar">
       <span className="eyebrow">
-        Question {view.number} of {view.total}
+        {t.question(view.number, view.total)}
       </span>
       {view.stage === 'answer' && <span className="qq-phone-timer">{secondsLeft}</span>}
     </header>
@@ -82,7 +82,7 @@ export function QuickQuizPhone({ view, privateView, me, isLeader, send, secondsL
         <p className="qq-phone-question" dir={view.dir}>
           {view.question}
         </p>
-        <p className="hint qq-phone-center">Get ready…</p>
+        <p className="hint qq-phone-center">{t.getReady}</p>
       </div>
     );
   }
@@ -94,16 +94,17 @@ export function QuickQuizPhone({ view, privateView, me, isLeader, send, secondsL
       <div className="qq-phone qq-phone-center">
         {header}
         <div className={`qq-result sticker ${right ? 'tone-teal' : 'tone-coral'}`}>
-          <span className="qq-result-big">{right ? 'Correct!' : answered ? 'Wrong' : "Time's up"}</span>
+          <span className="qq-result-big">{right ? t.correct : answered ? t.wrong : t.timesUp}</span>
           {right ? (
-            <span className="qq-result-small">+{(mine?.gained ?? 0).toLocaleString('en')} points</span>
+            <span className="qq-result-small">{t.plus(mine?.gained ?? 0)}</span>
           ) : (
             <span className="qq-result-small">
-              The answer was {LETTERS[view.correct]}: <bdi>{view.answers[view.correct]}</bdi>
+              {t.answerWas(LETTERS[view.correct] ?? '')}
+              <bdi>{view.answers[view.correct]}</bdi>
             </span>
           )}
         </div>
-        {next(view.number >= view.total ? 'See final results' : 'Show scores')}
+        {next(view.number >= view.total ? t.final : t.showScores)}
       </div>
     );
   }
@@ -115,7 +116,7 @@ export function QuickQuizPhone({ view, privateView, me, isLeader, send, secondsL
         {header}
         <div className={`qq-result sticker ${toneClass(TONES[mine.choice]!)}`}>
           <span className="qq-result-big">{LETTERS[mine.choice]}</span>
-          <span className="qq-result-small">Locked in. Waiting for the others…</span>
+          <span className="qq-result-small">{t.locked}</span>
         </div>
       </div>
     );

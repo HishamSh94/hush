@@ -5,8 +5,15 @@ import type { PartyConnection } from '@hush/sdk';
 import { useSoundCue } from '@hush/sdk/sound';
 import { TV_GAMES } from './games.ts';
 import { useSecondsLeft } from './useSecondsLeft.ts';
+import { texts, useTexts } from '@hush/sdk/language';
+
+const TEXT = texts(
+  { loading: 'Loading the game…', paused: 'Paused', resume: 'The party leader can resume on their phone.' },
+  { loading: 'جارٍ تحميل اللعبة…', paused: 'متوقفة مؤقتًا', resume: 'يستطيع قائد الحفلة متابعة اللعب من هاتفه.' },
+);
 
 export function GameScreen({ snapshot, connection }: { snapshot: RoomSnapshot; connection: PartyConnection }) {
+  const t = useTexts(TEXT);
   const game = snapshot.game;
   const secondsLeft = useSecondsLeft(game?.phase.endsAt ?? 0, connection.serverNow);
   const entry = game ? TV_GAMES[game.id] : undefined;
@@ -19,7 +26,7 @@ export function GameScreen({ snapshot, connection }: { snapshot: RoomSnapshot; c
   if (!game || !entry) {
     return (
       <main className="center">
-        <p className="subtitle">Loading the game…</p>
+        <p className="subtitle">{t.loading}</p>
       </main>
     );
   }
@@ -30,8 +37,8 @@ export function GameScreen({ snapshot, connection }: { snapshot: RoomSnapshot; c
       {game.paused && (
         <div className="pause-cover" role="status">
           <section className="pause-card sticker">
-            <p className="pause-title">Paused</p>
-            <p className="subtitle">The party leader can resume on their phone.</p>
+            <p className="pause-title">{t.paused}</p>
+            <p className="subtitle">{t.resume}</p>
           </section>
         </div>
       )}

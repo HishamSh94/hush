@@ -8,6 +8,7 @@
     "./game": "./src/game.ts",
     "./testing": "./src/testing.ts",
     "./sound": "./src/sound.ts",
+    "./language": "./src/language.ts",
     "./tap-guard": "./src/tapGuard.ts"
   },
   "scripts": {

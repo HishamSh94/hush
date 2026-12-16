@@ -5,7 +5,7 @@
 - Join: QR code and 4-letter PIN.
 - Product: multi-game party platform (quiz, bluff, guess-the-word, reflex; more in Phase 2).
 - Business: commercial. Host pays, guests play free.
-- UI language: English only. Game content: English and Arabic.
+- UI language: English and Arabic (decision 27 below; was English only). Game content: English and Arabic.
 - Stack: TypeScript, npm workspaces, React + Vite, Node + Colyseus, Supabase (Phase 2), Kotlin Android TV shell, Capacitor.
 
 ## Answered questions (2026-12-15)
@@ -85,6 +85,10 @@
 24. Avatars (2026-12-16, owner): no emojis. Original drawn characters: 3 male + 3 female free, and
     3 male + 3 female paid "epic" ones (cooler, special effects) that players buy.
     Price (owner, same day): 1 USD each, sold one at a time; not part of the Hero plan.
+27. Website in Arabic and English (2026-12-16, owner; replaces "UI English only"): the party leader picks the
+    room language once; the TV, every phone and every game follow it (no language question per game). Before
+    joining, a phone shows its own main language and has an English / العربية switch. Arabic mirrors the layout
+    right-to-left. The owner reviews the Arabic UI texts. Legal pages stay English until a reviewed translation.
 
 ## Open questions
 - None right now.

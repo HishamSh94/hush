@@ -6,28 +6,113 @@ import { useSoundCue } from '@hush/sdk/sound';
 import { seatTone, toneClass } from '@hush/theme';
 import { seconds, type RoundResult, type StopwatchView, type TvState } from './types.ts';
 import './stopwatch.css';
+import { arCount, texts, useTexts } from '@hush/sdk/language';
 
-export const HOW_TO_PLAY = [
-  'The TV shows a target time, like 7.35 seconds',
-  'Tap the green START button on your phone to start your secret stopwatch',
-  'It turns red: tap STOP when you think the target time has passed. No clock anywhere: count in your head!',
-  'The closer you stop, the more points. Exactly right to the hundredth = PERFECT bonus',
-  'Still running after 25 seconds? It stops for you, with 0 points',
-];
+export const TEXT = texts(
+  {
+    name: 'Stopwatch Challenge',
+    howToPlay: [
+      'The TV shows a target time, like 7.35 seconds',
+      'Tap the green START button on your phone to start your secret stopwatch',
+      'It turns red: tap STOP when you think the target time has passed. No clock anywhere: count in your head!',
+      'The closer you stop, the more points. Exactly right to the hundredth = PERFECT bonus',
+      'Still running after 25 seconds? It stops for you, with 0 points',
+    ],
+    state: { waiting: 'Ready', counting: 'Counting…' } as Record<TvState, string>,
+    exact: 'Exact!',
+    s: ' s',
+    round: (n: number, of: number) => `Round ${n} of ${of}`,
+    didNotStart: 'Did not start',
+    tooLate: 'Too late',
+    rounds: (n: number) => `${n} rounds`,
+    how: 'How to play',
+    firstIn: (s: number) => `First target in ${s}…`,
+    stopAt: 'Stop at',
+    note: 'Green to start, red to stop. Count in your head!',
+    perfect: 'PERFECT!',
+    and: ' & ',
+    exactly: (time: string) => ` stopped at exactly ${time}`,
+    target: 'Target: ',
+    // Phone
+    letsPlay: "Let's play",
+    coming: 'The first target is coming…',
+    points: (n: number) => `${n} points`,
+    targetTime: (time: string) => `Target ${time}`,
+    youDidNotStart: 'You did not start',
+    you: (time: string) => `You: ${time}`,
+    stoppedAt25: 'Too late: stopped at 25 s',
+    plus: (n: number) => `+${n} points`,
+    joinedLate: 'You joined after this round started',
+    final: 'See final results',
+    nextRound: 'Next round',
+    start: 'START',
+    stop: 'STOP',
+    stopped: 'Stopped',
+    tapStart: 'Tap to start your secret stopwatch',
+    counting: 'Counting… tap again at the target time',
+    waiting: 'Waiting for the others…',
+  },
+  {
+    name: 'تحدّي الساعة',
+    howToPlay: [
+      'يعرض التلفاز وقتًا مستهدفًا، مثل 7.35 ثانية',
+      'اضغط زر "ابدأ" الأخضر على هاتفك لتشغيل ساعتك السرية',
+      'يصبح أحمر: اضغط "قف" عندما تظن أن الوقت المستهدف قد مرّ. لا ساعة في أي مكان: عُدّ في رأسك!',
+      'كلما اقتربت أكثر ربحت نقاطًا أكثر. الوقت المضبوط حتى جزء من مئة = مكافأة "مثالي"',
+      'ما زالت تعمل بعد 25 ثانية؟ تتوقف وحدها، بلا نقاط',
+    ],
+    state: { waiting: 'جاهز', counting: 'يعدّ…' },
+    exact: 'مضبوط!',
+    s: ' ث',
+    round: (n, of) => `الجولة ${n} من ${of}`,
+    didNotStart: 'لم يبدأ',
+    tooLate: 'متأخر جدًا',
+    rounds: (n) => arCount(n, 'جولة واحدة', 'جولتان', 'جولات', 'جولة'),
+    how: 'طريقة اللعب',
+    firstIn: (s) => `الهدف الأول خلال ${s}…`,
+    stopAt: 'توقّف عند',
+    note: 'الأخضر للبدء، والأحمر للتوقف. عُدّ في رأسك!',
+    perfect: 'مثالي!',
+    and: ' و',
+    exactly: (time) => ` توقّف عند ${time} بالضبط`,
+    target: 'الهدف: ',
+    letsPlay: 'لنلعب',
+    coming: 'الهدف الأول قادم…',
+    points: (n) => arCount(n, 'نقطة واحدة', 'نقطتان', 'نقاط', 'نقطة'),
+    targetTime: (time) => `الهدف ${time}`,
+    youDidNotStart: 'لم تبدأ',
+    you: (time) => `أنت: ${time}`,
+    stoppedAt25: 'متأخر جدًا: توقفت عند 25 ث',
+    plus: (n) => `+${arCount(n, 'نقطة واحدة', 'نقطتان', 'نقاط', 'نقطة')}`,
+    joinedLate: 'دخلت بعد بداية هذه الجولة',
+    final: 'النتائج النهائية',
+    nextRound: 'الجولة التالية',
+    start: 'ابدأ',
+    stop: 'قف',
+    stopped: 'توقفت',
+    tapStart: 'اضغط لتشغيل ساعتك السرية',
+    counting: 'تعدّ… اضغط مرة أخرى عند الوقت المستهدف',
+    waiting: 'ننتظر الآخرين…',
+  },
+);
 
-const STATE_LABEL: Record<TvState, string> = { waiting: 'Ready', counting: 'Counting…' };
+type T = (typeof TEXT)['en'];
+
+/** "7.35 s" in the room's language. */
+export const time = (t: T, cs: number) => `${seconds(cs)}${t.s}`;
 
 /** "+0.25 s" / "−1.50 s" (a real minus sign). */
-export function offText(offCs: number): string {
-  if (offCs === 0) return 'Exact!';
-  return `${offCs > 0 ? '+' : '−'}${seconds(Math.abs(offCs))} s`;
+export function offText(t: T, offCs: number): string {
+  if (offCs === 0) return t.exact;
+  return `${offCs > 0 ? '+' : '−'}${time(t, Math.abs(offCs))}`;
 }
 
 function Header({ view }: { view: { round: number; total: number } }) {
+  const t = useTexts(TEXT);
   return (
     <header className="sw-bar">
       <span className="tag sw-counter">
-        Round {view.round} of {view.total}
+        {t.round(view.round, view.total)}
       </span>
     </header>
   );
@@ -54,14 +139,15 @@ function Confetti() {
 }
 
 function ResultRow({ result, place, seat, avatar }: { result: RoundResult; place: number; seat: number; avatar?: string }) {
+  const t = useTexts(TEXT);
   return (
     <li className={`sw-row sticker ${result.perfect ? 'perfect' : ''} ${result.timedOut ? 'late' : ''}`}>
       <span className={`sw-place ${toneClass(seatTone(seat))}`}>{place}</span>
       <Avatar avatar={avatar} size="5vh" decorative />
       <bdi className="name sw-row-name">{result.name}</bdi>
-      <span className="sw-row-time">{result.missed ? 'Did not start' : `${seconds(result.cs)} s`}</span>
+      <span className="sw-row-time">{result.missed ? t.didNotStart : time(t, result.cs)}</span>
       <span className="sw-row-off">
-        {result.timedOut ? (result.missed ? '' : 'Too late') : offText(result.offCs)}
+        {result.timedOut ? (result.missed ? '' : t.tooLate) : offText(t, result.offCs)}
       </span>
       <span className="sw-row-points">+{result.points}</span>
     </li>
@@ -69,6 +155,7 @@ function ResultRow({ result, place, seat, avatar }: { result: RoundResult; place
 }
 
 export function StopwatchTv({ view, secondsLeft, players }: TvScreenProps<StopwatchView | null>) {
+  const t = useTexts(TEXT);
   // Sounds: a new target, then the results (a fanfare for a PERFECT). No sound on a stop: that would be a clue.
   const play = view?.stage === 'play' ? view : null;
   useSoundCue('whoosh', play ? play.round : null);
@@ -84,14 +171,16 @@ export function StopwatchTv({ view, secondsLeft, players }: TvScreenProps<Stopwa
     return (
       <main className="sw-tv sw-center">
         <section className="sw-how sticker">
-          <span className="tag sw-game-tag">Stopwatch Challenge · {view.total} rounds</span>
-          <h1>How to play</h1>
+          <span className="tag sw-game-tag">
+            {t.name} · {t.rounds(view.total)}
+          </span>
+          <h1>{t.how}</h1>
           <ol>
-            {HOW_TO_PLAY.map((line) => (
+            {t.howToPlay.map((line) => (
               <li key={line}>{line}</li>
             ))}
           </ol>
-          {secondsLeft !== null && <p className="sw-soon">First target in {secondsLeft}…</p>}
+          {secondsLeft !== null && <p className="sw-soon">{t.firstIn(secondsLeft)}</p>}
         </section>
       </main>
     );
@@ -102,19 +191,19 @@ export function StopwatchTv({ view, secondsLeft, players }: TvScreenProps<Stopwa
       <main className="sw-tv">
         <Header view={view} />
         <section className="sw-target sticker">
-          <p className="sw-label">Stop at</p>
+          <p className="sw-label">{t.stopAt}</p>
           <p className="sw-time">
             {seconds(view.target)}
-            <small> s</small>
+            <small>{t.s}</small>
           </p>
-          <p className="sw-note">Green to start, red to stop. Count in your head!</p>
+          <p className="sw-note">{t.note}</p>
         </section>
         <ul className="sw-players">
           {view.players.map((p) => (
             <li key={p.id} className={`sw-chip sticker ${p.state}`}>
               <Avatar avatar={avatarOf(p.id)} size="4vh" decorative />
               <bdi className="name">{p.name}</bdi>
-              <span className="sw-state">{STATE_LABEL[p.state]}</span>
+              <span className="sw-state">{t.state[p.state]}</span>
             </li>
           ))}
         </ul>
@@ -138,14 +227,16 @@ export function StopwatchTv({ view, secondsLeft, players }: TvScreenProps<Stopwa
       <section className={`sw-banner sticker ${view.perfect.length > 0 ? 'perfect' : ''}`}>
         {view.perfect.length > 0 ? (
           <>
-            <p className="sw-perfect">PERFECT!</p>
+            <p className="sw-perfect">{t.perfect}</p>
             <p className="sw-banner-text">
-              <bdi>{view.perfect.join(' & ')}</bdi> stopped at exactly {seconds(view.target)} s
+              <bdi>{view.perfect.join(t.and)}</bdi>
+              {t.exactly(time(t, view.target))}
             </p>
           </>
         ) : (
           <p className="sw-banner-text">
-            Target: <strong>{seconds(view.target)} s</strong>
+            {t.target}
+            <strong>{time(t, view.target)}</strong>
           </p>
         )}
       </section>

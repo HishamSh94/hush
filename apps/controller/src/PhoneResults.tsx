@@ -3,8 +3,38 @@ import { rankPlayers, type PlayerInfo, type RoomSnapshot } from '@hush/shared';
 import type { PartyConnection } from '@hush/sdk';
 import { PHONE_GAMES } from './games.ts';
 
+import { arCount, texts, useLanguage, useTexts } from '@hush/sdk/language';
+import { gameName as nameOf } from './gameText.ts';
+
 const ORDINAL = ['', '1st', '2nd', '3rd'];
-const placeText = (place: number) => ORDINAL[place] ?? `${place}th`;
+const AR_ORDINAL = ['', 'الأول', 'الثاني', 'الثالث', 'الرابع', 'الخامس', 'السادس', 'السابع', 'الثامن', 'التاسع', 'العاشر'];
+
+const TEXT = texts(
+  {
+    over: 'Game over',
+    won: 'You won!',
+    place: (place: number) => `You came ${ORDINAL[place] ?? `${place}th`}`,
+    points: (n: number) => `${n.toLocaleString('en')} points`,
+    again: (game: string) => `Play ${game} again`,
+    lobby: 'Back to the lobby',
+    theLeader: 'the party leader',
+    theGame: 'the game',
+    waitingBefore: 'Waiting for ',
+    waitingAfter: " to choose what's next…",
+  },
+  {
+    over: 'انتهت اللعبة',
+    won: 'فزت!',
+    place: (place) => `جئت في المركز ${AR_ORDINAL[place] ?? place}`,
+    points: (n) => arCount(n, 'نقطة واحدة', 'نقطتان', 'نقاط', 'نقطة'),
+    again: (game) => `العب ${game} مرة أخرى`,
+    lobby: 'العودة إلى الردهة',
+    theLeader: 'قائد الحفلة',
+    theGame: 'اللعبة',
+    waitingBefore: 'ننتظر ',
+    waitingAfter: ' ليختار ما التالي…',
+  },
+);
 
 interface Props {
   snapshot: RoomSnapshot;
@@ -14,35 +44,40 @@ interface Props {
 }
 
 export function PhoneResults({ snapshot, connection, me, isLeader }: Props) {
+  const t = useTexts(TEXT);
+  const language = useLanguage();
   const ranked = rankPlayers(snapshot.players);
   const mine = ranked.find((p) => p.id === me.id);
-  const leaderName = snapshot.players.find((p) => p.id === snapshot.leaderId)?.name ?? 'the party leader';
+  const leaderName = snapshot.players.find((p) => p.id === snapshot.leaderId)?.name ?? t.theLeader;
   const gameId = snapshot.game?.id ?? '';
-  const gameName = PHONE_GAMES[gameId]?.info.name ?? 'the game';
+  const info = PHONE_GAMES[gameId]?.info;
+  const gameName = info ? nameOf(info, language) : t.theGame;
 
   return (
     <section className="phone-results">
-      <p className="tag game-over">Game over</p>
+      <p className="tag game-over">{t.over}</p>
       {mine && (
         <>
           <div className={`place-card sticker ${mine.place === 1 ? 'tone-yellow' : 'tone-lavender'}`}>
-            <span className="place-big">{mine.place === 1 ? 'You won!' : `You came ${placeText(mine.place)}`}</span>
-            <span className="place-points">{mine.score.toLocaleString('en')} points</span>
+            <span className="place-big">{mine.place === 1 ? t.won : t.place(mine.place)}</span>
+            <span className="place-points">{t.points(mine.score)}</span>
           </div>
         </>
       )}
       {isLeader ? (
         <div className="leader-actions">
           <button className="button" onClick={() => connection.send({ type: 'start', gameId })}>
-            Play {gameName} again
+            {t.again(gameName)}
           </button>
           <button className="button secondary" onClick={() => connection.send({ type: 'lobby' })}>
-            Back to the lobby
+            {t.lobby}
           </button>
         </div>
       ) : (
         <p className="hint">
-          Waiting for <bdi>{leaderName}</bdi> to choose what's next…
+          {t.waitingBefore}
+          <bdi>{leaderName}</bdi>
+          {t.waitingAfter}
         </p>
       )}
     </section>

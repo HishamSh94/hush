@@ -4,26 +4,99 @@
 import { useEffect, useState } from 'react';
 import type { PhoneScreenProps } from '@hush/sdk';
 import { TONES, toneClass, type Tone } from '@hush/theme';
-import { TEAM_NAMES, type JakarooInput, type JakarooPrivate, type JakarooView, type MoveOption } from './types.ts';
-import { CardFace } from './Tv.tsx';
+import { texts, useLanguage, useTexts } from '@hush/sdk/language';
+import { SUIT_SYMBOL, TEAM_NAMES, TEAM_NAMES_AR, type JakarooInput, type JakarooPrivate, type JakarooView, type MoveOption } from './types.ts';
+import { CardFace, TURN_BEFORE } from './Tv.tsx';
 import './jakaroo.css';
 
-/** What each card does, shown when the player taps it. */
-const CARD_HELP: Record<string, string> = {
-  A: 'Bring a marble out onto your Base, or move 1 or 11',
-  K: 'Bring a marble out, or move 13 and knock out every marble it passes',
-  Q: 'Move 12',
-  J: 'Swap one of your marbles with another marble on the track',
-  '10': 'Move 10, or make the next player skip their turn (they burn a card)',
-  '7': 'Move 7, or split the 7 between two of your marbles',
-  '5': 'Move any marble 5: yours, your partner\'s or an opponent\'s',
-  '4': 'Move 4 backwards',
-};
-const cardHelp = (rank: string) => CARD_HELP[rank] ?? `Move ${rank}`;
-
-const TONE_NAME: Record<Tone, string> = { coral: 'Coral', teal: 'Teal', yellow: 'Yellow', lavender: 'Lavender' };
+const TEXT = texts(
+  {
+    /** What each card does, shown when the player taps it. */
+    cardHelp: {
+      A: 'Bring a marble out onto your Base, or move 1 or 11',
+      K: 'Bring a marble out, or move 13 and knock out every marble it passes',
+      Q: 'Move 12',
+      J: 'Swap one of your marbles with another marble on the track',
+      '10': 'Move 10, or make the next player skip their turn (they burn a card)',
+      '7': 'Move 7, or split the 7 between two of your marbles',
+      '5': "Move any marble 5: yours, your partner's or an opponent's",
+      '4': 'Move 4 backwards',
+    } as Record<string, string>,
+    move: (rank: string) => `Move ${rank}`,
+    tone: { coral: 'Coral', teal: 'Teal', yellow: 'Yellow', lavender: 'Lavender' } as Record<Tone, string>,
+    team: TEAM_NAMES as readonly string[],
+    title: 'Jakaroo',
+    pickColour: 'Pick your colour',
+    pickTeam: 'Pick your team (two each, partners sit opposite)',
+    nobody: 'Nobody yet',
+    start: 'Start',
+    waitingAll: 'Waiting for everyone…',
+    leaderStarts: 'The party leader starts when everyone has chosen.',
+    youWin: 'You win!',
+    youLose: 'You lose',
+    teamWins: (team: string) => `${team} wins!`,
+    knocked: (n: number) => `You knocked out ${n} ${n === 1 ? 'marble' : 'marbles'}`,
+    watch: 'Watch the TV!',
+    yourTurn: 'Your turn!',
+    turn: "'s turn",
+    skippedBurn: 'You were skipped: pick a card to burn',
+    noMoveBurn: 'No move possible: pick a card to burn',
+    cardName: (rank: string, suit: string) => `${rank} of ${suit}`,
+    cantMove: "This card can't move any marble right now.",
+    tapToSee: 'Tap a card to see what it does. Your cards stay here.',
+    whichMine: 'Which of your marbles?',
+    swapWith: (mine: string) => `Swap ${mine.replace(/^Your/, 'your')} with…`,
+    another: '‹ Another of your marbles',
+    burn: 'Burn this card',
+    play: 'Play',
+    tapToPlay: 'Tap a card to see what it can do',
+  },
+  {
+    cardHelp: {
+      A: 'أخرج كرة إلى قاعدتك، أو تحرّك 1 أو 11',
+      K: 'أخرج كرة، أو تحرّك 13 وأطِح كل كرة تمرّ عليها',
+      Q: 'تحرّك 12',
+      J: 'بدّل إحدى كراتك مع كرة أخرى على المسار',
+      '10': 'تحرّك 10، أو اجعل اللاعب التالي يخسر دوره (ويحرق ورقة)',
+      '7': 'تحرّك 7، أو قسّم الـ7 بين كرتين من كراتك',
+      '5': 'حرّك أي كرة 5: كرتك أو كرة شريكك أو كرة خصم',
+      '4': 'تحرّك 4 للخلف',
+    },
+    move: (rank) => `تحرّك ${rank}`,
+    tone: { coral: 'مرجاني', teal: 'فيروزي', yellow: 'أصفر', lavender: 'بنفسجي' },
+    team: TEAM_NAMES_AR,
+    title: 'جاكارو',
+    pickColour: 'اختر لونك',
+    pickTeam: 'اختر فريقك (اثنان في كل فريق، والشريكان متقابلان)',
+    nobody: 'لا أحد بعد',
+    start: 'ابدأ',
+    waitingAll: 'ننتظر الجميع…',
+    leaderStarts: 'يبدأ قائد الحفلة عندما يختار الجميع.',
+    youWin: 'فزت!',
+    youLose: 'خسرت',
+    teamWins: (team) => `${team} يفوز!`,
+    knocked: (n) => `أطحت ${n === 1 ? 'كرة واحدة' : n === 2 ? 'كرتين' : n <= 10 ? `${n} كرات` : `${n} كرة`}`,
+    watch: 'انظر إلى التلفاز!',
+    yourTurn: 'دورك!',
+    turn: '',
+    skippedBurn: 'خسرت دورك: اختر ورقة لتحرقها',
+    noMoveBurn: 'لا حركة ممكنة: اختر ورقة لتحرقها',
+    cardName: (rank, suit) => `${rank} ${suit}`,
+    cantMove: 'هذه الورقة لا تحرّك أي كرة الآن.',
+    tapToSee: 'اضغط على ورقة لترى ما تفعله. أوراقك تبقى هنا.',
+    whichMine: 'أي كرة من كراتك؟',
+    swapWith: (mine) => `بدّل ${mine} مع…`,
+    another: '‹ كرة أخرى من كراتك',
+    burn: 'احرق هذه الورقة',
+    play: 'العب',
+    tapToPlay: 'اضغط على ورقة لترى ما تستطيع فعله',
+  },
+);
 
 export function JakarooPhone({ view, privateView, me, isLeader, send }: PhoneScreenProps<JakarooView | null, JakarooPrivate>) {
+  const t = useTexts(TEXT);
+  const toneNames = t.tone;
+  const language = useLanguage();
   const send_ = (input: JakarooInput) => send(input);
   if (!view) return <div className="jk-phone" />;
 
@@ -34,8 +107,8 @@ export function JakarooPhone({ view, privateView, me, isLeader, send }: PhoneScr
     const members = (team: 0 | 1) => view.choices.filter((c) => c.team === team).map((c) => c.name);
     return (
       <div className="jk-phone">
-        <h1>Jakaroo</h1>
-        <p className="jk-phone-note">Pick your colour</p>
+        <h1>{t.title}</h1>
+        <p className="jk-phone-note">{t.pickColour}</p>
         <div className="jk-tones">
           {TONES.map((t) => {
             const other = takenBy(t);
@@ -47,14 +120,14 @@ export function JakarooPhone({ view, privateView, me, isLeader, send }: PhoneScr
                 disabled={!!other}
                 onClick={() => send_({ tone: t })}
               >
-                {other ? other.name : TONE_NAME[t]}
+                {other ? other.name : toneNames[t]}
               </button>
             );
           })}
         </div>
         {teams && (
           <>
-            <p className="jk-phone-note">Pick your team (two each, partners sit opposite)</p>
+            <p className="jk-phone-note">{t.pickTeam}</p>
             <div className="jk-teams-pick">
               {([0, 1] as const).map((team) => (
                 <button
@@ -64,8 +137,8 @@ export function JakarooPhone({ view, privateView, me, isLeader, send }: PhoneScr
                   disabled={mine.team !== team && members(team).length >= 2}
                   onClick={() => send_({ team })}
                 >
-                  {TEAM_NAMES[team]}
-                  <span className="jk-team-members">{members(team).join(', ') || 'Nobody yet'}</span>
+                  {t.team[team]}
+                  <span className="jk-team-members">{members(team).join(language === 'ar' ? '، ' : ', ') || t.nobody}</span>
                 </button>
               ))}
             </div>
@@ -73,10 +146,10 @@ export function JakarooPhone({ view, privateView, me, isLeader, send }: PhoneScr
         )}
         {isLeader ? (
           <button className="button" disabled={!view.ready} onClick={() => send_({ start: true })}>
-            {view.ready ? 'Start' : 'Waiting for everyone…'}
+            {view.ready ? t.start : t.waitingAll}
           </button>
         ) : (
-          <p className="jk-phone-note">The party leader starts when everyone has chosen.</p>
+          <p className="jk-phone-note">{t.leaderStarts}</p>
         )}
       </div>
     );
@@ -89,20 +162,20 @@ export function JakarooPhone({ view, privateView, me, isLeader, send }: PhoneScr
     const won = seat?.team === view.winner;
     return (
       <div className="jk-phone">
-        <p className="jk-win-phone">{seat ? (won ? 'You win!' : 'You lose') : `${TEAM_NAMES[view.winner]} wins!`}</p>
-        <p className="jk-phone-note">{seat ? `You knocked out ${seat.knocks} ${seat.knocks === 1 ? 'marble' : 'marbles'}` : ''}</p>
+        <p className="jk-win-phone">{seat ? (won ? t.youWin : t.youLose) : t.teamWins(t.team[view.winner]!)}</p>
+        <p className="jk-phone-note">{seat ? t.knocked(seat.knocks) : ''}</p>
       </div>
     );
   }
 
   const hand = privateView?.stage === 'play' ? privateView : null;
-  if (!seat || !hand) return <p className="jk-phone-note">Watch the TV!</p>;
+  if (!seat || !hand) return <p className="jk-phone-note">{t.watch}</p>;
   const turnName = view.seats[view.turn]?.name ?? '';
   return (
     <div className="jk-phone">
       <p className="jk-status">
         <span className="jk-dot" style={{ background: `var(--${seat.tone})` }} />
-        {hand.myTurn ? 'Your turn!' : <><bdi>{turnName}</bdi>&rsquo;s turn</>}
+        {hand.myTurn ? t.yourTurn : <>{TURN_BEFORE[language]}<bdi>{turnName}</bdi>{t.turn}</>}
       </p>
       <Turn hand={hand} send={send_} />
     </div>
@@ -110,6 +183,7 @@ export function JakarooPhone({ view, privateView, me, isLeader, send }: PhoneScr
 }
 
 function Turn({ hand, send }: { hand: Extract<JakarooPrivate, { stage: 'play' }>; send: (input: JakarooInput) => void }) {
+  const t = useTexts(TEXT);
   const [card, setCard] = useState<number | null>(null);
   /** J, step 1: the player's marble chosen (its label). */
   const [jMine, setJMine] = useState<string | null>(null);
@@ -144,7 +218,7 @@ function Turn({ hand, send }: { hand: Extract<JakarooPrivate, { stage: 'play' }>
     <>
       {hand.myTurn && hand.burn !== 'none' && (
         <p className="jk-options-title">
-          {hand.burn === 'skipped' ? 'You were skipped: pick a card to burn' : 'No move possible: pick a card to burn'}
+          {hand.burn === 'skipped' ? t.skippedBurn : t.noMoveBurn}
         </p>
       )}
       <div className="jk-hand">
@@ -155,7 +229,7 @@ function Turn({ hand, send }: { hand: Extract<JakarooPrivate, { stage: 'play' }>
             aria-pressed={card === i}
             data-unplayable={hand.myTurn && optionsFor(i).length === 0}
             onClick={() => tapCard(i)}
-            aria-label={`${c.rank} of ${c.suit}`}
+            aria-label={t.cardName(c.rank, SUIT_SYMBOL[c.suit])}
           >
             <CardFace card={c} />
           </button>
@@ -163,17 +237,17 @@ function Turn({ hand, send }: { hand: Extract<JakarooPrivate, { stage: 'play' }>
       </div>
       {card !== null && hand.hand[card] && (
         <div className="jk-card-help">
-          <strong>{hand.hand[card]!.rank}</strong> {cardHelp(hand.hand[card]!.rank)}
-          {hand.myTurn && opts.length === 0 && <span className="jk-card-help-no">This card can't move any marble right now.</span>}
+          <strong>{hand.hand[card]!.rank}</strong> {t.cardHelp[hand.hand[card]!.rank] ?? t.move(hand.hand[card]!.rank)}
+          {hand.myTurn && opts.length === 0 && <span className="jk-card-help-no">{t.cantMove}</span>}
         </div>
       )}
-      {!hand.myTurn && card === null && <p className="jk-phone-note">Tap a card to see what it does. Your cards stay here.</p>}
+      {!hand.myTurn && card === null && <p className="jk-phone-note">{t.tapToSee}</p>}
 
       {hand.myTurn && card !== null && swaps.length > 0 && (
         <div className="jk-options">
           {jMine === null ? (
             <>
-              <p className="jk-options-title">Which of your marbles?</p>
+              <p className="jk-options-title">{t.whichMine}</p>
               {mines.map((m) => (
                 <button key={m} className="jk-option" onClick={() => setJMine(m)}>
                   {m}
@@ -182,7 +256,7 @@ function Turn({ hand, send }: { hand: Extract<JakarooPrivate, { stage: 'play' }>
             </>
           ) : (
             <>
-              <p className="jk-options-title">Swap {jMine.replace(/^Your/, 'your')} with…</p>
+              <p className="jk-options-title">{t.swapWith(jMine)}</p>
               {swaps
                 .filter((o) => o.swap!.mine === jMine)
                 .map((o) => (
@@ -192,7 +266,7 @@ function Turn({ hand, send }: { hand: Extract<JakarooPrivate, { stage: 'play' }>
                 ))}
               {mines.length > 1 && (
                 <button className="jk-option" onClick={() => setJMine(null)}>
-                  ‹ Another of your marbles
+                  {t.another}
                 </button>
               )}
             </>
@@ -212,10 +286,10 @@ function Turn({ hand, send }: { hand: Extract<JakarooPrivate, { stage: 'play' }>
 
       {hand.myTurn && selected && (
         <button className="button" onClick={() => send({ play: selected.id, turn: hand.turn })}>
-          {selected.kind === 'burn' ? 'Burn this card' : 'Play'}
+          {selected.kind === 'burn' ? t.burn : t.play}
         </button>
       )}
-      {hand.myTurn && card === null && <p className="jk-phone-note">Tap a card to see what it can do</p>}
+      {hand.myTurn && card === null && <p className="jk-phone-note">{t.tapToPlay}</p>}
     </>
   );
 }

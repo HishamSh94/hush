@@ -5,24 +5,21 @@
 import { useEffect, useState } from 'react';
 import type { PhoneScreenProps } from '@hush/sdk';
 import { visibleLength } from '@hush/shared';
-import { HOW_TO_PLAY, TeamScores, signed } from './Tv.tsx';
+import { TEXT, TeamScores, signed } from './Tv.tsx';
+import { useTexts } from '@hush/sdk/language';
 import { MIN_TEAM, TEAM_NAME_MAX, type ClueInput, type CluePrivate, type ClueView, type NameProblem, type TeamId, type TeamInfo } from './types.ts';
 import './clueCard.css';
 
 const myTeam = (teams: TeamInfo[], id: string) => teams.find((t) => t.members.some((m) => m.id === id));
 
-const NAME_PROBLEM: Record<NameProblem, string> = {
-  EMPTY: 'Type a name for the team.',
-  TOO_LONG: `Too long: up to ${TEAM_NAME_MAX} characters.`,
-  NOT_ALLOWED: "Let's keep it friendly. Try another name.",
-  SAME: 'The other team already has that name.',
-};
+const nameProblem = (t: (typeof TEXT)['en'], problem: NameProblem) =>
+  t.nameProblem[problem].replace('{n}', String(TEAM_NAME_MAX));
 
 /** "with Sara and Omar" */
-function withNames(people: { id: string; name: string }[]) {
+function withNames(people: { id: string; name: string }[], t: { and: string; comma: string }) {
   return people.map((m, i) => (
     <span key={m.id}>
-      {i > 0 && (i === people.length - 1 ? ' and ' : ', ')}
+      {i > 0 && (i === people.length - 1 ? t.and : t.comma)}
       <bdi>{m.name}</bdi>
     </span>
   ));
@@ -30,6 +27,7 @@ function withNames(people: { id: string; name: string }[]) {
 
 /** A team name box: sends the name when the leader is done typing (Enter, or leaving the box). */
 function TeamNameField({ team, problem, onRename }: { team: TeamInfo; problem?: NameProblem; onRename(name: string): void }) {
+  const t = useTexts(TEXT);
   const [text, setText] = useState(team.name);
   // The server's name wins when it changes (e.g. a refused name goes back to the old one).
   useEffect(() => setText(team.name), [team.name]);
@@ -45,7 +43,7 @@ function TeamNameField({ team, problem, onRename }: { team: TeamInfo; problem?: 
         (document.activeElement as HTMLElement | null)?.blur();
       }}
     >
-      <span className="label">Team name</span>
+      <span className="label">{t.teamName}</span>
       <input
         className={`input cc-name-input ${team.id}`}
         value={text}
@@ -57,12 +55,12 @@ function TeamNameField({ team, problem, onRename }: { team: TeamInfo; problem?: 
         autoCorrect="off"
         spellCheck={false}
         enterKeyHint="done"
-        aria-label={`Name for ${team.name}`}
+        aria-label={t.nameFor(team.name)}
       />
-      {visibleLength(text.trim()) > TEAM_NAME_MAX && <p className="alert">{NAME_PROBLEM.TOO_LONG}</p>}
+      {visibleLength(text.trim()) > TEAM_NAME_MAX && <p className="alert">{nameProblem(t, 'TOO_LONG')}</p>}
       {problem && (
         <p className="alert" role="alert">
-          {NAME_PROBLEM[problem]}
+          {nameProblem(t, problem)}
         </p>
       )}
     </form>
@@ -71,10 +69,11 @@ function TeamNameField({ team, problem, onRename }: { team: TeamInfo; problem?: 
 
 /** The leader's team picker: names, who's in which team, mix, start. */
 function TeamSetup({ teams, ready, problem, say }: { teams: TeamInfo[]; ready: boolean; problem?: { team: TeamId; problem: NameProblem }; say(input: ClueInput): void }) {
-  const players = teams.flatMap((t) => t.members.map((m) => ({ ...m, team: t })));
+  const t = useTexts(TEXT);
+  const players = teams.flatMap((x) => x.members.map((m) => ({ ...m, team: x })));
   return (
     <div className="cc-phone cc-setup">
-      <p className="cc-phone-ask">Pick the teams</p>
+      <p className="cc-phone-ask">{t.pickTeams}</p>
       {teams.map((team) => (
         <TeamNameField
           key={team.id}
@@ -83,32 +82,34 @@ function TeamSetup({ teams, ready, problem, say }: { teams: TeamInfo[]; ready: b
           onRename={(name) => say({ rename: team.id, name })}
         />
       ))}
-      <p className="hint cc-center-text">Use the buttons to move players between teams.</p>
+      <p className="hint cc-center-text">{t.moveHint}</p>
       <ul className="cc-players">
         {players.map((p) => {
-          const other = teams.find((t) => t.id !== p.team.id)!;
+          const other = teams.find((x) => x.id !== p.team.id)!;
           return (
             <li key={p.id} className={`cc-player tone-${p.team.id}`}>
               <bdi>{p.name}</bdi>
-              <button className="cc-move" onClick={() => say({ move: p.id })} aria-label={`Move ${p.name} to ${other.name}`}>
-                To <bdi>{other.name}</bdi>
+              <button className="cc-move" onClick={() => say({ move: p.id })} aria-label={t.moveTo(p.name, other.name)}>
+                {t.to}
+                <bdi>{other.name}</bdi>
               </button>
             </li>
           );
         })}
       </ul>
       <button className="button secondary" onClick={() => say({ shuffle: true })}>
-        Mix teams randomly
+        {t.mix}
       </button>
       <button className="button cc-big-button" disabled={!ready} onClick={() => say({ go: true })}>
-        Start game
+        {t.start}
       </button>
-      {!ready && <p className="hint cc-center-text">Each team needs at least {MIN_TEAM} players.</p>}
+      {!ready && <p className="hint cc-center-text">{t.needs(MIN_TEAM)}</p>}
     </div>
   );
 }
 
 export function ClueCardPhone({ view, privateView, me, isLeader, send, secondsLeft }: PhoneScreenProps<ClueView | null, CluePrivate | null>) {
+  const t = useTexts(TEXT);
   if (!view) return <div className="cc-phone" />;
   const say = (input: ClueInput) => send(input);
   const team = myTeam(view.teams, me.id);
@@ -120,14 +121,14 @@ export function ClueCardPhone({ view, privateView, me, isLeader, send, secondsLe
     }
     return (
       <div className="cc-phone cc-phone-center">
-        <span className="tag cc-game-tag">Clue Card</span>
+        <span className="tag cc-game-tag">{t.name}</span>
         {team && (
           <div className={`cc-panel sticker tone-${team.id}`}>
-            <span className="cc-panel-small">For now you're on</span>
+            <span className="cc-panel-small">{t.forNow}</span>
             <bdi className="cc-panel-big">{team.name}</bdi>
           </div>
         )}
-        <p className="hint">The party leader is picking the teams…</p>
+        <p className="hint">{t.leaderPicking}</p>
       </div>
     );
   }
@@ -135,25 +136,28 @@ export function ClueCardPhone({ view, privateView, me, isLeader, send, secondsLe
   if (view.stage === 'intro') {
     return (
       <div className="cc-phone cc-phone-center">
-        <span className="tag cc-game-tag">Clue Card</span>
+        <span className="tag cc-game-tag">{t.name}</span>
         {team && (
           <div className={`cc-panel sticker tone-${team.id}`}>
-            <span className="cc-panel-small">You're on</span>
+            <span className="cc-panel-small">{t.youreOn}</span>
             <bdi className="cc-panel-big">{team.name}</bdi>
-            <span className="cc-panel-small">with {withNames(team.members.filter((m) => m.id !== me.id))}</span>
+            <span className="cc-panel-small">
+              {t.with}
+              {withNames(team.members.filter((m) => m.id !== me.id), t)}
+            </span>
           </div>
         )}
         <div className="cc-panel sticker tone-lavender">
-          <span className="cc-panel-small">How to play</span>
+          <span className="cc-panel-small">{t.how}</span>
           <ol className="cc-tips">
-            {HOW_TO_PLAY.map((line) => (
+            {t.howToPlay.map((line) => (
               <li key={line}>{line}</li>
             ))}
           </ol>
         </div>
         {isLeader && (
           <button className="button cc-big-button" onClick={() => say({ next: true })}>
-            Let's play
+            {t.letsPlay}
           </button>
         )}
       </div>
@@ -163,13 +167,13 @@ export function ClueCardPhone({ view, privateView, me, isLeader, send, secondsLe
   const header = (
     <header className="cc-phone-bar">
       <span className="eyebrow">
-        Turn {view.turn} of {view.total}
+        {t.turnOf(view.turn, view.total)}
       </span>
       {view.stage === 'turn' && <span className="cc-phone-timer">{secondsLeft}</span>}
     </header>
   );
   const giving = view.giver.id === me.id;
-  const playingTeam = view.teams.find((t) => t.id === view.team)!;
+  const playingTeam = view.teams.find((x) => x.id === view.team)!;
 
   if (view.stage === 'ready') {
     return (
@@ -178,37 +182,41 @@ export function ClueCardPhone({ view, privateView, me, isLeader, send, secondsLe
         {giving ? (
           <>
             <div className={`cc-panel sticker tone-${view.team}`}>
-              <span className="cc-panel-big">Your turn to give clues!</span>
+              <span className="cc-panel-big">{t.yourTurn}</span>
               <ul className="cc-tips">
-                <li>A word appears here. Describe it so your team guesses it</li>
-                <li>Don't say the word or part of it, spell it, or say it in another language</li>
-                <li>Tap Got it ✓ when your team says it, or Skip a hard one</li>
+                {t.giverTips.map((line) => (
+                  <li key={line}>{line}</li>
+                ))}
               </ul>
             </div>
             <button className="button cc-big-button" onClick={() => say({ start: true })}>
-              Start
+              {t.startTurn}
             </button>
           </>
         ) : (
           <div className={`cc-panel sticker tone-${view.team}`}>
             <span className="cc-panel-small">
-              Next up for <bdi>{playingTeam.name}</bdi>
+              {t.nextFor}
+              <bdi>{playingTeam.name}</bdi>
             </span>
             <bdi className="cc-panel-big">{view.giver.name}</bdi>
             {team?.id === view.team ? (
               <ul className="cc-tips">
                 <li>
-                  <bdi>{view.giver.name}</bdi> describes a word. Shout your guesses!
+                  <bdi>{view.giver.name}</bdi>
+                  {t.describes}
                 </li>
-                <li>Guess as many times as you like, there's no penalty</li>
+                <li>{t.noPenalty}</li>
               </ul>
             ) : (
               <ul className="cc-tips">
-                <li>You'll see each word on your phone</li>
+                <li>{t.seeWords}</li>
                 <li>
-                  Tap Buzz if <bdi>{view.giver.name}</bdi> says the word, part of it, spells it or translates it
+                  {t.tapBuzzBefore}
+                  <bdi>{view.giver.name}</bdi>
+                  {t.tapBuzzAfter}
                 </li>
-                <li>Stay quiet: don't help them!</li>
+                <li>{t.quiet}</li>
               </ul>
             )}
           </div>
@@ -225,11 +233,12 @@ export function ClueCardPhone({ view, privateView, me, isLeader, send, secondsLe
           {header}
           {mine.buzzedBy && (
             <p className="alert cc-buzzed" role="alert">
-              <bdi>{mine.buzzedBy}</bdi> buzzed: that word is gone (−1)
+              <bdi>{mine.buzzedBy}</bdi>
+              {t.buzzedBy}
             </p>
           )}
           <div className={`cc-card sticker tone-${view.team}`}>
-            <span className="cc-panel-small">Describe it, don't say it</span>
+            <span className="cc-panel-small">{t.describe}</span>
             <span className="cc-word-big" dir={mine.dir}>
               {mine.word}
             </span>
@@ -242,10 +251,10 @@ export function ClueCardPhone({ view, privateView, me, isLeader, send, secondsLe
                 navigator.vibrate?.(20);
               }}
             >
-              Got it ✓
+              {t.gotIt}
             </button>
             <button className="button secondary" onClick={() => say({ skip: mine.card })}>
-              Skip
+              {t.skip}
             </button>
           </div>
         </div>
@@ -257,7 +266,8 @@ export function ClueCardPhone({ view, privateView, me, isLeader, send, secondsLe
           {header}
           <div className="cc-card sticker tone-lavender">
             <span className="cc-panel-small">
-              <bdi>{view.giver.name}</bdi> must not say
+              <bdi>{view.giver.name}</bdi>
+              {t.mustNot}
             </span>
             <span className="cc-word-big" dir={mine.dir}>
               {mine.word}
@@ -270,9 +280,9 @@ export function ClueCardPhone({ view, privateView, me, isLeader, send, secondsLe
               navigator.vibrate?.([30, 40, 30]);
             }}
           >
-            Buzz! They said it
+            {t.buzzButton}
           </button>
-          <p className="hint cc-center-text">Buzz only if the word, part of it, or a translation is said. Shh… don't help them!</p>
+          <p className="hint cc-center-text">{t.buzzHint}</p>
         </div>
       );
     }
@@ -280,12 +290,13 @@ export function ClueCardPhone({ view, privateView, me, isLeader, send, secondsLe
       <div className="cc-phone cc-phone-center">
         {header}
         <div className={`cc-panel sticker tone-${view.team}`}>
-          <span className="cc-panel-big">Guess out loud!</span>
+          <span className="cc-panel-big">{t.guessLoud}</span>
           <span className="cc-panel-small">
-            <bdi>{view.giver.name}</bdi> is describing the word. Shout every guess!
+            <bdi>{view.giver.name}</bdi>
+            {t.describing}
           </span>
           <span className="cc-panel-big">
-            {view.got} {view.got === 1 ? 'word' : 'words'}
+            {t.wordsCount(view.got)}
           </span>
         </div>
       </div>
@@ -299,15 +310,16 @@ export function ClueCardPhone({ view, privateView, me, isLeader, send, secondsLe
       {header}
       <div className={`cc-panel sticker tone-${view.team}`}>
         <span className="cc-panel-small">
-          <bdi>{playingTeam.name}</bdi> this turn
+          <bdi>{playingTeam.name}</bdi>
+          {t.thisTurn}
         </span>
         <span className="cc-panel-big">{signed(view.gained)}</span>
-        <span className="cc-panel-small">Look at the TV for the words</span>
+        <span className="cc-panel-small">{t.lookTv}</span>
       </div>
       <TeamScores teams={view.teams} />
       {isLeader ? (
         <button className="button cc-big-button" onClick={() => say({ next: true })}>
-          {last ? 'See final results' : 'Next turn'}
+          {last ? t.final : t.nextTurn}
         </button>
       ) : null}
     </div>

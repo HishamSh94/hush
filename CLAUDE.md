@@ -12,10 +12,20 @@ lets the room play with more, and the Hero is the party leader by default (docs/
 Full plan: docs/Party-Game-Platform-Product-Document.pdf
 
 ## Language policy
-- Product UI: ENGLISH ONLY.
-- Game content (questions, prompts, words) and player-typed text: ENGLISH AND ARABIC.
-- So: support right-to-left text inside game content (Arabic fonts, per-item text direction, mixed
-  Arabic/Latin strings, Arabic text input). Do NOT build a translated or mirrored UI.
+- Product UI: ENGLISH AND ARABIC (owner decision 2026-12-16, replaces "English only"). Inside a room the whole
+  UI (TV and every phone) follows the room language the party leader picks; outside a room (home, join, about)
+  it follows the phone's main language, with an English / العربية switch in the footer. Arabic mirrors the
+  layout right-to-left (<html dir="rtl">). Legal pages stay English for now (an Arabic note says so).
+- Every UI text lives next to its screen in both languages: `texts({…English…}, {…Arabic…})` and
+  `useTexts()` from @hush/sdk/language (TypeScript refuses an Arabic list with a missing entry). Arabic
+  counts use `arCount`. Words the server writes (Jakaroo move buttons, Tap Rush results) use
+  `options.language`, which every game receives. A game's Arabic name and tagline: `ar` in info.ts;
+  option questions: `labelAr`; option choices: `byLanguage.ar`.
+- Use start/end (text-align: start, inset-inline-start, margin-inline-end), never left/right, so Arabic mirrors.
+  Room codes, the logo and web addresses stay left-to-right (dir="ltr").
+- Game content (questions, prompts, words) and player-typed text: ENGLISH AND ARABIC, each item in its own
+  direction (Arabic fonts, mixed Arabic/Latin strings, Arabic text input).
+- The owner reviews the Arabic UI texts the same way as Arabic game content.
 
 ## Tech stack (decided)
 - TypeScript everywhere. npm workspaces monorepo (not pnpm: see docs/DECISIONS.md).

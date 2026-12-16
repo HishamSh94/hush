@@ -5,6 +5,50 @@ import { useSoundCue } from '@hush/sdk/sound';
 import { Avatar } from '@hush/theme/avatar';
 import { QrCode } from './QrCode.tsx';
 import { playerPageUrl } from './site.ts';
+import { texts, useTexts } from '@hush/sdk/language';
+
+const TEXT = texts(
+  {
+    howToJoin: 'How to join',
+    joinOnPhone: 'Join on your phone',
+    roomCode: (letters: string) => `Room code ${letters}`,
+    qr: (code: string) => `QR code to join room ${code}`,
+    scanBefore: 'Scan the code, or open ',
+    scanAfter: ' on your phone and type the 4 letters.',
+    sound: '🔇 Press any button on the remote (or click) to turn on sound',
+    playHere: 'Play on this device instead',
+    players: 'Players',
+    waiting: 'Waiting for players… The first to join becomes the party leader.',
+    leader: 'Leader',
+    offlineNote: 'Phone lost its connection; the seat is held',
+    offline: 'Offline',
+    afk: 'AFK',
+    leftNote: 'Times this player left the game page',
+    left: (n: number) => `left ${n}×`,
+    pressed: (button: string) => `pressed ${button}`,
+    picking: ' is picking a game…',
+  },
+  {
+    howToJoin: 'طريقة الدخول',
+    joinOnPhone: 'ادخل من هاتفك',
+    roomCode: (letters) => `رمز الغرفة ${letters}`,
+    qr: (code) => `رمز QR لدخول الغرفة ${code}`,
+    scanBefore: 'امسح الرمز، أو افتح ',
+    scanAfter: ' على هاتفك واكتب الأحرف الأربعة.',
+    sound: '🔇 اضغط أي زر في جهاز التحكم (أو انقر) لتشغيل الصوت',
+    playHere: 'أو العب من هذا الجهاز',
+    players: 'اللاعبون',
+    waiting: 'ننتظر اللاعبين… أول من يدخل يصبح قائد الحفلة.',
+    leader: 'القائد',
+    offlineNote: 'انقطع اتصال الهاتف، والمقعد محفوظ',
+    offline: 'غير متصل',
+    afk: 'غائب',
+    leftNote: 'عدد مرات خروج اللاعب من صفحة اللعبة',
+    left: (n) => `خرج ${n}×`,
+    pressed: (button) => `ضغط ${button}`,
+    picking: ' يختار لعبة…',
+  },
+);
 
 /** Latest press per player id. `count` goes up with every press. */
 export type Presses = Record<string, { button: ButtonId; count: number }>;
@@ -20,6 +64,7 @@ interface Props {
 
 /** The TV lobby: big code, QR code, and the players who have joined. */
 export function Lobby({ snapshot, joinBase, presses, soundLocked }: Props) {
+  const t = useTexts(TEXT);
   // A pop each time someone joins (not for players already here when the TV page opens).
   const count = snapshot.players.length;
   const [seen] = useState(count);
@@ -32,10 +77,10 @@ export function Lobby({ snapshot, joinBase, presses, soundLocked }: Props) {
 
   return (
     <main className="lobby">
-      <section className="join-panel" aria-label="How to join">
+      <section className="join-panel" aria-label={t.howToJoin}>
         <span className="brand brand-tv">{APP_NAME.toLowerCase()}!</span>
-        <p className="eyebrow">Join on your phone</p>
-        <p className="room-code" aria-label={`Room code ${snapshot.code.split('').join(' ')}`}>
+        <p className="eyebrow">{t.joinOnPhone}</p>
+        <p className="room-code" dir="ltr" aria-label={t.roomCode(snapshot.code.split('').join(' '))}>
           {snapshot.code.split('').map((letter, i) => (
             <span key={i} className={`code-tile sticker ${toneClass(TONES[i % TONES.length]!)}`} aria-hidden="true">
               {letter}
@@ -44,31 +89,33 @@ export function Lobby({ snapshot, joinBase, presses, soundLocked }: Props) {
         </p>
         <div className="join-how">
           <div className="qr-card sticker">
-            <QrCode text={url} label={`QR code to join room ${snapshot.code}`} />
+            <QrCode text={url} label={t.qr(snapshot.code)} />
           </div>
           <p>
-            Scan the code, or open <strong>{shortUrl}</strong> on your phone and type the 4 letters.
+            {t.scanBefore}
+            <strong dir="ltr">{shortUrl}</strong>
+            {t.scanAfter}
           </p>
         </div>
         {soundLocked && (
           <p className="sound-hint" role="status">
-            🔇 Press any button on the remote (or click) to turn on sound
+            {t.sound}
           </p>
         )}
         <a className="switch-link" href={playerPageUrl()}>
-          Play on this device instead
+          {t.playHere}
         </a>
       </section>
 
-      <section className="players-panel sticker" aria-label="Players">
+      <section className="players-panel sticker" aria-label={t.players}>
         <h2>
-          Players{' '}
-          <span className="count">
+          {t.players}{' '}
+          <span className="count" dir="ltr">
             {players.length} / {MAX_PLAYERS}
           </span>
         </h2>
         {players.length === 0 ? (
-          <p className="waiting">Waiting for players… The first to join becomes the party leader.</p>
+          <p className="waiting">{t.waiting}</p>
         ) : (
           <ol className={players.length > 6 ? 'players compact' : 'players'}>
             {players.map((p) => {
@@ -87,19 +134,19 @@ export function Lobby({ snapshot, joinBase, presses, soundLocked }: Props) {
                   <span className="name" dir="auto">
                     {p.name}
                   </span>
-                  {p.id === leaderId && <span className="tag">Leader</span>}
+                  {p.id === leaderId && <span className="tag">{t.leader}</span>}
                   {/* AFK = left the game page (switched app, locked phone…). Helps spot answer-searching. */}
                   {/* One status tag, so the row always fits: lost connection beats "off the page". */}
                   {!p.connected ? (
-                    <span className="tag afk" title="Phone lost its connection; the seat is held">
-                      Offline
+                    <span className="tag afk" title={t.offlineNote}>
+                      {t.offline}
                     </span>
                   ) : (
-                    p.away && <span className="tag afk">AFK</span>
+                    p.away && <span className="tag afk">{t.afk}</span>
                   )}
                   {!p.away && p.awayCount > 0 && (
-                    <span className="left-count" title="Times this player left the game page">
-                      left {p.awayCount}×
+                    <span className="left-count" title={t.leftNote}>
+                      {t.left(p.awayCount)}
                     </span>
                   )}
                   {presses[p.id] && (
@@ -107,7 +154,7 @@ export function Lobby({ snapshot, joinBase, presses, soundLocked }: Props) {
                     <span
                       key={presses[p.id]!.count}
                       className={`press press-${presses[p.id]!.button}`}
-                      aria-label={`pressed ${presses[p.id]!.button}`}
+                      aria-label={t.pressed(presses[p.id]!.button)}
                     >
                       {presses[p.id]!.button}
                     </span>
@@ -119,7 +166,8 @@ export function Lobby({ snapshot, joinBase, presses, soundLocked }: Props) {
         )}
         {leaderName && (
           <p className="waiting next-step">
-            <bdi>{leaderName}</bdi> is picking a game…
+            <bdi>{leaderName}</bdi>
+            {t.picking}
           </p>
         )}
       </section>

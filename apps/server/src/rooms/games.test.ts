@@ -233,6 +233,33 @@ describe('room language', () => {
     await waitUntil(() => room.state.phase === 'playing');
     expect(JSON.parse(room.state.gameView || 'null')?.dir).toBe('rtl');
   });
+
+  it("starts in the TV's language, then the first leader's phone language, until the switch is used", async () => {
+    const tv = await colyseus.sdk.create('party', { role: 'host', language: 'ar' });
+    const room = colyseus.getRoomById<PartyRoom>(tv.roomId);
+    expect(room.state.language).toBe('ar');
+    const leader = await colyseus.sdk.joinById(tv.roomId, { name: 'Lead', language: 'en' });
+    await waitUntil(() => room.state.language === 'en'); // the leader's phone is in English
+    const second = await colyseus.sdk.joinById(tv.roomId, { name: 'Two', language: 'ar' });
+    await sleep(100);
+    expect(room.state.language).toBe('en'); // only the leader's phone counts
+    leader.send('language', { language: 'ar' });
+    await waitUntil(() => room.state.language === 'ar');
+    // The leader leaves: the next leader's phone language does not undo the switch.
+    await leader.leave();
+    await waitUntil(() => room.state.leaderId === second.sessionId);
+    expect(room.state.language).toBe('ar');
+  });
+
+  it('every game gets the room language, even one without a language option', async () => {
+    const { room, leader } = await setup();
+    leader.send('language', { language: 'ar' });
+    await waitUntil(() => room.state.language === 'ar');
+    leader.send('start', { gameId: 'jakaroo' });
+    await waitUntil(() => room.state.phase === 'playing');
+    const lastOptions = (room as unknown as { lastOptions: Map<string, Record<string, string>> }).lastOptions;
+    expect(lastOptions.get('jakaroo')?.language).toBe('ar');
+  });
 });
 
 describe('pause', () => {

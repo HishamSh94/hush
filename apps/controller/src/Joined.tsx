@@ -11,6 +11,38 @@ import { PhoneGame } from './PhoneGame.tsx';
 import { PhoneResults } from './PhoneResults.tsx';
 import { PlayerMenu } from './PlayerMenu.tsx';
 import { usePresence } from './usePresence.ts';
+import { arCount, texts, useTexts } from '@hush/sdk/language';
+
+const TEXT = texts(
+  {
+    reconnecting: 'Reconnecting… your seat is saved.',
+    tvGone: 'Waiting for the TV to come back…',
+    joining: 'Joining…',
+    room: 'Room',
+    leader: 'Leader',
+    options: 'Options',
+    alone: 'Waiting for friends to join…',
+    others: (n: number) => `${n} other ${n === 1 ? 'player' : 'players'} here.`,
+    youLead: " You're the party leader.",
+    theLeader: 'the party leader',
+    waitingBefore: 'Waiting for ',
+    waitingAfter: ' to pick a game…',
+  },
+  {
+    reconnecting: 'نعيد الاتصال… مقعدك محفوظ.',
+    tvGone: 'ننتظر عودة التلفاز…',
+    joining: 'جارٍ الدخول…',
+    room: 'الغرفة',
+    leader: 'القائد',
+    options: 'خيارات',
+    alone: 'ننتظر انضمام الأصدقاء…',
+    others: (n) => `معك هنا ${arCount(n, 'لاعب واحد', 'لاعبان', 'لاعبين', 'لاعبًا')}.`,
+    youLead: ' أنت قائد الحفلة.',
+    theLeader: 'قائد الحفلة',
+    waitingBefore: 'ننتظر ',
+    waitingAfter: ' ليختار لعبة…',
+  },
+);
 
 interface Props {
   snapshot: RoomSnapshot;
@@ -24,6 +56,7 @@ interface Props {
 /** Everything after joining: the lobby, the game being played, and the results. */
 export function Joined({ snapshot, connection, status, onRename, onAvatar, onLeave }: Props) {
   usePresence(connection, status);
+  const t = useTexts(TEXT);
   const [menuOpen, setMenuOpen] = useState(false);
   const myId = connection.myId;
   const me = snapshot.players.find((p) => p.id === myId);
@@ -32,12 +65,12 @@ export function Joined({ snapshot, connection, status, onRename, onAvatar, onLea
 
   const banner = reconnecting ? (
     <p className="banner" role="status">
-      Reconnecting… your seat is saved.
+      {t.reconnecting}
     </p>
   ) : (
     !snapshot.hostConnected && (
       <p className="banner" role="status">
-        Waiting for the TV to come back…
+        {t.tvGone}
       </p>
     )
   );
@@ -45,7 +78,7 @@ export function Joined({ snapshot, connection, status, onRename, onAvatar, onLea
   if (!me) {
     return (
       <main className="screen">
-        <p className="hint">Joining…</p>
+        <p className="hint">{t.joining}</p>
       </main>
     );
   }
@@ -70,27 +103,29 @@ export function Joined({ snapshot, connection, status, onRename, onAvatar, onLea
 
   // Lobby
   const others = snapshot.players.length - 1;
-  const leaderName = snapshot.players.find((p) => p.id === snapshot.leaderId)?.name ?? 'the party leader';
+  const leaderName = snapshot.players.find((p) => p.id === snapshot.leaderId)?.name ?? t.theLeader;
   return (
     <main className="screen joined">
       {banner}
       <header className="joined-head">
-        <p className="eyebrow">Room {snapshot.code}</p>
+        <p className="eyebrow">
+          {t.room} <bdi dir="ltr">{snapshot.code}</bdi>
+        </p>
         {/* Tap your name for options: change name, leader tools, leave. */}
         <button className="me" onClick={() => setMenuOpen(true)} aria-haspopup="dialog">
           <Avatar avatar={me.avatar} size={44} decorative />
           <span className="name" dir="auto">
             {me.name}
           </span>
-          {isLeader && <span className="tag">Leader</span>}
+          {isLeader && <span className="tag">{t.leader}</span>}
           <span className="me-more" aria-hidden="true">
             •••
           </span>
-          <span className="visually-hidden">Options</span>
+          <span className="visually-hidden">{t.options}</span>
         </button>
         <p className="hint">
-          {others === 0 ? 'Waiting for friends to join…' : `${others} other ${others === 1 ? 'player' : 'players'} here.`}
-          {isLeader ? " You're the party leader." : ''}
+          {others === 0 ? t.alone : t.others(others)}
+          {isLeader ? t.youLead : ''}
         </p>
       </header>
       {isLeader && (
@@ -104,7 +139,9 @@ export function Joined({ snapshot, connection, status, onRename, onAvatar, onLea
         <GamePicker connection={connection} playerCount={snapshot.players.length} language={snapshot.language} />
       ) : (
         <p className="hint">
-          Waiting for <bdi>{leaderName}</bdi> to pick a game…
+          {t.waitingBefore}
+          <bdi>{leaderName}</bdi>
+          {t.waitingAfter}
         </p>
       )}
       {/* Presses while offline would arrive late, so the pad is paused until we're back. */}

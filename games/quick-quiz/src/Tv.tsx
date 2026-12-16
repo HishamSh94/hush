@@ -1,23 +1,91 @@
 // Quick Quiz on the TV: the question, four coloured answers, the timer, then the right answer and the scoreboard.
-// The question and answers read in their own language's direction; the rest of the screen stays English.
+// Everything is in the room's language; the question and answers read in their own direction.
 import { Avatar } from '@hush/theme/avatar';
 import type { TvScreenProps } from '@hush/sdk';
 import { useSoundCue } from '@hush/sdk/sound';
 import { TONES, seatTone, toneClass } from '@hush/theme';
 import { BASE_POINTS, SPEED_POINTS, placeOf, type QuizView } from './types.ts';
 import './quickQuiz.css';
+import { arCount, texts, useTexts } from '@hush/sdk/language';
 
-const LETTERS = ['A', 'B', 'C', 'D'];
-
-export const HOW_TO_PLAY = [
-  'A question appears on the TV, then 4 answers',
-  'Tap your answer on your phone. No changing your mind!',
-  `Right answer: ${BASE_POINTS} points, plus up to ${SPEED_POINTS} more the faster you are`,
-  'Wrong or no answer: 0 points',
-  'After each question, the scoreboard. The party leader taps Next to go on',
-];
+export const TEXT = texts(
+  {
+    letters: ['A', 'B', 'C', 'D'],
+    howToPlay: [
+      'A question appears on the TV, then 4 answers',
+      'Tap your answer on your phone. No changing your mind!',
+      `Right answer: ${BASE_POINTS} points, plus up to ${SPEED_POINTS} more the faster you are`,
+      'Wrong or no answer: 0 points',
+      'After each question, the scoreboard. The party leader taps Next to go on',
+    ],
+    name: 'Quick Quiz',
+    questions: (n: number) => `${n} questions`,
+    how: 'How to play',
+    firstIn: (s: number) => `First question in ${s}…`,
+    question: (n: number, of: number) => `Question ${n} of ${of}`,
+    scoreboard: 'Scoreboard',
+    nextHint: 'The party leader taps Next to continue',
+    answered: (n: number, of: number) => `${n} / ${of} answered`,
+    secondsLeft: (s: number) => `${s} seconds left`,
+    getReady: 'Get ready…',
+    picked: (n: number) => `${n} picked this`,
+    letsPlay: "Let's play",
+    coming: 'The first question is coming…',
+    after: (n: number, of: number) => `After question ${n} of ${of}`,
+    place: (place: number) => `You're ${['', '1st', '2nd', '3rd'][place] ?? `${place}th`}`,
+    points: (n: number) => `${n.toLocaleString('en')} points`,
+    nextQuestion: 'Next question',
+    waitLeader: 'Waiting for the leader to continue…',
+    correct: 'Correct!',
+    wrong: 'Wrong',
+    timesUp: "Time's up",
+    plus: (n: number) => `+${n.toLocaleString('en')} points`,
+    answerWas: (letter: string) => `The answer was ${letter}: `,
+    final: 'See final results',
+    showScores: 'Show scores',
+    locked: 'Locked in. Waiting for the others…',
+  },
+  {
+    letters: ['أ', 'ب', 'ج', 'د'],
+    howToPlay: [
+      'يظهر سؤال على التلفاز، ثم 4 إجابات',
+      'اضغط إجابتك على هاتفك. لا مجال لتغيير رأيك!',
+      `الإجابة الصحيحة: ${BASE_POINTS} نقطة، وحتى ${SPEED_POINTS} نقطة إضافية كلما كنت أسرع`,
+      'إجابة خاطئة أو بلا إجابة: 0 نقاط',
+      'بعد كل سؤال تظهر النتائج، ويضغط قائد الحفلة "التالي" للمتابعة',
+    ],
+    name: 'سؤال سريع',
+    questions: (n) => arCount(n, 'سؤال واحد', 'سؤالان', 'أسئلة', 'سؤالًا'),
+    how: 'طريقة اللعب',
+    firstIn: (s) => `السؤال الأول خلال ${s}…`,
+    question: (n, of) => `السؤال ${n} من ${of}`,
+    scoreboard: 'النتائج',
+    nextHint: 'يضغط قائد الحفلة "التالي" للمتابعة',
+    answered: (n, of) => `أجاب ${n} من ${of}`,
+    secondsLeft: (s) => `باقي ${arCount(s, 'ثانية واحدة', 'ثانيتان', 'ثوانٍ', 'ثانية')}`,
+    getReady: 'استعد…',
+    picked: (n) => `اختارها ${n}`,
+    letsPlay: 'لنلعب',
+    coming: 'السؤال الأول قادم…',
+    after: (n, of) => `بعد السؤال ${n} من ${of}`,
+    place: (place) => `أنت في المركز ${['', 'الأول', 'الثاني', 'الثالث', 'الرابع', 'الخامس', 'السادس', 'السابع', 'الثامن', 'التاسع', 'العاشر'][place] ?? place}`,
+    points: (n) => arCount(n, 'نقطة واحدة', 'نقطتان', 'نقاط', 'نقطة'),
+    nextQuestion: 'السؤال التالي',
+    waitLeader: 'ننتظر القائد ليتابع…',
+    correct: 'صحيح!',
+    wrong: 'خطأ',
+    timesUp: 'انتهى الوقت',
+    plus: (n) => `+${arCount(n, 'نقطة واحدة', 'نقطتان', 'نقاط', 'نقطة')}`,
+    answerWas: (letter) => `الإجابة كانت ${letter}: `,
+    final: 'النتائج النهائية',
+    showScores: 'اعرض النتائج',
+    locked: 'تم تثبيت إجابتك. ننتظر الآخرين…',
+  },
+);
 
 export function QuickQuizTv({ view, secondsLeft, players }: TvScreenProps<QuizView | null>) {
+  const t = useTexts(TEXT);
+  const LETTERS = t.letters;
   // Sounds: a new question, then the right answer shown.
   useSoundCue('whoosh', view?.stage === 'read' ? view.number : null);
   useSoundCue('reveal', view?.stage === 'reveal' ? view.number : null);
@@ -28,15 +96,15 @@ export function QuickQuizTv({ view, secondsLeft, players }: TvScreenProps<QuizVi
       <main className="qq-tv qq-center">
         <section className="qq-how sticker">
           <span className="tag qq-game-tag">
-            Quick Quiz · <bdi dir={view.dir}>{view.title}</bdi> · {view.total} questions
+            {t.name} · <bdi dir={view.dir}>{view.title}</bdi> · {t.questions(view.total)}
           </span>
-          <h1>How to play</h1>
+          <h1>{t.how}</h1>
           <ol>
-            {HOW_TO_PLAY.map((line) => (
+            {t.howToPlay.map((line) => (
               <li key={line}>{line}</li>
             ))}
           </ol>
-          {secondsLeft !== null && <p className="qq-note">First question in {secondsLeft}…</p>}
+          {secondsLeft !== null && <p className="qq-note">{t.firstIn(secondsLeft)}</p>}
         </section>
       </main>
     );
@@ -49,10 +117,10 @@ export function QuickQuizTv({ view, secondsLeft, players }: TvScreenProps<QuizVi
       <main className="qq-tv">
         <header className="qq-bar">
           <span className="tag qq-counter">
-            Question {view.number} of {view.total}
+            {t.question(view.number, view.total)}
           </span>
         </header>
-        <h1 className="qq-board-title">Scoreboard</h1>
+        <h1 className="qq-board-title">{t.scoreboard}</h1>
         <ol className={`qq-board ${view.board.length > 6 ? 'compact' : ''}`}>
           {view.board.map((row, i) => (
             <li key={row.id} className={i === 0 ? 'first' : ''}>
@@ -67,7 +135,7 @@ export function QuickQuizTv({ view, secondsLeft, players }: TvScreenProps<QuizVi
             </li>
           ))}
         </ol>
-        <p className="qq-note qq-board-hint">The party leader taps Next to continue</p>
+        <p className="qq-note qq-board-hint">{t.nextHint}</p>
       </main>
     );
   }
@@ -77,14 +145,14 @@ export function QuickQuizTv({ view, secondsLeft, players }: TvScreenProps<QuizVi
     <main className="qq-tv">
       <header className="qq-bar">
         <span className="tag qq-counter">
-          Question {view.number} of {view.total}
+          {t.question(view.number, view.total)}
         </span>
         {view.stage === 'answer' && (
           <>
             <span className="qq-answered">
-              {view.answered} / {view.players} answered
+              {t.answered(view.answered, view.players)}
             </span>
-            <span className="qq-timer sticker" aria-label={`${secondsLeft} seconds left`}>
+            <span className="qq-timer sticker" aria-label={t.secondsLeft(secondsLeft ?? 0)}>
               {secondsLeft}
             </span>
           </>
@@ -96,7 +164,7 @@ export function QuickQuizTv({ view, secondsLeft, players }: TvScreenProps<QuizVi
       </section>
 
       {view.stage === 'read' ? (
-        <p className="qq-note qq-get-ready">Get ready…</p>
+        <p className="qq-note qq-get-ready">{t.getReady}</p>
       ) : (
         <ol className="qq-answers">
           {view.answers.map((answer, i) => {
@@ -112,7 +180,7 @@ export function QuickQuizTv({ view, secondsLeft, players }: TvScreenProps<QuizVi
                   {answer}
                 </span>
                 {reveal && (
-                  <span className="qq-count" aria-label={`${view.counts[i]} picked this`}>
+                  <span className="qq-count" aria-label={t.picked(view.counts[i] ?? 0)}>
                     {right && '✓ '}
                     {view.counts[i]}
                   </span>

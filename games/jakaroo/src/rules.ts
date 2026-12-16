@@ -32,7 +32,7 @@ import {
 } from './types.ts';
 
 export const CPU_ID = 'cpu';
-const CPU_NAME = 'Computer';
+const CPU_NAME = { en: 'Computer', ar: 'الكمبيوتر' } as const;
 
 const isTone = (v: unknown): v is Tone => typeof v === 'string' && (TONES as readonly string[]).includes(v);
 
@@ -40,6 +40,8 @@ export const jakaroo: GameRules = {
   info: jakarooInfo,
   create(options) {
     const holes = options.length === 'short' ? 2 : 4;
+    // The room's language, for the words the server writes (move buttons, the computer's name).
+    const language = options.language === 'ar' ? 'ar' : 'en';
     const marblesEach = holes;
     let mode: Mode = '1v1';
     let computer = false;
@@ -120,7 +122,7 @@ export const jakaroo: GameRules = {
       if (mode === '2v2') {
         if (computer) {
           const cpuTeam: 0 | 1 = sitters.filter((s) => s.team === 0).length < 2 ? 0 : 1;
-          sitters.push({ id: CPU_ID, name: CPU_NAME, tone: cpuTone, team: cpuTeam });
+          sitters.push({ id: CPU_ID, name: CPU_NAME[language], tone: cpuTone, team: cpuTeam });
         }
         const team0 = sitters.filter((s) => s.team === 0);
         const team1 = sitters.filter((s) => s.team === 1);
@@ -131,7 +133,7 @@ export const jakaroo: GameRules = {
           { sitter: team1[1]!, arm: 3 },
         ];
       } else {
-        const two = computer ? [{ ...sitters[0]!, team: 0 as const }, { id: CPU_ID, name: CPU_NAME, tone: cpuTone, team: 1 as const }] : sitters;
+        const two = computer ? [{ ...sitters[0]!, team: 0 as const }, { id: CPU_ID, name: CPU_NAME[language], tone: cpuTone, team: 1 as const }] : sitters;
         arms = [
           { sitter: { ...two[0]!, team: 0 }, arm: 0 },
           { sitter: { ...two[1]!, team: 1 }, arm: 2 },
@@ -229,8 +231,8 @@ export const jakaroo: GameRules = {
                 id,
                 card: m.card,
                 kind: m.kind,
-                label: moveLabel(board!, i, m),
-                ...(m.kind === 'swap' ? { swap: { mine: marbleName(board!, i, m.changes[0]!), theirs: marbleName(board!, i, m.changes[1]!) } } : {}),
+                label: moveLabel(board!, i, m, language),
+                ...(m.kind === 'swap' ? { swap: { mine: marbleName(board!, i, m.changes[0]!, language), theirs: marbleName(board!, i, m.changes[1]!, language) } } : {}),
               }))
             : [],
           selected: mine ? selected : null,
@@ -265,14 +267,23 @@ export const jakaroo: GameRules = {
       applyMove(b, move);
       knocks[seat] = (knocks[seat] ?? 0) + move.knocked.filter((k) => b.seats[k.seat]!.team !== b.seats[seat]!.team).length;
       const name = b.seats[seat]!.name;
+      const skippedName = move.skip !== undefined ? b.seats[move.skip]!.name : '';
       const text =
-        move.kind === 'burn'
-          ? burnReason === 'skipped'
-            ? `${name} skipped a turn and burned a card`
-            : `${name} burned a card`
-          : move.kind === 'skip'
-            ? `${name} made ${b.seats[move.skip!]!.name} skip a turn`
-            : `${name} played ${card.rank}`;
+        language === 'ar'
+          ? move.kind === 'burn'
+            ? burnReason === 'skipped'
+              ? `${name} خسر دوره وحرق ورقة`
+              : `${name} حرق ورقة`
+            : move.kind === 'skip'
+              ? `${name} جعل ${skippedName} يخسر دوره`
+              : `${name} لعب ${card.rank}`
+          : move.kind === 'burn'
+            ? burnReason === 'skipped'
+              ? `${name} skipped a turn and burned a card`
+              : `${name} burned a card`
+            : move.kind === 'skip'
+              ? `${name} made ${skippedName} skip a turn`
+              : `${name} played ${card.rank}`;
       last = { id: ++playCount, seat, card, kind: move.kind, changes: move.changes, knocked: move.knocked, hitAt, text, ...(move.skip !== undefined ? { skip: move.skip } : {}), ...(auto ? { auto } : {}) };
 
       for (const team of [0, 1] as const) {

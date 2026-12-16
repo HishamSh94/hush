@@ -3,27 +3,26 @@ import { useState } from 'react';
 import type { PhoneScreenProps } from '@hush/sdk';
 import { visibleLength } from '@hush/shared';
 import { TONES, toneClass } from '@hush/theme';
-import { Fact, HOW_TO_PLAY } from './Tv.tsx';
+import { Fact, TEXT } from './Tv.tsx';
+import { useTexts } from '@hush/sdk/language';
 import { FAKE_MAX, placeOf, type FactsInput, type FactsPrivate, type FactsView, type FakeProblem } from './types.ts';
 import './fakeFacts.css';
 
-const ORDINAL = ['', '1st', '2nd', '3rd'];
-const placeText = (place: number) => ORDINAL[place] ?? `${place}th`;
-
-function problemText(problem: FakeProblem, arabic: boolean) {
+function problemText(t: (typeof TEXT)['en'], problem: FakeProblem, arabic: boolean) {
   switch (problem) {
     case 'TRUTH':
-      return "That's the real answer! Write a fake one.";
+      return t.truth;
     case 'NOT_ALLOWED':
-      return "Let's keep it friendly. Try another one.";
+      return t.notAllowed;
     case 'TOO_LONG':
-      return `Too long: up to ${FAKE_MAX} characters.`;
+      return t.tooLong(FAKE_MAX);
     case 'WRONG_LANGUAGE':
-      return arabic ? 'Write it in Arabic letters.' : 'Write it in English letters.';
+      return arabic ? t.inArabic : t.inEnglish;
   }
 }
 
 export function FakeFactsPhone({ view, privateView, me, isLeader, send, secondsLeft }: PhoneScreenProps<FactsView | null, FactsPrivate | null>) {
+  const t = useTexts(TEXT);
   if (!view) return <div className="ff-phone" />;
   const say = (input: FactsInput) => send(input);
 
@@ -37,24 +36,24 @@ export function FakeFactsPhone({ view, privateView, me, isLeader, send, secondsL
   if (view.stage === 'intro') {
     return (
       <div className="ff-phone ff-phone-center">
-        {view.title !== 'Fake Facts' && <span className="tag ff-game-tag">Fake Facts</span>}
+        {view.title !== t.name && <span className="tag ff-game-tag">{t.name}</span>}
         <p className="ff-phone-title" dir={view.dir}>
           {view.title}
         </p>
         <section className="ff-phone-how sticker">
-          <h2>How to play</h2>
+          <h2>{t.how}</h2>
           <ul>
-            {HOW_TO_PLAY.map((line) => (
+            {t.howToPlay.map((line) => (
               <li key={line}>{line}</li>
             ))}
           </ul>
         </section>
         {isLeader ? (
           <button className="button" onClick={() => send({ next: true })}>
-            Let's play
+            {t.letsPlay}
           </button>
         ) : (
-          <p className="hint">The first fact is coming…</p>
+          <p className="hint">{t.coming}</p>
         )}
       </div>
     );
@@ -64,8 +63,8 @@ export function FakeFactsPhone({ view, privateView, me, isLeader, send, secondsL
   const header = (
     <header className="ff-phone-bar">
       <span className="eyebrow">
-        Round {view.number} of {view.total}
-        {view.double && ' · double points'}
+        {t.round(view.number, view.total)}
+        {view.double && t.doublePoints}
       </span>
       {(view.stage === 'write' || view.stage === 'vote') && <span className="ff-phone-timer">{secondsLeft}</span>}
     </header>
@@ -77,11 +76,11 @@ export function FakeFactsPhone({ view, privateView, me, isLeader, send, secondsL
         <div className="ff-phone ff-phone-center">
           {header}
           <div className="ff-result sticker tone-lavender">
-            <span className="ff-result-small">Your fake answer</span>
+            <span className="ff-result-small">{t.yourFake}</span>
             <span className="ff-result-big" dir="auto">
               {mine.fake}
             </span>
-            <span className="ff-result-small">Sent! Waiting for the others…</span>
+            <span className="ff-result-small">{t.sent}</span>
           </div>
         </div>
       );
@@ -103,11 +102,11 @@ export function FakeFactsPhone({ view, privateView, me, isLeader, send, secondsL
         <div className="ff-phone ff-phone-center">
           {header}
           <div className={`ff-result sticker ${toneClass(TONES[mine.vote % TONES.length]!)}`}>
-            <span className="ff-result-small">You voted for</span>
+            <span className="ff-result-small">{t.votedFor}</span>
             <span className="ff-result-big" dir={view.dir}>
               {view.choices[mine.vote]}
             </span>
-            <span className="ff-result-small">Waiting for the others…</span>
+            <span className="ff-result-small">{t.waiting}</span>
           </div>
         </div>
       );
@@ -116,7 +115,7 @@ export function FakeFactsPhone({ view, privateView, me, isLeader, send, secondsL
     return (
       <div className="ff-phone">
         {header}
-        <p className="ff-phone-ask">Which one is real?</p>
+        <p className="ff-phone-ask">{t.whichReal}</p>
         <div className="ff-vote-list">
           {view.choices.map((text, i) => {
             const isOwn = own.includes(i);
@@ -133,7 +132,7 @@ export function FakeFactsPhone({ view, privateView, me, isLeader, send, secondsL
                 <span className="ff-vote-text" dir={view.dir}>
                   {text}
                 </span>
-                {isOwn && <span className="ff-own">Your fake</span>}
+                {isOwn && <span className="ff-own">{t.ownFake}</span>}
               </button>
             );
           })}
@@ -149,17 +148,17 @@ export function FakeFactsPhone({ view, privateView, me, isLeader, send, secondsL
         {header}
         {result && (
           <div className={`ff-result sticker ${result.foundTruth ? 'tone-teal' : 'tone-coral'}`}>
-            <span className="ff-result-big">{result.foundTruth ? 'You found it!' : mine?.vote !== undefined ? 'Fooled!' : 'No vote'}</span>
+            <span className="ff-result-big">{result.foundTruth ? t.youFound : mine?.vote !== undefined ? t.fooled : t.noVote}</span>
             {result.fooled > 0 && (
               <span className="ff-result-small">
-                Your fake fooled {result.fooled} {result.fooled === 1 ? 'player' : 'players'}
+                {t.fooledN(result.fooled)}
               </span>
             )}
-            <span className="ff-result-small">+{result.gained} points this round</span>
+            <span className="ff-result-small">{t.gained(result.gained)}</span>
           </div>
         )}
-        {next(view.number >= view.total ? 'See final results' : 'Show scores') ?? (
-          <p className="hint">Watch the TV!</p>
+        {next(view.number >= view.total ? t.final : t.showScores) ?? (
+          <p className="hint">{t.watch}</p>
         )}
       </div>
     );
@@ -170,20 +169,21 @@ export function FakeFactsPhone({ view, privateView, me, isLeader, send, secondsL
   return (
     <div className="ff-phone ff-phone-center">
       <p className="eyebrow">
-        After round {view.number} of {view.total}
+        {t.after(view.number, view.total)}
       </p>
       {row && (
         <div className="ff-result sticker tone-lavender">
-          <span className="ff-result-big">You're {placeText(placeOf(view.board, row.score))}</span>
-          <span className="ff-result-small">{row.score} points</span>
+          <span className="ff-result-big">{t.place(placeOf(view.board, row.score))}</span>
+          <span className="ff-result-small">{t.points(row.score)}</span>
         </div>
       )}
-      {next('Next round') ?? <p className="hint">Waiting for the leader to continue…</p>}
+      {next(t.nextRound) ?? <p className="hint">{t.waitLeader}</p>}
     </div>
   );
 }
 
 function WriteForm({ arabic, problem, onSend }: { arabic: boolean; problem?: FakeProblem; onSend(fake: string): void }) {
+  const t = useTexts(TEXT);
   const [text, setText] = useState('');
   const length = visibleLength(text.trim());
   const tooLong = length > FAKE_MAX;
@@ -202,7 +202,7 @@ function WriteForm({ arabic, problem, onSend }: { arabic: boolean; problem?: Fak
         dir={arabic ? 'rtl' : 'ltr'}
         lang={arabic ? 'ar' : 'en'}
         placeholder={arabic ? 'اكتب جواب مزيّف' : 'Type a fake answer'}
-        aria-label="Your fake answer"
+        aria-label={t.yourFakeLabel}
         autoComplete="off"
         autoCorrect="off"
         spellCheck={false}
@@ -211,15 +211,15 @@ function WriteForm({ arabic, problem, onSend }: { arabic: boolean; problem?: Fak
       />
       <p className={`ff-count ${tooLong ? 'over' : ''}`}>
         {length} / {FAKE_MAX}
-        {arabic ? ' · Arabic letters only' : ' · English letters only'}
+        {arabic ? t.arabicOnly : t.englishOnly}
       </p>
       {problem && (
         <p className="alert" role="alert">
-          {problemText(problem, arabic)}
+          {problemText(t, problem, arabic)}
         </p>
       )}
       <button className="button" type="submit" disabled={length === 0 || tooLong}>
-        Send
+        {t.send}
       </button>
     </form>
   );

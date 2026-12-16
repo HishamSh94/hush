@@ -9,6 +9,33 @@ import { roomFor, saveHostTicket } from './room.ts';
 import { useNightMode } from './useNightMode.ts';
 import { useRemoteNavigation } from './remote.ts';
 import { useSound } from './useSound.ts';
+import { LanguageProvider, deviceLanguage, texts, usePageLanguage, useTexts } from '@hush/sdk/language';
+
+const TEXT = texts(
+  {
+    lost: 'Connection lost. Reconnecting…',
+    unreachable: "Can't reach the game server.",
+    opening: 'Opening a room…',
+    newRoom: 'New room',
+  },
+  {
+    lost: 'انقطع الاتصال. نعيد الاتصال…',
+    unreachable: 'تعذّر الوصول إلى خادم اللعبة.',
+    opening: 'نفتح غرفة…',
+    newRoom: 'غرفة جديدة',
+  },
+);
+
+/** The TV page, in the room's language (the TV's own until the room is open). */
+export function App() {
+  const [language, setLanguage] = useState(deviceLanguage);
+  usePageLanguage(language);
+  return (
+    <LanguageProvider value={language}>
+      <TvApp onLanguage={setLanguage} />
+    </LanguageProvider>
+  );
+}
 
 type Screen =
   | { kind: 'connecting' }
@@ -17,7 +44,8 @@ type Screen =
 
 const isLocalhost = (host: string) => host === 'localhost' || host === '127.0.0.1' || host === '[::1]';
 
-export function App() {
+function TvApp({ onLanguage }: { onLanguage: (language: RoomSnapshot['language']) => void }) {
+  const t = useTexts(TEXT);
   // TV remote: the arrow buttons move a highlight between buttons and links.
   useRemoteNavigation();
   const [screen, setScreen] = useState<Screen>({ kind: 'connecting' });
@@ -30,6 +58,10 @@ export function App() {
   const [linkStatus, setLinkStatus] = useState<ConnectionStatus>('connected');
   useNightMode(screen.kind === 'room' && screen.snapshot.night);
   const sound = useSound(screen.kind !== 'room' || screen.snapshot.sound);
+  const roomLanguage = screen.kind === 'room' ? screen.snapshot.language : null;
+  useEffect(() => {
+    if (roomLanguage) onLanguage(roomLanguage);
+  }, [roomLanguage, onLanguage]);
 
   useEffect(() => {
     let cancelled = false;
@@ -71,7 +103,7 @@ export function App() {
           }),
         );
       } catch {
-        if (!cancelled) setScreen({ kind: 'error', message: "Can't reach the game server." });
+        if (!cancelled) setScreen({ kind: 'error', message: 'unreachable' });
       }
     })();
 
@@ -87,7 +119,7 @@ export function App() {
       <>
         {linkStatus === 'reconnecting' && (
           <p className="banner" role="status">
-            Connection lost. Reconnecting…
+            {t.lost}
           </p>
         )}
         {snapshot.phase === 'playing' ? (
@@ -100,17 +132,18 @@ export function App() {
       </>
     );
   }
-  if (screen.kind === 'error') return <ErrorScreen message={screen.message} onRetry={retry} />;
+  if (screen.kind === 'error') return <ErrorScreen message={t.unreachable} onRetry={retry} />;
   return (
     <main className="center">
       <h1 className="logo brand">{APP_NAME.toLowerCase()}!</h1>
-      <p className="subtitle">Opening a room…</p>
+      <p className="subtitle">{t.opening}</p>
     </main>
   );
 }
 
 function ErrorScreen({ message, onRetry }: { message: string; onRetry: () => void }) {
   // Focus the button so the TV remote's OK / Enter key works straight away.
+  const t = useTexts(TEXT);
   const button = useRef<HTMLButtonElement>(null);
   useEffect(() => button.current?.focus(), []);
   return (
@@ -120,7 +153,7 @@ function ErrorScreen({ message, onRetry }: { message: string; onRetry: () => voi
         {message}
       </p>
       <button ref={button} className="button" onClick={onRetry}>
-        New room
+        {t.newRoom}
       </button>
     </main>
   );

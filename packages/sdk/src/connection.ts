@@ -16,6 +16,7 @@ import {
   type JoinReport,
   type PlayerInfo,
   type RoomPhase,
+  type RoomLanguage,
   type RoomSnapshot,
   type ServerEvent,
   type ServerHealth,
@@ -100,8 +101,8 @@ export async function fetchServerHealth(server: string = defaultServerHost()): P
 }
 
 /** The TV creates a new party room. */
-export async function hostParty(serverHost: string = defaultServerHost()): Promise<PartyConnection> {
-  const room = await sdkFor(serverHost).create('party', { role: 'host' });
+export async function hostParty(serverHost: string = defaultServerHost(), language?: RoomLanguage): Promise<PartyConnection> {
+  const room = await sdkFor(serverHost).create('party', { role: 'host', language });
   return wrap(room);
 }
 
@@ -149,6 +150,7 @@ export async function joinParty(
   name: string,
   serverHost: string = defaultServerHost(),
   avatar?: string,
+  language?: RoomLanguage,
 ): Promise<PartyConnection> {
   joinTracker.tried(serverHost);
   if (!isValidRoomCode(code)) throw joinTracker.failed(new JoinFailedError('INVALID_CODE'));
@@ -156,7 +158,7 @@ export async function joinParty(
   if (!cleanName.ok) throw joinTracker.failed(new JoinFailedError(cleanName.problem));
 
   try {
-    const room = await sdkFor(serverHost).joinById(normalizeRoomCode(code), { name: cleanName.name, avatar });
+    const room = await sdkFor(serverHost).joinById(normalizeRoomCode(code), { name: cleanName.name, avatar, language });
     joinTracker.joined();
     return wrap(room);
   } catch (error) {

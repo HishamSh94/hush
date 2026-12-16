@@ -39,6 +39,8 @@ export const tapRush: GameRules = {
   info: tapRushInfo,
 
   create(options) {
+    // The room's language, for the result lines the server writes ("0.42 s", "3 right, 1 wrong"…).
+    const ar = options.language === 'ar';
     const total = Number(options.rounds) || 5;
     let round = 0;
     let challenge: Challenge = 'go';
@@ -223,10 +225,12 @@ export const tapRush: GameRules = {
             const ms = reactions.get(p.id);
             if (ms !== undefined) {
               const place = fastest.indexOf(p) + 1;
-              return { id: p.id, name: p.name, detail: `${(ms / 1000).toFixed(2)} s`, points: placePoints(place), key: 1e6 - ms };
+              return { id: p.id, name: p.name, detail: `${(ms / 1000).toFixed(2)}${ar ? ' ث' : ' s'}`, points: placePoints(place), key: 1e6 - ms };
             }
             const word = out.get(p.id);
-            const detail = word === undefined ? 'No tap' : word ? `Out: tapped ${word}` : 'Out: too early';
+            const detail = ar
+              ? word === undefined ? 'لم يضغط' : word ? `خرج: ضغط على ${word}` : 'خرج: ضغط مبكرًا'
+              : word === undefined ? 'No tap' : word ? `Out: tapped ${word}` : 'Out: too early';
             return { id: p.id, name: p.name, detail, points: 0, key: word === undefined ? -1 : -2 };
           }),
         );
@@ -236,7 +240,7 @@ export const tapRush: GameRules = {
             const right = hits.get(p.id)?.size ?? 0;
             const wrong = misses.get(p.id)?.size ?? 0;
             const points = Math.max(0, right * COLOUR_HIT + wrong * COLOUR_MISS);
-            return { id: p.id, name: p.name, detail: `${right} right, ${wrong} wrong`, points, key: points * 1000 + right };
+            return { id: p.id, name: p.name, detail: ar ? `${right} صحيحة، ${wrong} خاطئة` : `${right} right, ${wrong} wrong`, points, key: points * 1000 + right };
           }),
         );
       } else if (challenge === 'race') {
@@ -245,7 +249,7 @@ export const tapRush: GameRules = {
           players.map((p) => {
             const n = taps.get(p.id) ?? 0;
             const points = n === 0 ? 0 : placePoints(counts.indexOf(n) + 1);
-            return { id: p.id, name: p.name, detail: `${n} taps`, points, key: n };
+            return { id: p.id, name: p.name, detail: ar ? `${n} ضغطة` : `${n} taps`, points, key: n };
           }),
         );
       } else {
@@ -254,7 +258,7 @@ export const tapRush: GameRules = {
             const n = taps.get(p.id) ?? 0;
             const off = Math.abs(n - target);
             const points = off === 0 ? COUNT_EXACT : off === 1 ? COUNT_CLOSE : 0;
-            return { id: p.id, name: p.name, detail: `${n} ${n === 1 ? 'tap' : 'taps'}`, points, key: -off };
+            return { id: p.id, name: p.name, detail: ar ? `${n} ضغطة` : `${n} ${n === 1 ? 'tap' : 'taps'}`, points, key: -off };
           }),
         );
       }

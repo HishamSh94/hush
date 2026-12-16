@@ -5,6 +5,8 @@ Legend: [ ] todo, [x] done. Update this file at the end of every session.
 ## Owner to-do (Hisham, added 2026-12-16)
 - [ ] Play Clue Card with friends on hushparty.app (4+ players) and send notes
 - [ ] Review the Arabic word list: content/ar/clue-card/words.json (words to remove, change or add)
+- [ ] Review the Arabic website: tap العربية at the bottom of hushparty.app, then play each game in an Arabic room;
+      send any wording to change (names I chose: سؤال سريع، حقيقة ولا خرط؟، كلمة السر، تحدّي الساعة، جاكارو، اضغط بسرعة)
 - [ ] On the TCL (BrowseHere): open hushparty.app; it should go straight to the TV page now. Tell me if it still shows the phone page
 - [ ] Test again: lock a phone mid-game for 30 s, unlock: it should rejoin by itself within a few seconds (seats now held 3 min)
 - [ ] Test again: Stopwatch solo; the Next round button now waits 1.5 s before it can be tapped
@@ -90,8 +92,11 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
 - [ ] Keep the statistics after a server restart: needs a database (Supabase, with player login)
 - [x] Room language: the leader picks English or العربية once in the lobby; every game uses it (no language
       question per game; category names shown in the room language; Play again follows a switch)
-- [ ] Website in Arabic and English (owner 2026-12-16): changes the English-only UI rule in CLAUDE.md; decide
-      the details first (see the session notes)
+- [x] Website in Arabic and English (owner 2026-12-16): TV, phones and all six games follow the room language;
+      Arabic mirrors right-to-left; home/join/about follow the phone's main language with a footer switch; the
+      first leader's phone language starts the room's; server-written words (Jakaroo buttons, Tap Rush results) too
+- [ ] Arabic privacy policy and terms (needs a careful translation; the pages say "English only for now")
+- [ ] Tap Rush in Arabic rooms: GO! and the trap words stay in English letters; decide if they should be Arabic
 - [x] Error tracking: phones, TV, server -> Sentry (EU), projects hush-party-web and hush-party-server; own small code, no library; IP storage off in both projects; test errors confirmed
 - [ ] Error tracking later: readable code locations for website errors (source maps uploaded at build; needs a Sentry auth token in Cloudflare)
 

@@ -1,7 +1,11 @@
 // Leader only: switches the TV's sound effects on or off for the room.
 import type { PartyConnection } from '@hush/sdk';
+import { texts, useTexts } from '@hush/sdk/language';
+
+const TEXT = texts({ label: 'Sound on TV' }, { label: 'الصوت على التلفاز' });
 
 export function SoundToggle({ connection, sound }: { connection: PartyConnection; sound: boolean }) {
+  const t = useTexts(TEXT);
   return (
     <button
       className="night-toggle"
@@ -12,7 +16,7 @@ export function SoundToggle({ connection, sound }: { connection: PartyConnection
       <span className="night-icon" aria-hidden="true">
         {sound ? '🔊' : '🔇'}
       </span>
-      Sound on TV
+      {t.label}
       <span className="switch" aria-hidden="true">
         <span className="knob" />
       </span>

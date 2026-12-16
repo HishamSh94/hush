@@ -4,6 +4,7 @@
 import { useEffect, type ReactNode } from 'react';
 import { APP_NAME, SITE } from '@hush/shared';
 import { SiteFooter } from './SiteFooter.tsx';
+import { useLanguage } from '@hush/sdk/language';
 
 import { CONTACT_EMAIL } from './site.ts';
 const LAST_UPDATED = '17 December 2026';
@@ -15,12 +16,18 @@ function Page({ title, children }: { title: string; children: ReactNode }) {
   useEffect(() => {
     document.title = `${title} · ${APP_NAME}`;
   }, [title]);
+  const language = useLanguage();
   return (
     <div className="legal">
       <a className="logo brand legal-logo" href="/about">
         {APP_NAME.toLowerCase()}!
       </a>
-      <article className="legal-body sticker">
+      {language === 'ar' && (
+        <p className="hint" lang="ar" dir="rtl">
+          هذه الصفحة متوفرة بالإنجليزية فقط حاليًا.
+        </p>
+      )}
+      <article className="legal-body sticker" lang="en" dir="ltr">
         <h1>{title}</h1>
         <p className="legal-date">Last updated: {LAST_UPDATED}</p>
         {children}

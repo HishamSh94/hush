@@ -155,7 +155,7 @@
   font-weight: 700;
   line-height: 1.35;
 }
-.jk-card-help strong { font-size: 1.3em; margin-right: 6px; }
+.jk-card-help strong { font-size: 1.3em; margin-inline-end: 6px; }
 .jk-card-help-no { display: block; margin-top: 4px; color: var(--danger-text); }
 .jk-hand-btn[data-unplayable='true'] { opacity: 0.55; }
 

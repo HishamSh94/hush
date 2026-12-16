@@ -1,17 +1,54 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { APP_NAME, JOIN_ERROR_TEXT, PLAYER_NAME_MAX, ROOM_CODE_ALPHABET, ROOM_CODE_LENGTH } from '@hush/shared';
+import { texts, useTexts } from '@hush/sdk/language';
 import type { AvatarId } from '@hush/shared';
 import type { JoinFailure } from '@hush/sdk';
 import { AvatarPicker } from './AvatarPicker.tsx';
 import { SERVER_URL, tvUrl } from './site.ts';
 import { SiteFooter } from './SiteFooter.tsx';
 
-export const FAILURE_TEXT: Record<JoinFailure, string> = {
-  ...JOIN_ERROR_TEXT,
-  SERVER_UNREACHABLE: SERVER_URL
-    ? "Can't reach the game. Check your internet connection and try again."
-    : "Can't reach the game. Make sure your phone is on the same Wi-Fi as the TV.",
-};
+const TEXT = texts(
+  {
+    failure: {
+      ...JOIN_ERROR_TEXT,
+      SERVER_UNREACHABLE: SERVER_URL
+        ? "Can't reach the game. Check your internet connection and try again."
+        : "Can't reach the game. Make sure your phone is on the same Wi-Fi as the TV.",
+    } as Record<JoinFailure, string>,
+    roomCode: 'Room code',
+    codeHelp: 'The 4 letters on the TV',
+    yourName: 'Your name',
+    namePlaceholder: 'Name',
+    nameHelp: `English or Arabic, up to ${PLAYER_NAME_MAX} characters`,
+    character: 'Pick your character',
+    joining: 'Joining…',
+    join: 'Join',
+    host: 'Host a party on this screen instead',
+  },
+  {
+    failure: {
+      INVALID_CODE: 'رمز الغرفة 4 أحرف. تأكد من الرمز على التلفاز.',
+      ROOM_NOT_FOUND: 'لم نجد هذه الغرفة. تأكد من الرمز على التلفاز.',
+      ROOM_FULL: 'هذه الغرفة ممتلئة.',
+      GAME_STARTED: 'بدأت اللعبة بالفعل. انتظر الجولة القادمة.',
+      EMPTY: 'اكتب اسمك من فضلك.',
+      TOO_LONG: 'هذا الاسم طويل جدًا.',
+      NOT_ALLOWED: 'لنجعل الأسماء لطيفة. جرّب اسمًا آخر.',
+      SERVER_UNREACHABLE: SERVER_URL
+        ? 'تعذّر الوصول إلى اللعبة. تحقق من اتصالك بالإنترنت وحاول مجددًا.'
+        : 'تعذّر الوصول إلى اللعبة. تأكد أن هاتفك على شبكة الواي فاي نفسها التي عليها التلفاز.',
+    },
+    roomCode: 'رمز الغرفة',
+    codeHelp: 'الأحرف الأربعة الظاهرة على التلفاز',
+    yourName: 'اسمك',
+    namePlaceholder: 'الاسم',
+    nameHelp: `بالعربية أو الإنجليزية، حتى ${PLAYER_NAME_MAX} حرفًا`,
+    character: 'اختر شخصيتك',
+    joining: 'جارٍ الدخول…',
+    join: 'ادخل',
+    host: 'أو استضف حفلة على هذه الشاشة',
+  },
+);
 
 interface Props {
   initialCode: string;
@@ -33,6 +70,7 @@ function cleanCodeInput(text: string): string {
 }
 
 export function JoinForm({ initialCode, initialName, initialAvatar, busy, failure, onJoin }: Props) {
+  const t = useTexts(TEXT);
   const [code, setCode] = useState(cleanCodeInput(initialCode));
   const [name, setName] = useState(initialName);
   const [avatar, setAvatar] = useState(initialAvatar);
@@ -58,13 +96,14 @@ export function JoinForm({ initialCode, initialName, initialAvatar, busy, failur
       <h1 className="logo brand">{APP_NAME.toLowerCase()}!</h1>
       <form className="join-form" onSubmit={submit} noValidate>
         <label className="field">
-          <span className="label">Room code</span>
+          <span className="label">{t.roomCode}</span>
           <input
             ref={codeInput}
             className="input code-input"
             value={code}
             onChange={(e) => setCode(cleanCodeInput(e.target.value))}
             placeholder="ABCD"
+            dir="ltr"
             autoCapitalize="characters"
             autoComplete="off"
             autoCorrect="off"
@@ -74,18 +113,18 @@ export function JoinForm({ initialCode, initialName, initialAvatar, busy, failur
             aria-describedby="code-help"
           />
           <span id="code-help" className="help">
-            The 4 letters on the TV
+            {t.codeHelp}
           </span>
         </label>
 
         <label className="field">
-          <span className="label">Your name</span>
+          <span className="label">{t.yourName}</span>
           <input
             ref={nameInput}
             className="input"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder="Name"
+            placeholder={t.namePlaceholder}
             dir="auto"
             autoComplete="nickname"
             autoCorrect="off"
@@ -93,28 +132,28 @@ export function JoinForm({ initialCode, initialName, initialAvatar, busy, failur
             maxLength={PLAYER_NAME_MAX * 4 /* emoji take several characters; the real check is on the server */}
             enterKeyHint="go"
           />
-          <span className="help">English or Arabic, up to {PLAYER_NAME_MAX} characters</span>
+          <span className="help">{t.nameHelp}</span>
         </label>
 
         <div className="field">
           <span className="label" id="avatar-label">
-            Pick your character
+            {t.character}
           </span>
-          <AvatarPicker value={avatar} onPick={setAvatar} label="Pick your character" />
+          <AvatarPicker value={avatar} onPick={setAvatar} label={t.character} />
         </div>
 
         {failure && (
           <p className="alert" role="alert">
-            {FAILURE_TEXT[failure]}
+            {t.failure[failure]}
           </p>
         )}
 
         <button className="button" type="submit" disabled={!ready || busy}>
-          {busy ? 'Joining…' : 'Join'}
+          {busy ? t.joining : t.join}
         </button>
       </form>
       <a className="switch-link" href={tvUrl()}>
-        Host a party on this screen instead
+        {t.host}
       </a>
       <SiteFooter about />
     </main>

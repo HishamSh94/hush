@@ -18,6 +18,7 @@ import {
   RECAP_SECONDS,
   TEAM_IDS,
   TEAM_NAMES,
+  TEAM_NAMES_AR,
   type CardResult,
   type CluePrivate,
   type NameProblem,
@@ -50,7 +51,7 @@ export const clueCard: GameRules = {
     /** Team -> member ids, in seat order. */
     const members: Record<TeamId, string[]> = { coral: [], teal: [] };
     const teamScore: Record<TeamId, number> = { coral: 0, teal: 0 };
-    const teamNames: Record<TeamId, string> = { ...TEAM_NAMES };
+    const teamNames: Record<TeamId, string> = { ...(language === 'ar' ? TEAM_NAMES_AR : TEAM_NAMES) };
     const names = new Map<string, string>();
     let total = 0;
     /** 0-based turn index. */

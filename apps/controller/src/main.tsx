@@ -4,6 +4,7 @@ import { StrictMode, type ReactNode } from 'react';
 import { configureServer, reportProblem, startErrorReporting } from '@hush/sdk';
 import { createRoot } from 'react-dom/client';
 import { App } from './App.tsx';
+import { InDeviceLanguage } from './deviceLanguage.tsx';
 import { Landing } from './Landing.tsx';
 import { PrivacyPolicy, TermsOfUse } from './Legal.tsx';
 import './style.css';
@@ -24,10 +25,10 @@ startErrorReporting('phone', import.meta.env.PROD);
  */
 function page(): ReactNode {
   const path = location.pathname.replace(/\/+$/, '') || '/';
-  if (path === '/privacy') return <PrivacyPolicy />;
-  if (path === '/terms') return <TermsOfUse />;
-  if (path === '/about') return <Landing />;
-  if (path === '/' && import.meta.env.PROD && !isPhoneLike()) return <Landing />;
+  if (path === '/privacy') return <InDeviceLanguage><PrivacyPolicy /></InDeviceLanguage>;
+  if (path === '/terms') return <InDeviceLanguage><TermsOfUse /></InDeviceLanguage>;
+  if (path === '/about') return <InDeviceLanguage><Landing /></InDeviceLanguage>;
+  if (path === '/' && import.meta.env.PROD && !isPhoneLike()) return <InDeviceLanguage><Landing /></InDeviceLanguage>;
   return <App />;
 }
 

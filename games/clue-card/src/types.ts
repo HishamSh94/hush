@@ -14,6 +14,7 @@ export type TeamId = 'coral' | 'teal';
 export const TEAM_IDS: readonly TeamId[] = ['coral', 'teal'];
 /** Names until the leader changes them. */
 export const TEAM_NAMES: Record<TeamId, string> = { coral: 'Team Coral', teal: 'Team Teal' };
+export const TEAM_NAMES_AR: Record<TeamId, string> = { coral: 'الفريق المرجاني', teal: 'الفريق الفيروزي' };
 /** Each team needs a clue giver and at least one guesser. */
 export const MIN_TEAM = 2;
 /** Longest team name, in visible characters. */

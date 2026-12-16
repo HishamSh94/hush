@@ -1,5 +1,6 @@
 // Opens the TV's room, and gets the same room back after a page refresh.
 import { hostParty, rejoinParty, type PartyConnection } from '@hush/sdk';
+import { deviceLanguage } from '@hush/sdk/language';
 
 const TICKET_KEY = 'hush.hostTicket';
 
@@ -38,7 +39,7 @@ async function openRoom(fresh: boolean): Promise<PartyConnection> {
     if (back) return back;
   }
   clearHostTicket();
-  const connection = await hostParty();
+  const connection = await hostParty(undefined, deviceLanguage());
   saveHostTicket(connection.ticket());
   return connection;
 }

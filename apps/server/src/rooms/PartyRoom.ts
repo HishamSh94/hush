@@ -17,6 +17,7 @@ import {
   type JoinError,
   isRoomLanguage,
   LANGUAGE_OPTION,
+  type RoomLanguage,
   type RoomPhase,
 } from '@hush/shared';
 import { GameSession, resolveOptions, type GameOptions, type GameRules } from '@hush/sdk/game';
@@ -76,7 +77,9 @@ export type PartyState = SchemaType<typeof PartyState>;
 
 // ---------- Join options ----------
 
-export type JoinOptions = { role: 'host' } | { role?: 'player'; name?: string; avatar?: unknown };
+export type JoinOptions =
+  | { role: 'host'; language?: unknown }
+  | { role?: 'player'; name?: string; avatar?: unknown; language?: unknown };
 
 /** Close / error codes. The phone shows friendly text based on the message (a JoinError). */
 const ERROR_STATUS: Record<JoinError, number> = {
@@ -109,6 +112,9 @@ export class PartyRoom extends Room<{ state: PartyState }> {
 
   state = new PartyState();
 
+  /** True once the leader used the language switch: a new leader's phone language no longer changes it. */
+  private languagePicked = false;
+
   /** Session id of the TV that created the room. */
   private hostSessionId: string | undefined;
 
@@ -139,12 +145,12 @@ export class PartyRoom extends Room<{ state: PartyState }> {
       const count = this.state.players.size;
       if (count < rules.info.minPlayers || count > rules.info.maxPlayers) return;
       const raw = message.options ?? this.lastOptions.get(rules.info.id);
-      // A game's language is the room's: not asked per game.
-      const withLanguage = rules.info.options?.some((o) => o.id === LANGUAGE_OPTION)
-        ? { ...(raw && typeof raw === 'object' ? raw : {}), [LANGUAGE_OPTION]: this.state.language }
-        : raw;
-      const options = resolveOptions(rules.info, withLanguage);
-      if (!options) return;
+      // A game's language is the room's: not asked per game. Every game gets it (for its content and
+      // for any words its rules write, e.g. Jakaroo's move buttons), whether or not it has the option.
+      const withLanguage = { ...(raw && typeof raw === 'object' ? raw : {}), [LANGUAGE_OPTION]: this.state.language };
+      const resolved = resolveOptions(rules.info, withLanguage);
+      if (!resolved) return;
+      const options = { ...resolved, [LANGUAGE_OPTION]: this.state.language };
       this.lastOptions.set(rules.info.id, options);
       this.startGame(rules, options);
     });
@@ -172,6 +178,7 @@ export class PartyRoom extends Room<{ state: PartyState }> {
     this.onMessage(MSG.language, (client, message: { language?: unknown }) => {
       if (!this.isLeader(client) || !isRoomLanguage(message?.language)) return;
       this.state.language = message.language;
+      this.languagePicked = true;
     });
 
     // Only the party leader can switch the TV's sound, at any time.
@@ -252,6 +259,8 @@ export class PartyRoom extends Room<{ state: PartyState }> {
     if (options.role === 'host') {
       // Only the creator can be the TV, and only once.
       if (this.hostSessionId !== undefined) throw new ServerError(403, 'HOST_TAKEN');
+      // The TV's own language until the leader joins (the screen reads it before anyone is in).
+      if (isRoomLanguage(options.language) && this.state.players.size === 0) this.state.language = options.language;
       return { role: 'host' as const };
     }
 
@@ -264,10 +273,15 @@ export class PartyRoom extends Room<{ state: PartyState }> {
     if (this.state.phase !== 'lobby') throw refuse('GAME_STARTED');
     if (this.state.players.size >= MAX_PLAYERS) throw refuse('ROOM_FULL');
     // An unknown avatar is not an error: the player just gets a free one.
-    return { role: 'player' as const, name: name.name, avatar: isAvatarId(options.avatar) ? options.avatar : null };
+    return {
+      role: 'player' as const,
+      name: name.name,
+      avatar: isAvatarId(options.avatar) ? options.avatar : null,
+      language: isRoomLanguage(options.language) ? options.language : null,
+    };
   }
 
-  onJoin(client: Client, _options: JoinOptions, auth: { role: 'host' } | { role: 'player'; name: string; avatar: string | null }) {
+  onJoin(client: Client, _options: JoinOptions, auth: { role: 'host' } | { role: 'player'; name: string; avatar: string | null; language: RoomLanguage | null }) {
     if (auth.role === 'host') {
       this.hostSessionId = client.sessionId;
       return;
@@ -279,7 +293,11 @@ export class PartyRoom extends Room<{ state: PartyState }> {
     player.avatar = auth.avatar ?? freeAvatar([...this.state.players.values()].map((p) => p.avatar));
     player.seat = this.lowestFreeSeat();
     this.state.players.set(player.id, player);
-    if (this.state.leaderId === '') this.state.leaderId = player.id;
+    if (this.state.leaderId === '') {
+      this.state.leaderId = player.id;
+      // The first leader's phone language becomes the room's, until someone picks one with the switch.
+      if (auth.language && !this.languagePicked) this.state.language = auth.language;
+    }
     stats.joinAccepted();
     this.mostPlayers = Math.max(this.mostPlayers, this.state.players.size);
   }

@@ -4,37 +4,141 @@ import type { TvScreenProps } from '@hush/sdk';
 import { useSoundCue } from '@hush/sdk/sound';
 import type { PlayerInfo } from '@hush/shared';
 import { seatTone, toneClass, type Tone } from '@hush/theme';
-import { CHALLENGE_INFO, CHALLENGES, type TapRushView } from './types.ts';
+import { CHALLENGE_INFO, CHALLENGES, type Challenge, type TapRushView } from './types.ts';
 import './tapRush.css';
+import { arCount, texts, useTexts } from '@hush/sdk/language';
 
-/** Colour names players say out loud (the theme's tones). */
-export const COLOUR_NAME: Record<Tone, string> = { coral: 'Red', teal: 'Green', yellow: 'Yellow', lavender: 'Purple' };
+/** The challenges in Arabic. GO! and the fake words stay as they are: they are signals to read, not sentences. */
+const CHALLENGE_AR: Record<Challenge, { name: string; rule: string }> = {
+  go: { name: 'GO!', rule: 'اضغط لحظة ظهور GO. إذا ضغطت مبكرًا تخرج!' },
+  traps: { name: 'الفخاخ', rule: 'اضغط فقط عند GO! الكلمات المزيّفة ستحاول خداعك.' },
+  colour: { name: 'لونك', rule: 'اضغط فقط عندما يومض التلفاز بلونك أنت.' },
+  race: { name: 'سباق الضغط', rule: 'اضغط بأسرع ما يمكن حتى ينتهي الوقت!' },
+  count: { name: 'بالضبط', rule: 'اضغط العدد الظاهر بالضبط. لا أكثر ولا أقل!' },
+};
 
-export const HOW_TO_PLAY = [
-  'Every round is a surprise reflex challenge. Watch the TV, tap the button on your phone!',
-  ...CHALLENGES.map((c) => `${CHALLENGE_INFO[c].name} – ${CHALLENGE_INFO[c].rule}`),
-];
+export const TEXT = texts(
+  {
+    name: 'Tap Rush',
+    challenge: CHALLENGE_INFO,
+    /** Colour names players say out loud (the theme's tones). */
+    colour: { coral: 'Red', teal: 'Green', yellow: 'Yellow', lavender: 'Purple' } as Record<Tone, string>,
+    intro: 'Every round is a surprise reflex challenge. Watch the TV, tap the button on your phone!',
+    round: (n: number, of: number) => `Round ${n} of ${of}`,
+    rounds: (n: number) => `${n} rounds`,
+    how: 'How to play',
+    firstIn: (s: number) => `First challenge in ${s}…`,
+    next: 'Next challenge',
+    countRule: (n: number) => `Tap exactly ${n} times. No more, no less!`,
+    wait: 'Wait for it…',
+    tapped: (n: number, of: number) => `${n} / ${of} tapped`,
+    out: 'Out: ',
+    comma: ', ',
+    tapTapTap: 'TAP TAP TAP!',
+    tapExactly: 'Tap exactly',
+    times: 'times! ',
+    left: (s: number) => `${s} s left`,
+    results: (name: string) => `${name} results`,
+    numberWas: (n: number) => `: the number was ${n}`,
+    // Phone
+    letsPlay: "Let's play",
+    coming: 'The first challenge is coming…',
+    eyebrow: (n: number, of: number, points: number) => `Round ${n} of ${of} · ${points} points`,
+    countRuleShort: (n: number) => `Tap exactly ${n} times!`,
+    yourColour: (colour: string) => `Your colour: ${colour}`,
+    eyes: 'Eyes on the TV!',
+    noPoints: 'No points',
+    plus: (n: number) => `+${n} points`,
+    joinedLate: 'You joined after this round started',
+    final: 'See final results',
+    nextRound: 'Next round',
+    tap: 'TAP',
+    watch: 'Watch the TV!',
+    outLabel: 'Out!',
+    tricked: 'Tricked! Only tap on GO! Wait for the next round',
+    early: 'Too early! Wait for the next round',
+    tappedLabel: 'Tapped!',
+    waiting: 'Waiting for the others…',
+    onlyGo: 'Tap only on GO! Not on the fakes',
+    momentGo: 'Tap the moment GO appears on the TV',
+    tapOn: (colour: string) => `TAP on ${colour}`,
+    onlyColour: 'Tap only when the TV shows your colour',
+    tapTap: 'Tap tap tap!',
+    exactly: (n: number) => `Exactly ${n} taps. Count in your head!`,
+  },
+  {
+    name: 'اضغط بسرعة',
+    challenge: CHALLENGE_AR,
+    colour: { coral: 'أحمر', teal: 'أخضر', yellow: 'أصفر', lavender: 'بنفسجي' },
+    intro: 'كل جولة تحدٍّ مفاجئ لسرعة ردّ الفعل. انظر إلى التلفاز، واضغط الزر على هاتفك!',
+    round: (n, of) => `الجولة ${n} من ${of}`,
+    rounds: (n) => arCount(n, 'جولة واحدة', 'جولتان', 'جولات', 'جولة'),
+    how: 'طريقة اللعب',
+    firstIn: (s) => `التحدي الأول خلال ${s}…`,
+    next: 'التحدي التالي',
+    countRule: (n) => `اضغط ${arCount(n, 'مرة واحدة', 'مرتين', 'مرات', 'مرة')} بالضبط. لا أكثر ولا أقل!`,
+    wait: 'انتظر…',
+    tapped: (n, of) => `ضغط ${n} من ${of}`,
+    out: 'خرج: ',
+    comma: '، ',
+    tapTapTap: 'اضغط اضغط اضغط!',
+    tapExactly: 'اضغط بالضبط',
+    times: 'مرة! ',
+    left: (s) => `باقي ${s} ث`,
+    results: (name) => `نتائج ${name}`,
+    numberWas: (n) => `: الرقم كان ${n}`,
+    letsPlay: 'لنلعب',
+    coming: 'التحدي الأول قادم…',
+    eyebrow: (n, of, points) => `الجولة ${n} من ${of} · ${arCount(points, 'نقطة واحدة', 'نقطتان', 'نقاط', 'نقطة')}`,
+    countRuleShort: (n) => `اضغط ${arCount(n, 'مرة واحدة', 'مرتين', 'مرات', 'مرة')} بالضبط!`,
+    yourColour: (colour) => `لونك: ${colour}`,
+    eyes: 'عيناك على التلفاز!',
+    noPoints: 'بلا نقاط',
+    plus: (n) => `+${arCount(n, 'نقطة واحدة', 'نقطتان', 'نقاط', 'نقطة')}`,
+    joinedLate: 'دخلت بعد بداية هذه الجولة',
+    final: 'النتائج النهائية',
+    nextRound: 'الجولة التالية',
+    tap: 'اضغط',
+    watch: 'انظر إلى التلفاز!',
+    outLabel: 'خرجت!',
+    tricked: 'خُدعت! اضغط فقط عند GO! انتظر الجولة التالية',
+    early: 'مبكر جدًا! انتظر الجولة التالية',
+    tappedLabel: 'ضغطت!',
+    waiting: 'ننتظر الآخرين…',
+    onlyGo: 'اضغط فقط عند GO! وليس على الكلمات المزيّفة',
+    momentGo: 'اضغط لحظة ظهور GO على التلفاز',
+    tapOn: (colour) => `اضغط على ${colour}`,
+    onlyColour: 'اضغط فقط عندما يعرض التلفاز لونك',
+    tapTap: 'اضغط اضغط اضغط!',
+    exactly: (n) => `${arCount(n, 'ضغطة واحدة', 'ضغطتان', 'ضغطات', 'ضغطة')} بالضبط. عُدّ في رأسك!`,
+  },
+);
+
+/** How to play: the intro line, then each challenge with its rule. */
+export const howToPlay = (t: (typeof TEXT)['en']) => [t.intro, ...CHALLENGES.map((c) => `${t.challenge[c].name} – ${t.challenge[c].rule}`)];
 
 function Header({ view }: { view: { round: number; total: number; challenge: keyof typeof CHALLENGE_INFO } }) {
+  const t = useTexts(TEXT);
   return (
     <header className="tr-bar">
       <span className="tag tr-counter">
-        Round {view.round} of {view.total}
+        {t.round(view.round, view.total)}
       </span>
-      <span className="tag tr-counter">{CHALLENGE_INFO[view.challenge].name}</span>
+      <span className="tag tr-counter">{t.challenge[view.challenge].name}</span>
     </header>
   );
 }
 
 /** Who has which colour (for the Your colour challenge). */
 function ColourKey({ players }: { players: PlayerInfo[] }) {
+  const t = useTexts(TEXT);
   return (
     <ul className="tr-key">
       {players.map((p) => (
         <li key={p.id} className={`tr-key-chip sticker ${toneClass(seatTone(p.seat))}`}>
           <Avatar avatar={p.avatar} size="4vh" decorative />
           <bdi className="name">{p.name}</bdi>
-          <span>{COLOUR_NAME[seatTone(p.seat)]}</span>
+          <span>{t.colour[seatTone(p.seat)]}</span>
         </li>
       ))}
     </ul>
@@ -42,6 +146,7 @@ function ColourKey({ players }: { players: PlayerInfo[] }) {
 }
 
 export function TapRushTv({ view, secondsLeft, players }: TvScreenProps<TapRushView | null>) {
+  const t = useTexts(TEXT);
   // Sounds: each new challenge, GO (and the fake words: a trap for the ears too), each colour, the results.
   const playing = view?.stage === 'play' ? view : null;
   useSoundCue('whoosh', view?.stage === 'announce' ? view.round : null);
@@ -56,29 +161,31 @@ export function TapRushTv({ view, secondsLeft, players }: TvScreenProps<TapRushV
     return (
       <main className="tr-tv tr-center">
         <section className="tr-how sticker">
-          <span className="tag tr-counter">Tap Rush · {view.total} rounds</span>
-          <h1>How to play</h1>
+          <span className="tag tr-counter">
+            {t.name} · {t.rounds(view.total)}
+          </span>
+          <h1>{t.how}</h1>
           <ul>
-            {HOW_TO_PLAY.map((line) => (
+            {howToPlay(t).map((line) => (
               <li key={line}>{line}</li>
             ))}
           </ul>
-          {secondsLeft !== null && <p className="tr-soon">First challenge in {secondsLeft}…</p>}
+          {secondsLeft !== null && <p className="tr-soon">{t.firstIn(secondsLeft)}</p>}
         </section>
       </main>
     );
   }
 
   if (view.stage === 'announce') {
-    const info = CHALLENGE_INFO[view.challenge];
+    const info = t.challenge[view.challenge];
     return (
       <main className="tr-tv">
         <Header view={view} />
         <section className="tr-stage sticker tone-yellow tr-announce">
-          <p className="tr-next">Next challenge</p>
+          <p className="tr-next">{t.next}</p>
           <p className="tr-big">{info.name}</p>
           <p className="tr-rule">
-            {view.challenge === 'count' ? `Tap exactly ${view.target} times. No more, no less!` : info.rule}
+            {view.challenge === 'count' ? t.countRule(view.target ?? 0) : info.rule}
           </p>
         </section>
         {view.challenge === 'colour' && <ColourKey players={players} />}
@@ -94,15 +201,16 @@ export function TapRushTv({ view, secondsLeft, players }: TvScreenProps<TapRushV
         <main className="tr-tv">
           <Header view={view} />
           <section className={`tr-stage sticker ${shown ? 'tr-go' : 'tone-lavender'}`} aria-live="assertive">
-            {shown ? <p className="tr-huge">{view.signal}</p> : <p className="tr-wait">Wait for it…</p>}
+            {shown ? <p className="tr-huge">{view.signal}</p> : <p className="tr-wait">{t.wait}</p>}
           </section>
           <footer className="tr-foot">
             <span>
-              {view.tapped} / {view.players - view.out.length} tapped
+              {t.tapped(view.tapped, view.players - view.out.length)}
             </span>
             {view.out.length > 0 && (
               <span className="tr-out">
-                Out: <bdi>{view.out.join(', ')}</bdi>
+                {t.out}
+                <bdi>{view.out.join(t.comma)}</bdi>
               </span>
             )}
           </footer>
@@ -115,7 +223,7 @@ export function TapRushTv({ view, secondsLeft, players }: TvScreenProps<TapRushV
         <main className="tr-tv">
           <Header view={view} />
           <section className={`tr-stage sticker tr-flash ${toneClass(view.flash)}`} key={view.flashNo} aria-live="assertive">
-            <p className="tr-huge">{COLOUR_NAME[view.flash]}</p>
+            <p className="tr-huge">{t.colour[view.flash]}</p>
           </section>
           <ColourKey players={players} />
         </main>
@@ -128,7 +236,8 @@ export function TapRushTv({ view, secondsLeft, players }: TvScreenProps<TapRushV
         <main className="tr-tv">
           <Header view={view} />
           <p className="tr-race-title">
-            TAP TAP TAP!{secondsLeft !== null && <span className="tr-seconds">{secondsLeft}</span>}
+            {t.tapTapTap}
+            {secondsLeft !== null && <span className="tr-seconds">{secondsLeft}</span>}
           </p>
           <ol className="tr-bars">
             {view.taps.map((x) => {
@@ -155,9 +264,12 @@ export function TapRushTv({ view, secondsLeft, players }: TvScreenProps<TapRushV
       <main className="tr-tv">
         <Header view={view} />
         <section className="tr-stage sticker tone-teal">
-          <p className="tr-next">Tap exactly</p>
+          <p className="tr-next">{t.tapExactly}</p>
           <p className="tr-huge">{(view as { target: number }).target}</p>
-          <p className="tr-rule">times! {secondsLeft !== null && `${secondsLeft} s left`}</p>
+          <p className="tr-rule">
+            {t.times}
+            {secondsLeft !== null && t.left(secondsLeft)}
+          </p>
         </section>
       </main>
     );
@@ -168,7 +280,8 @@ export function TapRushTv({ view, secondsLeft, players }: TvScreenProps<TapRushV
     <main className="tr-tv">
       <Header view={view} />
       <h2 className="tr-results-title">
-        {CHALLENGE_INFO[view.challenge].name} results{view.target ? `: the number was ${view.target}` : ''}
+        {t.results(t.challenge[view.challenge].name)}
+        {view.target ? t.numberWas(view.target) : ''}
       </h2>
       <ol className="tr-results">
         {view.rows.map((row) => {

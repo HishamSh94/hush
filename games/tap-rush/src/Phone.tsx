@@ -3,11 +3,13 @@ import { useEffect, useState } from 'react';
 import type { PhoneScreenProps } from '@hush/sdk';
 import { useTapGuard } from '@hush/sdk/tap-guard';
 import { toneClass } from '@hush/theme';
-import { CHALLENGE_INFO, type TapRushInput, type TapRushPrivate, type TapRushView } from './types.ts';
-import { COLOUR_NAME, HOW_TO_PLAY } from './Tv.tsx';
+import { type TapRushInput, type TapRushPrivate, type TapRushView } from './types.ts';
+import { TEXT, howToPlay } from './Tv.tsx';
+import { useTexts } from '@hush/sdk/language';
 import './tapRush.css';
 
 export function TapRushPhone({ view, privateView, me, isLeader, send }: PhoneScreenProps<TapRushView | null, TapRushPrivate>) {
+  const t = useTexts(TEXT);
   const round = view && view.stage !== 'intro' ? view.round : 0;
   const mine = privateView && privateView.round === round ? privateView : null;
   // Tap race: this phone counts its own taps (the TV shows everyone's).
@@ -23,21 +25,21 @@ export function TapRushPhone({ view, privateView, me, isLeader, send }: PhoneScr
   if (view.stage === 'intro') {
     return (
       <div className="tr-phone">
-        <h1 className="tr-phone-title">Tap Rush</h1>
+        <h1 className="tr-phone-title">{t.name}</h1>
         <section className="tr-phone-how sticker">
-          <h2>How to play</h2>
+          <h2>{t.how}</h2>
           <ul>
-            {HOW_TO_PLAY.map((line) => (
+            {howToPlay(t).map((line) => (
               <li key={line}>{line}</li>
             ))}
           </ul>
         </section>
         {isLeader ? (
           <button className="button" onClick={() => send_({ next: true })}>
-            Let's play
+            {t.letsPlay}
           </button>
         ) : (
-          <p className="tr-phone-note">The first challenge is coming…</p>
+          <p className="tr-phone-note">{t.coming}</p>
         )}
       </div>
     );
@@ -45,24 +47,24 @@ export function TapRushPhone({ view, privateView, me, isLeader, send }: PhoneScr
 
   const eyebrow = (
     <p className="eyebrow">
-      Round {view.round} of {view.total} · {me.score} points
+      {t.eyebrow(view.round, view.total, me.score)}
     </p>
   );
 
   if (view.stage === 'announce') {
-    const info = CHALLENGE_INFO[view.challenge];
+    const info = t.challenge[view.challenge];
     return (
       <div className="tr-phone">
         {eyebrow}
         <section className="tr-phone-card sticker tone-yellow">
-          <p className="tr-phone-next">Next challenge</p>
+          <p className="tr-phone-next">{t.next}</p>
           <p className="tr-phone-name">{info.name}</p>
-          <p className="tr-phone-rule">{view.challenge === 'count' ? `Tap exactly ${view.target} times!` : info.rule}</p>
+          <p className="tr-phone-rule">{view.challenge === 'count' ? t.countRuleShort(view.target ?? 0) : info.rule}</p>
         </section>
         {view.challenge === 'colour' && mine && (
-          <p className={`tr-phone-colour sticker ${toneClass(mine.colour)}`}>Your colour: {COLOUR_NAME[mine.colour]}</p>
+          <p className={`tr-phone-colour sticker ${toneClass(mine.colour)}`}>{t.yourColour(t.colour[mine.colour])}</p>
         )}
-        <p className="tr-phone-note">Eyes on the TV!</p>
+        <p className="tr-phone-note">{t.eyes}</p>
       </div>
     );
   }
@@ -74,20 +76,20 @@ export function TapRushPhone({ view, privateView, me, isLeader, send }: PhoneScr
       <div className="tr-phone">
         {eyebrow}
         <section className="tr-phone-card sticker">
-          <p className="tr-phone-next">{CHALLENGE_INFO[view.challenge].name}</p>
+          <p className="tr-phone-next">{t.challenge[view.challenge].name}</p>
           {row ? (
             <>
-              <p className="tr-phone-name">{row.points > 0 ? `#${row.place}` : 'No points'}</p>
+              <p className="tr-phone-name">{row.points > 0 ? `#${row.place}` : t.noPoints}</p>
               <p className="tr-phone-rule">{row.detail}</p>
-              <p className="tr-phone-points">+{row.points} points</p>
+              <p className="tr-phone-points">{t.plus(row.points)}</p>
             </>
           ) : (
-            <p className="tr-phone-rule">You joined after this round started</p>
+            <p className="tr-phone-rule">{t.joinedLate}</p>
           )}
         </section>
         {isLeader && (
           <button className="button" disabled={!nextReady} onClick={() => send_({ next: true })}>
-            {last ? 'See final results' : 'Next round'}
+            {last ? t.final : t.nextRound}
           </button>
         )}
       </div>
@@ -97,30 +99,30 @@ export function TapRushPhone({ view, privateView, me, isLeader, send }: PhoneScr
   // Playing: the big button.
   const out = mine?.out === true;
   const done = mine?.done === true;
-  let label = 'TAP';
-  let hint = 'Watch the TV!';
+  let label = t.tap;
+  let hint = t.watch;
   let className = '';
   if (view.challenge === 'go' || view.challenge === 'traps') {
     if (out) {
-      label = 'Out!';
-      hint = view.challenge === 'traps' ? 'Tricked! Only tap on GO! Wait for the next round' : 'Too early! Wait for the next round';
+      label = t.outLabel;
+      hint = view.challenge === 'traps' ? t.tricked : t.early;
       className = 'out';
     } else if (done) {
-      label = 'Tapped!';
-      hint = 'Waiting for the others…';
+      label = t.tappedLabel;
+      hint = t.waiting;
       className = 'done';
     } else {
-      hint = view.challenge === 'traps' ? 'Tap only on GO! Not on the fakes' : 'Tap the moment GO appears on the TV';
+      hint = view.challenge === 'traps' ? t.onlyGo : t.momentGo;
     }
   } else if (view.challenge === 'colour' && mine) {
     className = toneClass(mine.colour);
-    label = `TAP on ${COLOUR_NAME[mine.colour]}`;
-    hint = 'Tap only when the TV shows your colour';
+    label = t.tapOn(t.colour[mine.colour]);
+    hint = t.onlyColour;
   } else if (view.challenge === 'race') {
     label = String(count);
-    hint = 'Tap tap tap!';
+    hint = t.tapTap;
   } else if (view.challenge === 'count') {
-    hint = `Exactly ${view.target} taps. Count in your head!`;
+    hint = t.exactly(view.target ?? 0);
   }
 
   const tap = () => {

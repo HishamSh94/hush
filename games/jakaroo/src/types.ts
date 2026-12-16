@@ -109,6 +109,7 @@ export type JakarooInput =
   | { play: number; turn: number };
 
 export const TEAM_NAMES = ['Team 1', 'Team 2'] as const;
+export const TEAM_NAMES_AR = ['الفريق 1', 'الفريق 2'] as const;
 
 /** How cards show: "10", "K"… and the suit as a symbol. */
 export const SUIT_SYMBOL = { S: '♠', H: '♥', D: '♦', C: '♣' } as const;

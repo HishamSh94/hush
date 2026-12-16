@@ -234,7 +234,7 @@
 .players.compact .seat-avatar { width: 5.6vh; height: 5.6vh; }
 .seat-dot {
   position: absolute;
-  right: -0.4vh;
+  inset-inline-end: -0.4vh;
   bottom: -0.4vh;
   width: 2.4vh;
   height: 2.4vh;

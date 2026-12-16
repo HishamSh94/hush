@@ -6,13 +6,71 @@ import { APP_NAME } from '@hush/shared';
 import { PHONE_GAMES } from './games.ts';
 import { SiteFooter } from './SiteFooter.tsx';
 import { isPhoneLike, tvUrl } from './site.ts';
+import { arCount, texts, useLanguage, useTexts } from '@hush/sdk/language';
+import { gameName, gameTagline } from './gameText.ts';
 
 const GAMES = Object.values(PHONE_GAMES).map((g) => g.info);
 const MAX_PLAYERS = Math.max(...GAMES.map((g) => g.maxPlayers));
 
-function players(min: number, max: number): string {
-  return min === max ? `${min} players` : `${min}–${max} players`;
-}
+const TEXT = texts(
+  {
+    title: `${APP_NAME}: party games on your TV, played with your phones`,
+    players: (min: number, max: number) => (min === max ? `${min} players` : `${min}–${max} players`),
+    headline: 'Party games on your TV. Phones are the controllers.',
+    lead: "No app to install and no sign-up. Open Hush Party on a TV or computer, friends join with their phones, and you're playing in a minute.",
+    join: 'Join a game',
+    hosting: 'Hosting? Open hushparty.app on your TV or computer.',
+    start: 'Start a party on this screen',
+    playersHint: 'Players: open hushparty.app on your phone, or scan the code on the TV.',
+    joinHere: 'Join a game from this device instead',
+    how: 'How it works',
+    step1: 'Open hushparty.app on the big screen',
+    step1Note: 'A TV, a laptop or a computer. Everyone should be able to see it.',
+    step2: 'Friends join with their phones',
+    step2Note: (n: number) => `Scan the QR code or type the 4-letter code. Up to ${n} players.`,
+    step3: 'Pick a game and play',
+    step3Note: 'Watch the TV, answer on your phone. The party leader picks the games.',
+    games: 'The games',
+    why: 'Made for the living room',
+    points: [
+      'Play in English or Arabic',
+      'Big, clear screens you can read from the sofa',
+      'Works with a mouse, a keyboard or a TV remote',
+      'A phone that sleeps or drops Wi-Fi rejoins its seat by itself',
+      'Free to play, no ads',
+    ],
+  },
+  {
+    title: 'هش بارتي: ألعاب جماعية على التلفاز، تلعبها بهاتفك',
+    players: (min, max) =>
+      min === max
+        ? arCount(min, 'لاعب واحد', 'لاعبان', 'لاعبين', 'لاعبًا')
+        : `من ${min} إلى ${max} ${max <= 10 ? 'لاعبين' : 'لاعبًا'}`,
+    headline: 'ألعاب جماعية على التلفاز، والهواتف هي أجهزة التحكم.',
+    lead: 'بلا تطبيق تنزّله وبلا تسجيل. افتح هش بارتي على التلفاز أو الكمبيوتر، ينضم أصدقاؤك بهواتفهم، وتبدأون اللعب خلال دقيقة.',
+    join: 'ادخل لعبة',
+    hosting: 'تستضيف الحفلة؟ افتح hushparty.app على التلفاز أو الكمبيوتر.',
+    start: 'ابدأ حفلة على هذه الشاشة',
+    playersHint: 'اللاعبون: افتحوا hushparty.app على هواتفكم، أو امسحوا الرمز الظاهر على التلفاز.',
+    joinHere: 'أو ادخل لعبة من هذا الجهاز',
+    how: 'كيف تعمل',
+    step1: 'افتح hushparty.app على الشاشة الكبيرة',
+    step1Note: 'تلفاز أو حاسوب محمول أو كمبيوتر، بحيث يراه الجميع.',
+    step2: 'ينضم الأصدقاء بهواتفهم',
+    step2Note: (n) => `امسح رمز QR أو اكتب الرمز المكوّن من 4 أحرف. حتى ${arCount(n, 'لاعب واحد', 'لاعبان', 'لاعبين', 'لاعبًا')}.`,
+    step3: 'اختر لعبة والعب',
+    step3Note: 'شاهد التلفاز وأجب من هاتفك. قائد الحفلة يختار الألعاب.',
+    games: 'الألعاب',
+    why: 'مصممة لغرفة الجلوس',
+    points: [
+      'العب بالعربية أو الإنجليزية',
+      'شاشات كبيرة وواضحة تقرؤها من على الأريكة',
+      'تعمل بالفأرة أو لوحة المفاتيح أو جهاز التحكم بالتلفاز',
+      'الهاتف الذي ينام أو ينقطع عنه الواي فاي يعود إلى مقعده تلقائيًا',
+      'اللعب مجاني وبلا إعلانات',
+    ],
+  },
+);
 
 /** Arrow keys (and a TV remote's D-pad) move focus to the previous / next link or button. */
 function useArrowFocus() {
@@ -35,39 +93,38 @@ function useArrowFocus() {
 }
 
 export function Landing() {
+  const t = useTexts(TEXT);
+  const language = useLanguage();
   const phone = isPhoneLike();
   const main = useRef<HTMLAnchorElement>(null);
   useArrowFocus();
   useEffect(() => {
-    document.title = `${APP_NAME}: party games on your TV, played with your phones`;
+    document.title = t.title;
     if (!phone) main.current?.focus();
-  }, [phone]);
+  }, [phone, t]);
 
   return (
     <div className="landing">
       <header className="landing-hero">
         <p className="logo brand">{APP_NAME.toLowerCase()}!</p>
-        <h1>Party games on your TV. Phones are the controllers.</h1>
-        <p className="landing-lead">
-          No app to install and no sign-up. Open Hush Party on a TV or computer, friends join with their phones, and
-          you're playing in a minute.
-        </p>
+        <h1>{t.headline}</h1>
+        <p className="landing-lead">{t.lead}</p>
         <div className="landing-actions">
           {phone ? (
             <>
               <a ref={main} className="button" href="/">
-                Join a game
+                {t.join}
               </a>
-              <p className="hint">Hosting? Open hushparty.app on your TV or computer.</p>
+              <p className="hint">{t.hosting}</p>
             </>
           ) : (
             <>
               <a ref={main} className="button landing-start" href={tvUrl()}>
-                Start a party on this screen
+                {t.start}
               </a>
-              <p className="hint">Players: open hushparty.app on your phone, or scan the code on the TV.</p>
+              <p className="hint">{t.playersHint}</p>
               <a className="switch-link" href="/join">
-                Join a game from this device instead
+                {t.joinHere}
               </a>
             </>
           )}
@@ -75,47 +132,45 @@ export function Landing() {
       </header>
 
       <section className="landing-section" aria-labelledby="how">
-        <h2 id="how">How it works</h2>
+        <h2 id="how">{t.how}</h2>
         <ol className="landing-steps">
           <li className="sticker">
             <span className="landing-step-no">1</span>
-            <strong>Open hushparty.app on the big screen</strong>
-            <span>A TV, a laptop or a computer. Everyone should be able to see it.</span>
+            <strong>{t.step1}</strong>
+            <span>{t.step1Note}</span>
           </li>
           <li className="sticker">
             <span className="landing-step-no">2</span>
-            <strong>Friends join with their phones</strong>
-            <span>Scan the QR code or type the 4-letter code. Up to {MAX_PLAYERS} players.</span>
+            <strong>{t.step2}</strong>
+            <span>{t.step2Note(MAX_PLAYERS)}</span>
           </li>
           <li className="sticker">
             <span className="landing-step-no">3</span>
-            <strong>Pick a game and play</strong>
-            <span>Watch the TV, answer on your phone. The party leader picks the games.</span>
+            <strong>{t.step3}</strong>
+            <span>{t.step3Note}</span>
           </li>
         </ol>
       </section>
 
       <section className="landing-section" aria-labelledby="games">
-        <h2 id="games">The games</h2>
+        <h2 id="games">{t.games}</h2>
         <ul className="landing-games">
           {GAMES.map((game) => (
             <li key={game.id} className="sticker">
-              <strong>{game.name}</strong>
-              <span>{game.tagline}</span>
-              <span className="tag">{players(game.minPlayers, game.maxPlayers)}</span>
+              <strong>{gameName(game, language)}</strong>
+              <span>{gameTagline(game, language)}</span>
+              <span className="tag">{t.players(game.minPlayers, game.maxPlayers)}</span>
             </li>
           ))}
         </ul>
       </section>
 
       <section className="landing-section" aria-labelledby="why">
-        <h2 id="why">Made for the living room</h2>
+        <h2 id="why">{t.why}</h2>
         <ul className="landing-points">
-          <li>Questions and words in English and Arabic</li>
-          <li>Big, clear screens you can read from the sofa</li>
-          <li>Works with a mouse, a keyboard or a TV remote</li>
-          <li>A phone that sleeps or drops Wi-Fi rejoins its seat by itself</li>
-          <li>Free to play, no ads</li>
+          {t.points.map((point) => (
+            <li key={point}>{point}</li>
+          ))}
         </ul>
       </section>
 

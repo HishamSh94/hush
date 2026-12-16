@@ -1,6 +1,12 @@
 import { useEffect, useState } from 'react';
 import { BUTTONS, type ButtonId } from '@hush/shared';
 import type { PartyConnection } from '@hush/sdk';
+import { texts, useTexts } from '@hush/sdk/language';
+
+const TEXT = texts(
+  { buttons: 'Buttons', press: 'Press a button and watch the TV', trip: (ms: number) => `Round trip: ${ms} ms` },
+  { buttons: 'الأزرار', press: 'اضغط زرًا وانظر إلى التلفاز', trip: (ms) => `زمن الذهاب والإياب: ${ms} ملّي ثانية` },
+);
 
 const SAMPLES = 10;
 
@@ -15,6 +21,7 @@ function median(values: number[]): number {
  * not when it lifts, so it feels instant. Shows the round-trip time to the server.
  */
 export function ButtonPad({ connection, disabled = false }: { connection: PartyConnection; disabled?: boolean }) {
+  const t = useTexts(TEXT);
   const [roundTrips, setRoundTrips] = useState<number[]>([]);
 
   useEffect(
@@ -34,7 +41,7 @@ export function ButtonPad({ connection, disabled = false }: { connection: PartyC
   }
 
   return (
-    <section className="pad" aria-label="Buttons">
+    <section className="pad" aria-label={t.buttons}>
       <div className="pad-buttons">
         {BUTTONS.map((button) => (
           <button
@@ -59,8 +66,8 @@ export function ButtonPad({ connection, disabled = false }: { connection: PartyC
       </div>
       <p className="latency" aria-live="polite">
         {roundTrips.length === 0
-          ? 'Press a button and watch the TV'
-          : `Round trip: ${Math.round(median(roundTrips))} ms`}
+          ? t.press
+          : t.trip(Math.round(median(roundTrips)))}
       </p>
     </section>
   );

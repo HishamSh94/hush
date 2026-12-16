@@ -8,10 +8,11 @@ import { Avatar } from '@hush/theme/avatar';
 import type { PlayerInfo } from '@hush/shared';
 import { HOME, SAFE, baseOf } from './engine.ts';
 import { OCTAGON, SIZE, TRACK_POINTS, TRAY, hopPath, labelPoint, lanePoint, marblePoint, pocketPoint, squareNumber, type Point } from './layout.ts';
-import { SUIT_SYMBOL, TEAM_NAMES, type Card, type JakarooView, type LastPlay, type SeatView } from './types.ts';
+import { SUIT_SYMBOL, TEAM_NAMES, TEAM_NAMES_AR, type Card, type JakarooView, type LastPlay, type SeatView } from './types.ts';
 import './jakaroo.css';
+import { texts, useLanguage, useTexts } from '@hush/sdk/language';
 
-export const HOW_TO_PLAY = [
+const HOW_TO_PLAY_EN = [
   'Get all your marbles round the board and into your Safe lane before the other side',
   'Your cards are on your phone: play one card per turn',
   'A or K brings a marble out. 4 goes back. 7 can be split. J swaps. 10: move 10 or make the next player skip. 5 moves any marble',
@@ -19,7 +20,64 @@ export const HOW_TO_PLAY = [
   'Enter Safe with the exact count. Done? Move your partner\'s marbles',
 ];
 
-const MODE_NAME = { cpu: 'You against the computer', '1v1': 'One against one', '2v2': 'Two against two' } as const;
+export const TEXT = texts(
+  {
+    howToPlay: HOW_TO_PLAY_EN,
+    mode: { cpu: 'You against the computer', '1v1': 'One against one', '2v2': 'Two against two' } as Record<'cpu' | '1v1' | '2v2', string>,
+    computerToo: ' (the computer plays too)',
+    short: 'Short game',
+    normal: 'Normal game',
+    how: 'How to play',
+    pick: (teams: boolean) => `Pick your colour${teams ? ' and team' : ''} on your phone`,
+    noTeam: 'No team yet',
+    team: TEAM_NAMES as readonly string[],
+    ready: 'Everyone is ready: the party leader can start',
+    startingIn: (s: number) => `Starting in ${s} s`,
+    title: 'Jakaroo',
+    wins: (team: string) => `${team} wins!`,
+    deal: (n: number, cards: number, starter: string) => `Deal ${n} of 3 · ${cards} cards each · ${starter} started`,
+    turn: "'s turn",
+    seconds: (s: number) => `${s} s`,
+    knockOut: ' Knock-out!',
+    timeRanOut: ' (time ran out)',
+    skips: 'Skips next turn',
+    inSafe: (n: number, of: number) => `${n}/${of} in Safe`,
+    board: 'Jakaroo board',
+    cards: (n: number) => `${n} ${n === 1 ? 'card' : 'cards'}`,
+  },
+  {
+    howToPlay: [
+      'أوصل كل كراتك حول اللوحة إلى ممرّ الأمان قبل الفريق الآخر',
+      'أوراقك على هاتفك: العب ورقة واحدة في كل دور',
+      'ورقة A أو K تُخرج كرة. ورقة 4 ترجع للخلف. ورقة 7 تُقسم. ورقة J تبدّل. ورقة 10 تحرّك 10 أو تجعل اللاعب التالي يخسر دوره. ورقة 5 تحرّك أي كرة',
+      'إذا وقفت على كرة تُطيحها إلى البيت. والكرة الواقفة على قاعدتها تسدّ الطريق على الجميع',
+      'ادخل الأمان بالعدد المضبوط. انتهيت؟ حرّك كرات شريكك',
+    ],
+    mode: { cpu: 'أنت ضد الكمبيوتر', '1v1': 'واحد ضد واحد', '2v2': 'اثنان ضد اثنين' },
+    computerToo: ' (والكمبيوتر يلعب أيضًا)',
+    short: 'لعبة قصيرة',
+    normal: 'لعبة عادية',
+    how: 'طريقة اللعب',
+    pick: (teams) => `اختر لونك${teams ? ' وفريقك' : ''} من هاتفك`,
+    noTeam: 'بلا فريق بعد',
+    team: TEAM_NAMES_AR,
+    ready: 'الجميع جاهز: يستطيع قائد الحفلة البدء',
+    startingIn: (s) => `نبدأ خلال ${s} ث`,
+    title: 'جاكارو',
+    wins: (team) => `${team} يفوز!`,
+    deal: (n, cards, starter) => `التوزيعة ${n} من 3 · ${cards} أوراق لكل لاعب · بدأ ${starter}`,
+    turn: '',
+    seconds: (s) => `${s} ث`,
+    knockOut: ' إطاحة!',
+    timeRanOut: ' (انتهى الوقت)',
+    skips: 'يخسر دوره القادم',
+    inSafe: (n, of) => `${n} من ${of} في الأمان`,
+    board: 'لوحة جاكارو',
+    cards: (n) => (n === 1 ? 'ورقة واحدة' : n === 2 ? 'ورقتان' : n <= 10 ? `${n} أوراق` : `${n} ورقة`),
+  },
+);
+/** Before "'s turn" in Arabic: "دور" comes first ("دور سارة"). */
+export const TURN_BEFORE = { en: '', ar: 'دور ' } as const;
 const tone = (t: Tone) => `var(--${t})`;
 const red = (card: Card) => card.suit === 'H' || card.suit === 'D';
 
@@ -45,36 +103,37 @@ export function JakarooTv({ view, players, secondsLeft }: TvScreenProps<JakarooV
 }
 
 function Setup({ view, secondsLeft }: { view: Extract<JakarooView, { stage: 'setup' }>; secondsLeft: number | null }) {
+  const t = useTexts(TEXT);
   const teams = view.mode === '2v2';
   return (
     <div className="jk-tv jk-setup">
       <header className="jk-setup-head">
-        <h1>Jakaroo</h1>
+        <h1>{t.title}</h1>
         <p className="subtitle">
-          {MODE_NAME[view.mode]}
-          {view.computer && view.mode === '2v2' ? ' (the computer plays too)' : ''} · {view.holes === 2 ? 'Short game' : 'Normal game'}
+          {t.mode[view.mode]}
+          {view.computer && view.mode === '2v2' ? t.computerToo : ''} · {view.holes === 2 ? t.short : t.normal}
         </p>
       </header>
       <section className="jk-how sticker">
-        <h2>How to play</h2>
+        <h2>{t.how}</h2>
         <ul>
-          {HOW_TO_PLAY.map((line) => (
+          {t.howToPlay.map((line) => (
             <li key={line}>{line}</li>
           ))}
         </ul>
       </section>
       <section className="jk-pickers">
-        <p className="jk-pick-title">Pick your colour{teams ? ' and team' : ''} on your phone</p>
+        <p className="jk-pick-title">{t.pick(teams)}</p>
         <ul className="jk-choices">
           {view.choices.map((c) => (
             <li key={c.id} className={`jk-choice sticker ${c.tone ? toneClass(c.tone) : ''}`}>
               <bdi className="name">{c.name}</bdi>
-              {teams && <span className="tag quiet">{c.team === null ? 'No team yet' : TEAM_NAMES[c.team]}</span>}
+              {teams && <span className="tag quiet">{c.team === null ? t.noTeam : t.team[c.team]}</span>}
             </li>
           ))}
         </ul>
         <p className="jk-pick-note">
-          {view.ready ? 'Everyone is ready: the party leader can start' : `Starting in ${secondsLeft ?? 0} s`}
+          {view.ready ? t.ready : t.startingIn(secondsLeft ?? 0)}
         </p>
       </section>
     </div>
@@ -84,6 +143,8 @@ function Setup({ view, secondsLeft }: { view: Extract<JakarooView, { stage: 'set
 type PlayView = Extract<JakarooView, { stage: 'play' | 'over' }>;
 
 function Table({ view, players, secondsLeft }: { view: PlayView; players: PlayerInfo[]; secondsLeft: number | null }) {
+  const t = useTexts(TEXT);
+  const language = useLanguage();
   const playing = view.stage === 'play' ? view : null;
   const turn = playing ? view.seats[playing.turn] : undefined;
   const avatarOf = (id: string) => players.find((p) => p.id === id)?.avatar ?? (id === 'cpu' ? 'glasses' : 'curly');
@@ -91,11 +152,11 @@ function Table({ view, players, secondsLeft }: { view: PlayView; players: Player
     <div className="jk-tv jk-table">
       <Board view={view} avatarOf={avatarOf} />
       <aside className="jk-side">
-        <h1 className="jk-side-title">Jakaroo</h1>
+        <h1 className="jk-side-title">{t.title}</h1>
         <Teams seats={view.seats} winner={view.stage === 'over' ? view.winner : null} />
         {view.stage === 'over' ? (
           <section className="jk-turn sticker">
-            <p className="jk-win">{TEAM_NAMES[view.winner]} wins!</p>
+            <p className="jk-win">{t.wins(t.team[view.winner]!)}</p>
             <p className="jk-turn-name">
               {view.seats
                 .filter((s) => s.team === view.winner)
@@ -107,12 +168,14 @@ function Table({ view, players, secondsLeft }: { view: PlayView; players: Player
           turn && (
             <section className={`jk-turn sticker ${toneClass(turn.tone)}`}>
               <p className="jk-turn-label">
-                Deal {((view.deal - 1) % 3) + 1} of 3 · {[4, 4, 5][(view.deal - 1) % 3]} cards each · {view.seats[view.starter]?.name} started
+                {t.deal(((view.deal - 1) % 3) + 1, [4, 4, 5][(view.deal - 1) % 3]!, view.seats[view.starter]?.name ?? '')}
               </p>
               <p className="jk-turn-name name">
-                <bdi>{turn.name}</bdi>&rsquo;s turn
+                {TURN_BEFORE[language]}
+                <bdi>{turn.name}</bdi>
+                {t.turn}
               </p>
-              {!turn.bot && secondsLeft !== null && <p className="jk-turn-time">{secondsLeft} s</p>}
+              {!turn.bot && secondsLeft !== null && <p className="jk-turn-time">{t.seconds(secondsLeft)}</p>}
             </section>
           )
         )}
@@ -123,21 +186,23 @@ function Table({ view, players, secondsLeft }: { view: PlayView; players: Player
 }
 
 function LastText({ last }: { last: LastPlay }) {
+  const t = useTexts(TEXT);
   return (
     <p key={last.id} className="jk-last">
       {last.text}
-      {last.knocked.length > 0 && <strong> Knock-out!</strong>}
-      {last.auto && <span className="jk-auto"> (time ran out)</span>}
+      {last.knocked.length > 0 && <strong>{t.knockOut}</strong>}
+      {last.auto && <span className="jk-auto">{t.timeRanOut}</span>}
     </p>
   );
 }
 
 function Teams({ seats, winner }: { seats: SeatView[]; winner: 0 | 1 | null }) {
+  const t = useTexts(TEXT);
   return (
     <div className="jk-teams">
       {([0, 1] as const).map((team) => (
         <section key={team} className={`jk-team sticker ${winner === team ? 'won' : ''}`}>
-          <p className="jk-team-name">{TEAM_NAMES[team]}</p>
+          <p className="jk-team-name">{t.team[team]}</p>
           {seats
             .filter((s) => s.team === team)
             .map((s) => (
@@ -145,7 +210,7 @@ function Teams({ seats, winner }: { seats: SeatView[]; winner: 0 | 1 | null }) {
                 <span className="jk-dot" style={{ background: tone(s.tone) }} />
                 <bdi className="name">{s.name}</bdi>
                 <span className="jk-safe-count">
-                  {s.marbles.filter((m) => m >= SAFE).length}/{s.marbles.length} in Safe
+                  {t.inSafe(s.marbles.filter((m) => m >= SAFE).length, s.marbles.length)}
                 </span>
               </p>
             ))}
@@ -156,6 +221,7 @@ function Teams({ seats, winner }: { seats: SeatView[]; winner: 0 | 1 | null }) {
 }
 
 function Board({ view, avatarOf }: { view: PlayView; avatarOf: (id: string) => string }) {
+  const t = useTexts(TEXT);
   const seatByArm = new Map(view.seats.map((s, i) => [s.arm, { seat: s, index: i }]));
   const turnSeat = view.stage === 'play' ? view.turn : -1;
   const preview = view.stage === 'play' ? view.preview : null;
@@ -168,7 +234,7 @@ function Board({ view, avatarOf }: { view: PlayView; avatarOf: (id: string) => s
 
   return (
     <div className="jk-board-wrap">
-      <svg className="jk-board" viewBox={`0 0 ${SIZE} ${SIZE}`} role="img" aria-label="Jakaroo board">
+      <svg className="jk-board" viewBox={`0 0 ${SIZE} ${SIZE}`} role="img" aria-label={t.board}>
         <polygon points={pts(OCTAGON)} fill="var(--ink)" transform="translate(10 12)" strokeLinejoin="round" />
         <polygon points={pts(OCTAGON)} fill="var(--butter)" stroke="var(--ink)" strokeWidth={8} strokeLinejoin="round" />
         <polygon points={pts(TRAY)} fill="var(--cream)" stroke="var(--ink)" strokeWidth={6} strokeLinejoin="round" />
@@ -284,7 +350,7 @@ function Board({ view, avatarOf }: { view: PlayView; avatarOf: (id: string) => s
             <span className="jk-label-text">
               <bdi className="name">{s.name}</bdi>
               <span className="jk-label-cards">
-                {s.skipped ? 'Skips next turn' : `${s.cards} ${s.cards === 1 ? 'card' : 'cards'}`}
+                {s.skipped ? t.skips : t.cards(s.cards)}
               </span>
             </span>
           </div>

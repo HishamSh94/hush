@@ -5,12 +5,14 @@ import { useEffect, useRef, useState } from 'react';
 import type { PhoneScreenProps } from '@hush/sdk';
 import { useTapGuard } from '@hush/sdk/tap-guard';
 import { LIMIT_CS, seconds, type StopwatchInput, type StopwatchPrivate, type StopwatchView, type WatchState } from './types.ts';
-import { HOW_TO_PLAY, offText } from './Tv.tsx';
+import { TEXT, offText, time } from './Tv.tsx';
+import { useTexts } from '@hush/sdk/language';
 import './stopwatch.css';
 
 const LIMIT_MS = LIMIT_CS * 10;
 
 export function StopwatchPhone({ view, privateView, me, isLeader, send }: PhoneScreenProps<StopwatchView | null, StopwatchPrivate>) {
+  const t = useTexts(TEXT);
   const round = view && view.stage !== 'intro' ? view.round : 0;
   // This phone's own stopwatch for the current round: when START was tapped (performance.now()).
   const startedAt = useRef<{ round: number; at: number } | null>(null);
@@ -61,21 +63,21 @@ export function StopwatchPhone({ view, privateView, me, isLeader, send }: PhoneS
   if (view.stage === 'intro') {
     return (
       <div className="sw-phone">
-        <h1 className="sw-phone-title">Stopwatch Challenge</h1>
+        <h1 className="sw-phone-title">{t.name}</h1>
         <section className="sw-phone-how sticker">
-          <h2>How to play</h2>
+          <h2>{t.how}</h2>
           <ul>
-            {HOW_TO_PLAY.map((line) => (
+            {t.howToPlay.map((line) => (
               <li key={line}>{line}</li>
             ))}
           </ul>
         </section>
         {isLeader ? (
           <button className="button" onClick={() => send_({ next: true })}>
-            Let's play
+            {t.letsPlay}
           </button>
         ) : (
-          <p className="sw-phone-note">The first target is coming…</p>
+          <p className="sw-phone-note">{t.coming}</p>
         )}
       </div>
     );
@@ -87,25 +89,25 @@ export function StopwatchPhone({ view, privateView, me, isLeader, send }: PhoneS
     return (
       <div className="sw-phone">
         <p className="eyebrow">
-          Round {view.round} of {view.total} · {me.score} points
+          {t.round(view.round, view.total)} · {t.points(me.score)}
         </p>
         <section className={`sw-mine sticker ${result?.perfect ? 'perfect' : ''}`}>
-          <p className="sw-mine-target">Target {seconds(view.target)} s</p>
+          <p className="sw-mine-target">{t.targetTime(time(t, view.target))}</p>
           {result ? (
             <>
-              {result.perfect && <p className="sw-mine-perfect">PERFECT!</p>}
-              <p className="sw-mine-time">{result.missed ? 'You did not start' : `You: ${seconds(result.cs)} s`}</p>
-              {!result.timedOut && !result.perfect && <p className="sw-mine-off">{offText(result.offCs)}</p>}
-              {result.timedOut && !result.missed && <p className="sw-mine-off">Too late: stopped at 25 s</p>}
-              <p className="sw-mine-points">+{result.points} points</p>
+              {result.perfect && <p className="sw-mine-perfect">{t.perfect}</p>}
+              <p className="sw-mine-time">{result.missed ? t.youDidNotStart : t.you(time(t, result.cs))}</p>
+              {!result.timedOut && !result.perfect && <p className="sw-mine-off">{offText(t, result.offCs)}</p>}
+              {result.timedOut && !result.missed && <p className="sw-mine-off">{t.stoppedAt25}</p>}
+              <p className="sw-mine-points">{t.plus(result.points)}</p>
             </>
           ) : (
-            <p className="sw-mine-time">You joined after this round started</p>
+            <p className="sw-mine-time">{t.joinedLate}</p>
           )}
         </section>
         {isLeader && (
           <button className="button" disabled={!nextReady} onClick={() => send_({ next: true })}>
-            {last ? 'See final results' : 'Next round'}
+            {last ? t.final : t.nextRound}
           </button>
         )}
       </div>
@@ -115,10 +117,10 @@ export function StopwatchPhone({ view, privateView, me, isLeader, send }: PhoneS
   return (
     <div className="sw-phone">
       <p className="eyebrow">
-        Round {view.round} of {view.total} · {me.score} points
+        {t.round(view.round, view.total)} · {t.points(me.score)}
       </p>
       <p className="sw-phone-target">
-        Stop at <strong>{seconds(view.target)} s</strong>
+        {t.stopAt} <strong>{time(t, view.target)}</strong>
       </p>
       {/* onPointerDown: reacts the instant the finger touches, not when it lifts. */}
       <button
@@ -132,14 +134,14 @@ export function StopwatchPhone({ view, privateView, me, isLeader, send }: PhoneS
           }
         }}
       >
-        {state === 'waiting' ? 'START' : state === 'running' ? 'STOP' : 'Stopped'}
+        {state === 'waiting' ? t.start : state === 'running' ? t.stop : t.stopped}
       </button>
       <p className="sw-phone-note" aria-live="polite">
         {state === 'waiting'
-          ? 'Tap to start your secret stopwatch'
+          ? t.tapStart
           : state === 'running'
-            ? 'Counting… tap again at the target time'
-            : 'Waiting for the others…'}
+            ? t.counting
+            : t.waiting}
       </p>
     </div>
   );

@@ -1,6 +1,17 @@
 // Six big buttons, one per avatar. Used on the join form and in the player menu.
 import { AVATARS, type AvatarId } from '@hush/shared';
 import { Avatar } from '@hush/theme/avatar';
+import { useLanguage } from '@hush/sdk/language';
+
+/** The characters' names in Arabic (for screen readers). */
+const ARABIC_NAMES: Record<AvatarId, string> = {
+  curly: 'شعر مجعّد',
+  cap: 'قبعة ولحية',
+  glasses: 'نظارات',
+  'long-hair': 'شعر طويل',
+  hijab: 'حجاب',
+  buns: 'كعكتا شعر',
+};
 
 interface Props {
   value: AvatarId | null;
@@ -10,6 +21,7 @@ interface Props {
 }
 
 export function AvatarPicker({ value, onPick, label }: Props) {
+  const language = useLanguage();
   return (
     <div className="avatar-picker" role="radiogroup" aria-label={label}>
       {AVATARS.map((a) => (
@@ -18,7 +30,7 @@ export function AvatarPicker({ value, onPick, label }: Props) {
           type="button"
           role="radio"
           aria-checked={value === a.id}
-          aria-label={a.name}
+          aria-label={language === 'ar' ? ARABIC_NAMES[a.id] : a.name}
           className={value === a.id ? 'avatar-choice picked' : 'avatar-choice'}
           onClick={() => onPick(a.id)}
         >

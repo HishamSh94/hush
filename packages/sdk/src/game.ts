@@ -15,6 +15,8 @@ export interface GameOption {
   id: string;
   /** Question on the leader's phone, e.g. "Which language?" */
   label: string;
+  /** The question in Arabic (shown when the room is in Arabic). */
+  labelAr?: string;
   /** The first choice is the default. */
   choices: readonly GameOptionChoice[];
 }
@@ -41,6 +43,8 @@ export interface GameInfo {
   name: string;
   /** One short line for the game picker. */
   tagline: string;
+  /** Name and tagline when the room is in Arabic (the English ones are used if missing). */
+  ar?: { name: string; tagline: string };
   minPlayers: number;
   maxPlayers: number;
   /** Choices the leader makes, in order, before the game starts. */

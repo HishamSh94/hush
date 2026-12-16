@@ -4,6 +4,28 @@ import type { PlayerInfo, RoomSnapshot } from '@hush/shared';
 import type { PartyConnection } from '@hush/sdk';
 import { PHONE_GAMES } from './games.ts';
 import { useSecondsLeft } from './useSecondsLeft.ts';
+import { texts, useTexts } from '@hush/sdk/language';
+
+const TEXT = texts(
+  {
+    loading: 'Loading the game…',
+    paused: 'Paused',
+    resume: 'Resume',
+    leaderPaused: 'The party leader paused the game.',
+    pause: 'Pause',
+    confirmEnd: 'Tap again to end the game',
+    end: 'End game',
+  },
+  {
+    loading: 'جارٍ تحميل اللعبة…',
+    paused: 'متوقفة مؤقتًا',
+    resume: 'تابِع',
+    leaderPaused: 'أوقف قائد الحفلة اللعبة مؤقتًا.',
+    pause: 'إيقاف مؤقت',
+    confirmEnd: 'اضغط مرة أخرى لإنهاء اللعبة',
+    end: 'إنهاء اللعبة',
+  },
+);
 
 interface Props {
   snapshot: RoomSnapshot;
@@ -15,10 +37,11 @@ interface Props {
 }
 
 export function PhoneGame({ snapshot, connection, me, isLeader, disabled }: Props) {
+  const t = useTexts(TEXT);
   const game = snapshot.game;
   const secondsLeft = useSecondsLeft(game?.phase.endsAt ?? 0, connection.serverNow);
   const entry = game ? PHONE_GAMES[game.id] : undefined;
-  if (!game || !entry) return <p className="hint">Loading the game…</p>;
+  if (!game || !entry) return <p className="hint">{t.loading}</p>;
   const { Phone } = entry;
   const paused = game.paused;
   const pause = (on: boolean) => connection.send({ type: 'pause', on });
@@ -26,13 +49,13 @@ export function PhoneGame({ snapshot, connection, me, isLeader, disabled }: Prop
     <>
       {paused && (
         <section className="pause-card sticker" role="status">
-          <p className="pause-title">Paused</p>
+          <p className="pause-title">{t.paused}</p>
           {isLeader ? (
             <button className="button" onClick={() => pause(false)}>
-              Resume
+              {t.resume}
             </button>
           ) : (
-            <p className="hint">The party leader paused the game.</p>
+            <p className="hint">{t.leaderPaused}</p>
           )}
         </section>
       )}
@@ -54,7 +77,7 @@ export function PhoneGame({ snapshot, connection, me, isLeader, disabled }: Prop
         <div className="leader-bar">
           {!paused && (
             <button className="end-game" onClick={() => pause(true)}>
-              Pause
+              {t.pause}
             </button>
           )}
           <EndGameButton onEnd={() => connection.send({ type: 'lobby' })} />
@@ -66,6 +89,7 @@ export function PhoneGame({ snapshot, connection, me, isLeader, disabled }: Prop
 
 /** Two taps to end the game, so a stray touch can't end it by accident. */
 function EndGameButton({ onEnd }: { onEnd: () => void }) {
+  const t = useTexts(TEXT);
   const [armed, setArmed] = useState(false);
   useEffect(() => {
     if (!armed) return;
@@ -77,7 +101,7 @@ function EndGameButton({ onEnd }: { onEnd: () => void }) {
       className={`end-game ${armed ? 'armed' : ''}`}
       onClick={() => (armed ? onEnd() : setArmed(true))}
     >
-      {armed ? 'Tap again to end the game' : 'End game'}
+      {armed ? t.confirmEnd : t.end}
     </button>
   );
 }

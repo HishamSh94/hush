@@ -5,6 +5,25 @@ import type { GameInfo, PartyConnection } from "@hush/sdk";
 import { LANGUAGE_OPTION, type RoomLanguage } from "@hush/shared";
 import { TONES, toneClass } from "@hush/theme";
 import { PHONE_GAMES } from "./games.ts";
+import { arCount, texts, useTexts } from "@hush/sdk/language";
+import { gameName, gameTagline } from "./gameText.ts";
+
+const TEXT = texts(
+  {
+    back: "Back",
+    step: (n: number, of: number) => `${n} of ${of}`,
+    pick: "Pick a game",
+    needs: (n: number) => `Needs ${n}+ players`,
+    upTo: (n: number) => `Up to ${n} players`,
+  },
+  {
+    back: "رجوع",
+    step: (n, of) => `${n} من ${of}`,
+    pick: "اختر لعبة",
+    needs: (n) => `تحتاج ${arCount(n, "لاعبًا واحدًا", "لاعبَين", "لاعبين", "لاعبًا")} على الأقل`,
+    upTo: (n) => `حتى ${arCount(n, "لاعب واحد", "لاعبَين", "لاعبين", "لاعبًا")}`,
+  },
+);
 
 interface Setup {
   info: GameInfo;
@@ -25,6 +44,7 @@ export function GamePicker({
   /** The room's language: games are played in it, and content names (e.g. categories) are shown in it. */
   language: RoomLanguage;
 }) {
+  const t = useTexts(TEXT);
   const [setup, setSetup] = useState<Setup | null>(null);
 
   const start = (info: GameInfo, options: Record<string, string>) =>
@@ -40,17 +60,18 @@ export function GamePicker({
       delete previous[options[step - 1]!.id];
       setSetup({ ...setup, chosen: previous });
     };
+    const question = language === "ar" && option.labelAr ? option.labelAr : option.label;
     return (
-      <section className="picker" aria-label={option.label}>
+      <section className="picker" aria-label={question}>
         <div className="setup-head">
-          <button className="setup-back" onClick={back} aria-label="Back">
+          <button className="setup-back" onClick={back} aria-label={t.back}>
             ‹
           </button>
           <p className="eyebrow">
-            {setup.info.name} · {step + 1} of {options.length}
+            {gameName(setup.info, language)} · {t.step(step + 1, options.length)}
           </p>
         </div>
-        <h2 className="setup-question">{option.label}</h2>
+        <h2 className="setup-question">{question}</h2>
         {option.choices.map((choice, i) => {
           // Content names follow the language picked earlier (e.g. Arabic category names after "Arabic").
           const named = choice.byLanguage?.[language] ?? choice;
@@ -85,8 +106,8 @@ export function GamePicker({
   }
 
   return (
-    <section className="picker" aria-label="Pick a game">
-      <p className="eyebrow">Pick a game</p>
+    <section className="picker" aria-label={t.pick}>
+      <p className="eyebrow">{t.pick}</p>
       {Object.values(PHONE_GAMES).map(({ info }) => {
         const tooFew = playerCount < info.minPlayers;
         const tooMany = playerCount > info.maxPlayers;
@@ -101,13 +122,13 @@ export function GamePicker({
                 : start(info, {})
             }
           >
-            <span className="game-name">{info.name}</span>
+            <span className="game-name">{gameName(info, language)}</span>
             <span className="game-tagline">
               {tooFew
-                ? `Needs ${info.minPlayers}+ players`
+                ? t.needs(info.minPlayers)
                 : tooMany
-                  ? `Up to ${info.maxPlayers} players`
-                  : info.tagline}
+                  ? t.upTo(info.maxPlayers)
+                  : gameTagline(info, language)}
             </span>
           </button>
         );

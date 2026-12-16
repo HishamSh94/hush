@@ -10,6 +10,8 @@ import {
   type JoinFailure,
   type PartyConnection,
 } from '@hush/sdk';
+import { LanguageProvider, texts, usePageLanguage, useTexts } from '@hush/sdk/language';
+import { useDeviceLanguage } from './deviceLanguage.tsx';
 import { JoinForm } from './JoinForm.tsx';
 import { Joined } from './Joined.tsx';
 import { clearTicket, loadTicket, saveTicket } from './ticket.ts';
@@ -80,7 +82,39 @@ type Screen =
   | { kind: 'joined'; connection: PartyConnection; snapshot: RoomSnapshot | null; status: ConnectionStatus }
   | { kind: 'ended'; reason: 'kicked' | 'closed' };
 
+const TEXT = texts(
+  {
+    rejoining: 'Getting your seat back…',
+    joining: 'Joining…',
+    kicked: 'You were removed from the room by the party leader.',
+    closed: 'The room was closed.',
+    joinRoom: 'Join a room',
+  },
+  {
+    rejoining: 'نعيد لك مقعدك…',
+    joining: 'جارٍ الدخول…',
+    kicked: 'أخرجك قائد الحفلة من الغرفة.',
+    closed: 'أُغلقت الغرفة.',
+    joinRoom: 'ادخل غرفة',
+  },
+);
+
+/** The phone app, in the room's language once joined (the phone's own before). */
 export function App() {
+  const own = useDeviceLanguage();
+  const [roomLanguage, setRoomLanguage] = useState<RoomSnapshot['language'] | null>(null);
+  const language = roomLanguage ?? own;
+  usePageLanguage(language);
+  return (
+    <LanguageProvider value={language}>
+      <PhoneApp onRoomLanguage={setRoomLanguage} />
+    </LanguageProvider>
+  );
+}
+
+function PhoneApp({ onRoomLanguage }: { onRoomLanguage: (language: RoomSnapshot['language'] | null) => void }) {
+  const t = useTexts(TEXT);
+  const own = useDeviceLanguage();
   const [screen, setScreen] = useState<Screen>(() =>
     ticketForThisPage() ? { kind: 'rejoining' } : { kind: 'form', failure: null, busy: false },
   );
@@ -89,6 +123,9 @@ export function App() {
   const [avatar, setAvatar] = useState(savedAvatar);
   // Night mode follows the room; outside a room (join form, "room closed") it's day.
   useNightMode(screen.kind === 'joined' && screen.snapshot?.night === true);
+  // Inside a room, the whole page follows the room's language.
+  const roomLanguage = screen.kind === 'joined' ? (screen.snapshot?.language ?? null) : null;
+  useEffect(() => onRoomLanguage(roomLanguage), [roomLanguage, onRoomLanguage]);
 
   /** Set while we leave on purpose, so the closed connection isn't shown as "The room was closed". */
   const leaving = useRef(false);
@@ -120,7 +157,7 @@ export function App() {
       setAvatar(newAvatar);
       setScreen({ kind: 'form', failure: null, busy: true });
       try {
-        const connection = await joinParty(newCode, newName, undefined, newAvatar ?? undefined);
+        const connection = await joinParty(newCode, newName, undefined, newAvatar ?? undefined, own);
         if (newAvatar) rememberAvatar(newAvatar);
         try {
           localStorage.setItem(NAME_KEY, newName.trim());
@@ -133,7 +170,7 @@ export function App() {
         setScreen({ kind: 'form', failure, busy: false });
       }
     },
-    [enter],
+    [enter, own],
   );
 
   // While joined: follow room updates and connection status; handle the end of the connection.
@@ -237,7 +274,7 @@ export function App() {
     return (
       <main className="screen">
         <h1 className="logo brand">{APP_NAME.toLowerCase()}!</h1>
-        <p className="hint">Getting your seat back…</p>
+        <p className="hint">{t.rejoining}</p>
       </main>
     );
   }
@@ -278,7 +315,7 @@ export function App() {
       />
     ) : (
       <main className="screen">
-        <p className="hint">Joining…</p>
+        <p className="hint">{t.joining}</p>
       </main>
     );
   }
@@ -288,7 +325,7 @@ export function App() {
       <main className="screen">
         <h1 className="logo brand">{APP_NAME.toLowerCase()}!</h1>
         <p className="hint" role="alert">
-          {screen.reason === 'kicked' ? 'You were removed from the room by the party leader.' : 'The room was closed.'}
+          {screen.reason === 'kicked' ? t.kicked : t.closed}
         </p>
         <button
           className="button"
@@ -298,7 +335,7 @@ export function App() {
             setScreen({ kind: 'form', failure: null, busy: false });
           }}
         >
-          Join a room
+          {t.joinRoom}
         </button>
       </main>
     );

@@ -251,7 +251,7 @@ html, body, #root { min-height: 100%; }
 .knob {
   position: absolute;
   top: 2px;
-  left: 2px;
+  inset-inline-start: 2px;
   width: 20px;
   height: 20px;
   border: 2px solid var(--ink);
@@ -261,6 +261,7 @@ html, body, #root { min-height: 100%; }
 }
 .night-toggle[aria-checked='true'] .switch { background: var(--lavender); }
 .night-toggle[aria-checked='true'] .knob { transform: translateX(20px); background: var(--yellow); }
+[dir='rtl'] .night-toggle[aria-checked='true'] .knob { transform: translateX(-20px); }
 
 /* The room's language: two halves, the chosen one filled. */
 .language-toggle {
@@ -443,3 +444,11 @@ button.me:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--i
 .avatar-choice .avatar { display: block; }
 .avatar-choice.picked { border-color: var(--ink); background: var(--butter); box-shadow: 0 var(--lift) 0 var(--ink); transform: translateY(calc(var(--lift) * -0.4)); }
 .avatar-choice:focus-visible { outline: 4px solid var(--ink); outline-offset: 2px; }
+/* A button that looks like the footer links (the English / العربية switch). */
+.link-button {
+  background: none; border: 0; cursor: pointer; color: var(--ink-soft); font-size: 15px; font-weight: 700;
+  text-decoration: underline; text-underline-offset: 3px; padding: 6px 2px;
+}
+.link-button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; border-radius: 8px; }
+/* Arabic reads right-to-left, so "back" points right. */
+[dir='rtl'] .sheet-back, [dir='rtl'] .setup-back { transform: scaleX(-1); }

@@ -5,6 +5,60 @@ import { PLAYER_NAME_MAX, checkPlayerName, type AvatarId, type PlayerInfo, type 
 import { Avatar } from '@hush/theme/avatar';
 import { AvatarPicker } from './AvatarPicker.tsx';
 import type { PartyConnection } from '@hush/sdk';
+import { texts, useTexts } from '@hush/sdk/language';
+
+const TEXT = texts(
+  {
+    options: 'Options',
+    rename: 'Change name',
+    character: 'Change character',
+    pickCharacter: 'Pick your character',
+    makeLeader: 'Make someone else leader',
+    remove: 'Remove a player',
+    leave: 'Leave the room',
+    whoLeads: 'Who should lead?',
+    removeWho: 'Remove who?',
+    removeTitle: 'Remove player?',
+    removeNote: ' leaves the room. They can join again with the code.',
+    removeButton: 'Remove',
+    leaveTitle: 'Leave the room?',
+    leaveLeader: 'Your seat is freed and the next player becomes the leader. ',
+    leaveSeat: 'Your seat is freed. ',
+    leaveAgain: 'You can join again with the code on the TV.',
+    leaveButton: 'Leave',
+    back: 'Back',
+    close: 'Close',
+    newName: 'New name',
+    tooLong: (n: number) => `Up to ${n} characters.`,
+    notAllowed: "Let's keep names friendly. Try another one.",
+    save: 'Save',
+  },
+  {
+    options: 'خيارات',
+    rename: 'غيّر الاسم',
+    character: 'غيّر الشخصية',
+    pickCharacter: 'اختر شخصيتك',
+    makeLeader: 'اجعل لاعبًا آخر القائد',
+    remove: 'أخرج لاعبًا',
+    leave: 'غادر الغرفة',
+    whoLeads: 'من سيكون القائد؟',
+    removeWho: 'من تريد إخراجه؟',
+    removeTitle: 'إخراج اللاعب؟',
+    removeNote: ' سيخرج من الغرفة، ويمكنه الدخول مجددًا بالرمز.',
+    removeButton: 'أخرِجه',
+    leaveTitle: 'مغادرة الغرفة؟',
+    leaveLeader: 'سيُترك مقعدك ويصبح اللاعب التالي هو القائد. ',
+    leaveSeat: 'سيُترك مقعدك. ',
+    leaveAgain: 'يمكنك الدخول مجددًا بالرمز الظاهر على التلفاز.',
+    leaveButton: 'غادر',
+    back: 'رجوع',
+    close: 'إغلاق',
+    newName: 'الاسم الجديد',
+    tooLong: (n) => `حتى ${n} حرفًا.`,
+    notAllowed: 'لنجعل الأسماء لطيفة. جرّب اسمًا آخر.',
+    save: 'احفظ',
+  },
+);
 
 type View =
   | { kind: 'menu' }
@@ -26,6 +80,7 @@ interface Props {
 }
 
 export function PlayerMenu({ snapshot, me, isLeader, connection, onRename, onAvatar, onLeave, onClose }: Props) {
+  const t = useTexts(TEXT);
   const [view, setView] = useState<View>({ kind: 'menu' });
   const others = snapshot.players.filter((p) => p.id !== me.id);
   const sheet = useRef<HTMLDivElement>(null);
@@ -41,44 +96,44 @@ export function PlayerMenu({ snapshot, me, isLeader, connection, onRename, onAva
     return () => removeEventListener('keydown', onKey);
   }, [onClose]);
 
-  let title = 'Options';
+  let title = t.options;
   let body;
   if (view.kind === 'menu') {
     body = (
       <div className="menu-list">
         <button className="menu-item" onClick={() => setView({ kind: 'rename' })}>
-          Change name
+          {t.rename}
         </button>
         <button className="menu-item" onClick={() => setView({ kind: 'avatar' })}>
-          Change character
+          {t.character}
         </button>
         {isLeader && others.length > 0 && (
           <>
             <button className="menu-item" onClick={() => setView({ kind: 'pick', action: 'leader' })}>
-              Make someone else leader
+              {t.makeLeader}
             </button>
             <button className="menu-item" onClick={() => setView({ kind: 'pick', action: 'remove' })}>
-              Remove a player
+              {t.remove}
             </button>
           </>
         )}
         <button className="menu-item danger" onClick={() => setView({ kind: 'confirmLeave' })}>
-          Leave the room
+          {t.leave}
         </button>
       </div>
     );
   } else if (view.kind === 'rename') {
-    title = 'Change name';
+    title = t.rename;
     body = <RenameForm current={me.name} onSave={(name) => (onRename(name), onClose())} />;
   } else if (view.kind === 'avatar') {
-    title = 'Change character';
+    title = t.character;
     body = (
       <div className="menu-list">
-        <AvatarPicker value={me.avatar} onPick={(avatar) => (onAvatar(avatar), onClose())} label="Pick your character" />
+        <AvatarPicker value={me.avatar} onPick={(avatar) => (onAvatar(avatar), onClose())} label={t.pickCharacter} />
       </div>
     );
   } else if (view.kind === 'pick') {
-    title = view.action === 'leader' ? 'Who should lead?' : 'Remove who?';
+    title = view.action === 'leader' ? t.whoLeads : t.removeWho;
     body = (
       <div className="menu-list">
         {others.map((p) => (
@@ -104,11 +159,12 @@ export function PlayerMenu({ snapshot, me, isLeader, connection, onRename, onAva
     );
   } else if (view.kind === 'confirmRemove') {
     const target = view.player;
-    title = 'Remove player?';
+    title = t.removeTitle;
     body = (
       <div className="menu-list">
         <p className="hint">
-          <bdi>{target.name}</bdi> leaves the room. They can join again with the code.
+          <bdi>{target.name}</bdi>
+          {t.removeNote}
         </p>
         <button
           className="button danger"
@@ -117,22 +173,20 @@ export function PlayerMenu({ snapshot, me, isLeader, connection, onRename, onAva
             onClose();
           }}
         >
-          Remove
+          {t.removeButton}
         </button>
       </div>
     );
   } else {
-    title = 'Leave the room?';
+    title = t.leaveTitle;
     body = (
       <div className="menu-list">
         <p className="hint">
-          {isLeader && others.length > 0
-            ? 'Your seat is freed and the next player becomes the leader. '
-            : 'Your seat is freed. '}
-          You can join again with the code on the TV.
+          {isLeader && others.length > 0 ? t.leaveLeader : t.leaveSeat}
+          {t.leaveAgain}
         </p>
         <button className="button danger" onClick={onLeave}>
-          Leave
+          {t.leaveButton}
         </button>
       </div>
     );
@@ -151,12 +205,12 @@ export function PlayerMenu({ snapshot, me, isLeader, connection, onRename, onAva
       >
         <div className="sheet-head">
           {view.kind !== 'menu' && (
-            <button className="sheet-back" onClick={() => setView({ kind: 'menu' })} aria-label="Back">
+            <button className="sheet-back" onClick={() => setView({ kind: 'menu' })} aria-label={t.back}>
               ‹
             </button>
           )}
           <h2>{title}</h2>
-          <button className="sheet-close" onClick={onClose} aria-label="Close">
+          <button className="sheet-close" onClick={onClose} aria-label={t.close}>
             ×
           </button>
         </div>
@@ -167,6 +221,7 @@ export function PlayerMenu({ snapshot, me, isLeader, connection, onRename, onAva
 }
 
 function RenameForm({ current, onSave }: { current: string; onSave: (name: string) => void }) {
+  const t = useTexts(TEXT);
   const [name, setName] = useState(current);
   const check = checkPlayerName(name);
   const canSave = check.ok && check.name !== current;
@@ -186,7 +241,7 @@ function RenameForm({ current, onSave }: { current: string; onSave: (name: strin
         value={name}
         onChange={(e) => setName(e.target.value)}
         dir="auto"
-        aria-label="New name"
+        aria-label={t.newName}
         autoComplete="nickname"
         autoCorrect="off"
         spellCheck={false}
@@ -195,16 +250,16 @@ function RenameForm({ current, onSave }: { current: string; onSave: (name: strin
       />
       {!check.ok && check.problem === 'TOO_LONG' && (
         <p className="alert" role="alert">
-          Up to {PLAYER_NAME_MAX} characters.
+          {t.tooLong(PLAYER_NAME_MAX)}
         </p>
       )}
       {!check.ok && check.problem === 'NOT_ALLOWED' && (
         <p className="alert" role="alert">
-          Let's keep names friendly. Try another one.
+          {t.notAllowed}
         </p>
       )}
       <button className="button" type="submit" disabled={!canSave}>
-        Save
+        {t.save}
       </button>
     </form>
   );
