@@ -19,3 +19,6 @@ export function isPhoneLike(): boolean {
   const mobileBrowser = /Mobi|iPhone|iPod/i.test(navigator.userAgent);
   return touchFirst || mobileBrowser;
 }
+
+/** Public contact address (privacy questions and support), shown on the site. */
+export const CONTACT_EMAIL = 'hello@hushparty.app';

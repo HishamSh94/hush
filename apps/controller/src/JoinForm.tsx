@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { APP_NAME, JOIN_ERROR_TEXT, PLAYER_NAME_MAX, ROOM_CODE_ALPHABET, ROOM_CODE_LENGTH } from '@hush/shared';
 import type { JoinFailure } from '@hush/sdk';
 import { SERVER_URL, tvUrl } from './site.ts';
+import { SiteFooter } from './SiteFooter.tsx';
 
 export const FAILURE_TEXT: Record<JoinFailure, string> = {
   ...JOIN_ERROR_TEXT,
@@ -104,6 +105,7 @@ export function JoinForm({ initialCode, initialName, busy, failure, onJoin }: Pr
       <a className="switch-link" href={tvUrl()}>
         Host a party on this screen instead
       </a>
+      <SiteFooter about />
     </main>
   );
 }

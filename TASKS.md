@@ -9,6 +9,8 @@ Legend: [ ] todo, [x] done. Update this file at the end of every session.
 - [ ] Play Tap Rush (replaced Quick Tap) and send notes
 - [ ] Play Stopwatch Challenge on the TV + phone (solo or with friends) and send notes
 - [ ] Listen to the new TV sounds (TCL or PC speakers): too loud, too quiet, any annoying?
+- [ ] Turn on hello@hushparty.app (free): Cloudflare dashboard > hushparty.app > Email > Email Routing > forward hello@ to your inbox
+- [ ] Read hushparty.app/privacy and /terms; tell me anything to change (have a lawyer look before charging money)
 - [ ] Before a real party: switch Render (hushparty server) to the Starter plan, about $7/month, so it never sleeps
 
 ## Step 0 - Setup (week 1)
@@ -110,7 +112,7 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
 
 ## Step 5 - Content, polish, deploy (weeks 20-22)
 - [ ] Content volume: 300 questions, 100 bluff prompts, 300 clue words per language
-- [ ] Landing page, privacy policy, terms
+- [x] Landing page (computers and TVs at hushparty.app, everyone at /about), privacy policy (/privacy), terms (/terms)
 - [x] Name: Hush Party (screens, page titles); domain picked: hushparty.app
 - [x] Hosting comparison and recommendation (docs/HOSTING.md)
 - [x] One website: home page (Join / Host), TV at /tv/, code ready to go online (docs/HOSTING.md)
@@ -133,7 +135,8 @@ Players log in; the TV never does. The game is free for 2 players. One Hero in t
 - [ ] Hero plans: day pass, monthly, yearly (owner picks the prices)
 - [ ] Payments: Stripe on the website; Google Play / Apple in-app purchase inside the phone apps (their store rules)
       Owner opens the Stripe account; nothing is charged until the owner switches it on
-- [ ] Privacy policy + terms updated for accounts and payments (before charging anyone)
+- [ ] Privacy policy + terms updated for accounts and payments (before charging anyone); add the governing country
+- [ ] Under-13 rule for login: the minimum age is 7, but Google/Apple sign-in and children's data laws need a decision (e.g. a parent signs in, or kids play without an account)
 
 ## Phase 2 - Owner admin dashboard (owner 2026-12-16)
 A private page at hushparty.app/admin, only for the owner.

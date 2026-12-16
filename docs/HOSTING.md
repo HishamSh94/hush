@@ -28,7 +28,7 @@ Players are in Jordan / the Middle East first (DECISIONS.md #2). No option below
 
 1. **Domain:** **hushparty.app** on Cloudflare Registrar (sold at cost: about **$14/year** to renew).
 2. **One website** on **Cloudflare Pages** (free, same account as the domain):
-   - `hushparty.app` on a **phone** opens the join form; on a **computer or TV** it opens the TV page.
+   - `hushparty.app` on a **phone** opens the join form; on a **computer or TV** it opens the landing page, whose "Start a party on this screen" button opens the TV page (`/tv/`). `/about`, `/privacy` and `/terms` work on every device.
      Each has a small switch link ("Host a party on this screen instead" / "Play on this device instead").
    - `hushparty.app/j/ABCD` is the QR-code link: straight to the join form with the code filled in.
    - `hushparty.app/tv/` is the TV page. Phones never download it (it is its own small app).
