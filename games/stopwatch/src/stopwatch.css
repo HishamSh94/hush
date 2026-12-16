@@ -13,7 +13,7 @@
 }
 .sw-center { justify-content: center; align-items: center; }
 .sw-bar { display: flex; justify-content: space-between; align-items: center; }
-.sw-counter, .sw-game-tag { font-size: 2.8vh; padding: 0.3vh 2.2vh; text-transform: none; letter-spacing: 0; background: var(--ink); color: var(--cream); }
+.sw-counter, .sw-game-tag { font-size: 2.8vh; padding: 0.3vh 2.2vh; text-transform: none; letter-spacing: 0; background: var(--ink); color: var(--yellow); }
 
 .sw-how { max-width: 80vw; padding: 4vh 5vh; border-radius: 4vh; background: var(--paper); }
 .sw-how h1 { margin: 2vh 0 1.5vh; font-size: 6vh; line-height: 1.1; }

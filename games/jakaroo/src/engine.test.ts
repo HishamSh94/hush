@@ -125,7 +125,7 @@ describe('passing and blocking', () => {
 });
 
 describe('Safe lane', () => {
-  const tip = tipOf(0); // 7
+  const tip = tipOf(0); // 75: the square before your Base
 
   it('only from your own tip, with the exact count', () => {
     const b = board({ 0: [tip - 1, HOME, HOME, HOME] }); // 2 from the tip -> hole 0
@@ -147,6 +147,23 @@ describe('Safe lane', () => {
     expect(targets(b, 0, '3')).toEqual([SAFE + 3]);
     const short = board({ 0: [SAFE + 0, HOME] }, 2);
     expect(targets(short, 0, '2')).toEqual([]);
+  });
+
+  it('your own marble can never run on past your Safe entrance: too big a card can\'t move it', () => {
+    const b = board({ 0: [tip - 1, HOME, HOME, HOME] });
+    expect(targets(b, 0, '9')).toEqual([]); // 1 to the entrance + 8 > 4 holes
+    expect(targets(b, 0, 'Q')).toEqual([]);
+    expect(targets(b, 0, 'K').filter((t) => t !== baseOf(0))).toEqual([]); // the K can still bring one out
+  });
+
+  it('a marble in the first Safe hole blocks the entrance until it moves deeper', () => {
+    const b = board({ 0: [tip - 1, SAFE + 0, HOME, HOME] });
+    // The marble outside can't get in past hole 0 ...
+    expect(moves(b, 0, '3').filter((m) => m.changes[0]!.marble === 0)).toEqual([]);
+    // ... but the one inside can move up the lane, which opens the way.
+    expect(moves(b, 0, '3').find((m) => m.changes[0]!.marble === 1)!.changes[0]!.to).toBe(SAFE + 3);
+    const later = board({ 0: [tip - 1, SAFE + 3, HOME, HOME] });
+    expect(moves(later, 0, '3').find((m) => m.changes[0]!.marble === 0)!.changes[0]!.to).toBe(SAFE + 1);
   });
 
   it('other players pass your tip without entering', () => {
@@ -171,7 +188,8 @@ describe('the 5', () => {
     const b = board({ 0: [20, HOME, HOME, HOME], 1: [saraTip - 1, HOME, HOME, HOME], 2: [omarTip - 1, HOME, HOME, HOME] });
     const five = moves(b, 0, '5');
     expect(five.find((m) => m.changes[0]!.seat === 2)!.changes[0]!.to).toBe(SAFE + 3);
-    expect(five.some((m) => m.changes[0]!.seat === 1)).toBe(false);
+    // An opponent's 5 pushes Sara past her Safe entrance, onto her Base side: she must go round again.
+    expect(five.find((m) => m.changes[0]!.seat === 1)!.changes[0]!.to).toBe((saraTip + 4) % TRACK);
   });
 });
 

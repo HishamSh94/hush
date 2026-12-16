@@ -12,7 +12,7 @@
 }
 .tr-center { justify-content: center; align-items: center; }
 .tr-bar { display: flex; justify-content: space-between; align-items: center; gap: 2vh; }
-.tr-counter { font-size: 2.8vh; padding: 0.3vh 2.2vh; text-transform: none; letter-spacing: 0; background: var(--ink); color: var(--cream); }
+.tr-counter { font-size: 2.8vh; padding: 0.3vh 2.2vh; text-transform: none; letter-spacing: 0; background: var(--ink); color: var(--yellow); }
 
 .tr-how { max-width: 84vw; padding: 4vh 5vh; border-radius: 4vh; background: var(--paper); }
 .tr-how h1 { margin: 2vh 0 1.5vh; font-size: 6vh; line-height: 1.1; }
@@ -48,7 +48,7 @@
 .tr-key-chip { display: flex; gap: 1.4vh; align-items: center; padding: 0.8vh 2.2vh; border-radius: 99px; font-size: 3vh; font-weight: 800; max-width: 30vw; }
 
 .tr-race-title { margin: 0; display: flex; justify-content: space-between; align-items: center; font-size: 8vh; font-weight: 800; }
-.tr-seconds { font-size: 8vh; min-width: 10vh; text-align: center; padding: 0 2vh; border-radius: 2vh; background: var(--ink); color: var(--cream); }
+.tr-seconds { font-size: 8vh; min-width: 10vh; text-align: center; padding: 0 2vh; border-radius: 2vh; background: var(--ink); color: var(--yellow); }
 .tr-bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.4vh; }
 .tr-bars li { display: grid; grid-template-columns: 22vw minmax(0, 1fr) 9vh; gap: 2vh; align-items: center; font-size: 3.6vh; font-weight: 800; }
 .tr-bar-track { height: 4.4vh; border-radius: 99px; background: var(--paper); border: calc(var(--line) * 0.6) solid var(--ink); overflow: hidden; }
@@ -105,6 +105,7 @@
 .tr-phone-how ul { margin: 0; padding-inline-start: 20px; display: grid; gap: 6px; font-weight: 600; }
 .tr-phone-note { margin: 0; font-size: 18px; font-weight: 700; color: var(--ink-soft); }
 .tr-phone-card { width: 100%; max-width: 360px; box-sizing: border-box; padding: 22px 18px; border-radius: 22px; background: var(--paper); display: grid; gap: 6px; }
+.tr-phone-card.tone-yellow { background: var(--yellow); }
 .tr-phone-card p { margin: 0; }
 .tr-phone-next { font-size: 18px; font-weight: 700; }
 .tr-phone-name { font-size: 40px; font-weight: 800; line-height: 1.1; }

@@ -9,7 +9,7 @@
 .ff-title { margin: 0; font-size: 12vh; font-weight: 800; line-height: 1.15; }
 .ff-how { margin: 0; padding: 0; list-style: none; display: grid; gap: 1.2vh; counter-reset: how; }
 .ff-how li { font-size: 4vh; font-weight: 700; counter-increment: how; }
-.ff-how li::before { content: counter(how) '. '; color: var(--coral); font-weight: 800; }
+.ff-how li::before { content: counter(how) '. '; color: var(--danger-text); font-weight: 800; }
 .ff-note { margin: 0; font-size: 3.6vh; font-weight: 700; color: var(--ink-soft); }
 .ff-bottom { margin-top: auto; }
 

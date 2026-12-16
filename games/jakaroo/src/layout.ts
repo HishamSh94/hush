@@ -2,8 +2,8 @@
 // real wooden Jakaroo board: an octagon; each player has 19 squares, the unnumbered Base in a corner,
 // then 1 to 18: three squares inwards, a straight row, out to the edge, along the edge to the next
 // Base. The four Safe holes branch off just before the player's own Base.
-// Arm 0 is the left side; arms go clockwise (left, top, right, bottom). Everything is the left side,
-// turned a quarter for each next arm.
+// Arm 0 (the first player) is at the bottom; arms go clockwise: bottom, left, top, right, so the
+// second arm in 1 v 1 sits opposite at the top. Everything is drawn as the left side, then turned.
 import { ARM, HOME, SAFE, TRACK } from './engine.ts';
 
 export const SIZE = 1000;
@@ -16,11 +16,14 @@ const U = V / Math.SQRT2;
 
 export type Point = readonly [number, number];
 
+/** Quarter turns from the left side to arm `arm` (arm 0 is the bottom: three quarters). */
+const quarters = (arm: number) => (((arm + 3) % 4) + 4) % 4;
+
 /** Turns a left-side point (relative to the centre) to arm `arm`, clockwise on screen. */
 function turn(arm: number, [dx, dy]: Point): Point {
   let x = dx;
   let y = dy;
-  for (let i = 0; i < ((arm % 4) + 4) % 4; i++) [x, y] = [-y, x];
+  for (let i = 0; i < quarters(arm); i++) [x, y] = [-y, x];
   return [C + x, C + y];
 }
 
@@ -77,7 +80,7 @@ export function marblePoint(arm: number, pos: number, index: number, count: numb
 /** The player's name and avatar: under the Home pocket (on the bottom side, beside it: no room below). */
 export function labelPoint(arm: number): Point {
   const [x, y] = pocketPoint(arm);
-  return arm % 4 === 3 ? [x - 165, y] : [x, y + 92];
+  return quarters(arm) === 3 ? [x - 165, y] : [x, y + 92];
 }
 
 /** The octagon's corners. */

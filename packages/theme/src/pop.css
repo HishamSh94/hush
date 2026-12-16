@@ -7,6 +7,8 @@
 /* "Pop Party": the Hush Party look, shared by the TV, the phone and every game.
    Cream paper, dark ink outlines, hard (unblurred) shadows and four bright tones.
    Every colour text sits on has at least 4.5:1 contrast with the ink.
+   Text colours: --text (or --ink-soft, --ink-faint, --danger-text) on the page and cards, --on-tone on
+   the four tones. Never --ink for text: at night --ink is the near-black of the outlines.
 
    Sizes: each app sets --line (outline width) and --lift (shadow offset) for its screen,
    the TV in vh so it scales to any TV, the phone in px. */
@@ -21,7 +23,7 @@
   --text: #2a1b5c;       /* text on the page and on cards */
   --on-tone: #2a1b5c;    /* text on the bright tones (same in day and night) */
   --ink-soft: #5b4e86;   /* secondary text */
-  --ink-faint: #8a7fb0;  /* dashed outlines, disabled */
+  --ink-faint: #675c93;  /* dashed outlines, disabled (still readable: 4.5:1 or more) */
 
   /* The four tones (answers A–D, seats, room-code letters) */
   --coral: #ff6b5b;
@@ -34,6 +36,11 @@
   --danger: #d7263d;     /* AFK, errors: white text on it */
   --danger-soft: #ffe1e1;  /* error box */
   --danger-text: #8f1022;
+
+  /* Playing cards look like real cards in day and night: white face, ink and red print. */
+  --card-face: #ffffff;
+  --card-ink: #2a1b5c;
+  --card-red: #d7263d;
 
   /* One font for English and Arabic, with safe fallbacks while it loads. */
   --font: 'Baloo Bhaijaan 2', system-ui, 'Segoe UI', Roboto, 'Noto Sans', 'Noto Sans Arabic', Tahoma, sans-serif;
@@ -58,7 +65,7 @@
   --ink: #0b061d;
   --text: #fff1cc;
   --ink-soft: #c9bfee;
-  --ink-faint: #6f64a0;
+  --ink-faint: #a79dd6;
   --danger-soft: #4a1424;
   --danger-text: #ffb8c2;
   color-scheme: dark;

@@ -118,6 +118,10 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
 - [x] Jakaroo v1.1: board like a real wooden board (octagon, 1-18 per side, Base in the corner), name +
       avatar under each Home pocket, deals 4-4-5 per deck, random first player, "Omar's turn" on TV and
       phones, tap any card to see what it does, POW! knock-out with a bonk-and-boing sound
+- [x] Jakaroo v1.2: plain Bases, first player at the bottom, an opponent's 5 pushes your marble past
+      your Safe entrance (the only way past it), Safe tests
+- [x] Night mode readable everywhere: every game checked on TV and phone (all text 4.5:1 or more);
+      playing cards stay white; theme rule: text never in --ink
 - [ ] Jakaroo later: marbles hop square by square (now they slide)
 - [ ] Before the Play Store launch: check "Jakaroo" is not a registered trademark for games (owner)
 - [x] Stopwatch Challenge v1 (games/stopwatch): free for all, solo works too; 5/10/15 rounds; target 1.00-20.00 s;

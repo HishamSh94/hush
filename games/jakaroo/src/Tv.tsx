@@ -187,9 +187,15 @@ function Board({ view, avatarOf }: { view: PlayView; avatarOf: (id: string) => s
         {TRACK_POINTS.map(([x, y], i) => {
           const baseArm = [0, 1, 2, 3].find((a) => baseOf(a) === i);
           const owner = baseArm === undefined ? undefined : seatByArm.get(baseArm);
-          // The Base: the unnumbered corner square, in its owner's colour.
+          // The Base: the unnumbered corner square, bigger, with a double ring (not in the marble colour,
+          // so a marble standing on it stays easy to see).
           if (baseArm !== undefined)
-            return <circle key={i} cx={x} cy={y} r={19} fill={owner ? tone(owner.seat.tone) : 'var(--cream)'} stroke="var(--ink)" strokeWidth={5} />;
+            return (
+              <g key={i} opacity={owner ? 1 : 0.45}>
+                <circle cx={x} cy={y} r={23} fill="var(--cream)" stroke="var(--ink)" strokeWidth={5} />
+                <circle cx={x} cy={y} r={14} fill="none" stroke="var(--ink-soft)" strokeWidth={3} />
+              </g>
+            );
           return (
             <g key={i}>
               <circle cx={x} cy={y} r={15} fill="var(--paper)" stroke="var(--ink)" strokeWidth={4} />
@@ -277,11 +283,11 @@ function PlayedCard({ card, at, id }: { card: Card; at: Point; id: number }) {
   return (
     <g key={id} className="jk-played" transform={`translate(${at[0]} ${at[1]}) rotate(-6)`}>
       <rect x={-48} y={-66} width={96} height={132} rx={12} fill="var(--ink)" transform="translate(6 7)" />
-      <rect x={-48} y={-66} width={96} height={132} rx={12} fill="var(--paper)" stroke="var(--ink)" strokeWidth={5} />
-      <text y={18} textAnchor="middle" className="jk-played-rank" fill={red(card) ? 'var(--coral)' : 'var(--ink)'}>
+      <rect x={-48} y={-66} width={96} height={132} rx={12} fill="var(--card-face)" stroke="var(--ink)" strokeWidth={5} />
+      <text y={18} textAnchor="middle" className="jk-played-rank" fill={red(card) ? 'var(--card-red)' : 'var(--card-ink)'}>
         {card.rank}
       </text>
-      <text x={-30} y={-36} className="jk-played-suit" fill={red(card) ? 'var(--coral)' : 'var(--ink)'}>
+      <text x={-30} y={-36} className="jk-played-suit" fill={red(card) ? 'var(--card-red)' : 'var(--card-ink)'}>
         {SUIT_SYMBOL[card.suit]}
       </text>
     </g>

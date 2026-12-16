@@ -132,7 +132,9 @@ interface Walk {
  * Walks one marble `steps` squares (dir 1 forward, -1 back), checking every square on the way.
  * Returns null if the move is not allowed: no half moves.
  *  - it can't pass or land on a marble of the same seat, or any marble on its own Base;
- *  - forward, at its own tip it turns into its Safe lane (unless noSafe), exact count, no passing;
+ *  - forward, at its own Safe entrance it must turn into its Safe lane: exact count, no passing the
+ *    marbles already inside. It can never run on past the entrance, except with noSafe (an opponent's 5),
+ *    which pushes it past the entrance onto its Base side, to go round again;
  *  - it knocks out the marble it lands on (and with sweep, every marble it passes: the King).
  */
 export function walk(board: Board, ref: MarbleRef, steps: number, dir: 1 | -1, opts: { sweep?: boolean; noSafe?: boolean } = {}): Walk | null {
@@ -144,10 +146,8 @@ export function walk(board: Board, ref: MarbleRef, steps: number, dir: 1 | -1, o
   for (let i = 1; i <= steps; i++) {
     let next: number;
     if (isSafe(pos)) next = pos + 1;
-    else if (dir === 1 && pos === tipOf(seat.arm)) {
-      if (opts.noSafe) return null;
-      next = SAFE;
-    } else next = (pos + dir + TRACK) % TRACK;
+    else if (dir === 1 && pos === tipOf(seat.arm) && !opts.noSafe) next = SAFE;
+    else next = (pos + dir + TRACK) % TRACK;
 
     if (isSafe(next)) {
       if (next - SAFE >= board.holes) return null; // past the end of the lane

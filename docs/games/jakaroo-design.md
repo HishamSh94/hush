@@ -20,7 +20,10 @@ example position). Pop Party style: butter board, ink outlines, hard shadows, on
   the edge, along the edge to the next player's Base).
 - **Home:** each player's marbles start in the round pocket beside their side, close to the Base,
   with the player's name and avatar under it.
-- **Base:** the coloured corner square. A marble that comes out of Home lands here.
+- **Base:** the corner square, a plain double ring (not in the marble colour, so a marble standing on
+  it is easy to see). A marble that comes out of Home lands here.
+- **Seats on the TV:** the first player at the bottom, the next ones clockwise (left, top, right), so in
+  1 v 1 the two players sit at the bottom and the top.
 - **Safe lane:** four holes that branch off just before the player's own Base (from the previous
   player's square 18). A marble goes round the whole board (75 squares from its Base), then turns
   into its Safe lane instead of passing its own Base again.
@@ -115,8 +118,10 @@ The party leader picks these in the game options:
   that stands on its own Base (protected), or marbles in Home or Safe.
   - **Your own or your partner's marble:** the 5 can push it into its Safe lane, with the exact count
     like any move.
-  - **An opponent's marble:** the 5 can **never** push it into its Safe lane; if 5 would take it past
-    its own tip, that move isn't allowed.
+  - **An opponent's marble:** the 5 can **never** push it into its Safe lane; if it reaches its Safe
+    entrance it is pushed **past** it, onto its Base side, and must go round the board again. This is
+    the only way a marble ever goes past its own Safe entrance: your own cards must take it in, with
+    the exact count, and a marble in the first Safe hole blocks the way until it moves deeper.
 - **10 skip:** the next player in turn order (always an opponent) loses their next turn and burns a
   card of their choice. If their hand is empty, the skip carries to their first turn of the next deal.
 - **J swap:** both marbles must be on the track, not in Home or Safe, and neither may be on its own

@@ -9,7 +9,7 @@
 .cc-title { margin: 0; font-size: 10vh; font-weight: 800; line-height: 1.15; }
 .cc-how { margin: 0; padding: 0; list-style: none; display: grid; gap: 1vh; counter-reset: how; }
 .cc-how li { font-size: 3.6vh; font-weight: 700; counter-increment: how; }
-.cc-how li::before { content: counter(how) '. '; color: var(--coral); font-weight: 800; }
+.cc-how li::before { content: counter(how) '. '; color: var(--danger-text); font-weight: 800; }
 .cc-note { margin: 0; font-size: 3.4vh; font-weight: 700; color: var(--ink-soft); }
 
 .cc-teams { display: flex; gap: 4vh; }
