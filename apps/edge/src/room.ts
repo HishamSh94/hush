@@ -18,6 +18,7 @@ import {
   type RoomLanguage,
   type RoomPhase,
   type RoomSnapshot,
+  type StatsEvent,
 } from '@hush/shared';
 import { GameSession, resolveOptions, type GameOptions, type GameRules } from '@hush/sdk/game';
 import { EDGE_CLOSE, HEARTBEAT_TIMEOUT_MS, type EdgeServerMessage } from './protocol.ts';
@@ -55,6 +56,9 @@ interface Seat {
   cancelHold: (() => void) | null;
 }
 
+/** Where a room's play statistics go (the statistics Durable Object; a list in tests). Counts only, no names. */
+export type StatsSink = (event: StatsEvent) => void;
+
 export class PartyCore {
   /** How long a dropped phone (or the TV) keeps its place. Tests shorten it. */
   holdMs = RECONNECT_SECONDS * 1000;
@@ -88,11 +92,24 @@ export class PartyCore {
   private nextId = 1;
   private readonly stopHeartbeat: () => void;
 
-  constructor(code: string, clock: RoomClock, games: ReadonlyMap<string, GameRules>, onClosed: () => void = () => {}) {
+  // Play statistics (the same counts as the Render server's PartyRoom).
+  private readonly stat: StatsSink;
+  private readonly openedAt: number;
+  private mostPlayers = 0;
+  private readonly gamesPlayed: string[] = [];
+  /** A game is being played (not yet at its results). */
+  private gameRunning = false;
+  /** Players who lost connection and haven't come back yet. */
+  private readonly droppedIds = new Set<string>();
+
+  constructor(code: string, clock: RoomClock, games: ReadonlyMap<string, GameRules>, onClosed: () => void = () => {}, stat: StatsSink = () => {}) {
     this.code = code;
     this.clock = clock;
     this.games = games;
     this.onClosed = onClosed;
+    this.stat = stat;
+    this.openedAt = clock.now();
+    stat(['roomOpened']);
     // Every few seconds: a socket that went silent (phone asleep, Wi-Fi gone) counts as dropped.
     const beat = () => {
       const now = this.clock.now();
@@ -147,10 +164,14 @@ export class PartyCore {
       return this.host.id;
     }
 
+    const refuseCounted = (reason: JoinError) => {
+      this.stat(['joinRefused', reason]);
+      return refuse(reason);
+    };
     const name = checkPlayerName(typeof request.name === 'string' ? request.name : '');
-    if (!name.ok) return refuse(name.problem);
-    if (this.phase !== 'lobby') return refuse('GAME_STARTED');
-    if (this.players.size >= MAX_PLAYERS) return refuse('ROOM_FULL');
+    if (!name.ok) return refuseCounted(name.problem);
+    if (this.phase !== 'lobby') return refuseCounted('GAME_STARTED');
+    if (this.players.size >= MAX_PLAYERS) return refuseCounted('ROOM_FULL');
 
     const seat = this.newSeat(`p${this.nextId++}`);
     this.seats.set(seat.id, seat);
@@ -169,6 +190,8 @@ export class PartyCore {
       this.leaderId = seat.id;
       if (isRoomLanguage(request.language) && !this.languagePicked) this.language = request.language;
     }
+    this.stat(['joinAccepted']);
+    this.mostPlayers = Math.max(this.mostPlayers, this.players.size);
     this.attach(seat, peer);
     return seat.id;
   }
@@ -180,6 +203,8 @@ export class PartyCore {
     seat.peer = null;
     const player = this.players.get(id);
     if (player) {
+      this.stat(['dropped']);
+      this.droppedIds.add(id);
       player.connected = false;
       this.setAway(player, true);
     }
@@ -197,6 +222,7 @@ export class PartyCore {
       this.close();
       return;
     }
+    if (this.droppedIds.delete(id)) this.stat(['lostAfterDrop']);
     this.seats.delete(id);
     this.removePlayer(id);
   }
@@ -310,6 +336,7 @@ export class PartyCore {
         const target = this.seats.get(m.playerId);
         const peer = target?.peer;
         target?.cancelHold?.();
+        this.droppedIds.delete(m.playerId);
         this.seats.delete(m.playerId);
         this.removePlayer(m.playerId);
         peer?.close(CLOSE_KICKED);
@@ -403,6 +430,9 @@ export class PartyCore {
     this.computerWon = false;
     this.phase = 'playing';
     this.changed();
+    this.stat(['gameStarted', rules.info.id]);
+    this.gameRunning = true;
+    this.gamesPlayed.push(rules.info.id);
 
     let memory = this.memories.get(rules.info.id);
     if (!memory) this.memories.set(rules.info.id, (memory = {}));
@@ -424,6 +454,8 @@ export class PartyCore {
         },
         onEnd: (result) =>
           this.set(() => {
+            this.stat(['gameFinished', rules.info.id]);
+            this.gameRunning = false;
             this.computerWon = result.computerWon === true;
             this.paused = false;
             this.gamePhase = { name: '', endsAt: 0 };
@@ -431,6 +463,8 @@ export class PartyCore {
           }),
         onCrash: (error) => {
           console.error(`[${this.code}] game "${rules.info.id}" crashed:`, error);
+          this.stat(['gameCrashed', rules.info.id]);
+          this.gameRunning = false;
           if (this.session === session) this.backToLobby();
         },
       },
@@ -442,6 +476,9 @@ export class PartyCore {
   }
 
   private backToLobby() {
+    // The leader stopped a game before its end.
+    if (this.gameRunning) this.stat(['gameStopped', this.gameId]);
+    this.gameRunning = false;
     this.session?.stop();
     this.session = null;
     this.gameId = '';
@@ -468,6 +505,7 @@ export class PartyCore {
     seat.cancelHold = null;
     const player = this.players.get(seat.id);
     if (player) player.connected = true;
+    if (this.droppedIds.delete(seat.id)) this.stat(['reconnected']);
     if (seat === this.host) this.hostConnected = true;
     peer.send({ t: 'welcome', code: this.code, id: seat.id, ticket: `${this.code}:${seat.id}.${seat.secret}` });
     // The full room as it is now; from here on it gets the same changes as everyone.
@@ -512,6 +550,10 @@ export class PartyCore {
   private close() {
     if (this.closed) return;
     this.closed = true;
+    if (this.gameRunning) this.stat(['gameStopped', this.gameId]);
+    this.gameRunning = false;
+    const minutes = Math.round((this.clock.now() - this.openedAt) / 6000) / 10;
+    this.stat(['roomClosed', { minutes, maxPlayers: this.mostPlayers, games: this.gamesPlayed }]);
     this.session?.stop();
     this.session = null;
     this.stopHeartbeat();

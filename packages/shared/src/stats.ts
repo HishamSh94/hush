@@ -76,6 +76,42 @@ export interface StatsSnapshot {
   };
 }
 
+/**
+ * One thing that happened, as a room reports it (Cloudflare: rooms send these to the statistics object).
+ * Checked by PlayStats.apply, so a bad one is ignored.
+ */
+export type StatsEvent =
+  | ['roomOpened']
+  | ['roomClosed', RoomSummary]
+  | ['gameStarted' | 'gameFinished' | 'gameStopped' | 'gameCrashed', string]
+  | ['joinAccepted']
+  | ['joinRefused', string]
+  | ['joinReport', JoinReport]
+  | ['dropped']
+  | ['reconnected']
+  | ['lostAfterDrop'];
+
+/** Everything PlayStats counts, as plain data (to save it and load it again). */
+export interface PlayStatsData {
+  since: string;
+  roomsOpened: number;
+  roomsClosed: number;
+  roomsWithPlayers: number;
+  roomPlayers: number[];
+  roomMinutes: number[];
+  games: Record<string, GameCounts>;
+  joined: number;
+  gaveUp: number;
+  retried: number;
+  joinMs: number[];
+  problems: Record<string, number>;
+  accepted: number;
+  refused: Record<string, number>;
+  drops: number;
+  back: number;
+  lost: number;
+}
+
 const MAX_SAMPLES = 2000;
 
 export function median(values: readonly number[]): number | null {
@@ -167,6 +203,74 @@ export class PlayStats {
   }
   lostAfterDrop() {
     this.lost++;
+  }
+
+  /** Applies one reported event. Anything malformed is ignored (it came over the network). */
+  apply(event: unknown) {
+    if (!Array.isArray(event)) return;
+    const [kind, arg] = event as [unknown, unknown];
+    const id = typeof arg === 'string' && /^[a-zA-Z0-9_-]{1,40}$/.test(arg) ? arg : null;
+    switch (kind) {
+      case 'roomOpened':
+        return this.roomOpened();
+      case 'roomClosed': {
+        const r = arg as Partial<RoomSummary> | null;
+        if (!r || typeof r.minutes !== 'number' || typeof r.maxPlayers !== 'number' || !Array.isArray(r.games)) return;
+        if (!Number.isFinite(r.minutes) || r.minutes < 0 || r.maxPlayers < 0 || r.maxPlayers > 100) return;
+        return this.roomClosed({ minutes: r.minutes, maxPlayers: Math.round(r.maxPlayers), games: r.games.filter((g): g is string => typeof g === 'string') });
+      }
+      case 'gameStarted':
+        return id && this.gameStarted(id);
+      case 'gameFinished':
+        return id && this.gameFinished(id);
+      case 'gameStopped':
+        return id && this.gameStopped(id);
+      case 'gameCrashed':
+        return id && this.gameCrashed(id);
+      case 'joinAccepted':
+        return this.joinAccepted();
+      case 'joinRefused':
+        return id && this.joinRefused(id);
+      case 'joinReport': {
+        const report = parseJoinReport(arg);
+        return report && this.joinReport(report);
+      }
+      case 'dropped':
+        return this.dropped();
+      case 'reconnected':
+        return this.reconnected();
+      case 'lostAfterDrop':
+        return this.lostAfterDrop();
+    }
+  }
+
+  toData(): PlayStatsData {
+    return {
+      since: this.since.toISOString(),
+      roomsOpened: this.roomsOpened,
+      roomsClosed: this.roomsClosed,
+      roomsWithPlayers: this.roomsWithPlayers,
+      roomPlayers: [...this.roomPlayers],
+      roomMinutes: [...this.roomMinutes],
+      games: Object.fromEntries(Object.entries(this.games).map(([id, g]) => [id, { ...g }])),
+      joined: this.joined,
+      gaveUp: this.gaveUp,
+      retried: this.retried,
+      joinMs: [...this.joinMs],
+      problems: { ...this.problems },
+      accepted: this.accepted,
+      refused: { ...this.refused },
+      drops: this.drops,
+      back: this.back,
+      lost: this.lost,
+    };
+  }
+
+  static fromData(data: PlayStatsData): PlayStats {
+    const stats = new PlayStats(new Date(data.since));
+    const { since: _since, ...counts } = data;
+    Object.assign(stats, counts);
+    return stats;
   }
 
   snapshot(): StatsSnapshot {

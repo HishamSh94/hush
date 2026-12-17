@@ -1,18 +1,24 @@
 // Hush Party on Cloudflare (test, 2026-12-17): the website plus the game rooms, in one Worker.
 //   /rooms/health           is the server awake? (always: Durable Objects start instantly)
+//   /rooms/stats            play statistics page (counts only), /rooms/stats.json the same as data
+//   /rooms/stats/join       phones report how joining went (POST, once per page visit)
 //   /rooms/new?language=en  the TV opens a WebSocket here: a new room with a fresh 4-letter code
 //   /rooms/ABCD?name=…      a phone joins room ABCD (or ?ticket=… to get its seat back)
 // Each room is one Durable Object, named by its code, running PartyCore (room.ts).
 // Everything else is the website (apps/controller/dist), served as before.
 import { DurableObject } from 'cloudflare:workers';
-import { APP_NAME, generateRoomCode, isValidRoomCode, normalizeRoomCode, type ServerHealth } from '@hush/shared';
+import { APP_NAME, PlayStats, generateRoomCode, isValidRoomCode, normalizeRoomCode, statsPage, type PlayStatsData, type ServerHealth, type StatsEvent } from '@hush/shared';
 import { EDGE_GAMES } from './games.ts';
 import { PartyCore, type JoinRequest, type Peer } from './room.ts';
 
 interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> };
   ROOMS: DurableObjectNamespace<PartyRoomObject>;
+  STATS: DurableObjectNamespace<StatsObject>;
 }
+
+/** The one statistics object every room reports to. */
+const statsOf = (env: Env) => env.STATS.get(env.STATS.idFromName('all'));
 
 /** Only our own pages may open rooms (and, while testing, pages on this computer or Wi-Fi). */
 function originAllowed(request: Request, url: URL): boolean {
@@ -45,6 +51,22 @@ export default {
     if (part === 'health') {
       const body: ServerHealth = { name: `${APP_NAME} rooms`, status: 'ok', time: new Date().toISOString(), lanAddress: null };
       return cors(request, Response.json(body));
+    }
+    if (part === 'stats' || part === 'stats.json') {
+      const snapshot = await statsOf(env).snapshot();
+      if (part === 'stats.json') return cors(request, Response.json(snapshot));
+      return new Response(statsPage(snapshot, 'Counting since'), { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
+    }
+    if (part === 'stats/join' && request.method === 'POST') {
+      // Plain text JSON (no "may I?" request first); sendBeacon delivers it even while the page closes.
+      let report: unknown = null;
+      try {
+        report = JSON.parse((await request.text()).slice(0, 500));
+      } catch {
+        /* not a report */
+      }
+      await statsOf(env).joinReport(report);
+      return cors(request, Response.json({ ok: true }));
     }
     if (request.headers.get('Upgrade') !== 'websocket') return new Response('Expected a WebSocket', { status: 426 });
 
@@ -99,7 +121,7 @@ export class PartyRoomObject extends DurableObject<Env> {
 
     let core = this.core && !this.core.isClosed ? this.core : null;
     if (opening) {
-      core = this.core = new PartyCore(params.get('code') ?? '', realClock(), EDGE_GAMES);
+      core = this.core = new PartyCore(params.get('code') ?? '', realClock(), EDGE_GAMES, undefined, this.statsSink());
     }
 
     let request_: JoinRequest;
@@ -122,6 +144,61 @@ export class PartyRoomObject extends DurableObject<Env> {
       server.addEventListener('error', () => room.dropped(id, peer));
     }
     return new Response(null, { status: 101, webSocket: client });
+  }
+
+  /** Statistics events go to the statistics object in small batches (one call per burst of events). */
+  private statsSink() {
+    let waiting: StatsEvent[] = [];
+    return (event: StatsEvent) => {
+      if (waiting.length === 0) {
+        queueMicrotask(() => {
+          const batch = waiting;
+          waiting = [];
+          void statsOf(this.env).record(batch).catch(() => {}); // statistics never get in the way of playing
+        });
+      }
+      waiting.push(event);
+    };
+  }
+}
+
+/** Most join reports accepted per hour (a little protection against someone flooding the counts). */
+const REPORTS_PER_HOUR = 2000;
+
+/**
+ * Play statistics for every room, saved in this object's own storage: unlike the Render server, the counts
+ * survive restarts and new versions. Counts only, never names. Each closed room is also logged ("[stats]").
+ */
+export class StatsObject extends DurableObject<Env> {
+  private stats: PlayStats | null = null;
+  private reportWindow = { start: 0, count: 0 };
+
+  private async load(): Promise<PlayStats> {
+    if (!this.stats) {
+      const saved = await this.ctx.storage.get<PlayStatsData>('stats');
+      this.stats = saved ? PlayStats.fromData(saved) : new PlayStats();
+    }
+    return this.stats;
+  }
+
+  async record(events: unknown[]) {
+    const stats = await this.load();
+    for (const event of events.slice(0, 100)) {
+      stats.apply(event);
+      if (Array.isArray(event) && event[0] === 'roomClosed') console.log(`[stats] room ${JSON.stringify(event[1])}`);
+    }
+    await this.ctx.storage.put('stats', stats.toData());
+  }
+
+  async joinReport(report: unknown) {
+    const now = Date.now();
+    if (now - this.reportWindow.start > 3_600_000) this.reportWindow = { start: now, count: 0 };
+    if (++this.reportWindow.count > REPORTS_PER_HOUR) return;
+    await this.record([['joinReport', report]]);
+  }
+
+  async snapshot() {
+    return (await this.load()).snapshot();
   }
 }
 

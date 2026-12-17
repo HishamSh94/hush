@@ -186,8 +186,17 @@ export async function joinParty(
   avatar?: string,
   language?: RoomLanguage,
 ): Promise<PartyConnection> {
-  if (edgeBase) return edgeJoin(edgeBase, code, name, (reason) => new JoinFailedError(reason), avatar, language);
-  joinTracker.tried(serverHost);
+  if (edgeBase) {
+    joinTracker.tried(new URL('/rooms/stats/join', edgeBase).toString());
+    try {
+      const connection = await edgeJoin(edgeBase, code, name, (reason) => new JoinFailedError(reason), avatar, language);
+      joinTracker.joined();
+      return connection;
+    } catch (error) {
+      throw error instanceof JoinFailedError ? joinTracker.failed(error) : error;
+    }
+  }
+  joinTracker.tried(new URL('/stats/join', serverUrl(serverHost)).toString());
   if (!isValidRoomCode(code)) throw joinTracker.failed(new JoinFailedError('INVALID_CODE'));
   const cleanName = checkPlayerName(name);
   if (!cleanName.ok) throw joinTracker.failed(new JoinFailedError(cleanName.problem));
@@ -209,13 +218,14 @@ export async function joinParty(
 const joinTracker = (() => {
   let tries = 0;
   let lastError: string | undefined;
-  let server: string | null = null;
+  /** Where to send the report (each server has its own address for it). */
+  let reportUrl: string | null = null;
   let sent = false;
   const send = (report: JoinReport) => {
-    if (sent || !server || typeof navigator === 'undefined') return;
+    if (sent || !reportUrl || typeof navigator === 'undefined') return;
     sent = true;
     try {
-      const url = new URL('/stats/join', serverUrl(server)).toString();
+      const url = reportUrl;
       // Plain text: no extra "may I?" request; sendBeacon still delivers while the page closes.
       const body = new Blob([JSON.stringify(report)], { type: 'text/plain' });
       if (!navigator.sendBeacon?.(url, body)) void fetch(url, { method: 'POST', body, keepalive: true, mode: 'no-cors' }).catch(() => {});
@@ -229,8 +239,8 @@ const joinTracker = (() => {
     });
   }
   return {
-    tried(serverHost: string) {
-      server = serverHost;
+    tried(url: string) {
+      reportUrl = url;
       tries++;
     },
     failed(error: JoinFailedError) {

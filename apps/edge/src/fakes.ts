@@ -1,5 +1,6 @@
 // Test helpers for the Cloudflare room server: a fake clock and fake phones (no network).
 import type { GameRules } from '@hush/sdk/game';
+import type { StatsEvent } from '@hush/shared';
 import { PartyCore, type JoinRequest, type Peer } from './room.ts';
 import type { EdgeServerMessage } from './protocol.ts';
 
@@ -69,7 +70,9 @@ export class FakePhone implements Peer {
 export function setup(games: ReadonlyMap<string, GameRules>) {
   const clock = fakeClock();
   let closed = false;
-  const room = new PartyCore('ABCD', clock, games, () => (closed = true));
+  /** Play statistics the room reported. */
+  const events: StatsEvent[] = [];
+  const room = new PartyCore('ABCD', clock, games, () => (closed = true), (event) => events.push(event));
   const awake = new Set<FakePhone>();
   const connect = (request: JoinRequest) => {
     const phone = new FakePhone();
@@ -91,5 +94,5 @@ export function setup(games: ReadonlyMap<string, GameRules>) {
     room.dropped(phone.id!, phone);
   };
   const tv = connect({ role: 'host', language: 'en' });
-  return { clock, room, connect, say, wait, drop, tv, isClosed: () => closed };
+  return { clock, room, connect, say, wait, drop, tv, events, isClosed: () => closed };
 }

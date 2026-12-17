@@ -191,3 +191,33 @@ describe('Cloudflare room: a whole Stopwatch game', () => {
     expect(ali.messages.at(-1)).toEqual({ t: 'pong', sentAt: 42, serverNow: clock.now() });
   });
 });
+
+describe('Cloudflare room: play statistics (counts only)', () => {
+  it('reports the same counts as the Render server', async () => {
+    const { connect, say, drop, wait, events, tv } = setup();
+    const ali = connect({ role: 'player', name: 'Ali' });
+    const sara = connect({ role: 'player', name: 'Sara' });
+    connect({ role: 'player', name: '' }); // refused: no name
+    say(ali, { type: 'start', gameId: 'stopwatch', options: { rounds: '5' } });
+    say(ali, { type: 'lobby' }); // stopped early
+    drop(sara);
+    connect({ role: 'rejoin', ticket: sara.ticket() }); // back
+    drop(ali); // never comes back
+    await wait(RECONNECT_SECONDS * 1000 + 1);
+    drop(tv);
+    await wait(RECONNECT_SECONDS * 1000 + 1); // no TV: the room closes
+    const kinds = events.map((e) => e[0]);
+    expect(kinds[0]).toBe('roomOpened');
+    expect(events).toContainEqual(['joinRefused', 'EMPTY']);
+    expect(kinds.filter((k) => k === 'joinAccepted')).toHaveLength(2);
+    expect(events).toContainEqual(['gameStarted', 'stopwatch']);
+    expect(events).toContainEqual(['gameStopped', 'stopwatch']);
+    expect(kinds.filter((k) => k === 'dropped')).toHaveLength(2);
+    expect(kinds).toContain('reconnected');
+    expect(kinds).toContain('lostAfterDrop');
+    const closed = events.find((e) => e[0] === 'roomClosed');
+    expect(closed?.[1]).toMatchObject({ maxPlayers: 2, games: ['stopwatch'] });
+    // Never a name in the statistics.
+    expect(JSON.stringify(events)).not.toMatch(/Ali|Sara/);
+  });
+});

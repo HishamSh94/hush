@@ -256,7 +256,10 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
 - [x] Move step 1 (2026-12-17): all 8 games on the Cloudflare server (apps/edge/src/games.ts, same list as Render);
       the server sends only the parts of the room that changed (Goal Rush: just the game, 30 times a second);
       a test plays every game for 5 minutes of game time with fake phones (apps/edge/src/games.test.ts)
-- [ ] Move step 2: play statistics on Cloudflare (rooms, games, joins; the /stats page)
+- [x] Move step 2 (2026-12-17): play statistics on Cloudflare at hushparty.app/rooms/stats (same page and counts as
+      play.hushparty.app/stats). Rooms report to one statistics Durable Object (StatsObject in apps/edge/src/worker.ts),
+      which saves the counts: they survive restarts and new versions (Render's start from zero). Phones on
+      ?server=edge send their join report there too
 - [ ] Move step 3: Cloudflare becomes the default (no ?server= needed); Render on standby for 1-2 weeks
 - [ ] Move step 4: remove the Colyseus server code; owner suspends the Render service
 - [ ] Low-end device performance check (owner: time how long hushparty.app/tv takes to show the code on the TCL, first and second visit)
