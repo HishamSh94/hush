@@ -5,12 +5,14 @@ Legend: [ ] todo, [x] done. Update this file at the end of every session.
 ## Owner to-do (Hisham; tidied 2026-12-17: everything waiting for you, in one list)
 Easiest way: one test party with 4+ friends on hushparty.app ticks off most of the first group.
 
-Cloudflare server test (new 2026-12-17; Stopwatch only):
+Cloudflare server (2026-12-17; now all 8 games, still only with ?server=edge):
 - [x] On the TV open hushparty.app/tv/?server=edge, scan the QR with 1-2 phones, play Stopwatch Challenge
       (owner 2026-12-17: "felt the same and works well")
 - [ ] Lock a phone for 30 s mid-game, and refresh the TV page: both should come back into the same game
 - [ ] Afterwards: open hushparty.app/tv/?server=render on the TV (and hushparty.app/?server=render on phones) to go back
-- [ ] Decide: move every game to Cloudflare (several sessions), or stay on Render
+- [x] Decide: move every game to Cloudflare (owner 2026-12-17: yes, in 4 steps)
+- [ ] Step 1 check: on the TV open hushparty.app/tv/?server=edge and play a few games with friends (Goal Rush and
+      Tap Rush especially): do they feel as smooth as on Render?
 
 Play on real devices (TV + phones) and send notes:
 - [ ] Who is the Imposter? with 4+ phones, English and Arabic, both modes (now 10 categories)
@@ -251,7 +253,12 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
       Worker as the website). Same room rules as the Render server (seats, leader, held seats, pause, kick); Stopwatch
       only. Only pages opened with ?server=edge use it (remembered on that device; the QR code carries it).
       Local: `npx wrangler dev --port 8787` + the TV/phone pages with ?server=edge. Tests: apps/edge/src/room.test.ts.
-      Still missing before a full move: the other 7 games, play statistics, sending only changes (Goal Rush / Tap Rush)
+- [x] Move step 1 (2026-12-17): all 8 games on the Cloudflare server (apps/edge/src/games.ts, same list as Render);
+      the server sends only the parts of the room that changed (Goal Rush: just the game, 30 times a second);
+      a test plays every game for 5 minutes of game time with fake phones (apps/edge/src/games.test.ts)
+- [ ] Move step 2: play statistics on Cloudflare (rooms, games, joins; the /stats page)
+- [ ] Move step 3: Cloudflare becomes the default (no ?server= needed); Render on standby for 1-2 weeks
+- [ ] Move step 4: remove the Colyseus server code; owner suspends the Render service
 - [ ] Low-end device performance check (owner: time how long hushparty.app/tv takes to show the code on the TCL, first and second visit)
 
 ## Phase 2 - Player accounts and the Hero plan (owner decision 2026-12-16)

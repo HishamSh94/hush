@@ -2,94 +2,10 @@
 import { describe, expect, it } from 'vitest';
 import { CLOSE_KICKED, MAX_PLAYERS, RECONNECT_SECONDS } from '@hush/shared';
 import { stopwatch } from '@hush/game-stopwatch/rules';
-import { PartyCore, type JoinRequest, type Peer } from './room.ts';
-import { EDGE_CLOSE, HEARTBEAT_TIMEOUT_MS, type EdgeServerMessage } from './protocol.ts';
+import { EDGE_CLOSE, HEARTBEAT_TIMEOUT_MS } from './protocol.ts';
+import { flush, setup as setupWith } from './fakes.ts';
 
-function fakeClock() {
-  let now = 1_000_000;
-  let timers: { at: number; fn: () => void; live: boolean }[] = [];
-  return {
-    now: () => now,
-    random: () => 0.5,
-    setTimer(ms: number, fn: () => void) {
-      const timer = { at: now + ms, fn, live: true };
-      timers.push(timer);
-      return () => {
-        timer.live = false;
-      };
-    },
-    async advance(ms: number) {
-      const end = now + ms;
-      for (;;) {
-        const next = timers.filter((t) => t.live && t.at <= end).sort((a, b) => a.at - b.at)[0];
-        if (!next) break;
-        now = next.at;
-        next.live = false;
-        next.fn();
-        await flush();
-      }
-      timers = timers.filter((t) => t.live);
-      now = end;
-      await flush();
-    },
-  };
-}
-
-const flush = () => new Promise<void>((resolve) => queueMicrotask(resolve));
-
-class FakePhone implements Peer {
-  messages: EdgeServerMessage[] = [];
-  closedWith: number | null = null;
-  id: string | null = null;
-  send(message: EdgeServerMessage) {
-    this.messages.push(message);
-  }
-  close(code: number) {
-    this.closedWith ??= code;
-  }
-  state() {
-    const states = this.messages.filter((m) => m.t === 'state');
-    return (states[states.length - 1] as Extract<EdgeServerMessage, { t: 'state' }>).s;
-  }
-  privateView() {
-    const views = this.messages.filter((m) => m.t === 'private');
-    return (views[views.length - 1] as Extract<EdgeServerMessage, { t: 'private' }> | undefined)?.v;
-  }
-  ticket() {
-    return (this.messages.find((m) => m.t === 'welcome') as Extract<EdgeServerMessage, { t: 'welcome' }>).ticket;
-  }
-  error() {
-    return (this.messages.find((m) => m.t === 'error') as Extract<EdgeServerMessage, { t: 'error' }> | undefined)?.reason;
-  }
-}
-
-function setup() {
-  const clock = fakeClock();
-  let closed = false;
-  const room = new PartyCore('ABCD', clock, new Map([[stopwatch.info.id, stopwatch]]), () => (closed = true));
-  const awake = new Set<FakePhone>();
-  const connect = (request: JoinRequest) => {
-    const phone = new FakePhone();
-    phone.id = room.connect(phone, request);
-    if (phone.id) awake.add(phone);
-    return phone;
-  };
-  const say = (phone: FakePhone, message: object) => room.message(phone.id!, JSON.stringify(message));
-  /** Time passes; awake phones and the TV keep saying "ping" (as the real pages do every 10 s). */
-  const wait = async (ms: number) => {
-    for (let left = ms; left > 0; left -= 5000) {
-      for (const phone of awake) if (phone.closedWith === null) room.message(phone.id!, JSON.stringify({ type: 'ping', sentAt: 0 }));
-      await clock.advance(Math.min(5000, left));
-    }
-  };
-  /** The phone's link breaks (its socket closes). */
-  const drop = (phone: FakePhone) => {
-    awake.delete(phone);
-    room.dropped(phone.id!, phone);
-  };
-  const tv = connect({ role: 'host', language: 'en' });
-  return { clock, room, connect, say, wait, drop, tv, isClosed: () => closed };
-}
+const setup = () => setupWith(new Map([[stopwatch.info.id, stopwatch]]));
 
 describe('Cloudflare room: joining', () => {
   it('gives seats in order, makes the first phone the leader, and tells everyone', async () => {

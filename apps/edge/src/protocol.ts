@@ -6,8 +6,10 @@ import type { ButtonId, JoinError, RoomSnapshot } from '@hush/shared';
 export type EdgeServerMessage =
   /** You are in: your id in the room and your re-entry ticket. */
   | { t: 'welcome'; code: string; id: string; ticket: string }
-  /** The whole room as everyone sees it (no private view). */
+  /** The whole room as everyone sees it (no private view): on joining and reconnecting. */
   | { t: 'state'; s: Omit<RoomSnapshot, 'privateView'> }
+  /** Only the parts of the room that changed since the last message (e.g. just the game, 30 times a second). */
+  | { t: 'patch'; p: Partial<Omit<RoomSnapshot, 'privateView'>> }
   /** What only this phone sees. */
   | { t: 'private'; v: unknown }
   | { t: 'pong'; sentAt: number; serverNow: number }

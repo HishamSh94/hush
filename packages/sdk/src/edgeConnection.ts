@@ -30,6 +30,7 @@ const SILENT_MS = 25_000;
 type ServerMessage =
   | { t: 'welcome'; code: string; id: string; ticket: string }
   | { t: 'state'; s: Omit<RoomSnapshot, 'privateView'> }
+  | { t: 'patch'; p: Partial<Omit<RoomSnapshot, 'privateView'>> }
   | { t: 'private'; v: unknown }
   | { t: 'pong'; sentAt: number; serverNow: number }
   | { t: 'pressed'; playerId: string; button: 'A' | 'B'; at: number }
@@ -195,6 +196,11 @@ function wrap(base: string, first: Opened): PartyConnection {
         return;
       case 'state':
         state = m.s;
+        publish();
+        return;
+      case 'patch':
+        if (!state) return;
+        state = { ...state, ...m.p };
         publish();
         return;
       case 'private':

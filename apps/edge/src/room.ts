@@ -353,16 +353,38 @@ export class PartyCore {
     };
   }
 
-  /** Something everyone sees changed: send the room once, after the current message is handled. */
+  /** Each part of the room as last sent to everyone (JSON text), to send only what changed. */
+  private sent: Record<string, string> = {};
+
+  /**
+   * Something everyone sees changed: once the current message is handled, send the parts that changed
+   * (players, game, night…). During Goal Rush that is just the game, 30 times a second.
+   */
   private changed() {
     if (this.dirty || this.closed) return;
     this.dirty = true;
-    queueMicrotask(() => {
+    queueMicrotask(() => this.flush());
+  }
+
+  /** Sends the waiting changes now. Also before a socket joins, so it starts from what everyone else has. */
+  private flush() {
+    if (!this.dirty) return;
+    {
       this.dirty = false;
       if (this.closed) return;
-      const state: EdgeServerMessage = { t: 'state', s: this.snapshot() };
-      for (const seat of this.allSeats()) seat.peer?.send(state);
-    });
+      const patch: Record<string, unknown> = {};
+      let any = false;
+      for (const [key, value] of Object.entries(this.snapshot())) {
+        const text = JSON.stringify(value);
+        if (this.sent[key] === text) continue;
+        this.sent[key] = text;
+        patch[key] = value;
+        any = true;
+      }
+      if (!any) return;
+      const message: EdgeServerMessage = { t: 'patch', p: patch };
+      for (const seat of this.allSeats()) seat.peer?.send(message);
+    }
   }
 
   private set(change: () => void) {
@@ -439,6 +461,7 @@ export class PartyCore {
   }
 
   private attach(seat: Seat, peer: Peer) {
+    this.flush();
     seat.peer = peer;
     seat.lastSeen = this.clock.now();
     seat.cancelHold?.();
@@ -447,6 +470,7 @@ export class PartyCore {
     if (player) player.connected = true;
     if (seat === this.host) this.hostConnected = true;
     peer.send({ t: 'welcome', code: this.code, id: seat.id, ticket: `${this.code}:${seat.id}.${seat.secret}` });
+    // The full room as it is now; from here on it gets the same changes as everyone.
     peer.send({ t: 'state', s: this.snapshot() });
     const privateView = this.session?.privateViewOf(seat.id);
     if (privateView !== undefined && privateView !== null) peer.send({ t: 'private', v: privateView });

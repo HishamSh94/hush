@@ -1,5 +1,22 @@
-// The games the Cloudflare room server runs. Test: Stopwatch only (more are one line each).
+// The games the Cloudflare room server runs: the same list, in the same order, as the Render server
+// (apps/server/src/games.ts). Add new games in both until the Render server is retired.
 import type { GameRules } from '@hush/sdk/game';
+import { clueCard } from '@hush/game-clue-card/rules';
+import { fakeFacts } from '@hush/game-fake-facts/rules';
+import { quickQuiz } from '@hush/game-quick-quiz/rules';
+import { tapRush } from '@hush/game-tap-rush/rules';
 import { stopwatch } from '@hush/game-stopwatch/rules';
+import { jakaroo } from '@hush/game-jakaroo/rules';
+import { goalRush } from '@hush/game-goal-rush/rules';
+import { imposter } from '@hush/game-imposter/rules';
 
-export const EDGE_GAMES: ReadonlyMap<string, GameRules> = new Map([[stopwatch.info.id, stopwatch]]);
+export const EDGE_GAMES: ReadonlyMap<string, GameRules> = new Map([
+  [quickQuiz.info.id, quickQuiz],
+  [fakeFacts.info.id, fakeFacts],
+  [clueCard.info.id, clueCard],
+  [imposter.info.id, imposter],
+  [stopwatch.info.id, stopwatch],
+  [jakaroo.info.id, jakaroo],
+  [goalRush.info.id, goalRush],
+  [tapRush.info.id, tapRush],
+]);
