@@ -19,3 +19,11 @@ export function playerPageUrl(): string {
   if (import.meta.env.DEV) return `${location.protocol}//${location.hostname}:${PORTS.controller}/join`;
   return '/join';
 }
+
+/**
+ * Test (2026-12-17): the Cloudflare room server, used only by pages opened with ?server=edge.
+ * Online it is this same website (/rooms/); at home, wrangler dev on port 8787 of this computer.
+ */
+export function edgeServerUrl(): string {
+  return import.meta.env.VITE_EDGE_URL || (import.meta.env.PROD ? location.origin : `http://${location.hostname}:8787`);
+}

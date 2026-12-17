@@ -1,7 +1,7 @@
 // The shared look loads first, so app and game styles can build on it.
 import '@hush/theme/pop.css';
 import { StrictMode, type ReactNode } from 'react';
-import { configureServer, reportProblem, startErrorReporting } from '@hush/sdk';
+import { configureEdgeServer, configureServer, edgeServerWanted, reportProblem, startErrorReporting } from '@hush/sdk';
 import { preloadScreens } from '@hush/sdk/lazy-screen';
 import { createRoot } from 'react-dom/client';
 import { App } from './App.tsx';
@@ -9,10 +9,12 @@ import { InDeviceLanguage } from './deviceLanguage.tsx';
 import { Landing } from './Landing.tsx';
 import { PrivacyPolicy, TermsOfUse } from './Legal.tsx';
 import './style.css';
-import { SERVER_URL, isPhoneLike, isTvLike, tvUrl } from './site.ts';
+import { SERVER_URL, edgeServerUrl, isPhoneLike, isTvLike, tvUrl } from './site.ts';
 
 // Online: talk to the game server at its own address. At home: the PC itself.
 configureServer(SERVER_URL);
+// Test: pages opened with ?server=edge play on the Cloudflare room server instead.
+if (edgeServerWanted()) configureEdgeServer(edgeServerUrl());
 // Crashes on the real website go to Sentry (never at home).
 startErrorReporting('phone', import.meta.env.PROD);
 

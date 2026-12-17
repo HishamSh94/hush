@@ -1,12 +1,24 @@
 // Cloudflare settings for the website (hushparty.app). See docs/HOSTING.md.
 // Cloudflare runs "npm run build:web", then "npx wrangler deploy", which uploads apps/controller/dist.
+// Test (2026-12-17): the same Worker also runs game rooms under /rooms/ (apps/edge, Durable Objects).
+// The real game server is still Render (play.hushparty.app); only pages opened with ?server=edge use /rooms/.
 {
   "name": "hushparty",
   "compatibility_date": "2026-12-01",
+  "main": "./apps/edge/src/worker.ts",
   "assets": {
     "directory": "./apps/controller/dist",
+    "binding": "ASSETS",
     // /j/ABCD and /join are pages of the phone app: answer them with the home page's index.html.
     // /tv/ has its own index.html, so the TV page still loads there.
-    "not_found_handling": "single-page-application"
-  }
+    "not_found_handling": "single-page-application",
+    // Only the game rooms go to the Worker's code; every other address is the website, as before.
+    "run_worker_first": ["/rooms/*"]
+  },
+  // One Durable Object per party room, named by its 4-letter code.
+  "durable_objects": {
+    "bindings": [{ "name": "ROOMS", "class_name": "PartyRoomObject" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["PartyRoomObject"] }],
+  "observability": { "enabled": true }
 }

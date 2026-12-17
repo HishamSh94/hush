@@ -5,6 +5,12 @@ Legend: [ ] todo, [x] done. Update this file at the end of every session.
 ## Owner to-do (Hisham; tidied 2026-12-17: everything waiting for you, in one list)
 Easiest way: one test party with 4+ friends on hushparty.app ticks off most of the first group.
 
+Cloudflare server test (new 2026-12-17; Stopwatch only):
+- [ ] On the TV open hushparty.app/tv/?server=edge, scan the QR with 1-2 phones, play Stopwatch Challenge
+- [ ] Lock a phone for 30 s mid-game, and refresh the TV page: both should come back into the same game
+- [ ] Afterwards: open hushparty.app/tv/?server=render on the TV (and hushparty.app/?server=render on phones) to go back
+- [ ] Decide: move every game to Cloudflare (several sessions), or stay on Render
+
 Play on real devices (TV + phones) and send notes:
 - [ ] Who is the Imposter? with 4+ phones, English and Arabic, both modes (now 10 categories)
 - [ ] Goal Rush: 1 v Computer, then 1 v 1 and 2 v 2: is the ball too fast or slow?
@@ -240,6 +246,11 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
       lobby is up); the website tells TVs and phones to keep its files, so a second visit starts from memory
 - [x] "Waking up the game server…" on the TV with a moving bar when the free server is asleep; the TV keeps
       trying for 90 s instead of showing an error
+- [x] Cloudflare room server test (2026-12-17): apps/edge, one Durable Object per room at hushparty.app/rooms/ (same
+      Worker as the website). Same room rules as the Render server (seats, leader, held seats, pause, kick); Stopwatch
+      only. Only pages opened with ?server=edge use it (remembered on that device; the QR code carries it).
+      Local: `npx wrangler dev --port 8787` + the TV/phone pages with ?server=edge. Tests: apps/edge/src/room.test.ts.
+      Still missing before a full move: the other 7 games, play statistics, sending only changes (Goal Rush / Tap Rush)
 - [ ] Low-end device performance check (owner: time how long hushparty.app/tv takes to show the code on the TCL, first and second visit)
 
 ## Phase 2 - Player accounts and the Hero plan (owner decision 2026-12-16)

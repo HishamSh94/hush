@@ -21,6 +21,7 @@ import {
   type ServerEvent,
   type ServerHealth,
 } from '@hush/shared';
+import { edgeHealth, edgeHost, edgeJoin, edgeRejoin } from './edgeConnection.ts';
 
 /** `connected` = all good. `reconnecting` = the link dropped and we are getting the seat back. */
 export type ConnectionStatus = 'connected' | 'reconnecting';
@@ -81,6 +82,37 @@ export function defaultServerHost(): string {
   return configuredServer ?? location.hostname;
 }
 
+// ---------- Test (2026-12-17): the Cloudflare room server ----------
+
+const EDGE_KEY = 'hush.server';
+
+/**
+ * Opening any page with ?server=edge switches this browser to the Cloudflare room server (test) until
+ * it is opened with ?server=render. The TV's QR code then carries ?server=edge, so phones follow.
+ */
+export function edgeServerWanted(): boolean {
+  try {
+    const asked = new URLSearchParams(location.search).get('server');
+    if (asked === 'edge') localStorage.setItem(EDGE_KEY, 'edge');
+    if (asked === 'render') localStorage.removeItem(EDGE_KEY);
+    return localStorage.getItem(EDGE_KEY) === 'edge';
+  } catch {
+    return false;
+  }
+}
+
+let edgeBase: string | null = null;
+
+/** The Cloudflare room server's address (its /rooms/ live there), or null for the normal server. */
+export function configureEdgeServer(base: string | null) {
+  edgeBase = base;
+}
+
+/** True when this page plays on the Cloudflare room server. */
+export function usingEdgeServer(): boolean {
+  return edgeBase !== null;
+}
+
 /** A server given as a full address or as a machine name -> its full address. */
 function serverUrl(server: string): URL {
   if (server.includes('://')) return new URL(server);
@@ -95,6 +127,7 @@ function sdkFor(server: string) {
 }
 
 export async function fetchServerHealth(server: string = defaultServerHost()): Promise<ServerHealth> {
+  if (edgeBase) return edgeHealth(edgeBase);
   const res = await fetch(new URL('/', serverUrl(server)));
   if (!res.ok) throw new Error(`Server answered ${res.status}`);
   return (await res.json()) as ServerHealth;
@@ -102,6 +135,7 @@ export async function fetchServerHealth(server: string = defaultServerHost()): P
 
 /** The TV creates a new party room. */
 export async function hostParty(serverHost: string = defaultServerHost(), language?: RoomLanguage): Promise<PartyConnection> {
+  if (edgeBase) return edgeHost(edgeBase, language);
   const room = await sdkFor(serverHost).create('party', { role: 'host', language });
   return wrap(room);
 }
@@ -152,6 +186,7 @@ export async function joinParty(
   avatar?: string,
   language?: RoomLanguage,
 ): Promise<PartyConnection> {
+  if (edgeBase) return edgeJoin(edgeBase, code, name, (reason) => new JoinFailedError(reason), avatar, language);
   joinTracker.tried(serverHost);
   if (!isValidRoomCode(code)) throw joinTracker.failed(new JoinFailedError('INVALID_CODE'));
   const cleanName = checkPlayerName(name);
@@ -224,6 +259,7 @@ export async function rejoinParty(
   ticket: string,
   serverHost: string = defaultServerHost(),
 ): Promise<PartyConnection | null> {
+  if (edgeBase) return edgeRejoin(edgeBase, ticket, (reason) => new JoinFailedError(reason));
   try {
     const room = await sdkFor(serverHost).reconnect(ticket);
     return wrap(room);

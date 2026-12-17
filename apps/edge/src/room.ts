@@ -1,0 +1,503 @@
+// One party room, with no network code: the same rules as apps/server/src/rooms/PartyRoom.ts
+// (seats, leader, held seats on reconnect, pause, games), so it can run inside a Cloudflare Durable Object
+// and be tested with fake phones. The Durable Object (worker.ts) only passes sockets and messages in.
+import {
+  CLOSE_KICKED,
+  LANGUAGE_OPTION,
+  MAX_MESSAGES_PER_SECOND,
+  MAX_PLAYERS,
+  RECONNECT_SECONDS,
+  checkPlayerName,
+  freeAvatar,
+  isAvatarId,
+  isButtonId,
+  isRoomLanguage,
+  type AvatarId,
+  type JoinError,
+  type PlayerInfo,
+  type RoomLanguage,
+  type RoomPhase,
+  type RoomSnapshot,
+} from '@hush/shared';
+import { GameSession, resolveOptions, type GameOptions, type GameRules } from '@hush/sdk/game';
+import { EDGE_CLOSE, HEARTBEAT_TIMEOUT_MS, type EdgeServerMessage } from './protocol.ts';
+
+/** One open socket, as the room sees it. */
+export interface Peer {
+  send(message: EdgeServerMessage): void;
+  close(code: number): void;
+}
+
+/** What the room needs from the outside world (real in the Durable Object, fake in tests). */
+export interface RoomClock {
+  now(): number;
+  random(): number;
+  setTimer(ms: number, fn: () => void): () => void;
+}
+
+/** Who is connecting. */
+export type JoinRequest =
+  | { role: 'host'; language?: unknown }
+  | { role: 'player'; name?: unknown; avatar?: unknown; language?: unknown }
+  | { role: 'rejoin'; ticket: string };
+
+type Refusal = JoinError | 'SEAT_GONE' | 'HOST_TAKEN';
+
+interface Seat {
+  id: string;
+  secret: string;
+  peer: Peer | null;
+  lastSeen: number;
+  /** Messages in the current second (flood protection). */
+  burst: number;
+  burstStart: number;
+  /** While dropped: cancels the "give the seat away" timer. */
+  cancelHold: (() => void) | null;
+}
+
+export class PartyCore {
+  /** How long a dropped phone (or the TV) keeps its place. Tests shorten it. */
+  holdMs = RECONNECT_SECONDS * 1000;
+
+  readonly code: string;
+  private readonly clock: RoomClock;
+  private readonly games: ReadonlyMap<string, GameRules>;
+  /** Called once when the room closes for good (the TV left). */
+  private readonly onClosed: () => void;
+
+  private phase: RoomPhase = 'lobby';
+  private readonly players = new Map<string, PlayerInfo>();
+  private leaderId = '';
+  private night = false;
+  private language: RoomLanguage = 'en';
+  private languagePicked = false;
+  private sound = true;
+  private gameId = '';
+  private gamePhase = { name: '', endsAt: 0 };
+  private paused = false;
+  private gameView: unknown = null;
+  private computerWon = false;
+
+  private host: Seat | null = null;
+  private readonly seats = new Map<string, Seat>();
+  private session: GameSession | null = null;
+  private readonly lastOptions = new Map<string, GameOptions>();
+  private readonly memories = new Map<string, Record<string, unknown>>();
+  private closed = false;
+  private dirty = false;
+  private nextId = 1;
+  private readonly stopHeartbeat: () => void;
+
+  constructor(code: string, clock: RoomClock, games: ReadonlyMap<string, GameRules>, onClosed: () => void = () => {}) {
+    this.code = code;
+    this.clock = clock;
+    this.games = games;
+    this.onClosed = onClosed;
+    // Every few seconds: a socket that went silent (phone asleep, Wi-Fi gone) counts as dropped.
+    const beat = () => {
+      const now = this.clock.now();
+      for (const seat of this.allSeats()) {
+        if (seat.peer && now - seat.lastSeen > HEARTBEAT_TIMEOUT_MS) {
+          const peer = seat.peer;
+          this.dropped(seat.id, peer);
+          peer.close(EDGE_CLOSE.dropped);
+        }
+      }
+      if (!this.closed) cancel = this.clock.setTimer(5000, beat);
+    };
+    let cancel = this.clock.setTimer(5000, beat);
+    this.stopHeartbeat = () => cancel();
+  }
+
+  get isClosed() {
+    return this.closed;
+  }
+
+  // ---------- Sockets coming and going ----------
+
+  /** A new socket. Returns its seat id, or sends an error and closes it. */
+  connect(peer: Peer, request: JoinRequest): string | null {
+    const refuse = (reason: Refusal) => {
+      peer.send({ t: 'error', reason });
+      peer.close(EDGE_CLOSE.refused);
+      return null;
+    };
+    if (this.closed) return refuse('ROOM_NOT_FOUND');
+
+    if (request.role === 'rejoin') {
+      const [, rest = ''] = request.ticket.split(':');
+      const [id = '', secret = ''] = rest.split('.');
+      const seat = this.seatOf(id);
+      if (!seat || seat.secret !== secret) return refuse('SEAT_GONE');
+      // The same seat from a reloaded page while the old socket still looks alive: the new one wins.
+      if (seat.peer) {
+        const old = seat.peer;
+        seat.peer = null;
+        old.close(EDGE_CLOSE.replaced);
+      }
+      this.attach(seat, peer);
+      return seat.id;
+    }
+
+    if (request.role === 'host') {
+      if (this.host) return refuse('HOST_TAKEN');
+      if (isRoomLanguage(request.language) && this.players.size === 0) this.language = request.language;
+      this.host = this.newSeat('tv');
+      this.attach(this.host, peer);
+      return this.host.id;
+    }
+
+    const name = checkPlayerName(typeof request.name === 'string' ? request.name : '');
+    if (!name.ok) return refuse(name.problem);
+    if (this.phase !== 'lobby') return refuse('GAME_STARTED');
+    if (this.players.size >= MAX_PLAYERS) return refuse('ROOM_FULL');
+
+    const seat = this.newSeat(`p${this.nextId++}`);
+    this.seats.set(seat.id, seat);
+    const avatar: AvatarId = isAvatarId(request.avatar) ? request.avatar : freeAvatar([...this.players.values()].map((p) => p.avatar));
+    this.players.set(seat.id, {
+      id: seat.id,
+      name: name.name,
+      avatar,
+      seat: this.lowestFreeSeat(),
+      connected: true,
+      away: false,
+      awayCount: 0,
+      score: 0,
+    });
+    if (this.leaderId === '') {
+      this.leaderId = seat.id;
+      if (isRoomLanguage(request.language) && !this.languagePicked) this.language = request.language;
+    }
+    this.attach(seat, peer);
+    return seat.id;
+  }
+
+  /** The socket closed without "leave" (lost Wi-Fi, page closed, phone asleep): hold the seat. */
+  dropped(id: string, peer: Peer) {
+    const seat = this.seatOf(id);
+    if (!seat || seat.peer !== peer || this.closed) return;
+    seat.peer = null;
+    const player = this.players.get(id);
+    if (player) {
+      player.connected = false;
+      this.setAway(player, true);
+    }
+    if (seat === this.host) this.hostConnected = false;
+    seat.cancelHold = this.clock.setTimer(this.holdMs, () => this.leave(id));
+    this.changed();
+  }
+
+  /** Left for good (pressed leave, kicked, or did not come back in time). */
+  leave(id: string) {
+    const seat = this.seatOf(id);
+    if (!seat) return;
+    seat.cancelHold?.();
+    if (seat === this.host) {
+      this.close();
+      return;
+    }
+    this.seats.delete(id);
+    this.removePlayer(id);
+  }
+
+  // ---------- Messages ----------
+
+  message(id: string, raw: string) {
+    const seat = this.seatOf(id);
+    if (!seat || this.closed) return;
+    const now = this.clock.now();
+    seat.lastSeen = now;
+    if (now - seat.burstStart >= 1000) {
+      seat.burstStart = now;
+      seat.burst = 0;
+    }
+    if (++seat.burst > MAX_MESSAGES_PER_SECOND) {
+      // Flooding: cut the socket (the phone reconnects; its seat is held).
+      const peer = seat.peer;
+      if (peer) {
+        this.dropped(id, peer);
+        peer.close(EDGE_CLOSE.dropped);
+      }
+      return;
+    }
+    let m: Record<string, unknown>;
+    try {
+      const parsed: unknown = JSON.parse(raw);
+      if (!parsed || typeof parsed !== 'object') return;
+      m = parsed as Record<string, unknown>;
+    } catch {
+      return;
+    }
+    this.handle(seat, m);
+  }
+
+  private handle(seat: Seat, m: Record<string, unknown>) {
+    const id = seat.id;
+    const isLeader = id === this.leaderId;
+    const player = this.players.get(id);
+
+    switch (m.type) {
+      case 'ping':
+        if (typeof m.sentAt === 'number') seat.peer?.send({ t: 'pong', sentAt: m.sentAt, serverNow: this.clock.now() });
+        return;
+      case 'leave': {
+        const peer = seat.peer;
+        this.leave(id);
+        peer?.close(1000);
+        return;
+      }
+      case 'start': {
+        if (!isLeader || this.phase === 'playing') return;
+        const rules = typeof m.gameId === 'string' ? this.games.get(m.gameId) : undefined;
+        if (!rules) return;
+        const count = this.players.size;
+        if (count < rules.info.minPlayers || count > rules.info.maxPlayers) return;
+        const raw = m.options ?? this.lastOptions.get(rules.info.id);
+        const withLanguage = { ...(raw && typeof raw === 'object' ? raw : {}), [LANGUAGE_OPTION]: this.language };
+        const resolved = resolveOptions(rules.info, withLanguage);
+        if (!resolved) return;
+        const options = { ...resolved, [LANGUAGE_OPTION]: this.language };
+        this.lastOptions.set(rules.info.id, options);
+        this.startGame(rules, options);
+        return;
+      }
+      case 'lobby':
+        if (isLeader) this.backToLobby();
+        return;
+      case 'pause':
+        if (!isLeader || typeof m.on !== 'boolean' || !this.session) return;
+        if (m.on ? this.session.pause() : this.session.resume()) {
+          this.paused = m.on;
+          this.changed();
+        }
+        return;
+      case 'night':
+        if (isLeader && typeof m.on === 'boolean') this.set(() => (this.night = m.on as boolean));
+        return;
+      case 'sound':
+        if (isLeader && typeof m.on === 'boolean') this.set(() => (this.sound = m.on as boolean));
+        return;
+      case 'language':
+        if (isLeader && isRoomLanguage(m.language)) {
+          const language = m.language;
+          this.set(() => {
+            this.language = language;
+            this.languagePicked = true;
+          });
+        }
+        return;
+      case 'rename': {
+        if (!player || this.phase !== 'lobby' || typeof m.name !== 'string') return;
+        const name = checkPlayerName(m.name);
+        if (name.ok) this.set(() => (player.name = name.name));
+        return;
+      }
+      case 'avatar':
+        if (player && isAvatarId(m.avatar)) {
+          const avatar = m.avatar;
+          this.set(() => (player.avatar = avatar));
+        }
+        return;
+      case 'makeLeader':
+        if (isLeader && typeof m.playerId === 'string' && m.playerId !== id && this.players.has(m.playerId)) {
+          const target = m.playerId;
+          this.set(() => (this.leaderId = target));
+        }
+        return;
+      case 'kick': {
+        if (!isLeader || typeof m.playerId !== 'string' || m.playerId === id || !this.players.has(m.playerId)) return;
+        const target = this.seats.get(m.playerId);
+        const peer = target?.peer;
+        target?.cancelHold?.();
+        this.seats.delete(m.playerId);
+        this.removePlayer(m.playerId);
+        peer?.close(CLOSE_KICKED);
+        return;
+      }
+      case 'presence':
+        if (player && typeof m.away === 'boolean') {
+          const away = m.away;
+          this.set(() => this.setAway(player, away));
+        }
+        return;
+      case 'input':
+        this.session?.input(id, m.data);
+        return;
+      case 'press': {
+        if (!player || !isButtonId(m.button)) return;
+        this.host?.peer?.send({ t: 'pressed', playerId: id, button: m.button, at: this.clock.now() });
+        if (typeof m.sentAt === 'number' && Number.isFinite(m.sentAt)) seat.peer?.send({ t: 'pressAck', button: m.button, sentAt: m.sentAt });
+        return;
+      }
+    }
+  }
+
+  // ---------- What every screen sees ----------
+
+  private hostConnected = true;
+
+  snapshot(): Omit<RoomSnapshot, 'privateView'> {
+    return {
+      code: this.code,
+      phase: this.phase,
+      players: [...this.players.values()].sort((a, b) => a.seat - b.seat).map((p) => ({ ...p })),
+      leaderId: this.leaderId,
+      hostConnected: this.hostConnected,
+      night: this.night,
+      language: this.language,
+      sound: this.sound,
+      game: this.gameId
+        ? { id: this.gameId, phase: { ...this.gamePhase }, paused: this.paused, view: this.gameView, computerWon: this.computerWon }
+        : null,
+    };
+  }
+
+  /** Something everyone sees changed: send the room once, after the current message is handled. */
+  private changed() {
+    if (this.dirty || this.closed) return;
+    this.dirty = true;
+    queueMicrotask(() => {
+      this.dirty = false;
+      if (this.closed) return;
+      const state: EdgeServerMessage = { t: 'state', s: this.snapshot() };
+      for (const seat of this.allSeats()) seat.peer?.send(state);
+    });
+  }
+
+  private set(change: () => void) {
+    change();
+    this.changed();
+  }
+
+  // ---------- Games ----------
+
+  private startGame(rules: GameRules, options: GameOptions) {
+    for (const p of this.players.values()) p.score = 0;
+    this.gameId = rules.info.id;
+    this.gamePhase = { name: '', endsAt: 0 };
+    this.gameView = null;
+    this.paused = false;
+    this.computerWon = false;
+    this.phase = 'playing';
+    this.changed();
+
+    let memory = this.memories.get(rules.info.id);
+    if (!memory) this.memories.set(rules.info.id, (memory = {}));
+    const session: GameSession = new GameSession(
+      rules,
+      {
+        now: () => this.clock.now(),
+        random: () => this.clock.random(),
+        setTimer: (ms, fn) => this.clock.setTimer(ms, fn),
+        players: () =>
+          [...this.players.values()].sort((a, b) => a.seat - b.seat).map((p) => ({ id: p.id, name: p.name, seat: p.seat, connected: p.connected })),
+        leaderId: () => this.leaderId,
+        onPhase: (phase) => this.set(() => (this.gamePhase = { ...phase })),
+        onView: (view) => this.set(() => (this.gameView = view ?? null)),
+        onPrivateView: (playerId, view) => this.seats.get(playerId)?.peer?.send({ t: 'private', v: view ?? null }),
+        onScore: (playerId, total) => {
+          const player = this.players.get(playerId);
+          if (player) this.set(() => (player.score = total));
+        },
+        onEnd: (result) =>
+          this.set(() => {
+            this.computerWon = result.computerWon === true;
+            this.paused = false;
+            this.gamePhase = { name: '', endsAt: 0 };
+            this.phase = 'results';
+          }),
+        onCrash: (error) => {
+          console.error(`[${this.code}] game "${rules.info.id}" crashed:`, error);
+          if (this.session === session) this.backToLobby();
+        },
+      },
+      options,
+      memory,
+    );
+    this.session = session;
+    session.start();
+  }
+
+  private backToLobby() {
+    this.session?.stop();
+    this.session = null;
+    this.gameId = '';
+    this.gamePhase = { name: '', endsAt: 0 };
+    this.gameView = null;
+    this.paused = false;
+    this.computerWon = false;
+    this.phase = 'lobby';
+    this.changed();
+  }
+
+  // ---------- Helpers ----------
+
+  private newSeat(id: string): Seat {
+    const secret = Array.from({ length: 4 }, () => Math.floor(this.clock.random() * 2 ** 32).toString(36)).join('');
+    return { id, secret, peer: null, lastSeen: this.clock.now(), burst: 0, burstStart: 0, cancelHold: null };
+  }
+
+  private attach(seat: Seat, peer: Peer) {
+    seat.peer = peer;
+    seat.lastSeen = this.clock.now();
+    seat.cancelHold?.();
+    seat.cancelHold = null;
+    const player = this.players.get(seat.id);
+    if (player) player.connected = true;
+    if (seat === this.host) this.hostConnected = true;
+    peer.send({ t: 'welcome', code: this.code, id: seat.id, ticket: `${this.code}:${seat.id}.${seat.secret}` });
+    peer.send({ t: 'state', s: this.snapshot() });
+    const privateView = this.session?.privateViewOf(seat.id);
+    if (privateView !== undefined && privateView !== null) peer.send({ t: 'private', v: privateView });
+    this.changed();
+  }
+
+  private seatOf(id: string): Seat | undefined {
+    return this.host?.id === id ? this.host : this.seats.get(id);
+  }
+
+  private allSeats(): Seat[] {
+    return this.host ? [this.host, ...this.seats.values()] : [...this.seats.values()];
+  }
+
+  private setAway(player: PlayerInfo, away: boolean) {
+    if (player.away === away) return;
+    player.away = away;
+    if (away) player.awayCount++;
+  }
+
+  private removePlayer(id: string) {
+    this.players.delete(id);
+    this.session?.playerLeft(id);
+    if (this.leaderId === id) {
+      const next = [...this.players.values()].sort((a, b) => a.seat - b.seat)[0];
+      this.leaderId = next?.id ?? '';
+    }
+    this.changed();
+  }
+
+  private lowestFreeSeat(): number {
+    const taken = new Set([...this.players.values()].map((p) => p.seat));
+    let seat = 1;
+    while (taken.has(seat)) seat++;
+    return seat;
+  }
+
+  /** No TV, no party: every phone is told the room closed. */
+  private close() {
+    if (this.closed) return;
+    this.closed = true;
+    this.session?.stop();
+    this.session = null;
+    this.stopHeartbeat();
+    for (const seat of this.allSeats()) {
+      seat.cancelHold?.();
+      seat.peer?.close(EDGE_CLOSE.roomClosed);
+      seat.peer = null;
+    }
+    this.seats.clear();
+    this.host = null;
+    this.onClosed();
+  }
+}
