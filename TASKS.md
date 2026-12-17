@@ -33,7 +33,6 @@ Look and read:
 
 Decide:
 - [ ] Tap Rush in Arabic rooms: should GO! and the trap words be in Arabic?
-- [ ] Quick Quiz: remove "Which country has won the most men's World Cups?" (the 2026 World Cup may have changed it)?
 - [ ] Names are free to use: Jakaroo, Who is the Imposter?, برا السالفة (before the Play Store launch)
 - [ ] Phase 2: how under-13s play (a parent signs in, or kids play without an account); Hero prices (day / month / year)
 
@@ -216,9 +215,11 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
       already uses "برا السالفة"; ours must stay our own format, look and words)
 
 ## Step 5 - Content, polish, deploy (weeks 20-22)
-- [x] Content volume: 300 questions (done: 529 EN / 538 AR), 100 bluff prompts (done: 100 EN / 101 AR), 300 clue words (done: 300 EN / 323 AR)
+- [x] Content volume: 300 questions (done: 537 EN / 546 AR), 100 bluff prompts (done: 100 EN / 101 AR), 300 clue words (done: 300 EN / 323 AR)
 - [x] More content (2026-12-17): Who is the Imposter? 4 new categories (Countries, At school, Clothes, Sweets and
       drinks): 150 pairs per language; Quick Quiz Kids: 26 more medium questions per language (50 for Hard)
+- [x] 2026 World Cup questions (Spain beat Argentina 1-0 a.e.t.; Mbappé Golden Boot; Rodri Golden Ball): 8 per language
+      in Football; "most World Cups" stays Brazil (5)
 - [ ] Owner reviews the new Fake Facts prompts (ids 41+) and Clue Card words (ids 160+ EN, 175+ AR), Arabic especially
 - [x] Landing page (computers and TVs at hushparty.app, everyone at /about), privacy policy (/privacy), terms (/terms)
 - [x] Name: Hush Party (screens, page titles); domain picked: hushparty.app

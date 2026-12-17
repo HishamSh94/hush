@@ -60,6 +60,14 @@
     { "id": "en-fb-57", "level": "hard", "question": "How wide is a standard football goal?", "answers": ["7.32 metres", "6.5 metres", "8 metres", "7 metres"] },
     { "id": "en-fb-58", "level": "hard", "question": "Which team did Morocco knock out on penalties in the 2022 World Cup round of 16?", "answers": ["Spain", "Portugal", "Belgium", "Croatia"] },
     { "id": "en-fb-59", "level": "hard", "question": "Which country won the first Africa Cup of Nations, in 1957?", "answers": ["Egypt", "Ethiopia", "Sudan", "Ghana"] },
-    { "id": "en-fb-60", "level": "hard", "question": "Which was the first Arab team to reach a World Cup knockout round, in 1986?", "answers": ["Morocco", "Algeria", "Iraq", "Egypt"] }
+    { "id": "en-fb-60", "level": "hard", "question": "Which was the first Arab team to reach a World Cup knockout round, in 1986?", "answers": ["Morocco", "Algeria", "Iraq", "Egypt"] },
+    { "id": "en-fb-61", "level": "easy", "question": "Which country won the 2026 World Cup?", "answers": ["Spain", "Argentina", "France", "England"] },
+    { "id": "en-fb-62", "level": "medium", "question": "Which team did Spain beat in the 2026 World Cup final?", "answers": ["Argentina", "France", "England", "Brazil"] },
+    { "id": "en-fb-63", "level": "easy", "question": "In which country was the 2026 World Cup final played?", "answers": ["The United States", "Mexico", "Canada", "Spain"] },
+    { "id": "en-fb-64", "level": "medium", "question": "Who won the Golden Boot (top scorer) at the 2026 World Cup?", "answers": ["Kylian Mbappé", "Lionel Messi", "Harry Kane", "Lamine Yamal"] },
+    { "id": "en-fb-65", "level": "hard", "question": "Who scored the winning goal in the 2026 World Cup final?", "answers": ["Ferran Torres", "Lamine Yamal", "Dani Olmo", "Mikel Oyarzabal"] },
+    { "id": "en-fb-66", "level": "hard", "question": "Who won the Golden Ball (best player) at the 2026 World Cup?", "answers": ["Rodri", "Lamine Yamal", "Lionel Messi", "Kylian Mbappé"] },
+    { "id": "en-fb-67", "level": "medium", "question": "How many men's World Cups has Spain won, counting 2026?", "answers": ["2", "1", "3", "4"] },
+    { "id": "en-fb-68", "level": "hard", "question": "Kylian Mbappé was the first player to win the World Cup Golden Boot how many times?", "answers": ["2", "3", "4", "5"] }
   ]
 }
