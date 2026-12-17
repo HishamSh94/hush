@@ -427,6 +427,10 @@ button.me:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--i
 .landing-steps li:nth-child(2) .landing-step-no { background: var(--teal); }
 .landing-steps li:nth-child(3) .landing-step-no { background: var(--yellow); }
 .landing-games .tag { align-self: flex-start; margin-top: auto; }
+/* Each game card on the about page: its picture on top, then the text (the same pictures as the leader's game grid). */
+.landing-games li { padding: 0; overflow: hidden; }
+.landing-games .game-art { display: block; width: 100%; aspect-ratio: 4 / 3; height: auto; border-bottom: var(--line) solid var(--ink); }
+.landing-game-text { flex: 1; display: flex; flex-direction: column; gap: 8px; padding: 18px 22px 22px; }
 .landing-points { list-style: none; margin: 0 auto; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; max-width: 900px; }
 .landing-points li { padding: 10px 18px; border-radius: 999px; border: var(--line) solid var(--ink); background: var(--butter); font-size: 17px; font-weight: 700; }
 

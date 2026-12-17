@@ -9,7 +9,8 @@ import { isPhoneLike, tvUrl } from './site.ts';
 import { arCount, texts, useLanguage, useTexts } from '@hush/sdk/language';
 import { gameName, gameTagline } from './gameText.ts';
 
-const GAMES = Object.values(PHONE_GAMES).map((g) => g.info);
+const ENTRIES = Object.values(PHONE_GAMES);
+const GAMES = ENTRIES.map((g) => g.info);
 const MAX_PLAYERS = Math.max(...GAMES.map((g) => g.maxPlayers));
 
 const TEXT = texts(
@@ -155,11 +156,14 @@ export function Landing() {
       <section className="landing-section" aria-labelledby="games">
         <h2 id="games">{t.games}</h2>
         <ul className="landing-games">
-          {GAMES.map((game) => (
+          {ENTRIES.map(({ info: game, Art }) => (
             <li key={game.id} className="sticker">
-              <strong>{gameName(game, language)}</strong>
-              <span>{gameTagline(game, language)}</span>
-              <span className="tag">{t.players(game.minPlayers, game.maxPlayers)}</span>
+              <Art />
+              <div className="landing-game-text">
+                <strong>{gameName(game, language)}</strong>
+                <span>{gameTagline(game, language)}</span>
+                <span className="tag">{t.players(game.minPlayers, game.maxPlayers)}</span>
+              </div>
             </li>
           ))}
         </ul>

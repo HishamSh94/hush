@@ -39,6 +39,8 @@ Decide:
 Set up (free unless noted; I give click-by-click steps):
 - [ ] Turn on hello@hushparty.app: Cloudflare dashboard > hushparty.app > Email > Email Routing > forward hello@ to your inbox
 - [ ] Before a real party: switch Render (hushparty server) to the Starter plan, about $7/month, so it never sleeps
+- [ ] Share hushparty.app in a WhatsApp chat: the card with the logo and games should show; on your phone,
+      Add to Home Screen: the yellow "h!" icon should appear and open full-screen
 - [ ] For Phase 2: a Supabase account and a Google sign-in setup (both free)
 
 ## Step 0 - Setup (week 1)
@@ -220,6 +222,8 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
       drinks): 150 pairs per language; Quick Quiz Kids: 26 more medium questions per language (50 for Hard)
 - [x] 2026 World Cup questions (Spain beat Argentina 1-0 a.e.t.; Mbappé Golden Boot; Rodri Golden Ball): 8 per language
       in Football; "most World Cups" stays Brazil (5)
+- [x] Website polish (2026-12-17): app icon (browser tab, bookmarks, phone home screen), link preview card for
+      WhatsApp and others (og-image.png), Add to Home Screen opens full-screen (manifest), game pictures on the about page
 - [ ] Owner reviews the new Fake Facts prompts (ids 41+) and Clue Card words (ids 160+ EN, 175+ AR), Arabic especially
 - [x] Landing page (computers and TVs at hushparty.app, everyone at /about), privacy policy (/privacy), terms (/terms)
 - [x] Name: Hush Party (screens, page titles); domain picked: hushparty.app
