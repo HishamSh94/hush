@@ -148,6 +148,28 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
 - [x] Sound effects on the TV; how-to-play in Clue Card
 - [x] How-to-play in every game (Quick Quiz and Fake Facts added: 20 s, the leader can skip with Let's play)
 
+## Step 4b - More games (owner 2026-12-17: more games before more content)
+Picked, in build order (all original formats and names; English and Arabic; 2-10 players unless noted):
+- [ ] **Ballpark** (estimate): a question with a number answer ("How tall is the Burj Khalifa in metres?");
+      everyone types a guess on the phone; closest wins, exact = bonus; the TV reveals guesses on a number line.
+      Easy to build; content: 150 number questions per language
+- [ ] **Same Page** (think alike): a prompt ("Something yellow"), everyone types one word; you score for every
+      player who wrote the same thing. Needs answer matching (spelling, plurals, Arabic letters أ/ا, ة/ه).
+      Content: 150 prompts per language
+- [ ] **Point Party** (group vote): "Who here is most likely to be late for their own wedding?"; everyone votes for
+      a player on the phone (avatars); score by guessing the majority. No right answers, very little content
+      (family-friendly prompts only); 3+ players
+- [ ] **Doodle Dash** (drawing): one player draws a secret word on the phone, the TV shows it live, the others
+      type guesses; faster guess = more points for guesser and drawer. Needs a drawing canvas and live strokes
+      (the "drawing" game from the product plan). Content: reuse and extend the Clue Card word lists
+
+Later ideas (not picked yet):
+- [ ] **Odd One Out** (hidden role): everyone gets the same secret word except one, who gets a close one;
+      each gives a one-word hint, then everyone votes who is different. 4+ players
+- [ ] **Tug of Taps** (team reflex): two teams tap as fast as they can to pull the rope on the TV; reuses Tap Rush
+- [ ] **Tarneeb** (traditional card game, 2 v 2): a classic Levant card game like Jakaroo; big job (bidding, tricks,
+      computer players), but a strong reason for Arab families to come back
+
 ## Step 5 - Content, polish, deploy (weeks 20-22)
 - [ ] Content volume: 300 questions, 100 bluff prompts, 300 clue words per language
 - [x] Landing page (computers and TVs at hushparty.app, everyone at /about), privacy policy (/privacy), terms (/terms)
