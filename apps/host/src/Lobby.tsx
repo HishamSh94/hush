@@ -7,7 +7,7 @@ import { Avatar } from '@hush/theme/avatar';
 import { QrCode } from './QrCode.tsx';
 import { GameShow } from './GameShow.tsx';
 import { playerPageUrl } from './site.ts';
-import { usingEdgeServer } from '@hush/sdk';
+import { serverChoiceParam } from '@hush/sdk';
 import { texts, useTexts } from '@hush/sdk/language';
 
 const TEXT = texts(
@@ -72,8 +72,8 @@ export function Lobby({ snapshot, joinBase, presses, soundLocked }: Props) {
   const count = snapshot.players.length;
   const [seen] = useState(count);
   useSoundCue('join', count > seen ? count : null);
-  // Test: on the Cloudflare room server, the QR code takes phones there too.
-  const url = `${joinBase}/j/${snapshot.code}${usingEdgeServer() ? '?server=edge' : ''}`;
+  // A TV on the other game server (?server=…) sends phones there too.
+  const url = `${joinBase}/j/${snapshot.code}${serverChoiceParam()}`;
   // What people type: "hushparty.app" online, "192.168.1.8:5174" at home.
   const shortUrl = joinBase.replace(/^https?:\/\//, '');
   const { players, leaderId } = snapshot;

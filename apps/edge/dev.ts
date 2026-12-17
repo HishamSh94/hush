@@ -1,0 +1,10 @@
+// npm run dev: the Cloudflare game server on this computer (port 8787), reachable from phones on the Wi-Fi.
+// The TV page asks it for this computer's Wi-Fi address, to put in the QR code.
+import { spawn } from 'node:child_process';
+import { findLanAddress } from '../server/src/lanAddress.ts';
+
+const lan = findLanAddress();
+const args = ['wrangler', 'dev', '--config', '../../wrangler.jsonc', '--port', '8787', '--ip', '0.0.0.0'];
+if (lan) args.push('--var', `LAN_ADDRESS:${lan}`);
+const child = spawn('npx', args, { stdio: 'inherit', shell: true });
+child.on('exit', (code) => process.exit(code ?? 0));

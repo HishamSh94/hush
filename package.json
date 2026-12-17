@@ -8,11 +8,12 @@
     "games/*"
   ],
   "scripts": {
-    "dev": "concurrently --names server,host,phone --prefix-colors blue,magenta,green --kill-others-on-fail \"npm run dev -w @hush/server\" \"npm run dev -w @hush/host\" \"npm run dev -w @hush/controller\"",
+    "dev": "concurrently --names rooms,host,phone --prefix-colors blue,magenta,green --kill-others-on-fail \"npm run dev -w @hush/edge\" \"npm run dev -w @hush/host\" \"npm run dev -w @hush/controller\"",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "test": "vitest run --passWithNoTests",
     "build:web": "node scripts/build-web.mjs",
-    "start": "npm start -w @hush/server"
+    "start": "npm start -w @hush/server",
+    "dev:render": "concurrently --names server,host,phone --prefix-colors blue,magenta,green --kill-others-on-fail \"npm run dev -w @hush/server\" \"npm run dev -w @hush/host\" \"npm run dev -w @hush/controller\""
   },
   "engines": {
     "node": ">=24"

@@ -10,7 +10,7 @@ import { SERVER_URL, edgeServerUrl } from './site.ts';
 
 // Online: talk to the game server at its own address. At home: the PC itself.
 configureServer(SERVER_URL);
-// Test: pages opened with ?server=edge play on the Cloudflare room server instead.
+// The game server: Cloudflare for everyone (DEFAULT_GAME_SERVER), Render with ?server=render.
 if (edgeServerWanted()) configureEdgeServer(edgeServerUrl());
 // Crashes on the real website go to Sentry (never at home).
 startErrorReporting('tv', import.meta.env.PROD);

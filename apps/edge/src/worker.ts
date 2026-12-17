@@ -15,6 +15,8 @@ interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> };
   ROOMS: DurableObjectNamespace<PartyRoomObject>;
   STATS: DurableObjectNamespace<StatsObject>;
+  /** At home only (npm run dev): this computer's Wi-Fi address, for the TV's QR code. */
+  LAN_ADDRESS?: string;
 }
 
 /** The one statistics object every room reports to. */
@@ -49,7 +51,7 @@ export default {
 
     const part = url.pathname.slice('/rooms/'.length);
     if (part === 'health') {
-      const body: ServerHealth = { name: `${APP_NAME} rooms`, status: 'ok', time: new Date().toISOString(), lanAddress: null };
+      const body: ServerHealth = { name: `${APP_NAME} rooms`, status: 'ok', time: new Date().toISOString(), lanAddress: env.LAN_ADDRESS ?? null };
       return cors(request, Response.json(body));
     }
     if (part === 'stats' || part === 'stats.json') {

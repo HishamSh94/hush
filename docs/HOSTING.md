@@ -45,6 +45,7 @@ Players are in Jordan / the Middle East first (DECISIONS.md #2). No option below
 | What | Where |
 |---|---|
 | Online addresses (website, game server) | `packages/shared/src/site.ts` |
+| Which game server everyone plays on: Cloudflare (`edge`, rooms at hushparty.app/rooms/, since 2026-12-17) or Render (`render`) | `DEFAULT_GAME_SERVER` in `packages/shared/src/site.ts`; `apps/edge` |
 | Pages use the online game server when built; the PC itself during `npm run dev` | `apps/*/src/site.ts`, `configureServer` in `packages/sdk` |
 | TV shows `hushparty.app` + the code; the QR code opens `hushparty.app/j/CODE` | `apps/host/src/Lobby.tsx` |
 | Phone or computer/TV check at hushparty.app | `apps/controller/src/main.tsx`, `isPhoneLike` in `site.ts` |

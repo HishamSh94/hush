@@ -20,6 +20,7 @@ import {
   type RoomSnapshot,
   type ServerEvent,
   type ServerHealth,
+  DEFAULT_GAME_SERVER,
 } from '@hush/shared';
 import { edgeHealth, edgeHost, edgeJoin, edgeRejoin } from './edgeConnection.ts';
 
@@ -82,23 +83,38 @@ export function defaultServerHost(): string {
   return configuredServer ?? location.hostname;
 }
 
-// ---------- Test (2026-12-17): the Cloudflare room server ----------
+// ---------- Which game server: Cloudflare (edge) or Render ----------
 
-const EDGE_KEY = 'hush.server';
+const SERVER_KEY = 'hush.server';
+type GameServer = 'edge' | 'render';
 
 /**
- * Opening any page with ?server=edge switches this browser to the Cloudflare room server (test) until
- * it is opened with ?server=render. The TV's QR code then carries ?server=edge, so phones follow.
+ * The game server this device plays on: DEFAULT_GAME_SERVER, unless a page was opened with ?server=edge or
+ * ?server=render (remembered on this device; asking for the default forgets the choice).
  */
-export function edgeServerWanted(): boolean {
+export function gameServerChoice(): GameServer {
   try {
     const asked = new URLSearchParams(location.search).get('server');
-    if (asked === 'edge') localStorage.setItem(EDGE_KEY, 'edge');
-    if (asked === 'render') localStorage.removeItem(EDGE_KEY);
-    return localStorage.getItem(EDGE_KEY) === 'edge';
+    if (asked === 'edge' || asked === 'render') {
+      if (asked === DEFAULT_GAME_SERVER) localStorage.removeItem(SERVER_KEY);
+      else localStorage.setItem(SERVER_KEY, asked);
+    }
+    const stored = localStorage.getItem(SERVER_KEY);
+    return stored === 'edge' || stored === 'render' ? stored : DEFAULT_GAME_SERVER;
   } catch {
-    return false;
+    return DEFAULT_GAME_SERVER;
   }
+}
+
+/** True when this device should play on Cloudflare. */
+export function edgeServerWanted(): boolean {
+  return gameServerChoice() === 'edge';
+}
+
+/** For the TV's QR link: '?server=…' when this TV is not on the usual server, so phones follow it. */
+export function serverChoiceParam(): string {
+  const mine: GameServer = usingEdgeServer() ? 'edge' : 'render';
+  return mine === DEFAULT_GAME_SERVER ? '' : `?server=${mine}`;
 }
 
 let edgeBase: string | null = null;
@@ -193,6 +209,19 @@ export async function joinParty(
       joinTracker.joined();
       return connection;
     } catch (error) {
+      // Switch-over (2026-12-17): a TV page opened before the switch still has its room on Render.
+      // Not on Cloudflare? Ask Render quickly; if it doesn't know the code either, say "room not found".
+      if (error instanceof JoinFailedError && error.reason === 'ROOM_NOT_FOUND' && configuredServer) {
+        const asking = renderJoin(code, name, configuredServer, avatar, language);
+        const old = await withTimeout(asking, RENDER_FALLBACK_MS).catch(() => {
+          asking.then((late) => late.leave(), () => {}); // answered too late: don't leave a ghost player there
+          return null;
+        });
+        if (old) {
+          joinTracker.joined();
+          return old;
+        }
+      }
       throw error instanceof JoinFailedError ? joinTracker.failed(error) : error;
     }
   }
@@ -202,12 +231,37 @@ export async function joinParty(
   if (!cleanName.ok) throw joinTracker.failed(new JoinFailedError(cleanName.problem));
 
   try {
-    const room = await sdkFor(serverHost).joinById(normalizeRoomCode(code), { name: cleanName.name, avatar, language });
+    const connection = await renderJoin(code, cleanName.name, serverHost, avatar, language);
     joinTracker.joined();
-    return wrap(room);
+    return connection;
   } catch (error) {
     throw joinTracker.failed(new JoinFailedError(toJoinFailure(error)));
   }
+}
+
+/** Joining a room on the Render (Colyseus) server. Throws the library's error. */
+async function renderJoin(code: string, name: string, serverHost: string, avatar?: string, language?: RoomLanguage): Promise<PartyConnection> {
+  const room = await sdkFor(serverHost).joinById(normalizeRoomCode(code), { name, avatar, language });
+  return wrap(room);
+}
+
+/** How long a phone on Cloudflare asks Render about a code it can't find (Render may be asleep: don't wait). */
+const RENDER_FALLBACK_MS = 4000;
+
+function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error('timeout')), ms);
+    promise.then(
+      (value) => {
+        clearTimeout(timer);
+        resolve(value);
+      },
+      (error) => {
+        clearTimeout(timer);
+        reject(error);
+      },
+    );
+  });
 }
 
 /**
@@ -269,7 +323,11 @@ export async function rejoinParty(
   ticket: string,
   serverHost: string = defaultServerHost(),
 ): Promise<PartyConnection | null> {
-  if (edgeBase) return edgeRejoin(edgeBase, ticket, (reason) => new JoinFailedError(reason));
+  // A Cloudflare ticket looks like "ABCD:p1.secret"; a Render one has no dot. A seat taken on Render before
+  // the switch is taken back on Render.
+  if (edgeBase && ticket.includes('.')) return edgeRejoin(edgeBase, ticket, (reason) => new JoinFailedError(reason));
+  if (edgeBase && !configuredServer) return null;
+  if (edgeBase) serverHost = configuredServer!;
   try {
     const room = await sdkFor(serverHost).reconnect(ticket);
     return wrap(room);

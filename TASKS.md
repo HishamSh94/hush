@@ -5,14 +5,17 @@ Legend: [ ] todo, [x] done. Update this file at the end of every session.
 ## Owner to-do (Hisham; tidied 2026-12-17: everything waiting for you, in one list)
 Easiest way: one test party with 4+ friends on hushparty.app ticks off most of the first group.
 
-Cloudflare server (2026-12-17; now all 8 games, still only with ?server=edge):
+Cloudflare server (2026-12-17; since step 3 every party plays on it, no ?server= needed):
 - [x] On the TV open hushparty.app/tv/?server=edge, scan the QR with 1-2 phones, play Stopwatch Challenge
       (owner 2026-12-17: "felt the same and works well")
 - [ ] Lock a phone for 30 s mid-game, and refresh the TV page: both should come back into the same game
-- [ ] Afterwards: open hushparty.app/tv/?server=render on the TV (and hushparty.app/?server=render on phones) to go back
+- [x] (No longer needed: Cloudflare is now the default. ?server=render on a device tries the old Render server.)
 - [x] Decide: move every game to Cloudflare (owner 2026-12-17: yes, in 4 steps)
-- [ ] Step 1 check: on the TV open hushparty.app/tv/?server=edge and play a few games with friends (Goal Rush and
-      Tap Rush especially): do they feel as smooth as on Render?
+- [ ] Play a few games with friends at hushparty.app as usual (Goal Rush and Tap Rush especially): as smooth as before?
+      If something is wrong, tell Claude: going back to Render for everyone is a one-line change
+- [ ] At home (npm run dev): the first time, Windows may ask to let "workerd" use the network: allow it on
+      Private networks, or phones on the Wi-Fi can't join
+- [ ] After 1-2 good weeks: tell Claude to do move step 4 (remove the old server code), then suspend the Render service
 
 Play on real devices (TV + phones) and send notes:
 - [ ] Who is the Imposter? with 4+ phones, English and Arabic, both modes (now 10 categories)
@@ -260,7 +263,11 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
       play.hushparty.app/stats). Rooms report to one statistics Durable Object (StatsObject in apps/edge/src/worker.ts),
       which saves the counts: they survive restarts and new versions (Render's start from zero). Phones on
       ?server=edge send their join report there too
-- [ ] Move step 3: Cloudflare becomes the default (no ?server= needed); Render on standby for 1-2 weeks
+- [x] Move step 3 (2026-12-17): Cloudflare is the default for everyone (DEFAULT_GAME_SERVER in packages/shared/src/site.ts;
+      'render' + push to go back). Render on standby: a device can still use it with ?server=render. Switch-over safety:
+      a phone that can't find a code on Cloudflare asks Render for 4 s (TV pages opened before the switch), and seats
+      taken on Render are taken back there. npm run dev runs the Cloudflare server (apps/edge/dev.ts, port 8787, with
+      the PC's Wi-Fi address for the QR code); npm run dev:render runs the old one
 - [ ] Move step 4: remove the Colyseus server code; owner suspends the Render service
 - [ ] Low-end device performance check (owner: time how long hushparty.app/tv takes to show the code on the TCL, first and second visit)
 

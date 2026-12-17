@@ -21,8 +21,8 @@ export function playerPageUrl(): string {
 }
 
 /**
- * Test (2026-12-17): the Cloudflare room server, used only by pages opened with ?server=edge.
- * Online it is this same website (/rooms/); at home, wrangler dev on port 8787 of this computer.
+ * The Cloudflare game server. Online it is this same website (/rooms/); at home (npm run dev) it runs
+ * on this computer, port 8787.
  */
 export function edgeServerUrl(): string {
   return import.meta.env.VITE_EDGE_URL || (import.meta.env.PROD ? location.origin : `http://${location.hostname}:8787`);
