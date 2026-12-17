@@ -6,11 +6,14 @@ Arabic game content (questions, prompts, words).
 {
   "title": "كرة القدم",
   "questions": [
-    { "id": "en-fb-01", "question": "Which country won the first World Cup, in 1930?", "answers": ["Uruguay", "Argentina", "Brazil", "Italy"] }
+    { "id": "en-fb-01", "level": "medium", "question": "Which country won the first World Cup, in 1930?", "answers": ["Uruguay", "Argentina", "Brazil", "Italy"] }
   ]
 }
 ```
 
+- `level`: "easy", "medium" or "hard". The leader picks Easy (easy questions only) or Hard (medium and hard).
+  Easy: most people at the party know it, kids too. Medium: about half the room. Hard: only a few.
+  Each category needs at least 20 easy and 20 medium + hard questions (a test checks); aim for 60 in all.
 - The FIRST answer is the correct one. The game shuffles the answers every time.
 - Always 4 answers, all different. Question up to 140 characters, answers up to 40 (they must fit on the TV).
 - Ids never change once used: `<language>-<category short>-<number>`.

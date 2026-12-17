@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { testGame, type TestGame } from '@hush/sdk/testing';
 import { quickQuiz } from './rules.ts';
-import { questionsFor } from './questions.ts';
+import { CATEGORIES, QUESTION_FILES, questionsFor, type QuestionLevel } from './questions.ts';
 import { ANSWER_SECONDS, INTRO_SECONDS, QUESTIONS_PER_GAME, READ_SECONDS, REVEAL_SECONDS, SCORES_MAX_SECONDS } from './types.ts';
 
 const S = 1000;
@@ -15,7 +15,7 @@ function play(options: Record<string, string> = { language: 'en', category: 'foo
 /** Where the right answer is on screen now (the files list it first; the game shuffles). */
 function rightChoice(t: TestGame): number {
   const view = t.view();
-  const all = [...questionsFor('en', 'mix').questions, ...questionsFor('ar', 'mix').questions];
+  const all = Object.values(QUESTION_FILES).flatMap((files) => Object.values(files).flatMap((f) => f.questions));
   const source = all.find((q) => q.question === view.question)!;
   return view.answers.indexOf(source.answers[0]);
 }
@@ -54,9 +54,11 @@ describe('Quick Quiz', () => {
     expect(questionsFor('ar', 'general').questions.some((q) => q.question === t.view().question)).toBe(true);
   });
 
-  it('mix draws from both categories', () => {
-    const mix = questionsFor('en', 'mix').questions;
-    expect(mix.length).toBe(questionsFor('en', 'football').questions.length + questionsFor('en', 'general').questions.length);
+  it('mix draws from every category', () => {
+    for (const level of ['easy', 'hard'] as const) {
+      const mix = questionsFor('en', 'mix', level).questions;
+      expect(mix.length).toBe(CATEGORIES.reduce((n, c) => n + questionsFor('en', c, level).questions.length, 0));
+    }
     expect(play({ language: 'en', category: 'mix' }).view()).toMatchObject({ title: 'Mix' });
   });
 
@@ -202,14 +204,35 @@ describe('Quick Quiz', () => {
       }
       return seen;
     };
+    const pool = questionsFor('en', 'football', 'easy').questions.length; // the default level is Easy
     const first = askedIn('10');
-    const second = askedIn('20'); // 30 football questions: 10 + 20 = all new
-    expect(first).toHaveLength(10);
-    expect(second).toHaveLength(20);
-    expect(new Set([...first, ...second]).size).toBe(30);
-    // All 30 used: the next game starts the set over, still 10 different questions.
+    const second = askedIn('10');
+    expect(new Set([...first, ...second]).size).toBe(20); // all new
+    // Fewer than 10 new ones left: they come first, then the set starts over; still 10 different questions.
     const third = askedIn('10');
     expect(new Set(third).size).toBe(10);
+    expect(third.filter((q) => ![...first, ...second].includes(q))).toHaveLength(pool - 20);
+  });
+
+  it('Easy asks only easy questions; Hard asks only medium and hard ones', () => {
+    // The same question text can be in two categories at different levels (a kids' question can be easy elsewhere).
+    const levelsOf = new Map<string, QuestionLevel[]>();
+    for (const q of Object.values(QUESTION_FILES.en).flatMap((f) => f.questions)) levelsOf.set(q.question, [...(levelsOf.get(q.question) ?? []), q.level]);
+    for (const level of ['easy', 'hard'] as const) {
+      const t = testGame(quickQuiz, ['Ali'], { options: { language: 'en', category: 'mix', level, questions: '20' } });
+      t.start();
+      t.advance(INTRO_SECONDS * S);
+      let fits = true;
+      while (!t.ended()) {
+        const levels = levelsOf.get(t.view().question)!;
+        if (!levels.some((l) => (level === 'easy' ? l === 'easy' : l !== 'easy'))) fits = false;
+        t.advance(READ_SECONDS * S);
+        t.input('Ali', { choice: 0 });
+        t.input('Ali', { next: true });
+        if (!t.ended()) t.input('Ali', { next: true });
+      }
+      expect(fits, level).toBe(true);
+    }
   });
 
   it('refuses options that do not exist', () => {

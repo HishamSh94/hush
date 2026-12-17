@@ -29,7 +29,7 @@ interface QuestionCounter {
 /** Shared view: the TV and every phone see this. */
 export type QuizView =
   /** Title card: the category in the chosen language. */
-  | { stage: 'intro'; title: string; dir: Dir; total: number }
+  | { stage: 'intro'; title: string; dir: Dir; total: number; level: 'easy' | 'hard' }
   /** The question alone, so everyone can read it before the answers appear. */
   | ({ stage: 'read'; question: string; dir: Dir } & QuestionCounter)
   /** Answers are open. `answered` of `players` have answered. */

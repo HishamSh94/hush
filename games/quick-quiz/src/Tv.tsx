@@ -19,6 +19,8 @@ export const TEXT = texts(
       'After each question, the scoreboard. The party leader taps Next to go on',
     ],
     name: 'Quick Quiz',
+    easy: 'Easy',
+    hard: 'Hard',
     questions: (n: number) => `${n} questions`,
     how: 'How to play',
     firstIn: (s: number) => `First question in ${s}…`,
@@ -55,6 +57,8 @@ export const TEXT = texts(
       'بعد كل سؤال تظهر النتائج، ويضغط قائد الحفلة "التالي" للمتابعة',
     ],
     name: 'سؤال سريع',
+    easy: 'سهل',
+    hard: 'صعب',
     questions: (n) => arCount(n, 'سؤال واحد', 'سؤالان', 'أسئلة', 'سؤالًا'),
     how: 'طريقة اللعب',
     firstIn: (s) => `السؤال الأول خلال ${s}…`,
@@ -96,7 +100,7 @@ export function QuickQuizTv({ view, secondsLeft, players }: TvScreenProps<QuizVi
       <main className="qq-tv qq-center">
         <section className="qq-how sticker">
           <span className="tag qq-game-tag">
-            {t.name} · <bdi dir={view.dir}>{view.title}</bdi> · {t.questions(view.total)}
+            {t.name} · <bdi dir={view.dir}>{view.title}</bdi> · {view.level === 'hard' ? t.hard : t.easy} · {t.questions(view.total)}
           </span>
           <h1>{t.how}</h1>
           <ol>
