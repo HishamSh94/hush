@@ -192,7 +192,8 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
       already uses "برا السالفة"; ours must stay our own format, look and words)
 
 ## Step 5 - Content, polish, deploy (weeks 20-22)
-- [ ] Content volume: 300 questions (done: 529 EN / 538 AR), 100 bluff prompts, 300 clue words per language
+- [x] Content volume: 300 questions (done: 529 EN / 538 AR), 100 bluff prompts (done: 100 EN / 101 AR), 300 clue words (done: 300 EN / 323 AR)
+- [ ] Owner reviews the new Fake Facts prompts (ids 41+) and Clue Card words (ids 160+ EN, 175+ AR), Arabic especially
 - [x] Landing page (computers and TVs at hushparty.app, everyone at /about), privacy policy (/privacy), terms (/terms)
 - [x] Name: Hush Party (screens, page titles); domain picked: hushparty.app
 - [x] Hosting comparison and recommendation (docs/HOSTING.md)
