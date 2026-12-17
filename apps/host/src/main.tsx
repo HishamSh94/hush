@@ -2,6 +2,7 @@
 import '@hush/theme/pop.css';
 import { StrictMode } from 'react';
 import { configureServer, reportProblem, startErrorReporting } from '@hush/sdk';
+import { preloadScreens } from '@hush/sdk/lazy-screen';
 import { createRoot } from 'react-dom/client';
 import { App } from './App.tsx';
 import './style.css';
@@ -17,3 +18,5 @@ createRoot(document.getElementById('root')!, { onUncaughtError: (error) => repor
     <App />
   </StrictMode>,
 );
+// The lobby is up: fetch the game screens in the background, so starting a game is instant.
+preloadScreens();

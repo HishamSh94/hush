@@ -202,7 +202,9 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
 - [x] Deploy server and web apps; domain and HTTPS (2026-12-16; every push to main redeploys both)
 - [ ] Owner tests hushparty.app on the TV + phones over mobile data
 - [ ] Switch Render to Starter (~$7/month, never sleeps) before real parties
-- [ ] Low-end device performance check
+- [x] Faster start (2026-12-17): each game's screens download only when needed (all fetched in the background once the
+      lobby is up); the website tells TVs and phones to keep its files, so a second visit starts from memory
+- [ ] Low-end device performance check (owner: time how long hushparty.app/tv takes to show the code on the TCL, first and second visit)
 
 ## Phase 2 - Player accounts and the Hero plan (owner decision 2026-12-16)
 Players log in; the TV never does. The game is free for 2 players. One Hero in the room unlocks more players.

@@ -1,5 +1,5 @@
 // While a game runs: the game's own phone screen, plus "Pause" and "End game" for the leader.
-import { useEffect, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import type { PlayerInfo, RoomSnapshot } from '@hush/shared';
 import type { PartyConnection } from '@hush/sdk';
 import { PHONE_GAMES } from './games.ts';
@@ -60,6 +60,7 @@ export function PhoneGame({ snapshot, connection, me, isLeader, disabled }: Prop
         </section>
       )}
       <div className={`game-area ${disabled || paused ? 'paused' : ''}`}>
+        <Suspense fallback={<p className="hint">{t.loading}</p>}>
         <Phone
           view={game.view}
           privateView={snapshot.privateView}
@@ -72,6 +73,7 @@ export function PhoneGame({ snapshot, connection, me, isLeader, disabled }: Prop
             if (!disabled && !paused) connection.send({ type: 'input', data });
           }}
         />
+        </Suspense>
       </div>
       {isLeader && (
         <div className="leader-bar">

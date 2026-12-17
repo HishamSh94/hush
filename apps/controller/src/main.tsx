@@ -2,6 +2,7 @@
 import '@hush/theme/pop.css';
 import { StrictMode, type ReactNode } from 'react';
 import { configureServer, reportProblem, startErrorReporting } from '@hush/sdk';
+import { preloadScreens } from '@hush/sdk/lazy-screen';
 import { createRoot } from 'react-dom/client';
 import { App } from './App.tsx';
 import { InDeviceLanguage } from './deviceLanguage.tsx';
@@ -35,4 +36,8 @@ function page(): ReactNode {
 // A TV opening hushparty.app goes straight to the TV page (the remote is awkward on a web page).
 const toTv = import.meta.env.PROD && (location.pathname === '/' || location.pathname === '') && isTvLike();
 if (toTv) location.replace(tvUrl());
-else createRoot(document.getElementById('root')!, { onUncaughtError: (error) => reportProblem(error) }).render(<StrictMode>{page()}</StrictMode>);
+else {
+  createRoot(document.getElementById('root')!, { onUncaughtError: (error) => reportProblem(error) }).render(<StrictMode>{page()}</StrictMode>);
+  // The first screen is up: fetch the game screens in the background, so starting a game is instant.
+  preloadScreens();
+}

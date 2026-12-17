@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { Suspense, useRef } from 'react';
 // While a game runs: hand the screen to the game's own TV component.
 import type { RoomSnapshot } from '@hush/shared';
 import type { PartyConnection } from '@hush/sdk';
@@ -33,7 +33,9 @@ export function GameScreen({ snapshot, connection }: { snapshot: RoomSnapshot; c
   const { Tv } = entry;
   return (
     <>
-      <Tv view={game.view} phase={game.phase} secondsLeft={secondsLeft} players={snapshot.players} />
+      <Suspense fallback={<main className="center"><p className="subtitle">{t.loading}</p></main>}>
+        <Tv view={game.view} phase={game.phase} secondsLeft={secondsLeft} players={snapshot.players} />
+      </Suspense>
       {game.paused && (
         <div className="pause-cover" role="status">
           <section className="pause-card sticker">
