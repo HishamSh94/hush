@@ -1,0 +1,23 @@
+{
+  "name": "@hush/game-imposter",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./info": "./src/info.ts",
+    "./rules": "./src/rules.ts",
+    "./tv": "./src/Tv.tsx",
+    "./phone": "./src/Phone.tsx"
+  },
+  "scripts": {
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@hush/sdk": "*",
+    "@hush/shared": "*",
+    "@hush/theme": "*"
+  },
+  "peerDependencies": {
+    "react": "^19.3.1"
+  }
+}

@@ -149,10 +149,15 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
 - [x] How-to-play in every game (Quick Quiz and Fake Facts added: 20 s, the leader can skip with Let's play)
 
 ## Step 4b - More games (owner picks, 2026-12-17)
-- [ ] **Who is the Imposter?** (Arabic: **برا السالفة**), hidden word, 4+ players: everyone gets the same secret
+- [x] **Who is the Imposter?** (Arabic: **برا السالفة**), hidden word, 4-10 players: everyone gets the same secret
       word on their phone except the Imposter, who gets a close but different word (or no word);
       each player gives a one-word hint in turn, then everyone votes who the Imposter is on the phone;
       the Imposter scores by surviving the vote or by guessing the real word. Content: word pairs per language
+      Built 2026-12-17 (games/imposter): leader picks "No word" (Imposter knows, bluffs; if caught, guesses the word
+      from 4 choices for +200) or "A similar word" (Imposter doesn't know), and 1, 3 or 5 rounds. Hold the card to
+      see your word. Hints typed in turn (twice round with 4-5 players), 30 s each; a hint that says the word is
+      refused. Points: right vote +100, Imposter escapes +300. 90 word pairs per language in 6 categories
+      (content/en|ar/imposter/words.json, checked by a test). Played in the browser in English and Arabic.
 - [x] **Goal Rush** (Arabic: **جوول رش**), live action, 1 v 1 or 2 v 2 (computer fills empty seats; 1 player = v Computer):
       an octagon arena on the TV in the Pop Party look (our own design, not a copy of any table game);
       each player guards a goal on one side (1 v 1: two goals facing, the other sides walls; 2 v 2: four goals,
@@ -169,6 +174,8 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
       goals and takes over an offline phone; a goal = 100 points to whoever touched the ball last, winners +300;
       "Full screen, sideways" on Android, "Play upright" fallback; SDK ctx.every() for live games; results say
       "The computer wins!" when it does (Jakaroo too)
+- [ ] Owner plays Who is the Imposter? with 4+ real phones (English and Arabic, both modes): are the word pairs
+      fun? Are 30 s per hint and 45 s to vote right? Review the Arabic word list (content/ar/imposter/words.json)
 - [ ] Owner plays Goal Rush on the TV + phones (1 v Computer, then 1 v 1 and 2 v 2): is the ball too fast or slow?
       the computer too strong or weak? do the buttons feel instant over Wi-Fi / mobile data?
 - [ ] Owner: check the names "Who is the Imposter?" and "برا السالفة" are free to use (an Arabic party app

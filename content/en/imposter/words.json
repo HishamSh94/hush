@@ -1,0 +1,131 @@
+{
+  "title": "Who is the Imposter?",
+  "categories": [
+    {
+      "id": "food",
+      "name": "Food",
+      "pairs": [
+        { "id": "en-im-001", "word": "pizza", "close": "burger" },
+        { "id": "en-im-002", "word": "hummus", "close": "falafel" },
+        { "id": "en-im-003", "word": "shawarma", "close": "kebab" },
+        { "id": "en-im-004", "word": "ice cream", "close": "milkshake" },
+        { "id": "en-im-005", "word": "rice", "close": "pasta" },
+        { "id": "en-im-006", "word": "pancakes", "close": "waffles" },
+        { "id": "en-im-007", "word": "honey", "close": "jam" },
+        { "id": "en-im-008", "word": "watermelon", "close": "melon" },
+        { "id": "en-im-009", "word": "coffee", "close": "tea" },
+        { "id": "en-im-010", "word": "dates", "close": "figs" },
+        { "id": "en-im-011", "word": "soup", "close": "stew" },
+        { "id": "en-im-012", "word": "cake", "close": "cookies" },
+        { "id": "en-im-013", "word": "orange", "close": "lemon" },
+        { "id": "en-im-014", "word": "popcorn", "close": "crisps" },
+        { "id": "en-im-015", "word": "cheese", "close": "yogurt" }
+      ]
+    },
+    {
+      "id": "animals",
+      "name": "Animals",
+      "pairs": [
+        { "id": "en-im-016", "word": "lion", "close": "tiger" },
+        { "id": "en-im-017", "word": "camel", "close": "horse" },
+        { "id": "en-im-018", "word": "cat", "close": "dog" },
+        { "id": "en-im-019", "word": "dolphin", "close": "shark" },
+        { "id": "en-im-020", "word": "eagle", "close": "falcon" },
+        { "id": "en-im-021", "word": "sheep", "close": "goat" },
+        { "id": "en-im-022", "word": "elephant", "close": "rhino" },
+        { "id": "en-im-023", "word": "snake", "close": "lizard" },
+        { "id": "en-im-024", "word": "rabbit", "close": "hamster" },
+        { "id": "en-im-025", "word": "monkey", "close": "gorilla" },
+        { "id": "en-im-026", "word": "bee", "close": "butterfly" },
+        { "id": "en-im-027", "word": "frog", "close": "turtle" },
+        { "id": "en-im-028", "word": "parrot", "close": "pigeon" },
+        { "id": "en-im-029", "word": "cow", "close": "buffalo" },
+        { "id": "en-im-030", "word": "penguin", "close": "seal" }
+      ]
+    },
+    {
+      "id": "places",
+      "name": "Places",
+      "pairs": [
+        { "id": "en-im-031", "word": "beach", "close": "swimming pool" },
+        { "id": "en-im-032", "word": "desert", "close": "mountain" },
+        { "id": "en-im-033", "word": "hospital", "close": "pharmacy" },
+        { "id": "en-im-034", "word": "school", "close": "university" },
+        { "id": "en-im-035", "word": "airport", "close": "train station" },
+        { "id": "en-im-036", "word": "mall", "close": "market" },
+        { "id": "en-im-037", "word": "museum", "close": "library" },
+        { "id": "en-im-038", "word": "restaurant", "close": "café" },
+        { "id": "en-im-039", "word": "cinema", "close": "theatre" },
+        { "id": "en-im-040", "word": "park", "close": "zoo" },
+        { "id": "en-im-041", "word": "bank", "close": "post office" },
+        { "id": "en-im-042", "word": "hotel", "close": "apartment" },
+        { "id": "en-im-043", "word": "gym", "close": "stadium" },
+        { "id": "en-im-044", "word": "farm", "close": "orchard" },
+        { "id": "en-im-045", "word": "supermarket", "close": "bakery" }
+      ]
+    },
+    {
+      "id": "jobs",
+      "name": "Jobs",
+      "pairs": [
+        { "id": "en-im-046", "word": "doctor", "close": "nurse" },
+        { "id": "en-im-047", "word": "teacher", "close": "head teacher" },
+        { "id": "en-im-048", "word": "pilot", "close": "flight attendant" },
+        { "id": "en-im-049", "word": "chef", "close": "waiter" },
+        { "id": "en-im-050", "word": "police officer", "close": "firefighter" },
+        { "id": "en-im-051", "word": "farmer", "close": "gardener" },
+        { "id": "en-im-052", "word": "dentist", "close": "barber" },
+        { "id": "en-im-053", "word": "driver", "close": "mechanic" },
+        { "id": "en-im-054", "word": "engineer", "close": "carpenter" },
+        { "id": "en-im-055", "word": "photographer", "close": "painter" },
+        { "id": "en-im-056", "word": "singer", "close": "actor" },
+        { "id": "en-im-057", "word": "footballer", "close": "coach" },
+        { "id": "en-im-058", "word": "baker", "close": "butcher" },
+        { "id": "en-im-059", "word": "journalist", "close": "writer" },
+        { "id": "en-im-060", "word": "astronaut", "close": "scientist" }
+      ]
+    },
+    {
+      "id": "home",
+      "name": "At home",
+      "pairs": [
+        { "id": "en-im-061", "word": "sofa", "close": "bed" },
+        { "id": "en-im-062", "word": "fridge", "close": "oven" },
+        { "id": "en-im-063", "word": "pillow", "close": "blanket" },
+        { "id": "en-im-064", "word": "mirror", "close": "window" },
+        { "id": "en-im-065", "word": "toothbrush", "close": "comb" },
+        { "id": "en-im-066", "word": "lamp", "close": "candle" },
+        { "id": "en-im-067", "word": "chair", "close": "table" },
+        { "id": "en-im-068", "word": "carpet", "close": "curtain" },
+        { "id": "en-im-069", "word": "washing machine", "close": "dishwasher" },
+        { "id": "en-im-070", "word": "phone", "close": "tablet" },
+        { "id": "en-im-071", "word": "television", "close": "radio" },
+        { "id": "en-im-072", "word": "key", "close": "lock" },
+        { "id": "en-im-073", "word": "spoon", "close": "fork" },
+        { "id": "en-im-074", "word": "cup", "close": "bottle" },
+        { "id": "en-im-075", "word": "umbrella", "close": "raincoat" }
+      ]
+    },
+    {
+      "id": "sports",
+      "name": "Sports and games",
+      "pairs": [
+        { "id": "en-im-076", "word": "football", "close": "basketball" },
+        { "id": "en-im-077", "word": "tennis", "close": "badminton" },
+        { "id": "en-im-078", "word": "swimming", "close": "diving" },
+        { "id": "en-im-079", "word": "chess", "close": "backgammon" },
+        { "id": "en-im-080", "word": "boxing", "close": "karate" },
+        { "id": "en-im-081", "word": "running", "close": "cycling" },
+        { "id": "en-im-082", "word": "volleyball", "close": "handball" },
+        { "id": "en-im-083", "word": "golf", "close": "bowling" },
+        { "id": "en-im-084", "word": "skiing", "close": "surfing" },
+        { "id": "en-im-085", "word": "hide and seek", "close": "tug of war" },
+        { "id": "en-im-086", "word": "jigsaw puzzle", "close": "crossword" },
+        { "id": "en-im-087", "word": "horse riding", "close": "camel racing" },
+        { "id": "en-im-088", "word": "table tennis", "close": "snooker" },
+        { "id": "en-im-089", "word": "darts", "close": "archery" },
+        { "id": "en-im-090", "word": "video games", "close": "board games" }
+      ]
+    }
+  ]
+}

@@ -7,12 +7,14 @@ import { tapRush } from '@hush/game-tap-rush/rules';
 import { stopwatch } from '@hush/game-stopwatch/rules';
 import { jakaroo } from '@hush/game-jakaroo/rules';
 import { goalRush } from '@hush/game-goal-rush/rules';
+import { imposter } from '@hush/game-imposter/rules';
 
 /** In the order the leader's game picker shows them. */
 export const GAMES = new Map<string, GameRules>([
   [quickQuiz.info.id, quickQuiz],
   [fakeFacts.info.id, fakeFacts],
   [clueCard.info.id, clueCard],
+  [imposter.info.id, imposter],
   [stopwatch.info.id, stopwatch],
   [jakaroo.info.id, jakaroo],
   [goalRush.info.id, goalRush],

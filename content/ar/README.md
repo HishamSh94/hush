@@ -54,3 +54,23 @@ Arabic game content (questions, prompts, words).
 - Everyday things everyone knows: objects, animals, food, places, jobs. No brand names, no people.
 - Friendly for families. In this file's language only.
 - Ids never change once used: `ar-cc-<number>`. At least 120 words (a test checks).
+
+
+## Who is the Imposter?: imposter/words.json
+
+```json
+{
+  "title": "برا السالفة",
+  "categories": [
+    { "id": "food", "name": "أكل", "pairs": [ { "id": "ar-im-001", "word": "بيتزا", "close": "برغر" } ] }
+  ]
+}
+```
+
+- Everyone gets `word`; with "A similar word", the Imposter gets `close` instead (and doesn't know).
+- `close` must be near enough that the Imposter's hints fit (same category, same kind of thing),
+  but clearly a different thing. The category name is shown to everyone, the Imposter too.
+- With "No word", the Imposter tries to guess the word at the end from 4 choices: the word and 3 others
+  from the same category, so each category needs at least 4 pairs (a test checks; aim for 15).
+- Up to 24 characters, everyday things, no brand names, no people, friendly for families. In this file's
+  language only. Ids never change once used: `ar-im-<number>`.

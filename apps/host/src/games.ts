@@ -15,6 +15,8 @@ import { jakarooInfo } from '@hush/game-jakaroo/info';
 import { JakarooTv } from '@hush/game-jakaroo/tv';
 import { goalRushInfo } from '@hush/game-goal-rush/info';
 import { GoalRushTv } from '@hush/game-goal-rush/tv';
+import { imposterInfo } from '@hush/game-imposter/info';
+import { ImposterTv } from '@hush/game-imposter/tv';
 
 export interface TvGame {
   info: GameInfo;
@@ -25,6 +27,7 @@ export const TV_GAMES: Record<string, TvGame> = {
   [quickQuizInfo.id]: { info: quickQuizInfo, Tv: QuickQuizTv },
   [fakeFactsInfo.id]: { info: fakeFactsInfo, Tv: FakeFactsTv },
   [clueCardInfo.id]: { info: clueCardInfo, Tv: ClueCardTv },
+  [imposterInfo.id]: { info: imposterInfo, Tv: ImposterTv },
   [stopwatchInfo.id]: { info: stopwatchInfo, Tv: StopwatchTv },
   [jakarooInfo.id]: { info: jakarooInfo, Tv: JakarooTv },
   [goalRushInfo.id]: { info: goalRushInfo, Tv: GoalRushTv },

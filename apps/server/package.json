@@ -20,7 +20,8 @@
     "@hush/sdk": "*",
     "@hush/shared": "*",
     "@hush/game-jakaroo": "*",
-    "@hush/game-goal-rush": "*"
+    "@hush/game-goal-rush": "*",
+    "@hush/game-imposter": "*"
   },
   "devDependencies": {
     "@colyseus/sdk": "^0.18.10",
