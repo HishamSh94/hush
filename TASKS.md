@@ -6,7 +6,8 @@ Legend: [ ] todo, [x] done. Update this file at the end of every session.
 Easiest way: one test party with 4+ friends on hushparty.app ticks off most of the first group.
 
 Cloudflare server test (new 2026-12-17; Stopwatch only):
-- [ ] On the TV open hushparty.app/tv/?server=edge, scan the QR with 1-2 phones, play Stopwatch Challenge
+- [x] On the TV open hushparty.app/tv/?server=edge, scan the QR with 1-2 phones, play Stopwatch Challenge
+      (owner 2026-12-17: "felt the same and works well")
 - [ ] Lock a phone for 30 s mid-game, and refresh the TV page: both should come back into the same game
 - [ ] Afterwards: open hushparty.app/tv/?server=render on the TV (and hushparty.app/?server=render on phones) to go back
 - [ ] Decide: move every game to Cloudflare (several sessions), or stay on Render
