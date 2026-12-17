@@ -153,6 +153,14 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
       word on their phone except the Imposter, who gets a close but different word (or no word);
       each player gives a one-word hint in turn, then everyone votes who the Imposter is on the phone;
       the Imposter scores by surviving the vote or by guessing the real word. Content: word pairs per language
+- [ ] **Goal Rush** (Arabic: **جوول رش**), live action, 1 v 1 or 2 v 2 (computer fills empty seats; 1 player = v Computer):
+      an octagon arena on the TV in the Pop Party look (our own design, not a copy of any table game);
+      each player guards a goal on one side (1 v 1: two goals facing, the other sides walls; 2 v 2: four goals,
+      teammates opposite). Phone = controller: hold ◀ Left / Right ▶ to slide your paddle along your goal,
+      Shoot kicks the ball hard when it is near; the phone buzzes on a hit. Each player starts with 5 points,
+      every goal let in takes one; at 0 your goal is walled off; last player or team standing wins (2-3 min).
+      The ball speeds up over time; sometimes a second ball. Server runs the ball ~30 times a second, the TV
+      smooths the movement; no new paid tools (own simple physics). Best on the Render Starter plan
 - [ ] Owner: check the names "Who is the Imposter?" and "برا السالفة" are free to use (an Arabic party app
       already uses "برا السالفة"; ours must stay our own format, look and words)
 
