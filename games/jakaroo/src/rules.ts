@@ -283,14 +283,18 @@ export const jakaroo: GameRules = {
               : `${name} حرق ورقة`
             : move.kind === 'skip'
               ? `${name} جعل ${skippedName} يخسر دوره`
-              : `${name} لعب ${card.rank}`
+              : move.kind === 'split'
+                ? `${name} لعب 7 مقسومة: ${move.steps![0]} + ${move.steps![1]}`
+                : `${name} لعب ${card.rank}`
           : move.kind === 'burn'
             ? burnReason === 'skipped'
               ? `${name} skipped a turn and burned a card`
               : `${name} burned a card`
             : move.kind === 'skip'
               ? `${name} made ${skippedName} skip a turn`
-              : `${name} played ${card.rank}`;
+              : move.kind === 'split'
+                ? `${name} played 7 split: ${move.steps![0]} + ${move.steps![1]}`
+                : `${name} played ${card.rank}`;
       last = { id: ++playCount, seat, card, kind: move.kind, changes: move.changes, knocked: move.knocked, hitAt, text, ...(move.skip !== undefined ? { skip: move.skip } : {}), ...(auto ? { auto } : {}) };
 
       for (const team of [0, 1] as const) {

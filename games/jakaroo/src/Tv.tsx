@@ -297,7 +297,9 @@ function Board({ view, avatarOf }: { view: PlayView; avatarOf: (id: string) => s
                 p === HOME ? pocketPoint(s.arm) : marblePoint(s.arm, p, 0, 1),
               );
               const order = last.changes.indexOf(change);
-              motion = { id: last.id, points: path, hop: path.length > 2 || last.kind === 'forward' || last.kind === 'back' || last.kind === 'split', delay: order * hopTime(1) };
+              // A 7 split: the second marble waits until the first has landed, so both parts are easy to follow.
+              const delay = last.kind === 'split' && order > 0 ? partTime(view, last, 0) + 150 : order * hopTime(1);
+              motion = { id: last.id, points: path, hop: path.length > 2 || last.kind === 'forward' || last.kind === 'back' || last.kind === 'split', delay };
             } else if (last && hitIndex >= 0) {
               const from = TRACK_POINTS[last.hitAt?.[hitIndex] ?? -1];
               if (from) motion = { id: last.id, points: [from, [x, y]], hop: false, delay: arrivalDelay(view, last) };
@@ -377,13 +379,20 @@ function useDelayed<T>(value: T | null, ms: number): T | null {
   return shown;
 }
 
-/** When the moving marble arrives (the knock-out happens then). */
-function arrivalDelay(view: PlayView, last: LastPlay): number {
-  const c = last.changes[0];
+/** How long one part of a play takes to hop. */
+function partTime(view: PlayView, last: LastPlay, index: number): number {
+  const c = last.changes[index];
   const seat = c ? view.seats[c.seat] : undefined;
   if (!c || !seat) return 0;
-  const steps = hopPath(seat.arm, c.from, c.to, last.kind).length - 1;
-  return last.kind === 'out' || last.kind === 'swap' ? SLIDE_MS * 0.6 : hopTime(steps);
+  return hopTime(hopPath(seat.arm, c.from, c.to, last.kind).length - 1);
+}
+
+/** When the moving marble arrives (the knock-out happens then; for a split, when the second part lands). */
+function arrivalDelay(view: PlayView, last: LastPlay): number {
+  if (!last.changes[0]) return 0;
+  if (last.kind === 'out' || last.kind === 'swap') return SLIDE_MS * 0.6;
+  if (last.kind === 'split') return partTime(view, last, 0) + 150 + partTime(view, last, 1);
+  return partTime(view, last, 0);
 }
 
 /** Hops: quick, but every square is seen. Long moves speed up so none takes much more than a second. */
