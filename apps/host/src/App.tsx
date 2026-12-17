@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { APP_NAME, type RoomSnapshot } from '@hush/shared';
+import { LogoFace } from '@hush/theme/logo';
 import { joinBase } from './site.ts';
 import { fetchServerHealth, type ConnectionStatus, type PartyConnection } from '@hush/sdk';
 import { GameScreen } from './GameScreen.tsx';
@@ -169,7 +170,10 @@ function OpeningScreen() {
   }, []);
   return (
     <main className="center">
-      <h1 className="logo brand">{APP_NAME.toLowerCase()}!</h1>
+      <div className="brand-lockup">
+        <LogoFace />
+        <h1 className="logo brand">{APP_NAME.toLowerCase()}!</h1>
+      </div>
       <p className="subtitle" role="status">
         {waking ? t.waking : t.opening}
       </p>
@@ -192,7 +196,10 @@ function ErrorScreen({ message, onRetry }: { message: string; onRetry: () => voi
   useEffect(() => button.current?.focus(), []);
   return (
     <main className="center">
-      <h1 className="logo brand">{APP_NAME.toLowerCase()}!</h1>
+      <div className="brand-lockup">
+        <LogoFace />
+        <h1 className="logo brand">{APP_NAME.toLowerCase()}!</h1>
+      </div>
       <p className="subtitle" role="alert">
         {message}
       </p>

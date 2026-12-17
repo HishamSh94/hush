@@ -3,6 +3,7 @@
 // Works with a mouse, a keyboard and a TV remote: the main button has focus and the arrow keys move between links.
 import { useEffect, useRef } from 'react';
 import { APP_NAME } from '@hush/shared';
+import { LogoFace } from '@hush/theme/logo';
 import { PHONE_GAMES } from './games.ts';
 import { SiteFooter } from './SiteFooter.tsx';
 import { isPhoneLike, tvUrl } from './site.ts';
@@ -107,7 +108,10 @@ export function Landing() {
   return (
     <div className="landing">
       <header className="landing-hero">
-        <p className="logo brand">{APP_NAME.toLowerCase()}!</p>
+        <div className="brand-lockup">
+          <LogoFace />
+          <p className="logo brand">{APP_NAME.toLowerCase()}!</p>
+        </div>
         <h1>{t.headline}</h1>
         <p className="landing-lead">{t.lead}</p>
         <div className="landing-actions">

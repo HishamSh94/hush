@@ -471,3 +471,7 @@ button.me:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--i
 .link-button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; border-radius: 8px; }
 /* Arabic reads right-to-left, so "back" points right. */
 [dir='rtl'] .sheet-back, [dir='rtl'] .setup-back { transform: scaleX(-1); }
+
+/* The logo face: a little bigger on the about page. */
+.landing-hero .logo-face { width: 132px; }
+.legal-logo .logo-face { width: 84px; }

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { APP_NAME, JOIN_ERROR_TEXT, PLAYER_NAME_MAX, ROOM_CODE_ALPHABET, ROOM_CODE_LENGTH } from '@hush/shared';
+import { LogoFace } from '@hush/theme/logo';
 import { texts, useTexts } from '@hush/sdk/language';
 import type { AvatarId } from '@hush/shared';
 import type { JoinFailure } from '@hush/sdk';
@@ -93,7 +94,10 @@ export function JoinForm({ initialCode, initialName, initialAvatar, busy, failur
 
   return (
     <main className="screen">
-      <h1 className="logo brand">{APP_NAME.toLowerCase()}!</h1>
+      <div className="brand-lockup">
+        <LogoFace />
+        <h1 className="logo brand">{APP_NAME.toLowerCase()}!</h1>
+      </div>
       <form className="join-form" onSubmit={submit} noValidate>
         <label className="field">
           <span className="label">{t.roomCode}</span>

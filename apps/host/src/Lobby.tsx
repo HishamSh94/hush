@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { LogoFace } from '@hush/theme/logo';
 import { APP_NAME, MAX_PLAYERS, type ButtonId, type RoomSnapshot } from '@hush/shared';
 import { TONES, seatTone, toneClass } from '@hush/theme';
 import { useSoundCue } from '@hush/sdk/sound';
@@ -79,7 +80,10 @@ export function Lobby({ snapshot, joinBase, presses, soundLocked }: Props) {
   return (
     <main className="lobby">
       <section className="join-panel" aria-label={t.howToJoin}>
-        <span className="brand brand-tv">{APP_NAME.toLowerCase()}!</span>
+        <div className="brand-lockup brand-lockup-row">
+          <LogoFace />
+          <span className="brand brand-tv">{APP_NAME.toLowerCase()}!</span>
+        </div>
         <p className="eyebrow">{t.joinOnPhone}</p>
         <p className="room-code" dir="ltr" aria-label={t.roomCode(snapshot.code.split('').join(' '))}>
           {snapshot.code.split('').map((letter, i) => (

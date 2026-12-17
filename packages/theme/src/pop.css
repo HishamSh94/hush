@@ -103,6 +103,16 @@ button, input { font: inherit; color: inherit; }
 .tag.afk { background: var(--danger); color: #fff; }
 .tag.quiet { background: transparent; color: var(--ink-soft); border: calc(var(--line) * 0.7) solid var(--ink-faint); }
 
+/* The logo face (logo.tsx) above the badge: a round sticker, sized by each screen with width. */
+.logo-face { display: block; width: 96px; aspect-ratio: 1; flex: none; filter: drop-shadow(4px 4px 0 var(--ink)); }
+.logo-face svg { display: block; width: 100%; height: 100%; }
+
+/* The face with the badge just below it, slightly overlapping (brand-lockup-row: side by side, TV lobby). */
+.brand-lockup { display: flex; flex-direction: column; align-items: center; text-decoration: none; color: inherit; }
+.brand-lockup > .logo-face + * { position: relative; margin-top: -0.35em; }
+.brand-lockup-row { flex-direction: row; gap: 1.6vh; }
+.brand-lockup-row > .logo-face + * { margin-top: 0; }
+
 /* The tilted "hush party!" logo badge. */
 .brand {
   display: inline-block;

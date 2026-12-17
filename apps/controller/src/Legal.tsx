@@ -5,6 +5,7 @@
 // has checked the Arabic. Change both languages together.
 import { useEffect, type ReactNode } from 'react';
 import { APP_NAME, SITE } from '@hush/shared';
+import { LogoFace } from '@hush/theme/logo';
 import { SiteFooter } from './SiteFooter.tsx';
 import { useLanguage } from '@hush/sdk/language';
 import { PrivacyPolicyAr, TermsOfUseAr } from './LegalAr.tsx';
@@ -23,8 +24,11 @@ export function Page({ title, date, draft, children }: { title: string; date: st
   }, [title]);
   return (
     <div className="legal">
-      <a className="logo brand legal-logo" href="/about" dir="ltr">
-        {APP_NAME.toLowerCase()}!
+      <a className="brand-lockup legal-logo" href="/about" aria-label={APP_NAME}>
+        <LogoFace />
+        <span className="logo brand" dir="ltr">
+          {APP_NAME.toLowerCase()}!
+        </span>
       </a>
       <article className="legal-body sticker">
         {draft && <p className="legal-draft">{draft}</p>}

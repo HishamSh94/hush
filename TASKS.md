@@ -23,6 +23,7 @@ On the TCL TV:
 - [ ] The TV sounds: too loud, too quiet, any annoying?
 
 Look and read:
+- [ ] The logo face: does it look like you? Tell me what to change (hair, beard, glasses, smile, shirt colour)
 - [ ] The game grid on the phone and the TV slideshow: pictures OK? Any to redraw?
 - [ ] Your avatar on your phone: what do you think of the characters?
 - [ ] The Arabic website: tap العربية at the bottom of hushparty.app, then play each game in an Arabic room
@@ -224,6 +225,9 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
       in Football; "most World Cups" stays Brazil (5)
 - [x] Website polish (2026-12-17): app icon (browser tab, bookmarks, phone home screen), link preview card for
       WhatsApp and others (og-image.png), Add to Home Screen opens full-screen (manifest), game pictures on the about page
+- [x] Logo face (owner 2026-12-17): the owner drawn in the avatar style (packages/theme/src/logoFace.ts; the photo is
+      not stored), above the "hush party!" badge on every page and next to it in the TV lobby; app icons, browser icon
+      and the link card use it
 - [ ] Owner reviews the new Fake Facts prompts (ids 41+) and Clue Card words (ids 160+ EN, 175+ AR), Arabic especially
 - [x] Landing page (computers and TVs at hushparty.app, everyone at /about), privacy policy (/privacy), terms (/terms)
 - [x] Name: Hush Party (screens, page titles); domain picked: hushparty.app

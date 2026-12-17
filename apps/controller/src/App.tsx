@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { APP_NAME, CLOSE_KICKED, isAvatarId, type AvatarId, type RoomSnapshot } from '@hush/shared';
+import { LogoFace } from '@hush/theme/logo';
 import {
   JoinFailedError,
   joinParty,
@@ -273,7 +274,10 @@ function PhoneApp({ onRoomLanguage }: { onRoomLanguage: (language: RoomSnapshot[
   if (screen.kind === 'rejoining') {
     return (
       <main className="screen">
-        <h1 className="logo brand">{APP_NAME.toLowerCase()}!</h1>
+        <div className="brand-lockup">
+          <LogoFace />
+          <h1 className="logo brand">{APP_NAME.toLowerCase()}!</h1>
+        </div>
         <p className="hint">{t.rejoining}</p>
       </main>
     );
@@ -323,7 +327,10 @@ function PhoneApp({ onRoomLanguage }: { onRoomLanguage: (language: RoomSnapshot[
   if (screen.kind === 'ended') {
     return (
       <main className="screen">
-        <h1 className="logo brand">{APP_NAME.toLowerCase()}!</h1>
+        <div className="brand-lockup">
+          <LogoFace />
+          <h1 className="logo brand">{APP_NAME.toLowerCase()}!</h1>
+        </div>
         <p className="hint" role="alert">
           {screen.reason === 'kicked' ? t.kicked : t.closed}
         </p>

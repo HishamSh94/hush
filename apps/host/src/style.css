@@ -281,3 +281,7 @@
   text-align: center;
 }
 .pause-title { margin: 0 0 1.5vh; font-size: 12vh; font-weight: 800; line-height: 1; }
+
+/* The logo face (TV): big on the opening screens, small next to the badge in the lobby. */
+.center .logo-face { width: 26vh; }
+.brand-lockup-row .logo-face { width: 7.5vh; filter: drop-shadow(0.5vh 0.5vh 0 var(--ink)); }
