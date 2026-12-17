@@ -130,6 +130,7 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
 - [x] Jakaroo marble picker (owner 2026-12-17): marbles on the board carry numbers 1, 2, 3 on the TV; the phone shows them, pick a card and a marble in either order, what cannot move is greyed
 - [ ] Owner tries the new marble picker on a real phone (2+ marbles out, a 5, a 7 split, a J)
 - [x] 7 split shown clearly (owner report 2026-12-17: "computer put a marble 2 from Safe in with a 7" was a split): the TV now says "played 7 split: 2 + 5" and the two marbles move one after the other; a test plays 300 short games and checks every 7 adds up to exactly 7
+- [x] Safe entrance moved to square 17 (owner rule 2026-12-17): your own or partner's cards never take your marble on to 18; only an opponent's 5 can push it past, and from 18 it goes on round through its Base unless a marble on the Base blocks it
 - [x] Jakaroo v1.1: board like a real wooden board (octagon, 1-18 per side, Base in the corner), name +
       avatar under each Home pocket, deals 4-4-5 per deck, random first player, "Omar's turn" on TV and
       phones, tap any card to see what it does, POW! knock-out with a bonk-and-boing sound

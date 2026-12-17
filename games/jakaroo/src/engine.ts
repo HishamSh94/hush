@@ -15,10 +15,12 @@ export const SAFE = 100;
 /** The square a marble lands on when it comes out: the corner square at the start of the arm. */
 export const baseOf = (arm: number) => arm * ARM;
 /**
- * The Safe entrance: the square just before the player's own Base (the previous player's 18).
- * From here a marble turns into its Safe lane instead of going round again.
+ * The Safe entrance: the previous player's square 17, two before the player's own Base. From here a
+ * marble turns into its Safe lane: your own cards can never take it on to 18. Only an opponent's 5 can
+ * push it past, onto 18 or beyond; from there it carries on round the board, through its Base (unless a
+ * marble standing on that Base blocks it).
  */
-export const tipOf = (arm: number) => (arm * ARM + TRACK - 1) % TRACK;
+export const tipOf = (arm: number) => (arm * ARM + TRACK - 2) % TRACK;
 export const isTrack = (pos: number) => pos >= 0 && pos < TRACK;
 export const isSafe = (pos: number) => pos >= SAFE;
 

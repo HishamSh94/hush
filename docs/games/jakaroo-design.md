@@ -24,9 +24,11 @@ example position). Pop Party style: butter board, ink outlines, hard shadows, on
   it is easy to see). A marble that comes out of Home lands here.
 - **Seats on the TV:** the first player at the bottom, the next ones clockwise (left, top, right), so in
   1 v 1 the two players sit at the bottom and the top.
-- **Safe lane:** four holes that branch off just before the player's own Base (from the previous
-  player's square 18). A marble goes round the whole board (75 squares from its Base), then turns
-  into its Safe lane instead of passing its own Base again.
+- **Safe lane:** four holes that branch off the previous player's square 17, two before the player's
+  own Base. A marble goes round the board (74 squares from its Base to that 17), then turns into its
+  Safe lane. Square 17 is the end: your own or your partner's cards never take your marble on to 18
+  (owner rule 2026-12-17). Only an opponent's 5 can push it onto 18 or beyond; from there it goes on
+  round the board, through its own Base, unless a marble standing on that Base blocks it.
 - **Marbles have no numbers.** Each player's marbles have their own colour. **Each player picks their
   colour** at the start (coral, teal, yellow or lavender; first come, first served).
 - **Beside each Safe lane:** the name and avatar of the player who owns it.

@@ -39,13 +39,13 @@ const moves = (b: Board, seat: number, rank: Rank) => movesForCard(b, seat, card
 const targets = (b: Board, seat: number, rank: Rank) => moves(b, seat, rank).map((m) => m.changes[0]?.to);
 
 describe('Jakaroo board', () => {
-  it('76 squares; Base in the corner, Safe entrance just before it; 75 squares from Base to the entrance', () => {
+  it('76 squares; Base in the corner, Safe entrance at the square 17 before it; 74 squares from Base to the entrance', () => {
     expect(TRACK).toBe(4 * ARM);
     expect(baseOf(0)).toBe(0);
     expect(baseOf(1)).toBe(19);
-    expect(tipOf(0)).toBe(75);
-    expect(tipOf(1)).toBe(18);
-    expect(stepsToSafe(baseOf(0), 0)).toBe(76); // 75 to the entrance, +1 into the first hole
+    expect(tipOf(0)).toBe(74);
+    expect(tipOf(1)).toBe(17);
+    expect(stepsToSafe(baseOf(0), 0)).toBe(75); // 74 to the entrance, +1 into the first hole
     expect(newDeck()).toHaveLength(52);
   });
 });
@@ -127,7 +127,7 @@ describe('passing and blocking', () => {
 });
 
 describe('Safe lane', () => {
-  const tip = tipOf(0); // 75: the square before your Base
+  const tip = tipOf(0); // 74: square 17 of the previous side, two before your Base
 
   it('only from your own tip, with the exact count', () => {
     const b = board({ 0: [tip - 1, HOME, HOME, HOME] }); // 2 from the tip -> hole 0
@@ -166,6 +166,23 @@ describe('Safe lane', () => {
     expect(moves(b, 0, '3').find((m) => m.changes[0]!.marble === 1)!.changes[0]!.to).toBe(SAFE + 3);
     const later = board({ 0: [tip - 1, SAFE + 3, HOME, HOME] });
     expect(moves(later, 0, '3').find((m) => m.changes[0]!.marble === 0)!.changes[0]!.to).toBe(SAFE + 1);
+  });
+
+  it('square 17 is the end: your own card never takes your marble on to 18', () => {
+    const b = board({ 0: [tip, HOME, HOME, HOME] }); // on 17
+    expect(targets(b, 0, '2')).toEqual([SAFE + 1]); // in, never 18 then the Base
+    expect(targets(b, 0, 'Q')).toEqual([]);
+  });
+
+  it('pushed onto 18 by an opponent\'s 5, your marble goes on round, through its Base unless one stands there', () => {
+    const on18 = (tip + 1) % TRACK;
+    const b = board({ 0: [on18, HOME, HOME, HOME] });
+    expect(targets(b, 0, '3')).toEqual([2]); // 18 → Base → 1 → 2
+    const blocked = board({ 0: [on18, baseOf(0), HOME, HOME] });
+    expect(moves(blocked, 0, '3').filter((m) => m.changes[0]!.marble === 0)).toEqual([]);
+    // An opponent's 5 from 16 pushes Ali past his entrance (17) onto 18 and beyond.
+    const pushed = board({ 0: [tip - 1, HOME, HOME, HOME], 1: [20, HOME, HOME, HOME] });
+    expect(moves(pushed, 1, '5').find((m) => m.changes[0]!.seat === 0)!.changes[0]!.to).toBe((tip + 4) % TRACK);
   });
 
   it('other players pass your tip without entering', () => {
@@ -270,8 +287,8 @@ describe('the 7 with one marble out', () => {
   });
 
   it('3 from Safe with 4 holes: 7 overshoots the lane, so the 7 cannot move it; stuck → burn', () => {
-    // Ali's Safe entrance is square 75; 3 steps to the first hole means standing on 73.
-    const b = board({ 0: [73, HOME, HOME, HOME] });
+    // Ali's Safe entrance is square 74 (the 17 before his Base); 3 steps to the first hole: standing on 72.
+    const b = board({ 0: [72, HOME, HOME, HOME] });
     expect(moves(b, 0, '7')).toEqual([]);
     expect(legalMoves(b, 0, [card('7')]).map((m) => m.kind)).toEqual(['burn']);
     // A 6 still fits: 3 to the first hole, 3 more to the last.

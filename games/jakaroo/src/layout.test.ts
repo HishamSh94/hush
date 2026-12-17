@@ -16,7 +16,7 @@ describe('board drawing', () => {
 
 describe('hop paths', () => {
   it('forward square by square, round the corner of the board', () => {
-    expect(hopPath(0, 74, 2, 'forward')).toEqual([74, 75, 0, 1, 2]);
+    expect(hopPath(0, 75, 2, 'forward')).toEqual([75, 0, 1, 2]);
   });
   it('into Safe from the entrance, and up the lane', () => {
     const tip = tipOf(0);
@@ -25,7 +25,7 @@ describe('hop paths', () => {
   });
   it('past the entrance when pushed by an opponent\'s 5', () => {
     const tip = tipOf(0);
-    expect(hopPath(0, tip - 1, 2, 'forward')).toEqual([tip - 1, tip, 0, 1, 2]);
+    expect(hopPath(0, tip - 1, 2, 'forward')).toEqual([tip - 1, tip, 75, 0, 1, 2]);
   });
   it('backwards with the 4; out of Home and swaps slide', () => {
     expect(hopPath(0, 1, 73, 'back')).toEqual([1, 0, 75, 74, 73]);
