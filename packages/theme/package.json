@@ -8,8 +8,7 @@
     "./pop.css": "./src/pop.css",
     "./avatar": "./src/avatar.tsx",
     "./art": "./src/art.tsx",
-    "./logo": "./src/logo.tsx",
-    "./logo-face": "./src/logoFace.ts"
+    "./logo": "./src/logo.tsx"
   },
   "scripts": {
     "typecheck": "tsc -p ."
