@@ -260,3 +260,21 @@ describe('marble numbers and picking on the phone', () => {
     expect(moves(b, 0, '5').map(pickKeys).flat()).toContain('1.0');
   });
 });
+
+describe('the 7 with one marble out', () => {
+  it('a lone marble cannot split the 7 with itself: it moves all 7 or the 7 cannot be played', () => {
+    const b = board({ 0: [20, HOME, HOME, HOME] });
+    const seven = moves(b, 0, '7');
+    expect(seven.map((m) => m.kind)).toEqual(['forward']);
+    expect(seven[0]!.changes[0]!.to).toBe(27);
+  });
+
+  it('3 from Safe with 4 holes: 7 overshoots the lane, so the 7 cannot move it; stuck → burn', () => {
+    // Ali's Safe entrance is square 75; 3 steps to the first hole means standing on 73.
+    const b = board({ 0: [73, HOME, HOME, HOME] });
+    expect(moves(b, 0, '7')).toEqual([]);
+    expect(legalMoves(b, 0, [card('7')]).map((m) => m.kind)).toEqual(['burn']);
+    // A 6 still fits: 3 to the first hole, 3 more to the last.
+    expect(targets(b, 0, '6')).toEqual([SAFE + 3]);
+  });
+});
