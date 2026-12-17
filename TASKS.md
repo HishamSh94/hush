@@ -2,22 +2,45 @@
 
 Legend: [ ] todo, [x] done. Update this file at the end of every session.
 
-## Owner to-do (Hisham, added 2026-12-16)
-- [ ] Play Clue Card with friends on hushparty.app (4+ players) and send notes
-- [ ] Review the Arabic word list: content/ar/clue-card/words.json (words to remove, change or add)
-- [ ] Review the Arabic website: tap العربية at the bottom of hushparty.app, then play each game in an Arabic room;
-      send any wording to change (names I chose: سؤال سريع، حقيقة ولا خرط؟، كلمة السر، تحدّي الساعة، جاكارو، اضغط بسرعة)
-- [ ] On the TCL (BrowseHere): open hushparty.app; it should go straight to the TV page now. Tell me if it still shows the phone page
-- [ ] Test again: lock a phone mid-game for 30 s, unlock: it should rejoin by itself within a few seconds (seats now held 3 min)
-- [ ] Test again: Stopwatch solo; the Next round button now waits 1.5 s before it can be tapped
-- [x] Sentry: delete the 4 test issues (Issues page, tick all, Delete): they hold your IP from before IP protection was on
-- [ ] Play Tap Rush (replaced Quick Tap) and send notes
-- [ ] Pick your avatar on your phone and tell me what you think of the characters
-- [ ] Play Stopwatch Challenge on the TV + phone (solo or with friends) and send notes
-- [ ] Listen to the new TV sounds (TCL or PC speakers): too loud, too quiet, any annoying?
-- [ ] Turn on hello@hushparty.app (free): Cloudflare dashboard > hushparty.app > Email > Email Routing > forward hello@ to your inbox
-- [ ] Read hushparty.app/privacy and /terms; tell me anything to change (have a lawyer look before charging money)
+## Owner to-do (Hisham; tidied 2026-12-17: everything waiting for you, in one list)
+Easiest way: one test party with 4+ friends on hushparty.app ticks off most of the first group.
+
+Play on real devices (TV + phones) and send notes:
+- [ ] Who is the Imposter? with 4+ phones, English and Arabic, both modes (now 10 categories)
+- [ ] Goal Rush: 1 v Computer, then 1 v 1 and 2 v 2: is the ball too fast or slow?
+- [ ] Quick Quiz, Easy and Hard, both languages (Kids now has 50 Hard questions)
+- [ ] Jakaroo: 1 v Computer, then with friends; the marble picker (2+ marbles out, a 5, a 7 split, a J)
+- [ ] Clue Card (4+ players), Fake Facts, Tap Rush, Stopwatch Challenge
+- [ ] Lock a phone mid-game for 30 s, unlock: it should rejoin by itself within a few seconds
+- [ ] Stopwatch solo: the Next round button waits 1.5 s before it can be tapped
+- [ ] Over mobile data (not Wi-Fi), at least once
+
+On the TCL TV:
+- [ ] Open hushparty.app: it should go straight to the TV page
+- [ ] The arrows + OK on the remote
+- [ ] Time how long the room code takes to appear, first and second visit (after a quiet hour you should see
+      "Waking up the game server…" with a moving bar, then the code)
+- [ ] The TV sounds: too loud, too quiet, any annoying?
+
+Look and read:
+- [ ] The game grid on the phone and the TV slideshow: pictures OK? Any to redraw?
+- [ ] Your avatar on your phone: what do you think of the characters?
+- [ ] The Arabic website: tap العربية at the bottom of hushparty.app, then play each game in an Arabic room
+      (names I chose: سؤال سريع، حقيقة ولا خرط؟، كلمة السر، برا السالفة، تحدّي الساعة، جاكارو، جوول رش، اضغط بسرعة)
+- [ ] Arabic content: quiz questions (content/ar/quick-quiz), Fake Facts (ids 41+), Clue Card words (ids 175+),
+      Imposter word pairs (content/ar/imposter/words.json)
+- [ ] hushparty.app/privacy and /terms in English and the new Arabic draft; have a lawyer check both before charging money
+
+Decide:
+- [ ] Tap Rush in Arabic rooms: should GO! and the trap words be in Arabic?
+- [ ] Quick Quiz: remove "Which country has won the most men's World Cups?" (the 2026 World Cup may have changed it)?
+- [ ] Names are free to use: Jakaroo, Who is the Imposter?, برا السالفة (before the Play Store launch)
+- [ ] Phase 2: how under-13s play (a parent signs in, or kids play without an account); Hero prices (day / month / year)
+
+Set up (free unless noted; I give click-by-click steps):
+- [ ] Turn on hello@hushparty.app: Cloudflare dashboard > hushparty.app > Email > Email Routing > forward hello@ to your inbox
 - [ ] Before a real party: switch Render (hushparty server) to the Starter plan, about $7/month, so it never sleeps
+- [ ] For Phase 2: a Supabase account and a Google sign-in setup (both free)
 
 ## Step 0 - Setup (week 1)
 - [x] Claude plan that includes Claude Code (Pro, Max, Team, Enterprise or Console account)
@@ -95,7 +118,8 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
 - [x] Website in Arabic and English (owner 2026-12-16): TV, phones and all six games follow the room language;
       Arabic mirrors right-to-left; home/join/about follow the phone's main language with a footer switch; the
       first leader's phone language starts the room's; server-written words (Jakaroo buttons, Tap Rush results) too
-- [ ] Arabic privacy policy and terms (needs a careful translation; the pages say "English only for now")
+- [x] Arabic privacy policy and terms: DRAFT translation (2026-12-17), shown on Arabic pages with a note that the
+      English text counts until a lawyer has checked it (apps/controller/src/LegalAr.tsx)
 - [ ] Tap Rush in Arabic rooms: GO! and the trap words stay in English letters; decide if they should be Arabic
 - [x] Error tracking: phones, TV, server -> Sentry (EU), projects hush-party-web and hush-party-server; own small code, no library; IP storage off in both projects; test errors confirmed
 - [ ] Error tracking later: readable code locations for website errors (source maps uploaded at build; needs a Sentry auth token in Cloudflare)
@@ -120,7 +144,7 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
 - [x] Fake Facts v1: leader picks language, rounds (7/12/20), writing time (15/30/40 s), double last round (on/off); write a fake, vote, reveal all answers at once (real one marked, who wrote and who picked each), scoreboard waits for the leader; +10 truth, +5 per player fooled; a decoy fills in for players who write nothing (scores nobody); fakes must be in the game's language, not the real answer, no bad words
 - [x] Fake Facts content: 40 hard/strange/funny true facts per language (Arabic in Levantine dialect), content checker
 - [ ] Fake Facts on the real iPhone + TCL TV (owner); owner reviews the Arabic prompts
-- [ ] Content schema; first 100 questions per language
+- [x] Content schema; first 100 questions per language
 - [x] Arabic text: comparing typed answers (letter shapes, diacritics, "ال", Arabic digits, number words); Arabic input in Fake Facts
 - [ ] Arabic text: search normalization (later, when there is search)
 
@@ -193,6 +217,8 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
 
 ## Step 5 - Content, polish, deploy (weeks 20-22)
 - [x] Content volume: 300 questions (done: 529 EN / 538 AR), 100 bluff prompts (done: 100 EN / 101 AR), 300 clue words (done: 300 EN / 323 AR)
+- [x] More content (2026-12-17): Who is the Imposter? 4 new categories (Countries, At school, Clothes, Sweets and
+      drinks): 150 pairs per language; Quick Quiz Kids: 26 more medium questions per language (50 for Hard)
 - [ ] Owner reviews the new Fake Facts prompts (ids 41+) and Clue Card words (ids 160+ EN, 175+ AR), Arabic especially
 - [x] Landing page (computers and TVs at hushparty.app, everyone at /about), privacy policy (/privacy), terms (/terms)
 - [x] Name: Hush Party (screens, page titles); domain picked: hushparty.app
@@ -204,6 +230,8 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
 - [ ] Switch Render to Starter (~$7/month, never sleeps) before real parties
 - [x] Faster start (2026-12-17): each game's screens download only when needed (all fetched in the background once the
       lobby is up); the website tells TVs and phones to keep its files, so a second visit starts from memory
+- [x] "Waking up the game server…" on the TV with a moving bar when the free server is asleep; the TV keeps
+      trying for 90 s instead of showing an error
 - [ ] Low-end device performance check (owner: time how long hushparty.app/tv takes to show the code on the TCL, first and second visit)
 
 ## Phase 2 - Player accounts and the Hero plan (owner decision 2026-12-16)

@@ -1,35 +1,35 @@
 // The privacy policy (/privacy) and the terms of use (/terms).
 // Plain-language, written for how Hush Party works today: no accounts, no payments, no ads, no tracking.
 // Update both (and LAST_UPDATED) BEFORE adding login, the Hero plan, analytics or anything else that collects data.
+// The Arabic pages (LegalAr.tsx) are a DRAFT translation: the English text is the one that counts until a lawyer
+// has checked the Arabic. Change both languages together.
 import { useEffect, type ReactNode } from 'react';
 import { APP_NAME, SITE } from '@hush/shared';
 import { SiteFooter } from './SiteFooter.tsx';
 import { useLanguage } from '@hush/sdk/language';
+import { PrivacyPolicyAr, TermsOfUseAr } from './LegalAr.tsx';
 
 import { CONTACT_EMAIL } from './site.ts';
-const LAST_UPDATED = '17 December 2026';
-const MIN_AGE = 7;
+export const LAST_UPDATED = '17 December 2026';
+export const LAST_UPDATED_AR = '17 ديسمبر 2026';
+export const MIN_AGE = 7;
 
-const mail = <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>;
+export const mail = <a href={`mailto:${CONTACT_EMAIL}`} dir="ltr">{CONTACT_EMAIL}</a>;
 
-function Page({ title, children }: { title: string; children: ReactNode }) {
+/** One legal page. `draft`: a note above the text (the Arabic translation is not checked by a lawyer yet). */
+export function Page({ title, date, draft, children }: { title: string; date: string; draft?: ReactNode; children: ReactNode }) {
   useEffect(() => {
     document.title = `${title} · ${APP_NAME}`;
   }, [title]);
-  const language = useLanguage();
   return (
     <div className="legal">
-      <a className="logo brand legal-logo" href="/about">
+      <a className="logo brand legal-logo" href="/about" dir="ltr">
         {APP_NAME.toLowerCase()}!
       </a>
-      {language === 'ar' && (
-        <p className="hint" lang="ar" dir="rtl">
-          هذه الصفحة متوفرة بالإنجليزية فقط حاليًا.
-        </p>
-      )}
-      <article className="legal-body sticker" lang="en" dir="ltr">
+      <article className="legal-body sticker">
+        {draft && <p className="legal-draft">{draft}</p>}
         <h1>{title}</h1>
-        <p className="legal-date">Last updated: {LAST_UPDATED}</p>
+        <p className="legal-date">{date}</p>
         {children}
       </article>
       <SiteFooter about />
@@ -37,9 +37,19 @@ function Page({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
+/** /privacy in the page's language (Arabic: the draft translation). */
 export function PrivacyPolicy() {
+  return useLanguage() === 'ar' ? <PrivacyPolicyAr /> : <PrivacyPolicyEn />;
+}
+
+/** /terms in the page's language (Arabic: the draft translation). */
+export function TermsOfUse() {
+  return useLanguage() === 'ar' ? <TermsOfUseAr /> : <TermsOfUseEn />;
+}
+
+function PrivacyPolicyEn() {
   return (
-    <Page title="Privacy policy">
+    <Page title="Privacy policy" date={`Last updated: ${LAST_UPDATED}`}>
       <p>
         {APP_NAME} ({SITE.url.replace('https://', '')}) is a party game you play on a TV with your phones. It is run by
         the {APP_NAME} team ("we"). This page explains what information the game uses, why, and for how long.
@@ -146,9 +156,9 @@ export function PrivacyPolicy() {
   );
 }
 
-export function TermsOfUse() {
+function TermsOfUseEn() {
   return (
-    <Page title="Terms of use">
+    <Page title="Terms of use" date={`Last updated: ${LAST_UPDATED}`}>
       <p>
         These terms apply when you use {APP_NAME} ({SITE.url.replace('https://', '')}), run by the {APP_NAME} team
         ("we"). By playing, you agree to them. If you don't agree, please don't use {APP_NAME}.

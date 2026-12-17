@@ -126,6 +126,90 @@
         { "id": "en-im-089", "word": "darts", "close": "archery" },
         { "id": "en-im-090", "word": "video games", "close": "board games" }
       ]
+    },
+    {
+      "id": "countries",
+      "name": "Countries",
+      "pairs": [
+        { "id": "en-im-091", "word": "Egypt", "close": "Morocco" },
+        { "id": "en-im-092", "word": "Jordan", "close": "Lebanon" },
+        { "id": "en-im-093", "word": "Saudi Arabia", "close": "UAE" },
+        { "id": "en-im-094", "word": "Italy", "close": "Spain" },
+        { "id": "en-im-095", "word": "Japan", "close": "China" },
+        { "id": "en-im-096", "word": "Brazil", "close": "Argentina" },
+        { "id": "en-im-097", "word": "France", "close": "Belgium" },
+        { "id": "en-im-098", "word": "India", "close": "Pakistan" },
+        { "id": "en-im-099", "word": "Turkey", "close": "Greece" },
+        { "id": "en-im-100", "word": "USA", "close": "Canada" },
+        { "id": "en-im-101", "word": "England", "close": "Ireland" },
+        { "id": "en-im-102", "word": "Australia", "close": "New Zealand" },
+        { "id": "en-im-103", "word": "Germany", "close": "Austria" },
+        { "id": "en-im-104", "word": "Mexico", "close": "Peru" },
+        { "id": "en-im-105", "word": "Russia", "close": "Ukraine" }
+      ]
+    },
+    {
+      "id": "school",
+      "name": "At school",
+      "pairs": [
+        { "id": "en-im-106", "word": "pencil", "close": "pen" },
+        { "id": "en-im-107", "word": "backpack", "close": "pencil case" },
+        { "id": "en-im-108", "word": "homework", "close": "exam" },
+        { "id": "en-im-109", "word": "blackboard", "close": "whiteboard" },
+        { "id": "en-im-110", "word": "ruler", "close": "protractor" },
+        { "id": "en-im-111", "word": "break time", "close": "lunch break" },
+        { "id": "en-im-112", "word": "maths", "close": "physics" },
+        { "id": "en-im-113", "word": "notebook", "close": "textbook" },
+        { "id": "en-im-114", "word": "principal", "close": "teacher" },
+        { "id": "en-im-115", "word": "classroom", "close": "library" },
+        { "id": "en-im-116", "word": "glue", "close": "tape" },
+        { "id": "en-im-117", "word": "eraser", "close": "sharpener" },
+        { "id": "en-im-118", "word": "school bus", "close": "taxi" },
+        { "id": "en-im-119", "word": "report card", "close": "certificate" },
+        { "id": "en-im-120", "word": "science lab", "close": "computer room" }
+      ]
+    },
+    {
+      "id": "clothes",
+      "name": "Clothes",
+      "pairs": [
+        { "id": "en-im-121", "word": "T-shirt", "close": "shirt" },
+        { "id": "en-im-122", "word": "jeans", "close": "trousers" },
+        { "id": "en-im-123", "word": "sneakers", "close": "sandals" },
+        { "id": "en-im-124", "word": "jacket", "close": "coat" },
+        { "id": "en-im-125", "word": "hat", "close": "cap" },
+        { "id": "en-im-126", "word": "scarf", "close": "tie" },
+        { "id": "en-im-127", "word": "dress", "close": "skirt" },
+        { "id": "en-im-128", "word": "socks", "close": "gloves" },
+        { "id": "en-im-129", "word": "pyjamas", "close": "tracksuit" },
+        { "id": "en-im-130", "word": "belt", "close": "watch" },
+        { "id": "en-im-131", "word": "sunglasses", "close": "glasses" },
+        { "id": "en-im-132", "word": "hoodie", "close": "sweater" },
+        { "id": "en-im-133", "word": "boots", "close": "slippers" },
+        { "id": "en-im-134", "word": "shorts", "close": "swimsuit" },
+        { "id": "en-im-135", "word": "thobe", "close": "abaya" }
+      ]
+    },
+    {
+      "id": "sweets",
+      "name": "Sweets and drinks",
+      "pairs": [
+        { "id": "en-im-136", "word": "chocolate", "close": "caramel" },
+        { "id": "en-im-137", "word": "lemonade", "close": "orange juice" },
+        { "id": "en-im-138", "word": "donut", "close": "croissant" },
+        { "id": "en-im-139", "word": "lollipop", "close": "candy floss" },
+        { "id": "en-im-140", "word": "hot chocolate", "close": "latte" },
+        { "id": "en-im-141", "word": "cheesecake", "close": "tiramisu" },
+        { "id": "en-im-142", "word": "baklava", "close": "basbousa" },
+        { "id": "en-im-143", "word": "jelly", "close": "pudding" },
+        { "id": "en-im-144", "word": "smoothie", "close": "frozen yogurt" },
+        { "id": "en-im-145", "word": "muffin", "close": "cupcake" },
+        { "id": "en-im-146", "word": "cola", "close": "sparkling water" },
+        { "id": "en-im-147", "word": "marshmallow", "close": "meringue" },
+        { "id": "en-im-148", "word": "apple pie", "close": "brownie" },
+        { "id": "en-im-149", "word": "mint tea", "close": "green tea" },
+        { "id": "en-im-150", "word": "gum", "close": "mints" }
+      ]
     }
   ]
 }

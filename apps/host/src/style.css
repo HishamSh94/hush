@@ -26,6 +26,12 @@
 }
 .logo { font-size: 14vh; margin: 0; padding: 0 5vh; }
 .subtitle { font-size: 3.2vh; font-weight: 700; margin: 0; color: var(--ink-soft); }
+/* The server is waking up (App.tsx): a bar that keeps moving, so the TV never looks frozen. */
+.waking-bar { width: min(60vw, 64vh); height: 2.2vh; border: var(--line) solid var(--ink); border-radius: 99px; overflow: hidden; background: var(--paper); }
+.waking-bar span { display: block; width: 35%; height: 100%; border-radius: 99px; background: var(--coral); animation: waking 1.6s ease-in-out infinite alternate; }
+@keyframes waking { from { margin-inline-start: 0; } to { margin-inline-start: 65%; } }
+@media (prefers-reduced-motion: reduce) { .waking-bar span { animation: none; width: 100%; opacity: 0.5; } }
+.waking-hint { margin: 0; max-width: 60vw; font-size: 2.8vh; font-weight: 500; text-align: center; color: var(--ink-soft); }
 .button {
   font-size: 4vh;
   font-weight: 800;

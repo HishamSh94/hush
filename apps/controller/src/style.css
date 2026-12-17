@@ -436,6 +436,7 @@ button.me:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--i
 .legal-body { width: 100%; box-sizing: border-box; padding: clamp(20px, 4vw, 40px); border-radius: 28px; background: var(--paper); text-align: start; }
 .legal-body h1 { margin: 0; font-size: clamp(30px, 4vw, 44px); }
 .legal-date { margin: 4px 0 20px; color: var(--ink-soft); font-weight: 700; }
+.legal-draft { margin: 0 0 18px; padding: 12px 16px; border: var(--line) solid var(--ink); border-radius: 16px; background: var(--yellow); color: var(--on-tone); font-weight: 700; line-height: 1.5; }
 .legal-body h2 { margin: 28px 0 8px; font-size: 24px; }
 .legal-body h3 { margin: 18px 0 4px; font-size: 19px; }
 .legal-body p, .legal-body li { font-size: 17px; line-height: 1.55; font-weight: 500; }

@@ -15,7 +15,7 @@ Full plan: docs/Party-Game-Platform-Product-Document.pdf
 - Product UI: ENGLISH AND ARABIC (owner decision 2026-12-16, replaces "English only"). Inside a room the whole
   UI (TV and every phone) follows the room language the party leader picks; outside a room (home, join, about)
   it follows the phone's main language, with an English / العربية switch in the footer. Arabic mirrors the
-  layout right-to-left (<html dir="rtl">). Legal pages stay English for now (an Arabic note says so).
+  layout right-to-left (<html dir="rtl">). Legal pages: English counts; the Arabic version (LegalAr.tsx) is a marked draft until a lawyer checks it.
 - Every UI text lives next to its screen in both languages: `texts({…English…}, {…Arabic…})` and
   `useTexts()` from @hush/sdk/language (TypeScript refuses an Arabic list with a missing entry). Arabic
   counts use `arCount`. Words the server writes (Jakaroo move buttons, Tap Rush results) use

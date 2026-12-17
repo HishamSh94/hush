@@ -17,12 +17,16 @@ const TEXT = texts(
     unreachable: "Can't reach the game server.",
     opening: 'Opening a room…',
     newRoom: 'New room',
+    waking: 'Waking up the game server…',
+    wakingHint: 'After a quiet spell this takes up to a minute. The room code will appear by itself.',
   },
   {
     lost: 'انقطع الاتصال. نعيد الاتصال…',
     unreachable: 'تعذّر الوصول إلى خادم اللعبة.',
     opening: 'نفتح غرفة…',
     newRoom: 'غرفة جديدة',
+    waking: 'نوقظ خادم اللعبة…',
+    wakingHint: 'بعد فترة هدوء قد يستغرق ذلك حتى دقيقة. سيظهر رمز الغرفة وحده.',
   },
 );
 
@@ -70,7 +74,8 @@ function TvApp({ onLanguage }: { onLanguage: (language: RoomSnapshot['language']
 
     (async () => {
       try {
-        const health = await fetchServerHealth();
+        const health = await waitForServer(() => cancelled);
+        if (cancelled) return;
         // Phones can't open "localhost" (that would be the phone itself), so use the PC's home address.
         const pageHost = location.hostname;
         const lanHost = isLocalhost(pageHost) ? (health.lanAddress ?? pageHost) : pageHost;
@@ -133,10 +138,49 @@ function TvApp({ onLanguage }: { onLanguage: (language: RoomSnapshot['language']
     );
   }
   if (screen.kind === 'error') return <ErrorScreen message={t.unreachable} onRetry={retry} />;
+  return <OpeningScreen />;
+}
+
+/** How long the server may take to answer before the TV gives up: a sleeping free server needs up to a minute. */
+const WAKE_LIMIT_MS = 90_000;
+/** After this long without an answer, say the server is waking up (so nobody thinks the TV is stuck). */
+export const WAKING_AFTER_MS = 3_000;
+
+/** Ask the server if it is up, trying again every 3 seconds while it wakes up. */
+async function waitForServer(stopped: () => boolean) {
+  const started = Date.now();
+  for (;;) {
+    try {
+      return await fetchServerHealth();
+    } catch (error) {
+      if (stopped() || Date.now() - started > WAKE_LIMIT_MS) throw error;
+      await new Promise((resolve) => setTimeout(resolve, 3_000));
+    }
+  }
+}
+
+/** "Opening a room…", and after a few seconds: the server is waking up, with a moving bar. */
+function OpeningScreen() {
+  const t = useTexts(TEXT);
+  const [waking, setWaking] = useState(false);
+  useEffect(() => {
+    const timer = setTimeout(() => setWaking(true), WAKING_AFTER_MS);
+    return () => clearTimeout(timer);
+  }, []);
   return (
     <main className="center">
       <h1 className="logo brand">{APP_NAME.toLowerCase()}!</h1>
-      <p className="subtitle">{t.opening}</p>
+      <p className="subtitle" role="status">
+        {waking ? t.waking : t.opening}
+      </p>
+      {waking && (
+        <>
+          <div className="waking-bar" aria-hidden="true">
+            <span />
+          </div>
+          <p className="waking-hint">{t.wakingHint}</p>
+        </>
+      )}
     </main>
   );
 }
