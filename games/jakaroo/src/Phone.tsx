@@ -1,11 +1,11 @@
-// Jakaroo on the phone: pick a colour (and team), then your cards. On your turn: tap a card, pick what
-// it does (the TV highlights it), tap Play. The J asks which of your marbles, then which to swap with;
-// when only one swap is possible it happens straight away.
+// Jakaroo on the phone: pick a colour (and team), then your cards and your numbered marbles. On your turn:
+// pick a card and a marble (either order; what can't move is greyed), pick the play if there are several
+// (the TV highlights it), tap Play.
 import { useEffect, useState } from 'react';
 import type { PhoneScreenProps } from '@hush/sdk';
 import { TONES, toneClass, type Tone } from '@hush/theme';
 import { texts, useLanguage, useTexts } from '@hush/sdk/language';
-import { SUIT_SYMBOL, TEAM_NAMES, TEAM_NAMES_AR, type JakarooInput, type JakarooPrivate, type JakarooView, type MoveOption } from './types.ts';
+import { SUIT_SYMBOL, TEAM_NAMES, TEAM_NAMES_AR, type JakarooInput, type JakarooPrivate, type JakarooView, type MoveOption, type SeatView } from './types.ts';
 import { CardFace, TURN_BEFORE } from './Tv.tsx';
 import './jakaroo.css';
 
@@ -49,7 +49,14 @@ const TEXT = texts(
     another: '‹ Another of your marbles',
     burn: 'Burn this card',
     play: 'Play',
-    tapToPlay: 'Tap a card to see what it can do',
+    tapToPlay: 'Pick a card, then a marble (or the other way round)',
+    marbles: 'Your marbles',
+    out: 'Out',
+    myMarble: (n: number) => `Your marble ${n}`,
+    otherMarble: (name: string, n: number) => `${name}'s marble ${n}`,
+    pickMarble: 'Now pick a marble',
+    pickCard: 'Now pick a card',
+    swapWithShort: 'Swap with',
   },
   {
     cardHelp: {
@@ -89,7 +96,14 @@ const TEXT = texts(
     another: '‹ كرة أخرى من كراتك',
     burn: 'احرق هذه الورقة',
     play: 'العب',
-    tapToPlay: 'اضغط على ورقة لترى ما تستطيع فعله',
+    tapToPlay: 'اختر ورقة ثم كرة (أو العكس)',
+    marbles: 'كراتك',
+    out: 'أخرج',
+    myMarble: (n) => `كرتك ${n}`,
+    otherMarble: (name, n) => `كرة ${name} ${n}`,
+    pickMarble: 'الآن اختر كرة',
+    pickCard: 'الآن اختر ورقة',
+    swapWithShort: 'بدّل مع',
   },
 );
 
@@ -177,57 +191,104 @@ export function JakarooPhone({ view, privateView, me, isLeader, send }: PhoneScr
         <span className="jk-dot" style={{ background: `var(--${seat.tone})` }} />
         {hand.myTurn ? t.yourTurn : <>{TURN_BEFORE[language]}<bdi>{turnName}</bdi>{t.turn}</>}
       </p>
-      <Turn hand={hand} send={send_} />
+      <Turn hand={hand} seats={view.seats} send={send_} />
     </div>
   );
 }
 
-function Turn({ hand, send }: { hand: Extract<JakarooPrivate, { stage: 'play' }>; send: (input: JakarooInput) => void }) {
+/** One chip in the marble row: a marble on the board (its number), or "Out" (bring one out from Home). */
+interface Chip {
+  key: string;
+  tone: Tone;
+  /** The marble's number on the board, or null for "Out". */
+  number: number | null;
+  mine: boolean;
+}
+
+/**
+ * Your turn: pick a card and a marble, in either order. Marbles a card can't move are greyed, and so are
+ * cards that can't move the marble you picked. One possible play: it is chosen (the TV shows it); several
+ * (an A: 1 or 11, a 7 split, a J's partner): pick one. Then Play.
+ */
+function Turn({ hand, seats, send }: { hand: Extract<JakarooPrivate, { stage: 'play' }>; seats: SeatView[]; send: (input: JakarooInput) => void }) {
   const t = useTexts(TEXT);
   const [card, setCard] = useState<number | null>(null);
-  /** J, step 1: the player's marble chosen (its label). */
-  const [jMine, setJMine] = useState<string | null>(null);
+  const [pick, setPick] = useState<string | null>(null);
   useEffect(() => {
     setCard(null);
-    setJMine(null);
+    setPick(null);
   }, [hand.turn]);
 
-  const optionsFor = (c: number) => hand.options.filter((o) => o.card === c);
-  const select = (o: MoveOption) => send({ select: o.id, turn: hand.turn });
+  const me = hand.seat;
+  const options = hand.myTurn ? hand.options : [];
+  const has = (o: MoveOption, c: number | null, p: string | null) => (c === null || o.card === c) && (p === null || o.picks.includes(p));
+  const can = (c: number | null, p: string | null) => options.some((o) => has(o, c, p));
 
+  // The marble row: your marbles on the board (always, so you learn their numbers), "Out" when one can come
+  // out, then any other marble a card can move (a partner's, or an opponent's with a 5).
+  const chips: Chip[] = [];
+  const add = (key: string) => {
+    if (chips.some((c) => c.key === key)) return;
+    if (key.startsWith('home.')) {
+      const seat = Number(key.slice(5));
+      chips.push({ key, tone: seats[seat]!.tone, number: null, mine: seat === me });
+    } else {
+      const [seat, marble] = key.split('.').map(Number) as [number, number];
+      chips.push({ key, tone: seats[seat]!.tone, number: seats[seat]!.numbers?.[marble] ?? 0, mine: seat === me });
+    }
+  };
+  const mySeat = seats[me];
+  mySeat?.marbles
+    .map((pos, marble) => ({ marble, no: mySeat.numbers?.[marble] ?? 0, pos }))
+    .filter((m) => m.no > 0)
+    .sort((a, b) => a.no - b.no)
+    .forEach((m) => add(`${me}.${m.marble}`));
+  const others = [...new Set(options.flatMap((o) => o.picks))].sort((a, b) => Number(b.startsWith(`home.${me}`)) - Number(a.startsWith(`home.${me}`)));
+  others.forEach(add);
+
+  // Tapping: a card or marble that doesn't fit what is already picked replaces it.
   function tapCard(c: number) {
-    const opts = optionsFor(c);
-    setJMine(null);
-    // Not your turn, or this card can't move anything now: just show what it does.
-    if (!hand.myTurn || opts.length === 0) return setCard(card === c ? null : c);
-    // A J with only one possible swap: swap straight away.
-    if (opts.length === 1 && opts[0]!.kind === 'swap') return send({ play: opts[0]!.id, turn: hand.turn });
+    if (card === c) return setCard(null);
     setCard(c);
-    if (opts.length === 1) select(opts[0]!);
-    // A J with only one of your marbles to swap: skip to "with which?".
-    const mines = [...new Set(opts.filter((o) => o.swap).map((o) => o.swap!.mine))];
-    if (mines.length === 1) setJMine(mines[0]!);
+    if (!hand.myTurn) return;
+    const keep = pick !== null && can(c, pick) ? pick : null;
+    // Only one marble this card can move: pick it straight away.
+    const picks = [...new Set(options.filter((o) => o.card === c).flatMap((o) => o.picks))];
+    setPick(keep ?? (picks.length === 1 ? picks[0]! : null));
+  }
+  function tapChip(key: string) {
+    if (pick === key) return setPick(null);
+    setPick(key);
+    if (card !== null && !can(card, key)) setCard(null);
   }
 
-  const opts = card === null ? [] : optionsFor(card);
-  const swaps = opts.filter((o) => o.swap);
-  const mines = [...new Set(swaps.map((o) => o.swap!.mine))];
-  const selected = hand.options.find((o) => o.id === hand.selected && o.card === card) ?? null;
+  // The card's plays: those for the picked marble, and those that need no marble (a 10's skip, a burn).
+  const cardMoves = card === null ? [] : options.filter((o) => o.card === card);
+  const fitting = pick === null ? [] : cardMoves.filter((o) => o.picks.includes(pick));
+  const extra = cardMoves.filter((o) => o.picks.length === 0);
+  const onlyExtra = cardMoves.length > 0 && cardMoves.length === extra.length;
+  // One play to choose: choose it, so the TV shows it.
+  const single = fitting.length === 1 ? fitting[0]! : onlyExtra && extra.length === 1 ? extra[0]! : null;
+  useEffect(() => {
+    if (single && hand.selected !== single.id) send({ select: single.id, turn: hand.turn });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [single?.id, hand.turn]);
+  const selected = options.find((o) => o.id === hand.selected) ?? null;
+  const shown = selected && (fitting.includes(selected) || extra.includes(selected)) ? selected : null;
+  // Buttons when there is a choice to make: several plays for the marble, and the no-marble plays.
+  const buttons = [...(fitting.length > 1 ? fitting : []), ...(single && onlyExtra ? [] : extra)];
+  const needsMarble = card !== null && pick === null && cardMoves.some((o) => o.picks.length > 0);
 
   return (
     <>
-      {hand.myTurn && hand.burn !== 'none' && (
-        <p className="jk-options-title">
-          {hand.burn === 'skipped' ? t.skippedBurn : t.noMoveBurn}
-        </p>
-      )}
+      {hand.myTurn && hand.burn !== 'none' && <p className="jk-options-title">{hand.burn === 'skipped' ? t.skippedBurn : t.noMoveBurn}</p>}
       <div className="jk-hand">
         {hand.hand.map((c, i) => (
           <button
             key={`${hand.turn}-${i}`}
             className="jk-hand-btn"
             aria-pressed={card === i}
-            data-unplayable={hand.myTurn && optionsFor(i).length === 0}
+            data-unplayable={hand.myTurn && !can(i, pick)}
             onClick={() => tapCard(i)}
             aria-label={t.cardName(c.rank, SUIT_SYMBOL[c.suit])}
           >
@@ -238,58 +299,56 @@ function Turn({ hand, send }: { hand: Extract<JakarooPrivate, { stage: 'play' }>
       {card !== null && hand.hand[card] && (
         <div className="jk-card-help">
           <strong>{hand.hand[card]!.rank}</strong> {t.cardHelp[hand.hand[card]!.rank] ?? t.move(hand.hand[card]!.rank)}
-          {hand.myTurn && opts.length === 0 && <span className="jk-card-help-no">{t.cantMove}</span>}
-        </div>
-      )}
-      {!hand.myTurn && card === null && <p className="jk-phone-note">{t.tapToSee}</p>}
-
-      {hand.myTurn && card !== null && swaps.length > 0 && (
-        <div className="jk-options">
-          {jMine === null ? (
-            <>
-              <p className="jk-options-title">{t.whichMine}</p>
-              {mines.map((m) => (
-                <button key={m} className="jk-option" onClick={() => setJMine(m)}>
-                  {m}
-                </button>
-              ))}
-            </>
-          ) : (
-            <>
-              <p className="jk-options-title">{t.swapWith(jMine)}</p>
-              {swaps
-                .filter((o) => o.swap!.mine === jMine)
-                .map((o) => (
-                  <button key={o.id} className="jk-option" aria-pressed={hand.selected === o.id} onClick={() => select(o)}>
-                    {o.swap!.theirs}
-                  </button>
-                ))}
-              {mines.length > 1 && (
-                <button className="jk-option" onClick={() => setJMine(null)}>
-                  {t.another}
-                </button>
-              )}
-            </>
-          )}
+          {hand.myTurn && cardMoves.length === 0 && <span className="jk-card-help-no">{t.cantMove}</span>}
         </div>
       )}
 
-      {hand.myTurn && card !== null && swaps.length === 0 && opts.length > 0 && opts[0]!.kind !== 'burn' && (
+      {chips.length > 0 && hand.burn === 'none' && (
+        <section className="jk-marbles" aria-label={t.marbles}>
+          <p className="jk-options-title">{t.marbles}</p>
+          <div className="jk-marble-row">
+            {chips.map((chip) => {
+              const able = hand.myTurn && can(card, chip.key);
+              return (
+                <button
+                  key={chip.key}
+                  className={`jk-chip ${chip.mine ? '' : 'other'}`}
+                  aria-pressed={pick === chip.key}
+                  disabled={!able}
+                  onClick={() => tapChip(chip.key)}
+                  aria-label={chip.number === null ? t.out : chip.mine ? t.myMarble(chip.number) : t.otherMarble(seats[Number(chip.key.split('.')[0])]?.name ?? '', chip.number)}
+                >
+                  <span className="jk-chip-ball" style={{ background: `var(--${chip.tone})` }}>
+                    {chip.number ?? '+'}
+                  </span>
+                  {chip.number === null && <span className="jk-chip-text">{t.out}</span>}
+                  {chip.number !== null && !chip.mine && <bdi className="jk-chip-text">{seats[Number(chip.key.split('.')[0])]?.name}</bdi>}
+                </button>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
+      {hand.myTurn && needsMarble && <p className="jk-phone-note">{t.pickMarble}</p>}
+      {hand.myTurn && buttons.length > 0 && (
         <div className="jk-options">
-          {opts.map((o) => (
-            <button key={o.id} className="jk-option" aria-pressed={hand.selected === o.id} onClick={() => select(o)}>
-              {o.label}
+          {buttons.map((o) => (
+            <button key={o.id} className="jk-option" aria-pressed={hand.selected === o.id} onClick={() => send({ select: o.id, turn: hand.turn })}>
+              {o.swap && pick !== null ? `${t.swapWithShort} ${o.swap.theirs}` : o.label}
             </button>
           ))}
         </div>
       )}
+      {hand.myTurn && shown && !buttons.includes(shown) && shown.kind !== 'burn' && <p className="jk-chosen">{shown.label}</p>}
 
-      {hand.myTurn && selected && (
-        <button className="button" onClick={() => send({ play: selected.id, turn: hand.turn })}>
-          {selected.kind === 'burn' ? t.burn : t.play}
+      {hand.myTurn && shown && (
+        <button className="button" onClick={() => send({ play: shown.id, turn: hand.turn })}>
+          {shown.kind === 'burn' ? t.burn : t.play}
         </button>
       )}
-      {hand.myTurn && card === null && <p className="jk-phone-note">{t.tapToPlay}</p>}
+      {hand.myTurn && card === null && <p className="jk-phone-note">{pick === null ? t.tapToPlay : t.pickCard}</p>}
+      {!hand.myTurn && card === null && <p className="jk-phone-note">{t.tapToSee}</p>}
     </>
   );
 }

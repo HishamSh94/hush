@@ -5,13 +5,15 @@ import { HOME, SAFE, baseOf, isSafe, stepsToSafe, type Board, type MarbleRef, ty
 export type LabelLanguage = 'en' | 'ar';
 
 /** "Your marble (12 from Safe)", "Omar's marble (on Base)"; in Arabic "كرتك (12 قبل الأمان)". */
-export function marbleName(board: Board, viewer: number, ref: MarbleRef, language: LabelLanguage = 'en'): string {
+export function marbleName(board: Board, viewer: number, ref: MarbleRef, language: LabelLanguage = 'en', numbers: number[][] = []): string {
   const seat = board.seats[ref.seat]!;
+  const n = numbers[ref.seat]?.[ref.marble] ?? 0;
+  const no = n > 0 ? ` ${n}` : '';
   if (language === 'ar') {
-    const who = ref.seat === viewer ? 'كرتك' : `كرة ${seat.name}`;
+    const who = ref.seat === viewer ? `كرتك${no}` : `كرة ${seat.name}${no}`;
     return `${who} (${where(board, ref, language)})`;
   }
-  const who = ref.seat === viewer ? 'Your marble' : `${seat.name}'s marble`;
+  const who = ref.seat === viewer ? `Your marble${no}` : `${seat.name}'s marble${no}`;
   return `${who} (${where(board, ref, language)})`;
 }
 
@@ -49,9 +51,9 @@ function goes(to: number, steps: number, back: boolean, language: LabelLanguage)
 const inSentence = (name: string) => name.replace(/^Your/, 'your');
 
 /** The button text for one move, as `viewer` sees it. */
-export function moveLabel(board: Board, viewer: number, move: Move, language: LabelLanguage = 'en'): string {
+export function moveLabel(board: Board, viewer: number, move: Move, language: LabelLanguage = 'en', numbers: number[][] = []): string {
   const c = move.changes;
-  const name = (ref: MarbleRef) => marbleName(board, viewer, ref, language);
+  const name = (ref: MarbleRef) => marbleName(board, viewer, ref, language, numbers);
   const ar = language === 'ar';
   switch (move.kind) {
     case 'out': {

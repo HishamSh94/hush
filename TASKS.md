@@ -127,6 +127,8 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
       every card rule, J asks which marbles (one swap = automatic), 30 s turn (server plays for you), computer player;
       1 player = v Computer, 2 = 1 v 1, 3-4 = 2 v 2; normal/short; 30 tests
 - [ ] Jakaroo on real devices (owner): 1 v Computer, then 1 v 1 and 2 v 2 with friends; send notes
+- [x] Jakaroo marble picker (owner 2026-12-17): marbles on the board carry numbers 1, 2, 3 on the TV; the phone shows them, pick a card and a marble in either order, what cannot move is greyed
+- [ ] Owner tries the new marble picker on a real phone (2+ marbles out, a 5, a 7 split, a J)
 - [x] Jakaroo v1.1: board like a real wooden board (octagon, 1-18 per side, Base in the corner), name +
       avatar under each Home pocket, deals 4-4-5 per deck, random first player, "Omar's turn" on TV and
       phones, tap any card to see what it does, POW! knock-out with a bonk-and-boing sound

@@ -106,6 +106,28 @@ describe('Jakaroo turns', () => {
     expect(after.seats[v.turn]!.cards).toBe(3);
   });
 
+  it('marbles on the board carry numbers; every option says which marble picks it', () => {
+    const t = oneVsOne();
+    for (let i = 0; i < 300; i++) {
+      const v = view(t);
+      if (v.stage !== 'play') break;
+      // Every marble on the board has a number, unique per player; marbles at Home have 0.
+      for (const s of v.seats) {
+        s.marbles.forEach((pos, m) => expect(s.numbers[m]! > 0).toBe(pos !== HOME));
+        const used = s.numbers.filter((n) => n > 0);
+        expect(new Set(used).size).toBe(used.length);
+      }
+      const p = mine(t, v.seats[v.turn]!.id);
+      if (p.stage === 'play') {
+        for (const o of p.options) {
+          if (o.kind === 'burn' || o.kind === 'skip') expect(o.picks).toEqual([]);
+          else expect(o.picks.length).toBeGreaterThan(0);
+        }
+      }
+      t.advance(TURN_SECONDS * 1000);
+    }
+  });
+
   it('when the turn timer runs out, the server plays for you', () => {
     const t = oneVsOne();
     const v = view(t) as { turn: number };

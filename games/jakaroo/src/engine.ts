@@ -315,3 +315,39 @@ export function legalMoves(board: Board, seat: number, hand: Card[]): Move[] {
 export function burnMoves(hand: Card[]): Move[] {
   return hand.map((_, card) => ({ card, kind: 'burn' as const, changes: [], knocked: [] }));
 }
+
+/**
+ * The numbers on a player's marbles: 0 at Home; a marble that comes out gets the lowest number not used
+ * by their other marbles on the board, and keeps it until it is knocked back Home. With three out: 1, 2, 3.
+ */
+export function renumber(previous: readonly number[], marbles: readonly number[]): number[] {
+  const next = marbles.map((pos, i) => (pos === HOME ? 0 : (previous[i] ?? 0)));
+  next.forEach((n, i) => {
+    if (n !== 0 || marbles[i] === HOME) return;
+    let free = 1;
+    while (next.includes(free)) free++;
+    next[i] = free;
+  });
+  return next;
+}
+
+/**
+ * Which marble a play is picked by on the phone: "seat.marble" for a marble on the board, "home.seat" for
+ * bringing one out. A 7 split belongs to both its marbles, a J to the player's own marble; a 10 skip and a
+ * burn to none.
+ */
+export function pickKeys(move: Move): string[] {
+  const c = move.changes;
+  switch (move.kind) {
+    case 'out':
+      return [`home.${c[0]!.seat}`];
+    case 'split':
+      return c.map((x) => `${x.seat}.${x.marble}`);
+    case 'forward':
+    case 'back':
+    case 'swap':
+      return [`${c[0]!.seat}.${c[0]!.marble}`];
+    default:
+      return [];
+  }
+}

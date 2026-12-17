@@ -10,6 +10,8 @@ import {
   movesForCard,
   newDeck,
   nextSeat,
+  pickKeys,
+  renumber,
   stepsToSafe,
   tipOf,
   type Board,
@@ -230,5 +232,31 @@ describe('partners', () => {
       { seat: 2, marble: 2, from: 50, to: 51 },
       { seat: 2, marble: 2, from: 50, to: 61 },
     ]);
+  });
+});
+
+describe('marble numbers and picking on the phone', () => {
+  it('a marble that comes out gets the lowest free number and keeps it until it goes Home', () => {
+    expect(renumber([0, 0, 0, 0], [HOME, HOME, HOME, HOME])).toEqual([0, 0, 0, 0]);
+    expect(renumber([0, 0, 0, 0], [5, HOME, HOME, HOME])).toEqual([1, 0, 0, 0]);
+    expect(renumber([1, 0, 0, 0], [9, 5, HOME, HOME])).toEqual([1, 2, 0, 0]);
+    expect(renumber([1, 2, 0, 0], [9, 12, 5, HOME])).toEqual([1, 2, 3, 0]);
+    // Marble 1 is knocked Home: the others keep 2 and 3; the next one out takes 1.
+    expect(renumber([1, 2, 3, 0], [HOME, 12, 5, HOME])).toEqual([0, 2, 3, 0]);
+    expect(renumber([0, 2, 3, 0], [HOME, 12, 5, 5])).toEqual([0, 2, 3, 1]);
+    // In Safe it is still on the board: it keeps its number.
+    expect(renumber([0, 2, 3, 1], [HOME, SAFE, 5, 5])).toEqual([0, 2, 3, 1]);
+  });
+
+  it('each play is picked by its marble: Out, both halves of a 7, your own marble for a J, none for a 10 skip', () => {
+    const b = board({ 0: [20, 40, HOME, HOME], 1: [60, HOME, HOME, HOME] });
+    expect(moves(b, 0, 'A').filter((m) => m.kind === 'out').map(pickKeys)).toEqual([['home.0']]);
+    expect(moves(b, 0, '8').map(pickKeys)).toEqual([['0.0'], ['0.1']]);
+    expect(moves(b, 0, '7').find((m) => m.kind === 'split')!.changes.length).toBe(2);
+    expect(pickKeys(moves(b, 0, '7').find((m) => m.kind === 'split')!)).toEqual(['0.0', '0.1']);
+    expect(new Set(moves(b, 0, 'J').map((m) => pickKeys(m)[0]))).toEqual(new Set(['0.0', '0.1']));
+    expect(moves(b, 0, '10').filter((m) => m.kind === 'skip').map(pickKeys)).toEqual([[]]);
+    // A 5 can move an opponent's marble: it is picked by that marble.
+    expect(moves(b, 0, '5').map(pickKeys).flat()).toContain('1.0');
   });
 });

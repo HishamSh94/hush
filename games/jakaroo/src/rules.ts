@@ -7,6 +7,8 @@ import { chooseMove } from './bot.ts';
 import {
   HOME,
   applyMove,
+  pickKeys,
+  renumber,
   burnMoves,
   legalMoves,
   newDeck,
@@ -49,6 +51,8 @@ export const jakaroo: GameRules = {
 
     // Play
     let board: Board | null = null;
+    /** The number on each marble on the board, per seat (see renumber). */
+    let numbers: number[][] = [];
     const tones: Tone[] = [];
     /** Seats the server plays for (the computer, and anyone who left the room). */
     const bots = new Set<number>();
@@ -203,6 +207,7 @@ export const jakaroo: GameRules = {
         tone: tones[i]!,
         bot: bots.has(i),
         marbles: [...s.marbles],
+        numbers: [...(numbers[i] ?? s.marbles.map(() => 0))],
         cards: hands[i]?.length ?? 0,
         skipped: skipped.has(i),
         knocks: knocks[i] ?? 0,
@@ -231,8 +236,9 @@ export const jakaroo: GameRules = {
                 id,
                 card: m.card,
                 kind: m.kind,
-                label: moveLabel(board!, i, m, language),
-                ...(m.kind === 'swap' ? { swap: { mine: marbleName(board!, i, m.changes[0]!, language), theirs: marbleName(board!, i, m.changes[1]!, language) } } : {}),
+                label: moveLabel(board!, i, m, language, numbers),
+                picks: pickKeys(m),
+                ...(m.kind === 'swap' ? { swap: { mine: marbleName(board!, i, m.changes[0]!, language, numbers), theirs: marbleName(board!, i, m.changes[1]!, language, numbers) } } : {}),
               }))
             : [],
           selected: mine ? selected : null,
@@ -265,6 +271,7 @@ export const jakaroo: GameRules = {
       if (burnReason === 'skipped') skipped.delete(seat);
       const hitAt = move.knocked.map((k) => b.seats[k.seat]!.marbles[k.marble]!);
       applyMove(b, move);
+      numbers = b.seats.map((s, i) => renumber(numbers[i] ?? [], s.marbles));
       knocks[seat] = (knocks[seat] ?? 0) + move.knocked.filter((k) => b.seats[k.seat]!.team !== b.seats[seat]!.team).length;
       const name = b.seats[seat]!.name;
       const skippedName = move.skip !== undefined ? b.seats[move.skip]!.name : '';

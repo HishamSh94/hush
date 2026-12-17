@@ -31,6 +31,8 @@ export interface SeatView {
   tone: Tone;
   bot: boolean;
   marbles: number[];
+  /** The number on each marble while it is on the board (1, 2, 3…); 0 at Home. */
+  numbers: number[];
   /** Cards left in hand (the TV never sees which). */
   cards: number;
   /** Will lose their next turn (a 10 was played on them). */
@@ -82,6 +84,8 @@ export interface MoveOption {
   card: number;
   kind: MoveKind;
   label: string;
+  /** The marbles this play is picked by on the phone ("seat.marble", or "home.seat" to bring one out). */
+  picks: string[];
   /** J: the two marbles, so the phone can ask "which of yours?", then "with which?". */
   swap?: { mine: string; theirs: string };
 }

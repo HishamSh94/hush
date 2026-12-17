@@ -316,7 +316,12 @@ function Board({ view, avatarOf }: { view: PlayView; avatarOf: (id: string) => s
                 >
                   <circle cx={3} cy={4} r={19} fill="var(--ink)" />
                   <circle r={19} fill={tone(s.tone)} stroke="var(--ink)" strokeWidth={4} />
-                  <circle cx={-6} cy={-7} r={6} fill="var(--paper)" opacity={0.7} />
+                  {/* Marbles on the board carry their number (the phone picks them by it); a plain shine at Home. */}
+                  {(s.numbers?.[marble] ?? 0) > 0 ? (
+                    <text className="jk-marble-no">{s.numbers[marble]}</text>
+                  ) : (
+                    <circle cx={-6} cy={-7} r={6} fill="var(--paper)" opacity={0.7} />
+                  )}
                 </g>
               </Marble>
             );
