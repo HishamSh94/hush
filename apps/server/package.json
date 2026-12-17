@@ -19,7 +19,8 @@
     "@hush/game-tap-rush": "*",
     "@hush/sdk": "*",
     "@hush/shared": "*",
-    "@hush/game-jakaroo": "*"
+    "@hush/game-jakaroo": "*",
+    "@hush/game-goal-rush": "*"
   },
   "devDependencies": {
     "@colyseus/sdk": "^0.18.10",

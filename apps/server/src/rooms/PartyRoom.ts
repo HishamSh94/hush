@@ -70,6 +70,8 @@ export const PartyState = schema(
     paused: t.boolean().default(false),
     /** The game's shared view, as JSON text (each game decides its shape). */
     gameView: t.string().default(''),
+    /** The game just played ended with the computer winning (results name no player as winner). */
+    computerWon: t.boolean().default(false),
   },
   'PartyState',
 );
@@ -377,6 +379,7 @@ export class PartyRoom extends Room<{ state: PartyState }> {
     this.state.phaseEndsAt = 0;
     this.state.gameView = '';
     this.state.paused = false;
+    this.state.computerWon = false;
     this.setPhase('playing');
     stats.gameStarted(rules.info.id);
     this.gameRunning = true;
@@ -416,7 +419,8 @@ export class PartyRoom extends Room<{ state: PartyState }> {
         const player = this.state.players.get(playerId);
         if (player) player.score = total;
       },
-      onEnd: () => {
+      onEnd: (result) => {
+        this.state.computerWon = result.computerWon === true;
         stats.gameFinished(rules.info.id);
         this.gameRunning = false;
         this.state.paused = false;
@@ -447,6 +451,7 @@ export class PartyRoom extends Room<{ state: PartyState }> {
     this.state.phaseEndsAt = 0;
     this.state.gameView = '';
     this.state.paused = false;
+    this.state.computerWon = false;
     this.setPhase('lobby');
   }
 

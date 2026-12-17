@@ -153,7 +153,7 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
       word on their phone except the Imposter, who gets a close but different word (or no word);
       each player gives a one-word hint in turn, then everyone votes who the Imposter is on the phone;
       the Imposter scores by surviving the vote or by guessing the real word. Content: word pairs per language
-- [ ] **Goal Rush** (Arabic: **جوول رش**), live action, 1 v 1 or 2 v 2 (computer fills empty seats; 1 player = v Computer):
+- [x] **Goal Rush** (Arabic: **جوول رش**), live action, 1 v 1 or 2 v 2 (computer fills empty seats; 1 player = v Computer):
       an octagon arena on the TV in the Pop Party look (our own design, not a copy of any table game);
       each player guards a goal on one side (1 v 1: two goals facing, the other sides walls; 2 v 2: four goals,
       teammates opposite). Phone = controller: hold ◀ Left / Right ▶ to slide your paddle along your goal,
@@ -165,6 +165,12 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
       no scrolling, no accidental zoom). Browser: a "turn your phone sideways" picture until it is turned (iPhone
       Safari cannot lock it; Android Chrome locks it in full screen); in the phone apps (Phase 2) the game screen
       locks to landscape by itself. Back to upright when the game ends
+      Built 2026-12-17 (games/goal-rush): 3/5/7 lives; second ball every 30 s; ball speeds up; computer fills empty
+      goals and takes over an offline phone; a goal = 100 points to whoever touched the ball last, winners +300;
+      "Full screen, sideways" on Android, "Play upright" fallback; SDK ctx.every() for live games; results say
+      "The computer wins!" when it does (Jakaroo too)
+- [ ] Owner plays Goal Rush on the TV + phones (1 v Computer, then 1 v 1 and 2 v 2): is the ball too fast or slow?
+      the computer too strong or weak? do the buttons feel instant over Wi-Fi / mobile data?
 - [ ] Owner: check the names "Who is the Imposter?" and "برا السالفة" are free to use (an Arabic party app
       already uses "برا السالفة"; ours must stay our own format, look and words)
 

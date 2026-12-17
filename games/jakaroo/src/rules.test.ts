@@ -234,3 +234,14 @@ describe('Jakaroo deals', () => {
     expect(firsts.size).toBe(2);
   });
 });
+
+describe('Jakaroo against the computer', () => {
+  it('when the computer wins, the results say so (no player named as winner)', () => {
+    const t = start(['Ali']);
+    t.input('Ali', { tone: 'coral' });
+    t.input('Ali', { start: true });
+    expect(playOut(t)).toBe(true);
+    const winner = (view(t) as { winner?: number }).winner;
+    expect(t.endResult()).toEqual({ computerWon: winner === 1 });
+  });
+});

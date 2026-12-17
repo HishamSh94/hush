@@ -200,3 +200,57 @@ describe('pause (leader)', () => {
     expect(seen[1]! - seen[0]!).toBe(1_500);
   });
 });
+
+describe('every (live action games)', () => {
+  /** "Ticks": counts a tick every 100 ms; the phase timer still works beside it; ends after 1 s. */
+  const ticks: GameRules = {
+    info: { id: 'ticks', name: 'Ticks', tagline: 'test', minPlayers: 1, maxPlayers: 10 },
+    create() {
+      let n = 0;
+      let stop: () => void = () => {};
+      return {
+        start(ctx) {
+          ctx.setPhase('play', 1);
+          stop = ctx.every(100, () => ctx.setView({ n: ++n }));
+        },
+        onInput(ctx, _id, input) {
+          if (input === 'stop') stop();
+          if (input === 'phase') ctx.setPhase('other', 5);
+        },
+        onPhaseEnd(ctx) {
+          ctx.endGame();
+        },
+      };
+    },
+  };
+
+  it('ticks beside the phase timer, a new phase does not stop it, and the game end does', () => {
+    const t = testGame(ticks, ['Ali']);
+    t.start();
+    t.advance(350);
+    expect(t.view()).toEqual({ n: 3 });
+    t.input('Ali', 'phase');
+    t.advance(300);
+    expect(t.view()).toEqual({ n: 6 });
+    t.advance(5000);
+    expect(t.ended()).toBe(true);
+    const at = t.view();
+    t.advance(1000);
+    expect(t.view()).toEqual(at);
+  });
+
+  it('skips ticks while paused, and can be stopped', () => {
+    const t = testGame(ticks, ['Ali']);
+    t.start();
+    t.advance(200);
+    t.session.pause();
+    t.advance(500);
+    expect(t.view()).toEqual({ n: 2 });
+    t.session.resume();
+    t.advance(200);
+    expect(t.view()).toEqual({ n: 4 });
+    t.input('Ali', 'stop');
+    t.advance(300);
+    expect(t.view()).toEqual({ n: 4 });
+  });
+});

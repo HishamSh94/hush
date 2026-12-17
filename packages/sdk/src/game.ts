@@ -101,6 +101,11 @@ export interface GameContext {
    * hideTimer: run the timer but don't show a countdown (e.g. a surprise "GO!").
    */
   setPhase(name: string, seconds?: number, options?: { hideTimer?: boolean }): void;
+  /**
+   * For live action games: calls `fn` every `ms` (e.g. 33 for 30 times a second) until the returned
+   * function is called or the game ends. Separate from the phase timer. Skipped while paused.
+   */
+  every(ms: number, fn: () => void): () => void;
   /** What the TV and every phone see. Plain data (it is sent as JSON). */
   setView(view: unknown): void;
   /** What only one player's phone sees (secret clues, "too early!"). */
@@ -108,13 +113,21 @@ export interface GameContext {
   /** Give (or with a negative number, take) points. */
   addScore(playerId: string, points: number): void;
   score(playerId: string): number;
-  /** The game is over: the platform shows the final scores. */
-  endGame(): void;
+  /**
+   * The game is over: the platform shows the final scores. computerWon: the computer beat the players
+   * (e.g. playing alone against it), so the results say so instead of naming a player as the winner.
+   */
+  endGame(result?: GameEndResult): void;
   /**
    * This game's notebook for the whole room: kept from one play to the next (Play again, or picking
    * the game again), gone when the room closes. Plain data only. E.g. which questions were asked.
    */
   memory: Record<string, unknown>;
+}
+
+/** How a game ended, for the results screen. */
+export interface GameEndResult {
+  computerWon?: boolean;
 }
 
 /** One running game. Keeps its own state in the closure that `create()` returns. */
@@ -149,7 +162,7 @@ export interface GameHost {
   onView(view: unknown): void;
   onPrivateView(playerId: string, view: unknown): void;
   onScore(playerId: string, total: number): void;
-  onEnd(): void;
+  onEnd(result: GameEndResult): void;
   /** Game code threw an error. The engine stops the game; the host should log this. */
   onCrash(error: unknown): void;
 }
@@ -181,6 +194,8 @@ export class GameSession {
   private hiddenTimer = false;
 
   private readonly memory: Record<string, unknown>;
+  /** Repeating ticks (ctx.every): their cancel functions. */
+  private readonly tickers = new Set<() => void>();
 
   /** `memory`: the room's notebook for this game (see GameContext.memory); the host keeps it between plays. */
   constructor(rules: GameRules, host: GameHost, options: GameOptions = {}, memory: Record<string, unknown> = {}) {
@@ -257,6 +272,8 @@ export class GameSession {
     this.pausedAt = 0;
     this.pausedLeft = 0;
     this.clearTimer();
+    for (const cancel of [...this.tickers]) cancel();
+    this.tickers.clear();
   }
 
   /** Starts the phase timer: after `ms`, the game's onPhaseEnd(name), if still in that phase. */
@@ -323,10 +340,31 @@ export class GameSession {
         this.host.onScore(playerId, total);
       },
       score: (playerId) => this.scores.get(playerId) ?? 0,
-      endGame: () => {
+      endGame: (result) => {
         if (!this.running) return;
         this.stop();
-        this.host.onEnd();
+        this.host.onEnd({ computerWon: result?.computerWon === true });
+      },
+      every: (ms, fn) => {
+        let cancelNext: (() => void) | null = null;
+        let live = this.running;
+        const cancel = () => {
+          live = false;
+          cancelNext?.();
+          this.tickers.delete(cancel);
+        };
+        const schedule = () => {
+          cancelNext = this.host.setTimer(Math.max(5, ms), () => {
+            if (!live || !this.running) return;
+            if (!this.isPaused) this.guard(fn);
+            if (live && this.running) schedule();
+          });
+        };
+        if (live) {
+          this.tickers.add(cancel);
+          schedule();
+        }
+        return cancel;
       },
       memory: this.memory,
     };

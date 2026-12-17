@@ -13,6 +13,7 @@ const TEXT = texts(
   {
     over: 'Game over',
     won: 'You won!',
+    computerWon: 'The computer won',
     place: (place: number) => `You came ${ORDINAL[place] ?? `${place}th`}`,
     points: (n: number) => `${n.toLocaleString('en')} points`,
     again: (game: string) => `Play ${game} again`,
@@ -25,6 +26,7 @@ const TEXT = texts(
   {
     over: 'انتهت اللعبة',
     won: 'فزت!',
+    computerWon: 'الكمبيوتر فاز',
     place: (place) => `جئت في المركز ${AR_ORDINAL[place] ?? place}`,
     points: (n) => arCount(n, 'نقطة واحدة', 'نقطتان', 'نقاط', 'نقطة'),
     again: (game) => `العب ${game} مرة أخرى`,
@@ -48,6 +50,7 @@ export function PhoneResults({ snapshot, connection, me, isLeader }: Props) {
   const language = useLanguage();
   const ranked = rankPlayers(snapshot.players);
   const mine = ranked.find((p) => p.id === me.id);
+  const computerWon = snapshot.game?.computerWon === true;
   const leaderName = snapshot.players.find((p) => p.id === snapshot.leaderId)?.name ?? t.theLeader;
   const gameId = snapshot.game?.id ?? '';
   const info = PHONE_GAMES[gameId]?.info;
@@ -58,8 +61,8 @@ export function PhoneResults({ snapshot, connection, me, isLeader }: Props) {
       <p className="tag game-over">{t.over}</p>
       {mine && (
         <>
-          <div className={`place-card sticker ${mine.place === 1 ? 'tone-yellow' : 'tone-lavender'}`}>
-            <span className="place-big">{mine.place === 1 ? t.won : t.place(mine.place)}</span>
+          <div className={`place-card sticker ${mine.place === 1 && !computerWon ? 'tone-yellow' : 'tone-lavender'}`}>
+            <span className="place-big">{computerWon ? t.computerWon : mine.place === 1 ? t.won : t.place(mine.place)}</span>
             <span className="place-points">{t.points(mine.score)}</span>
           </div>
         </>

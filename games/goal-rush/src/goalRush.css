@@ -1,0 +1,101 @@
+/* Goal Rush screens. Class names start with gr- so they never clash with other games.
+   Colours and the "sticker" outline come from @hush/theme (pop.css), loaded by the app. */
+
+/* ---------- TV ---------- */
+.gr-tv { position: relative; height: 100%; overflow: hidden; padding: 3vh 4vw; }
+.gr-center { display: flex; align-items: center; justify-content: center; }
+.gr-tag { font-size: 2.8vh; padding: 0.3vh 2.2vh; text-transform: none; letter-spacing: 0; background: var(--ink); color: var(--yellow); }
+.gr-how { max-width: 84vw; padding: 4vh 5vh; border-radius: 4vh; background: var(--paper); }
+.gr-how h1 { margin: 2vh 0 1.5vh; font-size: 6vh; line-height: 1.1; }
+.gr-how ol { margin: 0 0 3vh; padding-inline-start: 4vh; display: grid; gap: 1vh; font-size: 3.2vh; font-weight: 700; }
+.gr-soon { margin: 2.5vh 0 0; font-size: 3vh; font-weight: 700; color: var(--ink-soft); }
+
+.gr-game { display: flex; align-items: center; justify-content: center; gap: 4vw; }
+.gr-arena-wrap { position: relative; height: 94vh; aspect-ratio: 1; flex: none; }
+.gr-arena { width: 100%; height: 100%; display: block; overflow: visible; }
+.gr-side { flex: 0 1 34vw; min-width: 0; }
+
+.gr-teams { display: flex; flex-direction: column; gap: 1.6vh; }
+.gr-how .gr-teams { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 2vh 3vh; }
+.gr-team { display: flex; flex-direction: column; gap: 1.2vh; }
+.gr-how .gr-team { flex-direction: row; flex-wrap: wrap; align-items: center; }
+.gr-team-name { margin: 0; font-size: 2.6vh; font-weight: 800; color: var(--ink-soft); }
+.gr-vs { margin: 0.4vh 0 0; font-size: 3vh; font-weight: 800; color: var(--ink-soft); text-align: center; }
+.gr-player {
+  display: flex; align-items: center; gap: 1.2vh; padding: 1vh 1.8vh; border-radius: 99px;
+  background: var(--paper); font-size: 3vh; font-weight: 700; min-width: 0;
+}
+.gr-player .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gr-player.out { opacity: 0.5; }
+.gr-swatch { flex: none; width: 2.6vh; height: 2.6vh; border-radius: 50%; border: calc(var(--line) * 0.5) solid var(--ink); }
+.gr-lives { flex: none; display: flex; gap: 0.6vh; font-size: 2.4vh; }
+.gr-lives i { width: 1.8vh; height: 1.8vh; border-radius: 50%; border: 0.4vh solid var(--ink); }
+
+.gr-count {
+  position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none;
+  font-size: 22vh; font-weight: 800; color: var(--text); text-shadow: 0.6vh 0.8vh 0 var(--paper);
+  animation: gr-pop 0.9s ease-out both;
+}
+.gr-banner {
+  position: absolute; left: 50%; top: 50%; translate: -50% -50%; padding: 2vh 5vh; border-radius: 4vh;
+  font-size: 9vh; font-weight: 800; white-space: nowrap; max-width: 90vw; overflow: hidden; text-overflow: ellipsis;
+  background: var(--yellow); color: var(--on-tone); pointer-events: none;
+}
+.gr-goal { animation: gr-pop 0.5s cubic-bezier(.2, 1.6, .4, 1) both; }
+.gr-win { background: var(--teal); animation: gr-pop 0.6s cubic-bezier(.2, 1.6, .4, 1) both; }
+.gr-kick { fill: none; stroke-width: 10; animation: gr-kick 0.35s ease-out forwards; }
+
+@keyframes gr-pop { from { scale: 0.3; opacity: 0; } 60% { opacity: 1; } to { scale: 1; } }
+@keyframes gr-kick { from { r: 30; opacity: 1; } to { r: 95; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .gr-count, .gr-goal, .gr-win, .gr-kick { animation-duration: 0.01s; }
+}
+
+/* ---------- Phone ---------- */
+.gr-phone { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; padding: 8px 0; }
+.gr-where { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 18px; text-align: start; }
+.gr-me-swatch { flex: none; width: 26px; height: 26px; border-radius: 50%; border: 3px solid var(--ink); }
+.gr-me-swatch.big { width: 34px; height: 34px; }
+.gr-turn { margin: 0; font-size: 22px; font-weight: 800; }
+.gr-turn-why { margin: 0; color: var(--ink-soft); font-weight: 700; }
+.gr-turn-pic { width: 120px; height: 120px; }
+.gr-turn-phone { transform-origin: 60px 58px; animation: gr-rotate 2.4s ease-in-out infinite; }
+@keyframes gr-rotate { 0%, 25% { transform: rotate(0); } 55%, 85% { transform: rotate(90deg); } 100% { transform: rotate(0); } }
+.gr-result { margin: 20px 0 0; font-size: 34px; font-weight: 800; }
+
+/* The pad covers the whole screen; the leader's Pause / End game and the pause card float above it. */
+.gr-pad {
+  position: fixed; inset: 0; z-index: 20; background: var(--cream);
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px;
+  padding: max(14px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));
+  touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+}
+.gr-pad-dirs { display: flex; gap: 14px; height: 100%; max-height: 300px; }
+.gr-pad.axis-y .gr-pad-dirs { flex-direction: column; }
+.gr-dir, .gr-shoot {
+  border: 5px solid var(--ink); box-shadow: 5px 6px 0 var(--ink); color: var(--on-tone); font: inherit; font-weight: 800;
+  cursor: pointer; touch-action: none; -webkit-tap-highlight-color: transparent; user-select: none;
+}
+.gr-dir { flex: 1; min-width: 0; border-radius: 28px; background: var(--me, var(--lavender)); font-size: 48px; }
+.gr-dir.held { transform: translate(3px, 4px); box-shadow: 2px 2px 0 var(--ink); filter: brightness(0.92); }
+.gr-shoot {
+  justify-self: center; width: min(100%, 300px); aspect-ratio: 1; max-height: 100%; border-radius: 50%;
+  background: var(--coral); font-size: 34px;
+}
+.gr-shoot:active:not(:disabled) { transform: translate(3px, 4px) scale(0.97); box-shadow: 2px 2px 0 var(--ink); }
+.gr-dir:disabled, .gr-shoot:disabled { opacity: 0.35; box-shadow: none; }
+.gr-pad-info { display: flex; flex-direction: column; align-items: center; gap: 10px; max-width: 160px; text-align: center; }
+.gr-pad-lives { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 0; }
+.gr-pad-lives i { width: 16px; height: 16px; border-radius: 50%; background: var(--me); border: 3px solid var(--ink); }
+.gr-out { margin: 0; font-weight: 800; }
+/* Upright: directions along the bottom, SHOOT above. */
+@media (orientation: portrait) {
+  .gr-pad { grid-template-columns: 1fr; grid-template-rows: auto 1fr auto; padding-top: 70px; }
+  .gr-pad-info { grid-row: 1; justify-self: center; }
+  .gr-shoot { grid-row: 2; width: min(70vw, 260px); }
+  .gr-pad-dirs { grid-row: 3; height: 150px; }
+}
+body:has(.gr-pad) .leader-bar {
+  position: fixed; z-index: 30; top: 6px; inset-inline: 0; margin-inline: auto; width: max-content;
+}
+body:has(.gr-pad) .pause-card { position: fixed; z-index: 31; inset-inline: 16px; top: 50%; translate: 0 -50%; }

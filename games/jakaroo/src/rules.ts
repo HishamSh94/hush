@@ -51,6 +51,7 @@ export const jakaroo: GameRules = {
 
     // Play
     let board: Board | null = null;
+    let computerWon = false;
     /** The number on each marble on the board, per seat (see renumber). */
     let numbers: number[][] = [];
     const tones: Tone[] = [];
@@ -311,6 +312,8 @@ export const jakaroo: GameRules = {
         if (s.id === CPU_ID) return;
         ctx.addScore(s.id, (s.team === winner ? 100 : 0) + (knocks[i] ?? 0) * 10);
       });
+      // Only the computer on the winning team: the results say the computer won.
+      computerWon = b.seats.every((s) => s.team !== winner || s.id === CPU_ID);
       ctx.setPhase('over', OVER_SECONDS);
       ctx.setView({ stage: 'over', mode, holes, seats: seatViews(), winner, last } satisfies JakarooView);
     }
@@ -333,7 +336,7 @@ export const jakaroo: GameRules = {
       onPhaseEnd(ctx, phase) {
         if (phase === 'setup') begin(ctx);
         else if (phase === 'turn' || phase === 'cpu') autoPlay(ctx);
-        else if (phase === 'over') ctx.endGame();
+        else if (phase === 'over') ctx.endGame({ computerWon });
       },
 
       onInput(ctx, playerId, raw) {

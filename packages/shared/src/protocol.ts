@@ -65,6 +65,8 @@ export interface GameSnapshot {
   paused: boolean;
   /** What the game shows on the TV and every phone (the game decides its shape). */
   view: unknown;
+  /** The game ended with the computer beating the players: the results don't name a player as winner. */
+  computerWon?: boolean;
 }
 
 export interface RoomSnapshot {

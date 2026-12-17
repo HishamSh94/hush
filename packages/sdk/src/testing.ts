@@ -7,7 +7,7 @@
 //   expect(t.score('Ali')).toBe(100);
 
 import type { PhaseInfo } from '@hush/shared';
-import { GameSession, resolveOptions, type GamePlayer, type GameRules } from './game.ts';
+import { GameSession, resolveOptions, type GameEndResult, type GamePlayer, type GameRules } from './game.ts';
 
 interface Timer {
   at: number;
@@ -31,6 +31,8 @@ export interface TestGame {
   privateView<T = any>(playerId: string): T;
   score(playerId: string): number;
   ended(): boolean;
+  /** How the game ended (null while it runs). */
+  endResult(): GameEndResult | null;
   /** Error thrown by game code, if any. */
   crash: unknown;
 }
@@ -54,6 +56,7 @@ export function testGame(
   const privateViews = new Map<string, unknown>();
   const scores = new Map<string, number>();
   let ended = false;
+  let endResult: GameEndResult | null = null;
 
   const players: GamePlayer[] = names.map((name, i) => ({ id: name, name, seat: i + 1, connected: true }));
 
@@ -69,6 +72,8 @@ export function testGame(
         const next = timers.filter((t) => !t.cancelled && t.at <= until).sort((a, b) => a.at - b.at)[0];
         if (!next) break;
         next.cancelled = true;
+        // Drop finished and cancelled timers, so long live games (a tick every 33 ms) stay quick to test.
+        for (let i = timers.length - 1; i >= 0; i--) if (timers[i]!.cancelled) timers.splice(i, 1);
         clock = next.at;
         next.fn();
       }
@@ -85,6 +90,7 @@ export function testGame(
     privateView: (playerId) => (privateViews.get(playerId) ?? null) as any,
     score: (playerId) => scores.get(playerId) ?? 0,
     ended: () => ended,
+    endResult: () => endResult,
   };
 
   result.session = new GameSession(rules, {
@@ -104,7 +110,10 @@ export function testGame(
     onView: (v) => (view = JSON.parse(JSON.stringify(v))), // like the real network: plain data only
     onPrivateView: (id, v) => privateViews.set(id, JSON.parse(JSON.stringify(v))),
     onScore: (id, total) => scores.set(id, total),
-    onEnd: () => (ended = true),
+    onEnd: (r) => {
+      ended = true;
+      endResult = r;
+    },
     onCrash: (error) => (result.crash = error),
   }, gameOptions, options.memory);
 

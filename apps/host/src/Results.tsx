@@ -12,6 +12,7 @@ const TEXT = texts(
     wins: ' wins!',
     tie: "It's a tie!",
     over: 'Game over',
+    computerWins: 'The computer wins!',
     next: 'The party leader can play again or go back to the lobby on their phone.',
   },
   {
@@ -20,6 +21,7 @@ const TEXT = texts(
     wins: ' يفوز!',
     tie: 'تعادل!',
     over: 'انتهت اللعبة',
+    computerWins: 'الكمبيوتر فاز!',
     next: 'يستطيع قائد الحفلة اللعب مجددًا أو العودة إلى الردهة من هاتفه.',
   },
 );
@@ -43,7 +45,9 @@ export function Results({ snapshot }: { snapshot: RoomSnapshot }) {
     <main className="results">
       <span className="tag game-tag tone-teal">{name} · {t.final}</span>
       <h1 className="results-title">
-        {winners.length === 1 ? (
+        {snapshot.game?.computerWon ? (
+          t.computerWins
+        ) : winners.length === 1 ? (
           <>
             <bdi>{winners[0]!.name}</bdi>
             {t.wins}
