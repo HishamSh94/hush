@@ -148,6 +148,14 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
 - [x] Sound effects on the TV; how-to-play in Clue Card
 - [x] How-to-play in every game (Quick Quiz and Fake Facts added: 20 s, the leader can skip with Let's play)
 
+## Step 4b - More games (owner picks, 2026-12-17)
+- [ ] **Who is the Imposter?** (Arabic: **برا السالفة**), hidden word, 4+ players: everyone gets the same secret
+      word on their phone except the Imposter, who gets a close but different word (or no word);
+      each player gives a one-word hint in turn, then everyone votes who the Imposter is on the phone;
+      the Imposter scores by surviving the vote or by guessing the real word. Content: word pairs per language
+- [ ] Owner: check the names "Who is the Imposter?" and "برا السالفة" are free to use (an Arabic party app
+      already uses "برا السالفة"; ours must stay our own format, look and words)
+
 ## Step 5 - Content, polish, deploy (weeks 20-22)
 - [ ] Content volume: 300 questions, 100 bluff prompts, 300 clue words per language
 - [x] Landing page (computers and TVs at hushparty.app, everyone at /about), privacy policy (/privacy), terms (/terms)
