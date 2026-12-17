@@ -224,7 +224,7 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
       in Football; "most World Cups" stays Brazil (5)
 - [x] Website polish (2026-12-17): app icon (browser tab, bookmarks, phone home screen), link preview card for
       WhatsApp and others (og-image.png), Add to Home Screen opens full-screen (manifest), game pictures on the about page
-- [x] Logo face (owner 2026-12-17): the owner's own drawing (avatar style, yellow badge; packages/theme/src/logo-face.png)
+- [x] Logo face (owner 2026-12-17): the owner's own drawing (avatar style, yellow badge; packages/theme/src/logo-face.webp)
       above the "hush party!" badge on every page and beside it in the TV lobby; app icons, browser icons and the link
       card are made from it
 - [ ] Owner reviews the new Fake Facts prompts (ids 41+) and Clue Card words (ids 160+ EN, 175+ AR), Arabic especially
