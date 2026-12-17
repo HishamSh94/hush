@@ -161,6 +161,10 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
       every goal let in takes one; at 0 your goal is walled off; last player or team standing wins (2-3 min).
       The ball speeds up over time; sometimes a second ball. Server runs the ball ~30 times a second, the TV
       smooths the movement; no new paid tools (own simple physics). Best on the Render Starter plan
+      Phone held sideways (landscape) like a game pad: ◀ ▶ under the left thumb, Shoot under the right (big buttons,
+      no scrolling, no accidental zoom). Browser: a "turn your phone sideways" picture until it is turned (iPhone
+      Safari cannot lock it; Android Chrome locks it in full screen); in the phone apps (Phase 2) the game screen
+      locks to landscape by itself. Back to upright when the game ends
 - [ ] Owner: check the names "Who is the Imposter?" and "برا السالفة" are free to use (an Arabic party app
       already uses "برا السالفة"; ours must stay our own format, look and words)
 
