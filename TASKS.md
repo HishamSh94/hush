@@ -107,8 +107,8 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
 - [ ] Quick Quiz on the real iPhone + TCL TV (owner)
 - [x] No repeated questions in a room until a set is used up (games get a per-room memory: ctx.memory)
 - [x] More categories and questions (owner picked, 2026-12-17): 7 new categories (Movies & TV, Music, Geography & flags,
-      Food, Science & nature, Arab world, Kids) + General and Football grown to 60 each: 535 questions in English,
-      537 in Arabic (Arabic files have their own Arab films, singers, food and history). Every question has a level
+      Food, Science & nature, Arab world, Kids) + General and Football grown to 60 each: 529 questions in English,
+      538 in Arabic (Arabic files have their own Arab films, singers, food and history). Every question has a level
 - [x] Leader picks Easy (easy questions only) or Hard (medium + hard) before the game; the TV shows the level
 - [ ] Owner plays Quick Quiz in both levels and both languages: are the Easy / Hard labels right? Send questions
       to move, fix or remove (especially Arabic: content/ar/quick-quiz/*.json)
@@ -187,7 +187,7 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
       already uses "برا السالفة"; ours must stay our own format, look and words)
 
 ## Step 5 - Content, polish, deploy (weeks 20-22)
-- [ ] Content volume: 300 questions (done: 535 EN / 537 AR), 100 bluff prompts, 300 clue words per language
+- [ ] Content volume: 300 questions (done: 529 EN / 538 AR), 100 bluff prompts, 300 clue words per language
 - [x] Landing page (computers and TVs at hushparty.app, everyone at /about), privacy policy (/privacy), terms (/terms)
 - [x] Name: Hush Party (screens, page titles); domain picked: hushparty.app
 - [x] Hosting comparison and recommendation (docs/HOSTING.md)
