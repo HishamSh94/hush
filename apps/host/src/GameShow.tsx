@@ -1,0 +1,55 @@
+// The lobby's game slideshow: one big card at a time, with the game's picture, name, line and player count,
+// changing every few seconds, so people see what they can play while everyone joins.
+import { useEffect, useState } from 'react';
+import { gameName, gameTagline } from '@hush/sdk';
+import { arCount, texts, useTexts, useLanguage } from '@hush/sdk/language';
+import { TV_GAMES } from './games.ts';
+
+/** How long each game stays on screen. */
+export const SLIDE_MS = 6000;
+
+const TEXT = texts(
+  {
+    games: 'Games',
+    players: (min: number, max: number) => (min === max ? `${min} players` : `${min}–${max} players`),
+    slide: (n: number, of: number) => `Game ${n} of ${of}`,
+  },
+  {
+    games: 'الألعاب',
+    players: (min, max) => (min === max ? `${arCount(min, 'لاعب واحد', 'لاعبان', 'لاعبين', 'لاعبًا')}` : `من ${min} إلى ${max} لاعبين`),
+    slide: (n, of) => `اللعبة ${n} من ${of}`,
+  },
+);
+
+export function GameShow() {
+  const t = useTexts(TEXT);
+  const language = useLanguage();
+  const games = Object.values(TV_GAMES);
+  const [index, setIndex] = useState(0);
+  useEffect(() => {
+    const timer = setInterval(() => setIndex((i) => (i + 1) % games.length), SLIDE_MS);
+    return () => clearInterval(timer);
+  }, [games.length]);
+
+  const { info, Art } = games[index % games.length]!;
+  return (
+    <section className="game-show sticker" aria-label={t.games} aria-roledescription="carousel">
+      {/* The key changes with the game, so the slide-in animation plays for each one. */}
+      <div key={info.id} className="game-show-slide" aria-live="off">
+        <div className="game-show-art">
+          <Art />
+        </div>
+        <div className="game-show-text">
+          <h2 className="game-show-name">{gameName(info, language)}</h2>
+          <p className="game-show-line">{gameTagline(info, language)}</p>
+          <p className="game-show-players">{t.players(info.minPlayers, info.maxPlayers)}</p>
+        </div>
+      </div>
+      <ol className="game-show-dots" aria-label={t.slide(index + 1, games.length)}>
+        {games.map(({ info: g }, i) => (
+          <li key={g.id} className={i === index ? 'on' : ''} />
+        ))}
+      </ol>
+    </section>
+  );
+}

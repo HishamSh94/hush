@@ -100,6 +100,11 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
 - [x] Error tracking: phones, TV, server -> Sentry (EU), projects hush-party-web and hush-party-server; own small code, no library; IP storage off in both projects; test errors confirmed
 - [ ] Error tracking later: readable code locations for website errors (source maps uploaded at build; needs a Sentry auth token in Cloudflare)
 
+- [x] Game pictures (owner idea, 2026-12-17): every game has its own drawing (games/<id>/src/Art.tsx, theme colours,
+      no words). Phone: the leader picks from a grid of picture squares (greyed when the room has too few/many players).
+      TV lobby: a slideshow of the games (picture, name, line, players) next to the room code, a new game every 6 s
+- [ ] Owner looks at the game grid and the TV slideshow: pictures OK? Want any redrawn, or real artwork later?
+
 ## Step 3 - Games 1 and 2 (weeks 11-15)
 - [x] Quick Quiz v1: leader picks language (English/Arabic) then category (Football, General knowledge, Mix); 10 questions; read 4 s, answer 20 s (ends early when all answered), reveal, scoreboard; 500 + up to 500 speed points
 - [x] Starter questions: 30 per category per language (120), content checker test

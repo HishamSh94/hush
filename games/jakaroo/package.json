@@ -7,7 +7,8 @@
     "./info": "./src/info.ts",
     "./rules": "./src/rules.ts",
     "./tv": "./src/Tv.tsx",
-    "./phone": "./src/Phone.tsx"
+    "./phone": "./src/Phone.tsx",
+    "./art": "./src/Art.tsx"
   },
   "scripts": {
     "typecheck": "tsc -p ."

@@ -60,9 +60,9 @@
   height: 100%;
   padding: 6vh 5vw;
   display: grid;
-  /* The players panel never gets narrower than 56vh, so rows fit on narrow (e.g. 4:3) screens too. */
-  grid-template-columns: minmax(0, 1fr) minmax(0, max(34vw, 56vh));
-  gap: 4vw;
+  /* Join | games slideshow | players. The players panel never gets narrower than 52vh, so rows (name + tags) fit on narrow (e.g. 4:3) screens too. */
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr) minmax(0, max(31vw, 52vh));
+  gap: 3vw;
 }
 .join-panel {
   display: flex;
@@ -74,24 +74,42 @@
 }
 .brand-tv { font-size: 3.6vh; padding: 0 2.5vh; }
 .eyebrow { font-size: 3.9vh; font-weight: 700; margin: 1vh 0 0; }
-.room-code { margin: 0; display: flex; gap: 2vh; }
+.room-code { margin: 0; display: flex; gap: 1.6vh; }
 .code-tile {
   /* min(): on narrower screens (e.g. a 4:3 window) the tiles shrink with the width too. */
-  width: min(17.8vh, 9.5vw);
-  height: min(20.5vh, 11vw);
+  width: min(13vh, 6.4vw);
+  height: min(15vh, 7.4vw);
   display: grid;
   place-items: center;
-  font-size: min(14.5vh, 7.7vw);
+  font-size: min(10.5vh, 5.2vw);
   font-weight: 800;
   line-height: 1;
   border-radius: 3.6vh;
   /* Each letter tile in its own tone (set in Lobby.tsx). */
 }
-.join-how { display: flex; align-items: center; gap: 3.9vh; margin-top: 2vh; }
-.join-how p { margin: 0; font-size: 3.4vh; font-weight: 500; line-height: 1.35; max-width: 30vw; }
+.join-how { display: flex; flex-direction: column; align-items: flex-start; gap: 2vh; margin-top: 1vh; }
+.join-how p { margin: 0; font-size: 3vh; font-weight: 500; line-height: 1.35; }
 .join-how strong { font-weight: 800; white-space: nowrap; }
 .qr-card { flex: none; padding: 1.4vh; border-radius: 3vh; }
-.qr { display: block; width: 24vh; height: 24vh; }
+.qr { display: block; width: 22vh; height: 22vh; }
+
+/* The games slideshow (GameShow.tsx). */
+.game-show { display: flex; flex-direction: column; min-width: 0; border-radius: 4.2vh; overflow: hidden; background: var(--paper); }
+.game-show-slide { flex: 1; min-height: 0; display: flex; flex-direction: column; animation: show-in 0.6s ease-out both; }
+.game-show-art { flex: none; border-bottom: var(--line) solid var(--ink); }
+.game-show-art .game-art { display: block; width: 100%; aspect-ratio: 4 / 3; height: auto; max-height: 46vh; }
+.game-show-text { flex: 1; min-height: 0; padding: 2.4vh 3vh 0; display: flex; flex-direction: column; gap: 1.2vh; }
+.game-show-name { margin: 0; font-size: 5vh; font-weight: 800; line-height: 1.1; }
+.game-show-line { margin: 0; font-size: 2.8vh; font-weight: 500; line-height: 1.3; color: var(--ink-soft);
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.game-show-players { margin: 0; align-self: flex-start; padding: 0.4vh 2vh; border-radius: 99px; background: var(--ink); color: var(--yellow); font-size: 2.6vh; font-weight: 800; }
+.game-show-dots { list-style: none; margin: 0; padding: 1.6vh 3vh 2.4vh; display: flex; gap: 1vh; justify-content: center; }
+.game-show-dots li { width: 1.4vh; height: 1.4vh; border-radius: 50%; background: var(--ink-faint); opacity: 0.4; transition: width 0.3s, opacity 0.3s; }
+.game-show-dots li.on { width: 4vh; border-radius: 1vh; background: var(--coral); opacity: 1; }
+@keyframes show-in { from { opacity: 0; transform: translateX(6vh); } to { opacity: 1; transform: none; } }
+[dir='rtl'] .game-show-slide { animation-name: show-in-rtl; }
+@keyframes show-in-rtl { from { opacity: 0; transform: translateX(-6vh); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .game-show-slide { animation: none; } .game-show-dots li { transition: none; } }
 
 .players-panel {
   display: flex;

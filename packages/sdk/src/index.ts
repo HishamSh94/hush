@@ -7,4 +7,5 @@
 export * from './connection.ts';
 export { reportProblem, startErrorReporting } from './errorReporting.ts';
 export type { GameInfo, GameOption, GameOptionChoice, GameRules } from './game.ts';
+export { gameName, gameTagline } from './game.ts';
 export type { PhoneScreenProps, TvScreenProps } from './screens.ts';

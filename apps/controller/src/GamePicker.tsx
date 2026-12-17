@@ -6,7 +6,7 @@ import { LANGUAGE_OPTION, type RoomLanguage } from "@hush/shared";
 import { TONES, toneClass } from "@hush/theme";
 import { PHONE_GAMES } from "./games.ts";
 import { arCount, texts, useTexts } from "@hush/sdk/language";
-import { gameName, gameTagline } from "./gameText.ts";
+import { gameName } from "./gameText.ts";
 
 const TEXT = texts(
   {
@@ -15,6 +15,7 @@ const TEXT = texts(
     pick: "Pick a game",
     needs: (n: number) => `Needs ${n}+ players`,
     upTo: (n: number) => `Up to ${n} players`,
+    players: (min: number, max: number) => (min === max ? `${min} players` : `${min}–${max} players`),
   },
   {
     back: "رجوع",
@@ -22,6 +23,7 @@ const TEXT = texts(
     pick: "اختر لعبة",
     needs: (n) => `تحتاج ${arCount(n, "لاعبًا واحدًا", "لاعبَين", "لاعبين", "لاعبًا")} على الأقل`,
     upTo: (n) => `حتى ${arCount(n, "لاعب واحد", "لاعبَين", "لاعبين", "لاعبًا")}`,
+    players: (min, max) => (min === max ? `${min} لاعبين` : `من ${min} إلى ${max} لاعبين`),
   },
 );
 
@@ -108,31 +110,36 @@ export function GamePicker({
   return (
     <section className="picker" aria-label={t.pick}>
       <p className="eyebrow">{t.pick}</p>
-      {Object.values(PHONE_GAMES).map(({ info }) => {
-        const tooFew = playerCount < info.minPlayers;
-        const tooMany = playerCount > info.maxPlayers;
-        return (
-          <button
-            key={info.id}
-            className="game-card sticker"
-            disabled={tooFew || tooMany}
-            onClick={() =>
-              askedOptions(info).length
-                ? setSetup({ info, chosen: {} })
-                : start(info, {})
-            }
-          >
-            <span className="game-name">{gameName(info, language)}</span>
-            <span className="game-tagline">
-              {tooFew
-                ? t.needs(info.minPlayers)
-                : tooMany
-                  ? t.upTo(info.maxPlayers)
-                  : gameTagline(info, language)}
-            </span>
-          </button>
-        );
-      })}
+      <div className="game-grid">
+        {Object.values(PHONE_GAMES).map(({ info, Art }) => {
+          const tooFew = playerCount < info.minPlayers;
+          const tooMany = playerCount > info.maxPlayers;
+          return (
+            <button
+              key={info.id}
+              className="game-tile sticker"
+              disabled={tooFew || tooMany}
+              onClick={() =>
+                askedOptions(info).length
+                  ? setSetup({ info, chosen: {} })
+                  : start(info, {})
+              }
+            >
+              <Art />
+              <span className="game-tile-text">
+                <span className="game-tile-name">{gameName(info, language)}</span>
+                <span className="game-tile-line">
+                  {tooFew
+                    ? t.needs(info.minPlayers)
+                    : tooMany
+                      ? t.upTo(info.maxPlayers)
+                      : t.players(info.minPlayers, info.maxPlayers)}
+                </span>
+              </span>
+            </button>
+          );
+        })}
+      </div>
     </section>
   );
 }

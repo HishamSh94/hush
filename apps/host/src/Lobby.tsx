@@ -4,6 +4,7 @@ import { TONES, seatTone, toneClass } from '@hush/theme';
 import { useSoundCue } from '@hush/sdk/sound';
 import { Avatar } from '@hush/theme/avatar';
 import { QrCode } from './QrCode.tsx';
+import { GameShow } from './GameShow.tsx';
 import { playerPageUrl } from './site.ts';
 import { texts, useTexts } from '@hush/sdk/language';
 
@@ -62,7 +63,7 @@ interface Props {
   soundLocked?: boolean;
 }
 
-/** The TV lobby: big code, QR code, and the players who have joined. */
+/** The TV lobby: big code, QR code, a slideshow of the games, and the players who have joined. */
 export function Lobby({ snapshot, joinBase, presses, soundLocked }: Props) {
   const t = useTexts(TEXT);
   // A pop each time someone joins (not for players already here when the TV page opens).
@@ -106,6 +107,8 @@ export function Lobby({ snapshot, joinBase, presses, soundLocked }: Props) {
           {t.playHere}
         </a>
       </section>
+
+      <GameShow />
 
       <section className="players-panel sticker" aria-label={t.players}>
         <h2>

@@ -377,3 +377,7 @@ export class GameSession {
  * this long after showing results; phones keep the Next button disabled as long (useTapGuard).
  */
 export const TAP_GUARD_MS = 1500;
+
+/** A game's name and tagline in the room's language (English when a game has no Arabic yet). */
+export const gameName = (info: GameInfo, language: string) => (language === 'ar' && info.ar ? info.ar.name : info.name);
+export const gameTagline = (info: GameInfo, language: string) => (language === 'ar' && info.ar ? info.ar.tagline : info.tagline);
