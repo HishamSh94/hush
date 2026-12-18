@@ -30,8 +30,8 @@ Play on real devices (TV + phones) and send notes:
 On the TCL TV:
 - [ ] Open hushparty.app: it should go straight to the TV page
 - [ ] The arrows + OK on the remote
-- [ ] Time how long the room code takes to appear, first and second visit (after a quiet hour you should see
-      "Waking up the game server…" with a moving bar, then the code)
+- [ ] Time how long the room code takes to appear, first and second visit (on Cloudflare there is no waking up:
+      it should be quick even after a quiet day)
 - [ ] The TV sounds: too loud, too quiet, any annoying?
 
 Look and read:
@@ -50,7 +50,6 @@ Decide:
 
 Set up (free unless noted; I give click-by-click steps):
 - [ ] Turn on hello@hushparty.app: Cloudflare dashboard > hushparty.app > Email > Email Routing > forward hello@ to your inbox
-- [ ] Before a real party: switch Render (hushparty server) to the Starter plan, about $7/month, so it never sleeps
 - [ ] Share hushparty.app in a WhatsApp chat: the card with the logo and games should show; on your phone,
       Add to Home Screen: the yellow "h!" icon should appear and open full-screen
 - [ ] For Phase 2: a Supabase account and a Google sign-in setup (both free)
@@ -125,7 +124,7 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
 - [x] Play statistics at play.hushparty.app/stats (counts only, no names): join success, median join time,
       reconnect rate (the Phase 1 goals), rooms, players per room, party length, games started/finished/stopped;
       phones report how joining went; one "[stats]" line per closed room in the Render log
-- [ ] Keep the statistics after a server restart: needs a database (Supabase, with player login)
+- [x] Keep the statistics after a server restart: done on Cloudflare (move step 2), no database needed
 - [x] Room language: the leader picks English or العربية once in the lobby; every game uses it (no language
       question per game; category names shown in the room language; Play again follows a switch)
 - [x] Website in Arabic and English (owner 2026-12-16): TV, phones and all six games follow the room language;
@@ -247,7 +246,7 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
 - [x] Owner bought hushparty.app; server on Render (play.hushparty.app, Frankfurt, Free); website on Cloudflare Workers (hushparty.app + www)
 - [x] Deploy server and web apps; domain and HTTPS (2026-12-16; every push to main redeploys both)
 - [ ] Owner tests hushparty.app on the TV + phones over mobile data
-- [ ] Switch Render to Starter (~$7/month, never sleeps) before real parties
+- [x] (Not needed any more: Cloudflare never sleeps, so no paid Render plan; 2026-12-18)
 - [x] Faster start (2026-12-17): each game's screens download only when needed (all fetched in the background once the
       lobby is up); the website tells TVs and phones to keep its files, so a second visit starts from memory
 - [x] "Waking up the game server…" on the TV with a moving bar when the free server is asleep; the TV keeps
