@@ -444,6 +444,886 @@
             "I played for Guingamp.",
             "I played in Turkey and in Canada."
           ]
+        },
+        {
+          "id": "en-bd-096",
+          "answer": "Kaká",
+          "clues": [
+            "A swimming pool accident almost ended my career at 18.",
+            "My nickname came from my little brother.",
+            "I once ran half the pitch to score against Argentina.",
+            "I won the Ballon d'Or in 2007.",
+            "I'm the elegant Brazilian who moved from Milan to Madrid in 2009."
+          ],
+          "secrets": [
+            "I began at São Paulo.",
+            "I played in Orlando.",
+            "I scored twice at Old Trafford in a 2007 semi-final."
+          ],
+          "hard": [
+            "I played in only one match at the World Cup I won.",
+            "I was an ambassador for the UN World Food Programme.",
+            "I won the Italian league in my first season there.",
+            "I went back to my old Italian club in 2013."
+          ]
+        },
+        {
+          "id": "en-bd-097",
+          "answer": "Roberto Carlos",
+          "clues": [
+            "I had one season in Milan before I became a star elsewhere.",
+            "A ball boy ducked, but my free kick bent into the goal.",
+            "I won the Champions League three times.",
+            "I was the left-back when Brazil won in 2002.",
+            "I'm the Real Madrid left-back with the rocket free kicks."
+          ],
+          "secrets": [
+            "I was famous for my huge thighs.",
+            "I usually wore number 3.",
+            "I also played for Fenerbahçe."
+          ],
+          "hard": [
+            "French scientists wrote a paper about one of my goals.",
+            "I played in Dagestan, in Russia.",
+            "I became champion of Brazil with Palmeiras.",
+            "I was second in FIFA's player of the year award in 1997."
+          ]
+        },
+        {
+          "id": "en-bd-098",
+          "answer": "Cafu",
+          "clues": [
+            "Many clubs sent me away when I was a boy.",
+            "I got my nickname from a fast winger.",
+            "I played in three World Cup finals in a row.",
+            "I was Brazil's captain when we won in 2002.",
+            "I'm the Brazilian right-back from Roma and Milan who never stopped running."
+          ],
+          "secrets": [
+            "I won the Italian league with Roma in 2001.",
+            "I've played more matches for Brazil than any other man.",
+            "I won the Champions League in 2007."
+          ],
+          "hard": [
+            "I was born during the 1970 World Cup.",
+            "I wrote my neighbourhood's name on my shirt at a final.",
+            "I won a European cup with Zaragoza.",
+            "I came on early in the 1994 final, for an injured teammate."
+          ]
+        },
+        {
+          "id": "en-bd-099",
+          "answer": "Rivaldo",
+          "clues": [
+            "I was so poor as a child that I lost some teeth.",
+            "I scored three against Valencia, the last one an overhead kick.",
+            "I won the Ballon d'Or in 1999.",
+            "I won the 2002 World Cup next to two Ronaldos.",
+            "I'm the left-footed Brazilian number 10 of Barcelona around 1999."
+          ],
+          "secrets": [
+            "I won the Champions League with Milan.",
+            "I played for Olympiacos in Greece.",
+            "The ball hit my leg, but I held my face."
+          ],
+          "hard": [
+            "I played in Uzbekistan.",
+            "I played in Angola.",
+            "My son and I both scored in the same match.",
+            "Deportivo La Coruña brought me to Spain."
+          ]
+        },
+        {
+          "id": "en-bd-100",
+          "answer": "Romário",
+          "clues": [
+            "I counted my own goals until I reached 1,000.",
+            "I became a senator after football.",
+            "I was the best player at the 1994 World Cup.",
+            "I won the 1994 World Cup with Bebeto beside me.",
+            "I'm the short Brazilian striker of Barcelona's \"Dream Team\"."
+          ],
+          "secrets": [
+            "I played for PSV.",
+            "I scored three in a 5–0 win over Real Madrid.",
+            "I was left out of the 2002 World Cup squad."
+          ],
+          "hard": [
+            "I was top scorer at the 1988 Olympics.",
+            "I played a few matches in Adelaide.",
+            "I registered as a player again at 58.",
+            "Cruyff gave me extra days off for scoring twice."
+          ]
+        },
+        {
+          "id": "en-bd-101",
+          "answer": "Vinícius Júnior",
+          "clues": [
+            "I was sold for about 45 million euros before I turned 18.",
+            "I come from São Gonçalo.",
+            "I scored the only goal of the 2022 Champions League final.",
+            "I was second in the Ballon d'Or in 2024.",
+            "I'm the Brazilian winger who became a star dancing at Real Madrid."
+          ],
+          "secrets": [
+            "I started at Flamengo.",
+            "I speak out against racism.",
+            "I also scored in the 2024 Champions League final."
+          ],
+          "hard": [
+            "I played my first professional match at 16.",
+            "My foundation helps schools in Brazil.",
+            "I scored three against Barcelona in a Super Cup final.",
+            "I was FIFA's best men's player of 2024."
+          ]
+        },
+        {
+          "id": "en-bd-102",
+          "answer": "Casemiro",
+          "clues": [
+            "I spent a season on loan at Porto.",
+            "I scored in the 2017 Champions League final.",
+            "I won the Champions League five times.",
+            "I moved to Manchester in 2022.",
+            "I'm the tough Brazilian who played beside Modrić and Kroos."
+          ],
+          "secrets": [
+            "I started at São Paulo.",
+            "I wore number 14 in Madrid.",
+            "My job is to win the ball back."
+          ],
+          "hard": [
+            "The name on my shirt began as a spelling mistake.",
+            "I won the Under-20 World Cup in 2011.",
+            "I scored a late winner against Switzerland in Qatar.",
+            "I scored in the 2023 League Cup final at Wembley."
+          ]
+        },
+        {
+          "id": "en-bd-103",
+          "answer": "Alisson",
+          "clues": [
+            "My older brother had the same job as me.",
+            "I'm in a special position, but I once headed a last-minute winner.",
+            "In 2018 I was briefly the most expensive in my position.",
+            "I won the Champions League with Liverpool in 2019.",
+            "I'm Liverpool's bearded Brazilian goalkeeper."
+          ],
+          "secrets": [
+            "I came to England from Roma.",
+            "I play the guitar.",
+            "I won the Copa América in 2019."
+          ],
+          "hard": [
+            "I began at Internacional in Porto Alegre.",
+            "I sat on the bench behind a Polish player for a season.",
+            "I set up a Salah goal against Manchester United.",
+            "I was born in Novo Hamburgo."
+          ]
+        },
+        {
+          "id": "en-bd-104",
+          "answer": "Erling Haaland",
+          "clues": [
+            "I was born in Leeds.",
+            "I scored nine goals in one Under-20 World Cup match.",
+            "I sometimes celebrate by meditating.",
+            "I scored 36 goals in my first Premier League season.",
+            "I'm the huge blond Norwegian striker of Manchester City."
+          ],
+          "secrets": [
+            "I played for Salzburg.",
+            "I played for Borussia Dortmund.",
+            "My father played in England too."
+          ],
+          "hard": [
+            "I set a jumping record for my age when I was five.",
+            "I made a rap video with two friends.",
+            "Solskjær was my coach at Molde.",
+            "My mother was a champion in the heptathlon."
+          ]
+        },
+        {
+          "id": "en-bd-105",
+          "answer": "Kevin De Bruyne",
+          "clues": [
+            "Chelsea bought me but hardly used me.",
+            "I was player of the year in Germany in 2015.",
+            "I won the English league six times.",
+            "I moved to Naples in 2025.",
+            "I'm the red-haired Belgian passing genius of Manchester City."
+          ],
+          "secrets": [
+            "I played for Wolfsburg.",
+            "I left the 2021 Champions League final with a broken face.",
+            "People often call me by three letters."
+          ],
+          "hard": [
+            "My mother was born in Burundi.",
+            "I became champion of Belgium with Genk.",
+            "I spent a season on loan at Werder Bremen.",
+            "I used data, not an agent, to get a new contract."
+          ]
+        },
+        {
+          "id": "en-bd-106",
+          "answer": "Robert Lewandowski",
+          "clues": [
+            "My wife is a karate champion.",
+            "I once scored four goals against Real Madrid.",
+            "I once scored five goals in nine minutes.",
+            "I won the Champions League with Bayern in 2020.",
+            "I'm the greatest Polish striker ever."
+          ],
+          "secrets": [
+            "I played for Dortmund.",
+            "I moved to Barcelona in 2022.",
+            "I broke a record by scoring 41 league goals in a season."
+          ],
+          "hard": [
+            "A volcano helped to stop my move to Blackburn.",
+            "My father chose my first name to be easy abroad.",
+            "Legia Warsaw let me go as a teenager.",
+            "I wrote my university work about my own career."
+          ]
+        },
+        {
+          "id": "en-bd-107",
+          "answer": "Harry Kane",
+          "clues": [
+            "Arsenal let me go when I was a boy.",
+            "I went out on loan to four clubs.",
+            "I was top scorer at the 2018 World Cup.",
+            "I've scored more goals for England than any other man.",
+            "I'm the England captain who left Tottenham for Bayern."
+          ],
+          "secrets": [
+            "I missed a penalty against France in Qatar.",
+            "I won my first big trophy in 2025.",
+            "I wear number 9 in Munich."
+          ],
+          "hard": [
+            "I finished one European match as the goalkeeper.",
+            "I paid for the shirts of Leyton Orient.",
+            "I went to the same school as David Beckham.",
+            "I'd love to kick in American football one day."
+          ]
+        },
+        {
+          "id": "en-bd-108",
+          "answer": "Wayne Rooney",
+          "clues": [
+            "I scored a wonderful goal against Arsenal at 16.",
+            "I scored three in my first Champions League match.",
+            "I scored an overhead kick against Manchester City in 2011.",
+            "I was England's top scorer before Harry Kane.",
+            "I'm the powerful number 10 of Manchester United from Liverpool."
+          ],
+          "secrets": [
+            "I started at Everton.",
+            "I played in Washington.",
+            "I was sent off against Portugal in 2006."
+          ],
+          "hard": [
+            "I loved boxing as a boy.",
+            "I was the coach of Derby County.",
+            "I once scored from my own half against West Ham.",
+            "I had to explain the words \"Once a Blue, always a Blue\"."
+          ]
+        },
+        {
+          "id": "en-bd-109",
+          "answer": "Steven Gerrard",
+          "clues": [
+            "I never won the English league.",
+            "One slip in 2014 hurt me a lot.",
+            "I scored a brilliant late goal in the 2006 FA Cup final.",
+            "I led the miracle of Istanbul in 2005.",
+            "I'm Liverpool's famous captain, number 8."
+          ],
+          "secrets": [
+            "I played in Los Angeles.",
+            "I coached a club in Dammam.",
+            "I won the Scottish league as a coach."
+          ],
+          "hard": [
+            "A garden fork hurt my toe when I was a boy.",
+            "I scored for the wrong team in a 2005 final.",
+            "I was sent off 38 seconds after coming on.",
+            "I scored in the finals of four different cups."
+          ]
+        },
+        {
+          "id": "en-bd-110",
+          "answer": "Xavi",
+          "clues": [
+            "My mother didn't want me to leave for Milan.",
+            "I was the best player at EURO 2008.",
+            "I played in Doha before I coached there.",
+            "I won the Champions League four times.",
+            "I ran Barcelona's midfield with Iniesta, and later coached the club."
+          ],
+          "secrets": [
+            "I wore number 6.",
+            "I was born in Terrassa.",
+            "I'm a master of the short pass."
+          ],
+          "hard": [
+            "I won the Under-20 World Cup in Nigeria.",
+            "I won silver at the Sydney Olympics.",
+            "I set up four goals in a 6–2 win in Madrid.",
+            "I was third in the Ballon d'Or three years in a row."
+          ]
+        },
+        {
+          "id": "en-bd-111",
+          "answer": "Iker Casillas",
+          "clues": [
+            "I was called out of school to fly to a Champions League match.",
+            "I was 19 when I won my first Champions League final.",
+            "I kissed a reporter on live TV.",
+            "I lifted the 2010 World Cup as captain.",
+            "I'm Real Madrid's goalkeeper known as the Saint."
+          ],
+          "secrets": [
+            "I also played for Porto.",
+            "My foot stopped Robben in a World Cup final.",
+            "I won the Champions League three times."
+          ],
+          "hard": [
+            "I once forgot to hand in my father's winning football coupon.",
+            "I came off the bench and was the hero of the 2002 final.",
+            "I saved two penalties against Ireland at a World Cup.",
+            "I was born in Madrid and grew up in Móstoles."
+          ]
+        },
+        {
+          "id": "en-bd-112",
+          "answer": "Sergio Ramos",
+          "clues": [
+            "I began as a right-back.",
+            "I dropped a cup, and a bus ran over it.",
+            "I saved my team with a header in minute 93 of a final.",
+            "I was Real Madrid's captain with number 4.",
+            "I'm the tough, tattooed Spanish defender with many red cards."
+          ],
+          "secrets": [
+            "I started at Sevilla.",
+            "I played in Paris with Messi.",
+            "I won the World Cup in 2010."
+          ],
+          "hard": [
+            "I own horses, and one became a world champion.",
+            "I chipped a penalty against Portugal at EURO 2012.",
+            "I recorded a World Cup song.",
+            "I played in Monterrey, Mexico."
+          ]
+        },
+        {
+          "id": "en-bd-113",
+          "answer": "Andrea Pirlo",
+          "clues": [
+            "I began as an attacker and moved back to become great.",
+            "I left Milan for free and became champion again.",
+            "I won the 2006 World Cup.",
+            "I chipped a penalty past England at EURO 2012.",
+            "I'm Italy's calm, bearded master of passing."
+          ],
+          "secrets": [
+            "I wore number 21.",
+            "I played in New York.",
+            "I coached Juventus for one season."
+          ],
+          "hard": [
+            "I make my own wine, like my family.",
+            "I coached a club in Istanbul.",
+            "I played video games on the day of a World Cup final.",
+            "I started at Brescia."
+          ]
+        },
+        {
+          "id": "en-bd-114",
+          "answer": "Paolo Maldini",
+          "clues": [
+            "My father lifted the same cup with the same club.",
+            "I scored in the first minute of a Champions League final.",
+            "I lost the 1994 World Cup final.",
+            "I played for one club for about 25 years.",
+            "I'm Milan's legendary number 3 defender."
+          ],
+          "secrets": [
+            "I won Europe's biggest cup five times.",
+            "I never won a World Cup.",
+            "I played until I was almost 41."
+          ],
+          "hard": [
+            "As a small boy I supported Juventus.",
+            "I played a professional tennis match at 49.",
+            "My son has played for the same club as me.",
+            "I'm right-footed, but I was famous on the left."
+          ]
+        },
+        {
+          "id": "en-bd-115",
+          "answer": "Francesco Totti",
+          "clues": [
+            "I took a selfie on the pitch after scoring in a derby.",
+            "I played my whole career for one club.",
+            "I celebrated by sucking my thumb.",
+            "I won the World Cup in 2006.",
+            "I'm the number 10 and king of Roma."
+          ],
+          "secrets": [
+            "Everyone cried at my farewell in 2017.",
+            "I chipped a penalty against the Netherlands at EURO 2000.",
+            "My city calls me the Captain."
+          ],
+          "hard": [
+            "My mother said no to Milan when I was a boy.",
+            "I made a book of jokes about myself.",
+            "I won the European Golden Shoe in 2007.",
+            "At 39 I came on and scored twice against Torino."
+          ]
+        },
+        {
+          "id": "en-bd-116",
+          "answer": "Manuel Neuer",
+          "clues": [
+            "I broke my leg skiing.",
+            "I was third in the Ballon d'Or in 2014.",
+            "I won three big trophies in a season, twice.",
+            "I was the best in my position at the 2014 World Cup.",
+            "I'm the German goalkeeper who often leaves his box."
+          ],
+          "secrets": [
+            "I started at Schalke.",
+            "I wear number 1 in Munich.",
+            "I was Germany's captain at the 2018 and 2022 World Cups."
+          ],
+          "hard": [
+            "I gave my voice to a monster in a cartoon film.",
+            "I won half a million for charity on a quiz show.",
+            "Some fans of my new club didn't want me in 2011.",
+            "I was a ball boy at the 2004 Champions League final."
+          ]
+        },
+        {
+          "id": "en-bd-117",
+          "answer": "Toni Kroos",
+          "clues": [
+            "I was born in East Germany.",
+            "I scored twice in the 7–1 against Brazil.",
+            "I scored a last-minute free kick against Sweden in 2018.",
+            "I won the Champions League six times.",
+            "I'm the German passing master who retired from Real Madrid in 2024."
+          ],
+          "secrets": [
+            "I played for Bayern.",
+            "My last match was at EURO 2024.",
+            "I wore number 8 in Madrid."
+          ],
+          "hard": [
+            "I wore the same model of white boots for years.",
+            "My brother was a professional too.",
+            "I spent time on loan at Leverkusen.",
+            "I was the best player at the 2007 Under-17 World Cup."
+          ]
+        },
+        {
+          "id": "en-bd-118",
+          "answer": "Thomas Müller",
+          "clues": [
+            "I love horses.",
+            "I invented a name for my job: the space finder.",
+            "I was top scorer at the 2010 World Cup.",
+            "I scored three against Portugal at the 2014 World Cup.",
+            "I'm the funny number 25 of Bayern."
+          ],
+          "secrets": [
+            "I moved to Vancouver in 2025.",
+            "I won the World Cup in 2014.",
+            "I share my last name with another Bayern legend."
+          ],
+          "hard": [
+            "Maradona didn't know me and left a press conference.",
+            "I won the German league 13 times.",
+            "I began at a village club called Pähl.",
+            "I headed a late goal in the 2012 final in Munich."
+          ]
+        },
+        {
+          "id": "en-bd-119",
+          "answer": "Arjen Robben",
+          "clues": [
+            "I went back to my first big club at 36.",
+            "I missed a great chance in the 2010 World Cup final.",
+            "I scored the late winner of the 2013 Champions League final.",
+            "Everyone knew I'd cut inside and shoot with my left.",
+            "I'm the fast, bald Dutch winger of Bayern."
+          ],
+          "secrets": [
+            "I played for Chelsea.",
+            "I played for Real Madrid.",
+            "I scored twice in a 5–1 win over Spain."
+          ],
+          "hard": [
+            "I ran a marathon in under three hours.",
+            "I was champion with PSV.",
+            "I said sorry for a dive at a World Cup.",
+            "I missed a penalty in the 2012 final."
+          ]
+        },
+        {
+          "id": "en-bd-120",
+          "answer": "Luís Figo",
+          "clues": [
+            "I started at Sporting.",
+            "I lost the EURO 2004 final at home.",
+            "I won the Ballon d'Or in 2000.",
+            "Fans were furious when I left for their biggest rival.",
+            "I'm the Portuguese winger who left Barcelona for Real Madrid."
+          ],
+          "secrets": [
+            "I finished my career at Inter.",
+            "I won the Champions League in 2002.",
+            "I wore number 10 in Madrid."
+          ],
+          "hard": [
+            "I won the Under-20 World Cup at home in 1991.",
+            "I wanted to be president of FIFA.",
+            "I signed for two Italian clubs at once.",
+            "I won the Italian league four times."
+          ]
+        },
+        {
+          "id": "en-bd-121",
+          "answer": "Antoine Griezmann",
+          "clues": [
+            "French clubs said I was too small.",
+            "I grew up as a player at Real Sociedad.",
+            "I was top scorer at EURO 2016.",
+            "I scored in the 2018 World Cup final.",
+            "I'm the French number 7 of Atlético Madrid."
+          ],
+          "secrets": [
+            "I played two seasons for Barcelona.",
+            "I like to wear long sleeves.",
+            "I missed a penalty in the 2016 Champions League final."
+          ],
+          "hard": [
+            "I love drinking mate, like my Uruguayan friends.",
+            "I told the world my decision in a TV film.",
+            "I scored twice in the 2018 Europa League final.",
+            "My mother's family is from Portugal."
+          ]
+        },
+        {
+          "id": "en-bd-122",
+          "answer": "Karim Benzema",
+          "clues": [
+            "I played for years with a bandage on one hand.",
+            "I was born in Lyon.",
+            "I won the Champions League five times.",
+            "I won the Ballon d'Or in 2022.",
+            "I'm the French number 9 who left Real Madrid for Jeddah."
+          ],
+          "secrets": [
+            "My family comes from Algeria.",
+            "I scored three against Chelsea in London.",
+            "I came back to the national team after more than five years."
+          ],
+          "hard": [
+            "I won the Under-17 EURO in 2004.",
+            "A goalkeeper threw the ball onto my foot in a final.",
+            "I scored 21 seconds into a Clásico.",
+            "I was a ball boy at my first club."
+          ]
+        },
+        {
+          "id": "en-bd-123",
+          "answer": "Jude Bellingham",
+          "clues": [
+            "My first club retired my shirt number when I left at 17.",
+            "My younger brother is a professional too.",
+            "I celebrate with my arms wide open.",
+            "I scored a last-minute overhead kick at EURO 2024.",
+            "I'm the English star who went from Dortmund to Real Madrid."
+          ],
+          "secrets": [
+            "I started at Birmingham City.",
+            "I took number 5 in Madrid.",
+            "I won the Champions League in 2024."
+          ],
+          "hard": [
+            "My father was a police officer who scored hundreds of goals.",
+            "My number 22 came from adding 4, 8 and 10.",
+            "I scored my first World Cup goal against Iran.",
+            "I was born in Stourbridge."
+          ]
+        },
+        {
+          "id": "en-bd-124",
+          "answer": "Lamine Yamal",
+          "clues": [
+            "A famous player once helped to bath me as a baby.",
+            "I did homework during a big tournament.",
+            "I scored a wonder goal against France at 16.",
+            "I won EURO 2024 the day after my 17th birthday.",
+            "I'm the young left-footed winger of Barcelona and Spain."
+          ],
+          "secrets": [
+            "My father is from Morocco.",
+            "I took Barcelona's number 10 in 2025.",
+            "I was second in the Ballon d'Or in 2025."
+          ],
+          "hard": [
+            "I make the number 304 with my fingers.",
+            "My mother is from Equatorial Guinea.",
+            "I played my first league match at 15.",
+            "I won the Kopa Trophy for young players twice."
+          ]
+        },
+        {
+          "id": "en-bd-125",
+          "answer": "Virgil van Dijk",
+          "clues": [
+            "I washed dishes in a restaurant as a teenager.",
+            "An illness at 20 was very dangerous for me.",
+            "In 2018 I became the most expensive defender in the world.",
+            "I was second in the Ballon d'Or in 2019.",
+            "I'm the tall Dutch captain in Liverpool's defence."
+          ],
+          "secrets": [
+            "I played for Celtic.",
+            "I played for Southampton.",
+            "I hurt my knee badly in a derby in 2020."
+          ],
+          "hard": [
+            "I began at Groningen.",
+            "My mother is from Suriname.",
+            "I use only my first name on my shirt.",
+            "I headed the winner of the 2024 League Cup final."
+          ]
+        },
+        {
+          "id": "en-bd-126",
+          "answer": "Franz Beckenbauer",
+          "clues": [
+            "I played with my arm tied to my body in 1970.",
+            "I changed the job of the free defender.",
+            "I helped to bring the 2006 World Cup to my country.",
+            "I won the World Cup as a captain and as a coach.",
+            "I'm the German legend called \"Der Kaiser\"."
+          ],
+          "secrets": [
+            "I played with Pelé in New York.",
+            "I won the European Cup three times in a row.",
+            "I won the Ballon d'Or twice."
+          ],
+          "hard": [
+            "I trained to work in insurance.",
+            "A slap from a rival changed which club I joined.",
+            "I recorded a pop song in the 1960s.",
+            "I also played for Hamburg."
+          ]
+        },
+        {
+          "id": "en-bd-127",
+          "answer": "Marco van Basten",
+          "clues": [
+            "Pain in my ankle ended my career far too soon.",
+            "I later coached my country.",
+            "I won the Ballon d'Or three times.",
+            "I hit an unbelievable volley in the EURO 1988 final.",
+            "I'm the Dutch striker who played with Gullit and Rijkaard at Milan."
+          ],
+          "secrets": [
+            "I started at Ajax.",
+            "People called me the Swan of Utrecht.",
+            "I was top scorer at EURO 1988."
+          ],
+          "hard": [
+            "In my first match I came on for Cruyff.",
+            "I worked for FIFA on new rules.",
+            "I scored 37 league goals in one season in 1986.",
+            "I scored four against Gothenburg in a European match."
+          ]
+        },
+        {
+          "id": "en-bd-128",
+          "answer": "Eden Hazard",
+          "clues": [
+            "I grew up with three brothers who all play football.",
+            "I was champion of France with Lille.",
+            "I told the world about my new club on Twitter.",
+            "I scored twice in the 2019 Europa League final.",
+            "I'm the Belgian dribbler who left Chelsea for Real Madrid."
+          ],
+          "secrets": [
+            "I wore number 10 in London.",
+            "I finished third at the 2018 World Cup.",
+            "I was player of the year in England in 2015."
+          ],
+          "hard": [
+            "My mother stopped playing football when she was expecting me.",
+            "I was seen eating a burger after being taken off.",
+            "I retired at 32.",
+            "My goal against Tottenham made Leicester champions."
+          ]
+        },
+        {
+          "id": "en-bd-129",
+          "answer": "Petr Čech",
+          "clues": [
+            "After football I played ice hockey.",
+            "I won the EURO Under-21 title on penalties.",
+            "I kept 24 clean sheets in one league season.",
+            "I saved penalties in the 2012 Champions League final.",
+            "I'm the Chelsea goalkeeper with the soft black helmet."
+          ],
+          "secrets": [
+            "I also played for Arsenal.",
+            "I was born in Plzeň.",
+            "I played for Rennes."
+          ],
+          "hard": [
+            "I broke my leg when I was ten.",
+            "I play the drums.",
+            "I lost a EURO semi-final to a silver goal.",
+            "I was a striker when I was small."
+          ]
+        },
+        {
+          "id": "en-bd-130",
+          "answer": "Rodri",
+          "clues": [
+            "I studied business and lived with other students.",
+            "I scored the only goal of the 2023 Champions League final.",
+            "I was the best player at EURO 2024.",
+            "I collected the Ballon d'Or on crutches.",
+            "I'm Spain's calm midfielder from Manchester City."
+          ],
+          "secrets": [
+            "I played for Villarreal.",
+            "I wear number 16.",
+            "I'm the player who protects the defence."
+          ],
+          "hard": [
+            "Atlético once let me go because I was too thin.",
+            "I bought an old Opel Corsa as my first car.",
+            "I went 74 matches without losing with my club.",
+            "You won't find me on social media."
+          ]
+        },
+        {
+          "id": "en-bd-131",
+          "answer": "Son Heung-min",
+          "clues": [
+            "My father made me train for hours with no matches.",
+            "I did three weeks of army training in 2020.",
+            "I ran past the whole Burnley team to score.",
+            "I shared the Premier League Golden Boot in 2022.",
+            "I'm the Korean captain who became a Tottenham legend."
+          ],
+          "secrets": [
+            "I played for Hamburg.",
+            "I played for Leverkusen.",
+            "I moved to Los Angeles in 2025."
+          ],
+          "hard": [
+            "I speak German well.",
+            "An Asian Games gold changed my army service.",
+            "I scored into an empty goal against Germany in 2018.",
+            "My first big club trophy came in 2025."
+          ]
+        },
+        {
+          "id": "en-bd-132",
+          "answer": "Luis Suárez",
+          "clues": [
+            "I came to Europe partly to be near my girlfriend.",
+            "I stopped a ball on the line with my hands in 2010.",
+            "I was banned for a bite in 2014.",
+            "I played in attack with Messi and Neymar.",
+            "I'm the Uruguayan striker of Liverpool and Barcelona."
+          ],
+          "secrets": [
+            "I played for Ajax.",
+            "I became champion with Atlético in 2021.",
+            "I joined old friends in Miami."
+          ],
+          "hard": [
+            "I swept streets as a boy.",
+            "My first club in Europe was Groningen.",
+            "I played in Porto Alegre in 2023.",
+            "I kiss my wrist and fingers after scoring."
+          ]
+        },
+        {
+          "id": "en-bd-133",
+          "answer": "Sadio Mané",
+          "clues": [
+            "I ran away from home to become a player.",
+            "I paid for a hospital in my village.",
+            "I scored three goals in under three minutes in England.",
+            "I scored the penalty that won the Africa Cup in February 2022.",
+            "I'm the Senegal star who played with Salah at Liverpool."
+          ],
+          "secrets": [
+            "I played for Southampton.",
+            "I played for Bayern.",
+            "I moved to Riyadh in 2023."
+          ],
+          "hard": [
+            "My first club in Europe was Metz.",
+            "I was filmed cleaning a mosque in Liverpool.",
+            "I come from a village called Bambali.",
+            "I was champion of Austria."
+          ]
+        },
+        {
+          "id": "en-bd-134",
+          "answer": "Samuel Eto'o",
+          "clues": [
+            "Real Madrid had me when I was young, but let me go.",
+            "I won three trophies in a season, two years running.",
+            "I scored in two Champions League finals.",
+            "I became president of my country's federation.",
+            "I'm the Cameroon striker of Barcelona and Inter."
+          ],
+          "secrets": [
+            "I was a star at Mallorca.",
+            "I played for Chelsea.",
+            "I scored 18 goals at Africa Cups."
+          ],
+          "hard": [
+            "I won Olympic gold in Sydney.",
+            "A club in Dagestan paid me a fortune.",
+            "I arrived in cold Madrid in short trousers.",
+            "I played in Qatar."
+          ]
+        },
+        {
+          "id": "en-bd-135",
+          "answer": "N'Golo Kanté",
+          "clues": [
+            "I drove a small Mini to training for years.",
+            "I was too shy to ask for the World Cup trophy.",
+            "I won the English league two years in a row with two clubs.",
+            "I won the Champions League with Chelsea.",
+            "I'm the small, smiling Frenchman who runs everywhere."
+          ],
+          "secrets": [
+            "I was champion with Leicester.",
+            "I moved to Jeddah in 2023.",
+            "My teammates sang a song about me."
+          ],
+          "hard": [
+            "I studied accounting.",
+            "My parents came from Mali.",
+            "I played for Boulogne in the third league.",
+            "I missed a train and had dinner at a fan's house."
+          ]
         }
       ]
     },

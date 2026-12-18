@@ -232,8 +232,8 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
       opens (so a lucky first guess doesn't end the round). Double door once per game: x2 or -200. Everyone for
       themselves or two teams (one answer per team), Easy (5 clues) or Hard (3 really hard clues), 5/10/15 doors.
       Built 2026-12-18 (games/behind-the-door): 75 mysteries per language in 5 categories (animals, places, food,
-      people from history, Gulf & Arab heritage). 2026-12-19: mix category removed, "Who is the player?" added (20
-      football stars), and Hard has its own clues (4 for each of the 95 mysteries, in both languages). Played in the browser in English (solo) and Arabic (teams)
+      people from history, Gulf & Arab heritage). 2026-12-19: mix category removed, "Who is the player?" added (60
+      football stars, today's and retired), and Hard has its own clues (4 for each of the 135 mysteries, both languages). Played in the browser in English (solo) and Arabic (teams)
 - [ ] Behind the Door, more content (the plan was about 200 per language): inventions, more players, more of each category
 - [ ] Owner plays Who is the Imposter? with 4+ real phones (English and Arabic, both modes): are the word pairs
       fun? Are 30 s per hint and 45 s to vote right? Review the Arabic word list (content/ar/imposter/words.json)
