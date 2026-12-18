@@ -19,6 +19,8 @@ export interface GameOption {
   labelAr?: string;
   /** The first choice is the default. */
   choices: readonly GameOptionChoice[];
+  /** Only asked with this many players or fewer (with more, the game gets the default). */
+  maxPlayers?: number;
 }
 
 export interface GameOptionChoice {

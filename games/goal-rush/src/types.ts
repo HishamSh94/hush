@@ -10,6 +10,8 @@ export const INTRO_SECONDS = 15;
 export const SERVE_SECONDS = 2.5;
 /** The winners' screen, before the platform's results. */
 export const OVER_SECONDS = 6;
+/** Two against two: the first team to score this many goals wins (no lives, every goal stays open). */
+export const GOALS_TO_WIN = 5;
 /** Ticks per second on the server. */
 export const TICKS = 30;
 /** A second ball comes in this often (seconds of play) while only one is in play. */
@@ -22,6 +24,7 @@ export interface GoalView {
   team: 0 | 1;
   tone: Tone;
   cpu: boolean;
+  /** Lives left (one against one only; 0 in two against two). */
   lives: number;
   out: boolean;
   /** The paddle's position along the goal (rounded). */
@@ -37,7 +40,12 @@ export interface BallView {
   /** Speed (squares per second), so the TV can move the ball smoothly between updates. */
   vx: number;
   vy: number;
+  /** The arm that touched it last: the ball wears that player's colour (-1: nobody yet, white). */
+  by: number;
 }
+
+/** Two against two: goals scored by team 1 and team 2, and how many win. Null when playing with lives. */
+export type Race = { to: number; score: [number, number] } | null;
 
 /** The last goal scored, for the TV's GOAL! banner. */
 export interface GoalEvent {
@@ -50,11 +58,12 @@ export interface GoalEvent {
 }
 
 export type GoalRushView =
-  | { stage: 'intro'; mode: Mode; lives: number; goals: GoalView[] }
+  | { stage: 'intro'; mode: Mode; lives: number; race: Race; goals: GoalView[] }
   | {
       stage: 'play';
       mode: Mode;
       lives: number;
+      race: Race;
       goals: GoalView[];
       balls: BallView[];
       /** Game clock (ms) of this update. */
@@ -65,7 +74,7 @@ export type GoalRushView =
       hits: number;
       goal: GoalEvent | null;
     }
-  | { stage: 'over'; mode: Mode; lives: number; goals: GoalView[]; winner: 0 | 1; goal: GoalEvent | null };
+  | { stage: 'over'; mode: Mode; lives: number; race: Race; goals: GoalView[]; winner: 0 | 1; goal: GoalEvent | null };
 
 export interface GoalRushPrivate {
   arm: number;

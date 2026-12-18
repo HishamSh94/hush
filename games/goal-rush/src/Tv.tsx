@@ -20,7 +20,7 @@ import {
   sidePoint,
   type Vec,
 } from './arena.ts';
-import { TEAM_NAMES, TEAM_NAMES_AR, type GoalRushView, type GoalView } from './types.ts';
+import { TEAM_NAMES, TEAM_NAMES_AR, type GoalRushView, type GoalView, type Race } from './types.ts';
 import './goalRush.css';
 
 export const TEXT = texts(
@@ -32,8 +32,13 @@ export const TEXT = texts(
       'Hold ◀ ▶ (or ▲ ▼) to slide your paddle along your goal, the one in your colour.',
       'SHOOT when the ball is close: it flies off hard.',
       'Every goal you let in costs a life. No lives left: your goal closes.',
-      'The last player (or team) with an open goal wins!',
+      'The last player with an open goal wins!',
     ],
+    howToRace: (n: number): readonly string[] => [
+      'You play in teams: your team-mate guards the goal opposite yours.',
+      `Get the ball into the other team's goals. The first team to ${n} goals wins!`,
+    ],
+    race: (n: number) => `First team to ${n} goals`,
     lives: (n: number) => (n === 1 ? '1 life each' : `${n} lives each`),
     firstIn: (s: number) => `Kick-off in ${s}…`,
     teams: TEAM_NAMES as readonly string[],
@@ -52,8 +57,13 @@ export const TEXT = texts(
       'اضغط مطوّلًا على ◀ ▶ (أو ▲ ▼) لتحريك مضربك على طول مرماك، المرمى الذي بلونك.',
       'اضغط «سدّد» عندما تقترب الكرة: تنطلق بقوة.',
       'كل هدف يدخل مرماك يُفقدك روحًا. إذا انتهت أرواحك يُغلق مرماك.',
-      'آخر لاعب (أو فريق) يبقى مرماه مفتوحًا يفوز!',
+      'آخر لاعب يبقى مرماه مفتوحًا يفوز!',
     ],
+    howToRace: (n) => [
+      'تلعبون فريقين: زميلك يحمي المرمى المقابل لمرماك.',
+      `أدخِلا الكرة في مرميي الفريق الآخر. أول فريق يسجّل ${arCount(n, 'هدفًا واحدًا', 'هدفين', 'أهداف', 'هدفًا')} يفوز!`,
+    ],
+    race: (n) => `أول فريق يسجّل ${arCount(n, 'هدفًا واحدًا', 'هدفين', 'أهداف', 'هدفًا')}`,
     lives: (n) => arCount(n, 'روح واحدة لكل لاعب', 'روحان لكل لاعب', 'أرواح لكل لاعب', 'روحًا لكل لاعب'),
     firstIn: (s) => `ضربة البداية بعد ${s}…`,
     teams: TEAM_NAMES_AR as readonly string[],
@@ -86,15 +96,18 @@ export function GoalRushTv({ view, secondsLeft, players }: TvScreenProps<GoalRus
   const avatarOf = (id: string) => players.find((p) => p.id === id)?.avatar;
 
   if (view.stage === 'intro') {
+    const { race } = view;
+    // The first three lines (the pad) are the same; how to win differs.
+    const lines = race ? [...t.howToPlay.slice(0, 3), ...t.howToRace(race.to)] : t.howToPlay;
     return (
       <main className="gr-tv gr-center">
         <section className="gr-how sticker">
           <span className="tag gr-tag">
-            {t.name} · {t.lives(view.lives)}
+            {t.name} · {race ? t.race(race.to) : t.lives(view.lives)}
           </span>
           <h1>{t.how}</h1>
           <ol>
-            {t.howToPlay.map((line) => (
+            {lines.map((line) => (
               <li key={line}>{line}</li>
             ))}
           </ol>
@@ -120,27 +133,39 @@ export function GoalRushTv({ view, secondsLeft, players }: TvScreenProps<GoalRus
         )}
       </Arena>
       <aside className="gr-side">
-        <Teams goals={view.goals} avatarOf={avatarOf} showLives />
+        <Teams goals={view.goals} avatarOf={avatarOf} race={view.race} showLives />
       </aside>
     </main>
   );
 }
 
 /** Players by team, with their colour and lives. */
-function Teams({ goals, avatarOf, showLives = false }: { goals: GoalView[]; avatarOf: (id: string) => string | undefined; showLives?: boolean }) {
+function Teams({ goals, avatarOf, race = null, showLives = false }: { goals: GoalView[]; avatarOf: (id: string) => string | undefined; race?: Race; showLives?: boolean }) {
   const t = useTexts(TEXT);
   const teams = [0, 1].map((team) => goals.filter((g) => g.team === team));
   return (
     <div className="gr-teams">
       {teams.map((list, team) => (
         <section key={team} className="gr-team">
-          {goals.length > 2 && <p className="gr-team-name">{t.teams[team]}</p>}
+          {goals.length > 2 && (
+            <p className="gr-team-name">
+              {t.teams[team]}
+              {race && (
+                // A new key makes the number jump with every goal.
+                <strong key={race.score[team]} className="gr-team-score">
+                  <bdi dir="ltr">
+                    {race.score[team]} / {race.to}
+                  </bdi>
+                </strong>
+              )}
+            </p>
+          )}
           {list.map((g) => (
             <div key={g.id} className={`gr-player sticker ${g.out ? 'out' : ''}`} style={{ borderColor: tone(g.tone) }}>
               <span className="gr-swatch" style={{ background: tone(g.tone) }} />
               <Avatar avatar={g.cpu && g.id.startsWith('cpu') ? undefined : avatarOf(g.id)} size="4.4vh" decorative />
               <bdi className="name">{g.name}</bdi>
-              {showLives && (
+              {showLives && !race && (
                 <span className="gr-lives" aria-label={`${g.lives}`}>
                   {g.out ? t.out : Array.from({ length: g.lives }, (_, i) => <i key={i} style={{ background: tone(g.tone) }} />)}
                 </span>
@@ -226,6 +251,14 @@ function Arena({ view, children }: { view: Extract<GoalRushView, { stage: 'play'
         shown.current.set(`${key}x`, nx);
         shown.current.set(`${key}y`, ny);
         el.setAttribute('transform', `translate(${nx} ${ny})`);
+        // The ball wears the colour of whoever touched it last (white until then).
+        const by = v.goals.find((g) => g.arm === b.by);
+        const colour = by ? tone(by.tone) : 'var(--card-face)';
+        const skin = el.querySelector<SVGCircleElement>('.gr-ball-skin');
+        if (skin && skin.dataset.colour !== colour) {
+          skin.dataset.colour = colour;
+          skin.style.fill = colour;
+        }
       });
       // Paddles glide to their latest place.
       for (const g of v.goals) {
@@ -258,7 +291,7 @@ function Arena({ view, children }: { view: Extract<GoalRushView, { stage: 'play'
         {Array.from({ length: ballSlots }, (_, i) => (
           <g key={i} className="gr-ball" style={{ display: 'none' }}>
             <circle cx={4} cy={5} r={BALL_RADIUS} fill="var(--ink)" />
-            <circle r={BALL_RADIUS} fill="var(--card-face)" stroke="var(--ink)" strokeWidth={5} />
+            <circle className="gr-ball-skin" r={BALL_RADIUS} stroke="var(--ink)" strokeWidth={5} />
             <circle cx={-5} cy={-5} r={4} fill="var(--yellow)" />
           </g>
         ))}

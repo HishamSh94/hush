@@ -105,6 +105,8 @@
     facts about their career, no photos or logos); Hard has its own, really hard clues.
 33. Act It Out / مثّلها (2026-12-19, owner): act movies, series and songs only, no category choice. We use titles only:
     no posters, pictures, clips, music or lyrics. No religious titles.
+34. Goal Rush (2026-12-19, owner): the ball takes the colour of the player who hit it last. Two against two is a race:
+    the first team to score 5 goals wins, no lives, no goal closes, and "How many lives?" is only asked with 1-2 players.
 
 ## Open questions
 - None right now.

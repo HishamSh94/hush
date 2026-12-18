@@ -1,7 +1,7 @@
 // The party leader's game list. Tapping a game either starts it for everyone or, if the game has
 // choices (e.g. Quick Quiz: language, then category), asks them one screen at a time first.
 import { useState } from "react";
-import type { GameInfo, PartyConnection } from "@hush/sdk";
+import type { GameInfo, GameOption, PartyConnection } from "@hush/sdk";
 import { LANGUAGE_OPTION, type RoomLanguage } from "@hush/shared";
 import { TONES, toneClass } from "@hush/theme";
 import { PHONE_GAMES } from "./games.ts";
@@ -29,12 +29,15 @@ const TEXT = texts(
 
 interface Setup {
   info: GameInfo;
+  /** The questions, fixed when the leader tapped the game (someone may join meanwhile). */
+  options: readonly GameOption[];
   /** Choices made so far, option id -> choice id. */
   chosen: Record<string, string>;
 }
 
-/** The questions to ask for a game: its options, except the language (the room's language is used). */
-const askedOptions = (info: GameInfo) => (info.options ?? []).filter((o) => o.id !== LANGUAGE_OPTION);
+/** The questions to ask for a game: not the language (the room's is used), nor those for fewer players. */
+const askedOptions = (info: GameInfo, playerCount: number) =>
+  (info.options ?? []).filter((o) => o.id !== LANGUAGE_OPTION && playerCount <= (o.maxPlayers ?? Infinity));
 
 export function GamePicker({
   connection,
@@ -53,7 +56,7 @@ export function GamePicker({
     connection.send({ type: "start", gameId: info.id, options });
 
   if (setup) {
-    const options = askedOptions(setup.info);
+    const { options } = setup;
     const step = options.findIndex((o) => !(o.id in setup.chosen));
     const option = options[step]!;
     const back = () => {
@@ -119,11 +122,11 @@ export function GamePicker({
               key={info.id}
               className="game-tile sticker"
               disabled={tooFew || tooMany}
-              onClick={() =>
-                askedOptions(info).length
-                  ? setSetup({ info, chosen: {} })
-                  : start(info, {})
-              }
+              onClick={() => {
+                const options = askedOptions(info, playerCount);
+                if (options.length) setSetup({ info, options, chosen: {} });
+                else start(info, {});
+              }}
             >
               <Art />
               <span className="game-tile-text">

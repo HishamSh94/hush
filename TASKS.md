@@ -24,7 +24,8 @@ Play on real devices (TV + phones) and send notes:
       last ones too easy? Are 7 s per clue and 6 s to pick right? Review the Arabic clues
       (content/ar/behind-the-door/mysteries.json)
 - [ ] Who is the Imposter? with 4+ phones, English and Arabic, both modes (now 10 categories)
-- [ ] Goal Rush: 1 v Computer, then 1 v 1 and 2 v 2: is the ball too fast or slow?
+- [ ] Goal Rush: 1 v Computer, then 1 v 1 and 2 v 2: is the ball too fast or slow? New 2026-12-19: the ball takes the
+      colour of whoever hit it, and 2 v 2 is first team to 5 goals (no lives)
 - [ ] Quick Quiz, Easy and Hard, both languages (Kids now has 50 Hard questions)
 - [ ] Jakaroo: 1 v Computer, then with friends; the marble picker (2+ marbles out, a 5, a 7 split, a J)
 - [ ] Clue Card (4+ players), Fake Facts, Tap Rush, Stopwatch Challenge

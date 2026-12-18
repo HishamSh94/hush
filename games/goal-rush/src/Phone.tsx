@@ -4,7 +4,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { PhoneScreenProps } from '@hush/sdk';
 import { texts, useTexts } from '@hush/sdk/language';
-import { TEAM_NAMES, TEAM_NAMES_AR, type GoalRushInput, type GoalRushPrivate, type GoalRushView } from './types.ts';
+import { TEAM_NAMES, TEAM_NAMES_AR, type GoalRushInput, type GoalRushPrivate, type GoalRushView, type Race } from './types.ts';
 import './goalRush.css';
 
 const TEXT = texts(
@@ -24,6 +24,7 @@ const TEXT = texts(
     up: 'Up',
     down: 'Down',
     lives: 'Lives',
+    goals: 'Goals',
     out: "You're out! Cheer your team on.",
     outSolo: "You're out!",
     team: TEAM_NAMES as readonly string[],
@@ -47,6 +48,7 @@ const TEXT = texts(
     up: 'أعلى',
     down: 'أسفل',
     lives: 'الأرواح',
+    goals: 'الأهداف',
     out: 'خرجت! شجّع فريقك.',
     outSolo: 'خرجت!',
     team: TEAM_NAMES_AR,
@@ -180,11 +182,11 @@ export function GoalRushPhone({ view, privateView: me, isLeader, send }: PhoneSc
     );
   }
 
-  return <Pad me={me} send={send_} out={me.out} solo={view.mode === '1v1'} />;
+  return <Pad me={me} send={send_} out={me.out} solo={view.mode === '1v1'} race={view.race} />;
 }
 
 /** The game pad: two hold-to-move buttons and SHOOT. */
-function Pad({ me, send, out, solo }: { me: GoalRushPrivate; send: (input: GoalRushInput) => void; out: boolean; solo: boolean }) {
+function Pad({ me, send, out, solo, race }: { me: GoalRushPrivate; send: (input: GoalRushInput) => void; out: boolean; solo: boolean; race: Race }) {
   const t = useTexts(TEXT);
   // Which direction buttons are held, in the order they were pressed: the last one held wins.
   const held = useRef<(-1 | 1)[]>([]);
@@ -242,7 +244,12 @@ function Pad({ me, send, out, solo }: { me: GoalRushPrivate; send: (input: GoalR
       </div>
       <div className="gr-pad-info">
         <span className="gr-me-swatch big" style={{ background: tone(me.tone) }} />
-        {out ? (
+        {race ? (
+          // Your team's goals first.
+          <p className="gr-pad-score" aria-label={`${t.goals}: ${race.score[me.team]} - ${race.score[1 - me.team]}`}>
+            <strong>{race.score[me.team]}</strong> – {race.score[1 - me.team]}
+          </p>
+        ) : out ? (
           <p className="gr-out" dir="auto">
             {solo ? t.outSolo : t.out}
           </p>

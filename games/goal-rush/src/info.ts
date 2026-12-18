@@ -10,6 +10,8 @@ export const goalRushInfo: GameInfo = {
   options: [
     {
       id: 'lives',
+      // Two against two is a race to 5 goals: no lives.
+      maxPlayers: 2,
       label: 'How many lives?',
       labelAr: 'كم روحًا لكل لاعب؟',
       choices: [

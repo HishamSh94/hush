@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { testGame, type TestGame } from '@hush/sdk/testing';
 import { APOTHEM, C, GOAL_HALF, PADDLE_RANGE, walls, bounce, goalOf, type Ball } from './arena.ts';
 import { goalRush } from './rules.ts';
-import { INTRO_SECONDS, type GoalRushPrivate, type GoalRushView } from './types.ts';
+import { GOALS_TO_WIN, INTRO_SECONDS, type GoalRushPrivate, type GoalRushView } from './types.ts';
 
 const RANDOM = Array.from({ length: 997 }, (_, i) => ((i * 7919) % 997) / 997);
 
@@ -39,7 +39,8 @@ describe('Goal Rush setup', () => {
 
   it('phones get their goal: ◀ ▶ for top and bottom, ▲ ▼ for the sides', () => {
     const t = start(['Ali', 'Sara', 'Omar', 'Lina']);
-    expect(t.privateView<GoalRushPrivate>('Ali')).toMatchObject({ arm: 0, axis: 'x', lives: 3 });
+    expect(t.privateView<GoalRushPrivate>('Ali')).toMatchObject({ arm: 0, axis: 'x', lives: 0, out: false });
+    expect(start(['Ali', 'Sara']).privateView<GoalRushPrivate>('Ali')).toMatchObject({ arm: 0, lives: 3 });
     expect(t.privateView<GoalRushPrivate>('Sara')).toMatchObject({ arm: 1, axis: 'y' });
   });
 
@@ -136,6 +137,67 @@ describe('Goal Rush play', () => {
     expect(v.stage).toBe('over');
     if (v.stage === 'over' && v.winner === 0) expect(t.score('Ali')).toBeGreaterThanOrEqual(300 + 300);
     else expect(t.score('Ali') % 100).toBe(0);
+  });
+});
+
+describe('Goal Rush two against two: first team to 5 goals', () => {
+  it('every goal counts for the other team, no goal ever closes, and the 5th one wins', () => {
+    const t = start(['Ali', 'Sara', 'Omar', 'Lina']);
+    expect(view(t)).toMatchObject({ race: { to: GOALS_TO_WIN, score: [0, 0] } });
+    t.advance(INTRO_SECONDS * 1000);
+    const want: [number, number] = [0, 0];
+    let seen = 0;
+    run(t, 20 * 60_000, () => {
+      const v = view(t);
+      if (v.stage === 'intro' || !v.goal || v.goal.n === seen) return;
+      // Two balls can go in at the same moment: then only the total is checked.
+      if (v.goal.n === seen + 1) want[v.goal.arm % 2 === 0 ? 1 : 0]++;
+      else [want[0], want[1]] = v.race!.score;
+      seen = v.goal.n;
+      expect(v.race!.score[0] + v.race!.score[1]).toBe(v.goal.n);
+      expect(v.race!.score).toEqual(want);
+      expect(v.goals.every((g) => !g.out)).toBe(true);
+    });
+    const v = view(t);
+    if (v.stage !== 'over') throw new Error('not over');
+    expect(v.race!.score[v.winner]).toBe(GOALS_TO_WIN);
+    expect(v.race!.score[1 - v.winner]).toBeLessThan(GOALS_TO_WIN);
+    // One win bonus each, also when two balls go in at the very end.
+    const all = v.goals.reduce((sum, g) => sum + t.score(g.id), 0);
+    expect(all).toBeLessThanOrEqual(2 * 500 + 100 * (v.race!.score[0] + v.race!.score[1]));
+    // The winning team is on top of the results, whoever scored.
+    const points = (team: number) => v.goals.filter((g) => g.team === team).map((g) => t.score(g.id));
+    expect(Math.min(...points(v.winner))).toBeGreaterThan(Math.max(...points(1 - v.winner)));
+  });
+
+  it('one against one still plays with lives', () => {
+    expect(view(start(['Ali', 'Sara']))).toMatchObject({ race: null, lives: 3, goals: [{ lives: 3 }, { lives: 3 }] });
+    expect(view(start(['Ali']))).toMatchObject({ race: null });
+  });
+});
+
+describe('Goal Rush ball colour', () => {
+  it('a new ball belongs to nobody; after a touch it belongs to the player who hit it', () => {
+    const t = start(['Ali']);
+    t.advance(INTRO_SECONDS * 1000);
+    const owners = new Map<number, number[]>();
+    const before = new Map<number, number>();
+    let hitsBefore = 0;
+    run(t, 60_000, () => {
+      const v = view(t);
+      if (v.stage !== 'play') return;
+      for (const b of v.balls) {
+        const list = owners.get(b.id) ?? [];
+        if (list.at(-1) !== b.by) list.push(b.by);
+        owners.set(b.id, list);
+        // It only changes colour on a hit.
+        if (before.has(b.id) && before.get(b.id) !== b.by) expect(v.hits).toBeGreaterThan(hitsBefore);
+        before.set(b.id, b.by);
+      }
+      hitsBefore = v.hits;
+    });
+    expect([...owners.values()].every((list) => list[0] === -1)).toBe(true);
+    expect([...owners.values()].some((list) => list.includes(2))).toBe(true); // the computer, at the top
   });
 });
 

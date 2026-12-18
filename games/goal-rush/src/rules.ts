@@ -1,6 +1,6 @@
 // Goal Rush: each player guards a goal on a side of the octagon; the phone is a game pad (slide the
-// paddle, Shoot). A goal let in costs a life; at 0 that goal is walled off. The last player or team
-// with a goal left wins. The server moves the ball 30 times a second; the TV smooths it in between.
+// paddle, Shoot). One against one: a goal let in costs a life, and at 0 you lose. Two against two: a race,
+// the first team to get 5 balls into the other team's goals wins, and every goal stays open. The server moves the ball 30 times a second; the TV smooths it in between.
 import { TAP_GUARD_MS, type GameContext, type GameRules } from '@hush/sdk/game';
 import { TONES, seatTone, type Tone } from '@hush/theme';
 import {
@@ -33,6 +33,7 @@ import {
 } from './arena.ts';
 import { goalRushInfo } from './info.ts';
 import {
+  GOALS_TO_WIN,
   INTRO_SECONDS,
   OVER_SECONDS,
   SECOND_BALL_EVERY,
@@ -42,6 +43,7 @@ import {
   type GoalRushView,
   type GoalView,
   type Mode,
+  type Race,
 } from './types.ts';
 
 export const CPU_PREFIX = 'cpu';
@@ -52,6 +54,10 @@ const SUBSTEPS = 4;
 /** No goal for this long: at each wall bounce the ball is turned a little towards a goal (no endless rallies). */
 const STALE_MS = 12000;
 const SHOT_COOLDOWN_MS = 500;
+const GOAL_POINTS = 100;
+const WIN_POINTS = 300;
+/** More than all the goals the losing team can have, so a winner is always on top of the results. */
+const RACE_WIN_POINTS = GOAL_POINTS * GOALS_TO_WIN;
 
 interface Side {
   arm: number;
@@ -87,6 +93,9 @@ export const goalRush: GameRules = {
     let hits = 0;
     let goalEvent: { n: number; arm: number; by: number } | null = null;
     let goals = 0;
+    /** Two against two: goals scored by each team. */
+    const teamGoals: [number, number] = [0, 0];
+    const race = (): Race => (mode === '2v2' ? { to: GOALS_TO_WIN, score: [teamGoals[0], teamGoals[1]] } : null);
     /** Game time the next ball comes out (0: none waiting). */
     let serveAt = 0;
     let playStart = 0;
@@ -110,7 +119,7 @@ export const goalRush: GameRules = {
         team: s.team,
         tone: s.tone,
         cpu: s.cpu,
-        lives: s.lives,
+        lives: mode === '2v2' ? 0 : s.lives,
         out: s.lives <= 0,
         pos: Math.round(s.pos),
         shots: s.shots,
@@ -122,8 +131,9 @@ export const goalRush: GameRules = {
         stage: 'play',
         mode,
         lives: startLives,
+        race: race(),
         goals: goalViews(),
-        balls: balls.map((b) => ({ id: b.id, x: Math.round(b.p.x), y: Math.round(b.p.y), vx: Math.round(b.v.x), vy: Math.round(b.v.y) })),
+        balls: balls.map((b) => ({ id: b.id, x: Math.round(b.p.x), y: Math.round(b.p.y), vx: Math.round(b.v.x), vy: Math.round(b.v.y), by: b.last })),
         t: Math.round(ctx.now()),
         serveAt,
         hits,
@@ -139,7 +149,7 @@ export const goalRush: GameRules = {
         axis: s.arm % 2 === 0 ? 'x' : 'y',
         tone: s.tone,
         team: s.team,
-        lives: s.lives,
+        lives: mode === '2v2' ? 0 : s.lives,
         out: s.lives <= 0,
         touches: s.touches,
         conceded: s.conceded,
@@ -230,6 +240,7 @@ export const goalRush: GameRules = {
 
       const wallList = walls(open());
       for (const ball of [...balls]) {
+        if (over) break; // the last goal was just scored: a second ball going in at the same moment is too late
         const step = mul(ball.v, dt / SUBSTEPS);
         for (let i = 0; i < SUBSTEPS; i++) {
           ball.p = add(ball.p, step);
@@ -265,18 +276,21 @@ export const goalRush: GameRules = {
     function scored(ctx: GameContext, ball: Ball, arm: number) {
       const victim = sides.find((s) => s.arm === arm)!;
       const scorer = sides.find((s) => s.arm === ball.last);
-      victim.lives = Math.max(0, victim.lives - 1);
+      const other = victim.team === 0 ? 1 : 0;
+      // In the race a ball in their goal always counts, also when they put it in themselves.
+      if (mode === '2v2') teamGoals[other]++;
+      else victim.lives = Math.max(0, victim.lives - 1);
       victim.conceded++;
       // Points: a goal on an opponent's side counts for whoever touched the ball last.
       const by = scorer && scorer.team !== victim.team ? scorer.arm : -1;
-      if (scorer && by >= 0 && !scorer.id.startsWith(CPU_PREFIX)) ctx.addScore(scorer.id, 100);
+      if (scorer && by >= 0 && !scorer.id.startsWith(CPU_PREFIX)) ctx.addScore(scorer.id, GOAL_POINTS);
       goalEvent = { n: ++goals, arm, by };
       balls = balls.filter((b) => b !== ball);
       lastAction = ctx.now();
       tell(ctx, victim);
       if (victim.lives === 0 && victim.pos !== 0) victim.pos = 0;
 
-      if (!teamAlive(victim.team)) return finish(ctx, victim.team === 0 ? 1 : 0);
+      if (mode === '2v2' ? teamGoals[other] >= GOALS_TO_WIN : !teamAlive(victim.team)) return finish(ctx, other);
       if (balls.length === 0) serveAt = ctx.now() + SERVE_SECONDS * 1000;
     }
 
@@ -284,11 +298,11 @@ export const goalRush: GameRules = {
       over = true;
       stopTicks();
       balls = [];
-      for (const s of sides) if (s.team === winner && !s.id.startsWith(CPU_PREFIX)) ctx.addScore(s.id, 300);
+      for (const s of sides) if (s.team === winner && !s.id.startsWith(CPU_PREFIX)) ctx.addScore(s.id, mode === '2v2' ? RACE_WIN_POINTS : WIN_POINTS);
       // Only the computer on the winning team: the results say the computer won.
       computerWon = sides.every((s) => s.team !== winner || s.id.startsWith(CPU_PREFIX));
       ctx.setPhase('over', OVER_SECONDS);
-      ctx.setView({ stage: 'over', mode, lives: startLives, goals: goalViews(), winner, goal: goalEvent } satisfies GoalRushView);
+      ctx.setView({ stage: 'over', mode, lives: startLives, race: race(), goals: goalViews(), winner, goal: goalEvent } satisfies GoalRushView);
     }
 
     // ---------- The computer ----------
@@ -347,7 +361,7 @@ export const goalRush: GameRules = {
         setup(ctx);
         introAt = ctx.now();
         ctx.setPhase('intro', INTRO_SECONDS);
-        ctx.setView({ stage: 'intro', mode, lives: startLives, goals: goalViews() } satisfies GoalRushView);
+        ctx.setView({ stage: 'intro', mode, lives: startLives, race: race(), goals: goalViews() } satisfies GoalRushView);
       },
 
       onInput(ctx, playerId, input) {
