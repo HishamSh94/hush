@@ -82,13 +82,15 @@ English game content (questions, prompts, words).
 ## Behind the Door: behind-the-door/mysteries.json
 
 ```json
-{ "id": "en-bd-001", "answer": "camel", "clues": ["5 clues, very hard to very easy"], "secrets": ["3 extra clues"] }
+{ "id": "en-bd-001", "answer": "camel", "clues": ["5 clues, very hard to very easy"], "secrets": ["3 extra clues"], "hard": ["4 really hard clues"] }
 ```
 
 - The thing behind the door speaks: "I have three eyelids…". Clue 1 stumps almost everyone, clue 5 gives it away.
-  With "Hard" only the first 3 clues are shown.
+- `hard`: 4 clues for the Hard level that only a fan or an expert knows. The TV shows the first 3; phones get the
+  4th, or clue 1 or 2. Hard never uses clues 3 to 5 or `secrets`.
 - `secrets`: each phone gets one, so they help but don't decide (about as hard as clue 2 or 3).
 - The 3 wrong answers come from the same category, so every category needs mysteries of the same kind
   (at least 15; a test checks). No clue may contain the answer. Clues up to 80 characters, answers up to 28.
-- Only true facts that don't go out of date. People: only from history, nobody living, no religious figures.
+- Only true facts that don't go out of date. People: only from history, nobody living, no religious figures. The exception
+  is "Who is the player?": famous footballers, living too, with friendly facts about their football and career only.
 - The Arabic file has its own clues: a word's meaning often gives it away in Arabic.

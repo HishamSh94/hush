@@ -4,7 +4,7 @@ import { behindTheDoor } from './rules.ts';
 import { MYSTERY_FILES } from './mysteries.ts';
 
 const ALL = MYSTERY_FILES.en.categories.flatMap((c) => c.mysteries);
-const find = (secret: string) => ALL.find((m) => m.secrets.includes(secret))!;
+const find = (secret: string) => ALL.find((m) => [...m.clues, ...m.secrets, ...m.hard].includes(secret))!;
 
 /** Starts a game and skips the how-to-play: the first door's secret clues are showing. */
 function play(names = ['Ali', 'Sara', 'Omar'], options: Record<string, string> = {}, memory?: Record<string, unknown>) {
@@ -135,11 +135,13 @@ describe('Behind the Door', () => {
     expect(t.view().doubles).toEqual([]);
   });
 
-  it('hard: only the 3 hardest clues', () => {
-    const t = play(['Ali'], { level: 'hard' });
+  it('hard: 3 hard clues on the TV, and no easy secret clues', () => {
+    const names = ['Ali', 'Sara', 'Omar'];
+    const t = play(names, { level: 'hard', category: 'players' });
     const mystery = find(t.privateView('Ali').secret);
+    expect(names.map((id) => t.privateView(id).secret).sort()).toEqual([mystery.hard[3], ...mystery.clues.slice(0, 2)].sort());
     toClue(t, 3);
-    expect(t.view()).toMatchObject({ of: 3, points: 300, clues: mystery.clues.slice(0, 3) });
+    expect(t.view()).toMatchObject({ of: 3, points: 300, clues: mystery.hard.slice(0, 3) });
     t.advance(10_000);
     expect(t.view().stage).toBe('reveal');
   });

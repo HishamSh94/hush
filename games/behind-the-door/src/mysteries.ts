@@ -10,6 +10,13 @@ export interface Mystery {
   clues: string[];
   /** 3 extra clues for single phones, about as hard as clue 2 or 3. */
   secrets: string[];
+  /** 4 clues only the Hard level uses. */
+  hard: string[];
+}
+
+/** The TV clues and the secret clues for a level. Hard never shows clues 3 to 5, nor the normal secret clues. */
+export function cluesFor(m: Mystery, hard: boolean): { tv: string[]; secrets: string[] } {
+  return hard ? { tv: m.hard.slice(0, 3), secrets: [m.hard[3]!, m.clues[0]!, m.clues[1]!] } : { tv: m.clues, secrets: m.secrets };
 }
 
 export interface Category {

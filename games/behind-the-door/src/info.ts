@@ -22,7 +22,7 @@ export const behindTheDoorInfo: GameInfo = {
       label: "What's behind the door?",
       labelAr: 'ماذا وراء الباب؟',
       choices: [
-        { id: 'mix', label: 'Anything', hint: 'Every category', byLanguage: { ar: { label: 'أي شيء', hint: 'كل الفئات' } } },
+        { id: 'players', label: 'Who is the player?', hint: 'Football stars', byLanguage: { ar: { label: 'من هو اللاعب؟', hint: 'نجوم كرة القدم' } } },
         { id: 'animals', label: 'Animals', byLanguage: { ar: { label: 'حيوانات' } } },
         { id: 'places', label: 'Places', hint: 'Cities, countries, landmarks', byLanguage: { ar: { label: 'أماكن', hint: 'مدن ودول ومعالم' } } },
         { id: 'food', label: 'Food & drink', byLanguage: { ar: { label: 'أكل وشرب' } } },
@@ -45,7 +45,7 @@ export const behindTheDoorInfo: GameInfo = {
       labelAr: 'ما مستوى الصعوبة؟',
       choices: [
         { id: 'easy', label: 'Easy', hint: 'All 5 clues', byLanguage: { ar: { label: 'سهل', hint: 'كل التلميحات الخمسة' } } },
-        { id: 'hard', label: 'Hard', hint: 'Only the 3 hardest clues', byLanguage: { ar: { label: 'صعب', hint: 'أصعب 3 تلميحات فقط' } } },
+        { id: 'hard', label: 'Hard', hint: '3 clues, really hard ones', byLanguage: { ar: { label: 'صعب', hint: '3 تلميحات صعبة جدًا' } } },
       ],
     },
     {

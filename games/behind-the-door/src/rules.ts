@@ -6,7 +6,7 @@
 // Teams mode: one answer and one double door per team; teammates get different secret clues to share.
 import { TAP_GUARD_MS, type GameContext, type GameRules } from '@hush/sdk/game';
 import { behindTheDoorInfo } from './info.ts';
-import { MYSTERY_FILES, type Category, type Language, type Mystery } from './mysteries.ts';
+import { MYSTERY_FILES, cluesFor, type Category, type Language, type Mystery } from './mysteries.ts';
 import {
   CLUE_POINTS,
   CLUE_SECONDS,
@@ -45,9 +45,10 @@ export const behindTheDoor: GameRules = {
     const dir: Dir = language === 'ar' ? 'rtl' : 'ltr';
     const all = MYSTERY_FILES[language].categories;
     const chosen = all.filter((c) => c.id === options.category);
-    const categories: Category[] = chosen.length > 0 ? chosen : all;
+    const categories: Category[] = chosen.length > 0 ? chosen : [all[0]!];
     const total = Number(options.rounds) || 5;
-    const clueCount = options.level === 'hard' ? 3 : 5;
+    const hard = options.level === 'hard';
+    const clueCount = hard ? 3 : 5;
 
     let teamsMode = options.mode === 'teams';
     const members: Record<TeamId, string[]> = { coral: [], teal: [] };
@@ -140,7 +141,7 @@ export const behindTheDoor: GameRules = {
       doubles.clear();
       secrets.clear();
       // Different secret clues, starting again after the third; teammates get different ones first.
-      const deal = shuffle(ctx, mystery.secrets);
+      const deal = shuffle(ctx, cluesFor(mystery, hard).secrets);
       for (const group of teamsMode ? keys(ctx).map((k) => membersOf(ctx, k)) : [ctx.players()]) {
         group.forEach((p, i) => secrets.set(p.id, deal[i % deal.length]!));
       }
@@ -195,7 +196,7 @@ export const behindTheDoor: GameRules = {
       ctx.setView({
         stage: 'clue',
         ...base(ctx),
-        clues: mystery.clues.slice(0, shown),
+        clues: cluesFor(mystery, hard).tv.slice(0, shown),
         of: clueCount,
         points: CLUE_POINTS[shown - 1]!,
         marks,

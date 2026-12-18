@@ -2,6 +2,452 @@
   "title": "Behind the Door",
   "categories": [
     {
+      "id": "players",
+      "name": "Who is the player?",
+      "mysteries": [
+        {
+          "id": "en-bd-076",
+          "answer": "Lionel Messi",
+          "clues": [
+            "My first deal was promised on a paper napkin.",
+            "As a child I needed medicine to help me grow.",
+            "I was born in Rosario.",
+            "I won my eighth Ballon d'Or in 2023.",
+            "I lifted the 2022 World Cup with Argentina."
+          ],
+          "secrets": [
+            "I play mostly with my left foot.",
+            "I point to the sky to thank my grandmother.",
+            "I left Barcelona in tears in 2021."
+          ],
+          "hard": [
+            "I was sent off about two minutes into my first match for my country.",
+            "I won Olympic gold in Beijing.",
+            "I scored 91 goals in one calendar year.",
+            "A Brazilian friend set up my first league goal."
+          ]
+        },
+        {
+          "id": "en-bd-077",
+          "answer": "Cristiano Ronaldo",
+          "clues": [
+            "I was named after an American president.",
+            "I was born on the island of Madeira.",
+            "An airport has my name.",
+            "I've scored more goals for Portugal than anyone.",
+            "I jump, turn and shout \"Siuuu!\""
+          ],
+          "secrets": [
+            "My shirt number is usually 7.",
+            "I won the Champions League with two clubs.",
+            "I moved to Riyadh after the 2022 World Cup."
+          ],
+          "hard": [
+            "I had a heart operation at 15.",
+            "I lost a EURO final at home when I was 19.",
+            "A friendly match against a big club changed my life.",
+            "I scored three against Spain at a World Cup."
+          ]
+        },
+        {
+          "id": "en-bd-078",
+          "answer": "Pelé",
+          "clues": [
+            "I was named after the inventor Edison.",
+            "I shined shoes as a boy.",
+            "I was 17 when I first won the World Cup.",
+            "I won three World Cups as a player.",
+            "Brazil called me \"The King\"."
+          ],
+          "secrets": [
+            "I stayed at Santos for almost my whole career.",
+            "I finished my career in New York.",
+            "I made the number 10 shirt famous."
+          ],
+          "hard": [
+            "I saw my father cry in 1950 and made him a promise.",
+            "I acted in a film with Sylvester Stallone.",
+            "My government named me a national treasure.",
+            "I didn't like my nickname at first."
+          ]
+        },
+        {
+          "id": "en-bd-079",
+          "answer": "Diego Maradona",
+          "clues": [
+            "As a boy I did ball tricks for the crowd at half-time.",
+            "A stadium in Naples has my name.",
+            "I coached my country at the 2010 World Cup.",
+            "I scored the \"Hand of God\" goal.",
+            "I won the 1986 World Cup with Argentina."
+          ],
+          "secrets": [
+            "I was short, strong and left-footed.",
+            "I played for Barcelona before going to Italy.",
+            "One of my goals was voted the best of the century."
+          ],
+          "hard": [
+            "I was left out of the 1978 World Cup squad.",
+            "I broke the world transfer record twice.",
+            "I coached a club in Dubai.",
+            "I played one season for Sevilla."
+          ]
+        },
+        {
+          "id": "en-bd-080",
+          "answer": "Zinedine Zidane",
+          "clues": [
+            "I grew up in a tough part of Marseille.",
+            "My parents came from Algeria.",
+            "I scored twice with my head in a World Cup final.",
+            "I was sent off in the last match of my career.",
+            "I'm the bald French star who later coached Real Madrid."
+          ],
+          "secrets": [
+            "I scored a famous volley in a final in Glasgow.",
+            "I played for Juventus.",
+            "I won the Champions League three times in a row as a coach."
+          ],
+          "hard": [
+            "I started my career at Cannes.",
+            "I was sent off against Saudi Arabia at a World Cup.",
+            "I played for Bordeaux.",
+            "All four of my sons became footballers."
+          ]
+        },
+        {
+          "id": "en-bd-081",
+          "answer": "Ronaldinho",
+          "clues": [
+            "People say I scored all 23 goals in a match as a boy.",
+            "Real Madrid's fans once stood up to clap for me, their rival.",
+            "I lobbed England's goalkeeper at the 2002 World Cup.",
+            "I won the Ballon d'Or in 2005 with Barcelona.",
+            "I'm the Brazilian magician with the big smile and long hair."
+          ],
+          "secrets": [
+            "Paris was my first home in Europe.",
+            "I loved the \"elastico\" trick.",
+            "I celebrated by shaking my thumb and little finger."
+          ],
+          "hard": [
+            "My older brother played too, and became my agent.",
+            "I won the Copa Libertadores after I left Europe.",
+            "I began at Grêmio.",
+            "I played one season in Mexico."
+          ]
+        },
+        {
+          "id": "en-bd-082",
+          "answer": "Ronaldo Nazário",
+          "clues": [
+            "I went to my first World Cup at 17 and didn't play a minute.",
+            "I fell ill hours before the 1998 World Cup final.",
+            "I came back from terrible knee injuries.",
+            "I scored both goals in the 2002 World Cup final.",
+            "Brazil called me \"The Phenomenon\"."
+          ],
+          "secrets": [
+            "I played for both Barcelona and Real Madrid.",
+            "I played for both big clubs of Milan.",
+            "I once had a very strange haircut at a World Cup."
+          ],
+          "hard": [
+            "My first club in Europe was in the Netherlands.",
+            "I won the Ballon d'Or at 21.",
+            "I once bought a club in Valladolid.",
+            "I started at Cruzeiro."
+          ]
+        },
+        {
+          "id": "en-bd-083",
+          "answer": "Mohamed Salah",
+          "clues": [
+            "As a boy I spent hours on buses to get to training.",
+            "I was born in a village called Nagrig.",
+            "Chelsea let me go, and I came back as a top scorer.",
+            "I won the Champions League with Liverpool in 2019.",
+            "I'm called the Egyptian King."
+          ],
+          "secrets": [
+            "I played for Roma.",
+            "I bow down in prayer after scoring.",
+            "I'm left-footed but play on the right."
+          ],
+          "hard": [
+            "My first club in Europe was Swiss.",
+            "I named my daughter after a holy city.",
+            "A late penalty of mine ended a 28-year wait.",
+            "I began at a club owned by a building company."
+          ]
+        },
+        {
+          "id": "en-bd-084",
+          "answer": "David Beckham",
+          "clues": [
+            "I once scored from the halfway line.",
+            "I was sent off against Argentina at the 1998 World Cup.",
+            "I own part of a club in Miami.",
+            "I was famous for my curling free kicks.",
+            "I'm the English number 7 who married a Spice Girl."
+          ],
+          "secrets": [
+            "I won three big trophies in one season in 1999.",
+            "I helped London win the 2012 Olympics.",
+            "I played in Los Angeles."
+          ],
+          "hard": [
+            "I spent a month on loan at Preston.",
+            "I won league titles in four countries.",
+            "I gave my salary in Paris to charity.",
+            "I chose number 23 because of a basketball star."
+          ]
+        },
+        {
+          "id": "en-bd-085",
+          "answer": "Thierry Henry",
+          "clues": [
+            "I worked with Arsène Wenger at two clubs.",
+            "My hand helped a goal that broke Irish hearts.",
+            "I won the World Cup at 20.",
+            "I was in the Arsenal team that went a whole season unbeaten.",
+            "I'm the French number 14 with a statue at Arsenal."
+          ],
+          "secrets": [
+            "I played for Barcelona too.",
+            "I ended my career in New York.",
+            "I was incredibly fast on the left side."
+          ],
+          "hard": [
+            "I spent half a season at Juventus.",
+            "I was an assistant coach for Belgium.",
+            "I coached a team in Montreal.",
+            "I grew up in Les Ulis, near Paris."
+          ]
+        },
+        {
+          "id": "en-bd-086",
+          "answer": "Neymar",
+          "clues": [
+            "My father has the same name as me.",
+            "I scored the last penalty to win Olympic gold at home.",
+            "In 2017 I moved for 222 million euros.",
+            "I played in attack with Messi and Suárez.",
+            "I'm the Brazilian star known for tricks and rolling on the grass."
+          ],
+          "secrets": [
+            "I started at Santos.",
+            "I hurt my back at the 2014 World Cup.",
+            "I joined a Saudi club in 2023."
+          ],
+          "hard": [
+            "I won the award for the best goal of 2011.",
+            "I played a monk in a famous Spanish TV series.",
+            "I won the Copa Libertadores at 19.",
+            "I won the 2015 Champions League final with a late goal."
+          ]
+        },
+        {
+          "id": "en-bd-087",
+          "answer": "Kylian Mbappé",
+          "clues": [
+            "My mother played handball in the top league.",
+            "I grew up in Bondy, near Paris.",
+            "I scored three goals in a World Cup final and still lost.",
+            "I was a teenager when I scored in the 2018 final.",
+            "I'm the very fast French star who left Paris for Madrid in 2024."
+          ],
+          "secrets": [
+            "I celebrate with folded arms.",
+            "Monaco made me famous.",
+            "My bedroom wall was covered in pictures of Cristiano."
+          ],
+          "hard": [
+            "I gave my 2018 World Cup money to charity.",
+            "I broke a Monaco record held by Thierry Henry.",
+            "My father's family is from Cameroon.",
+            "I visited Real Madrid as a boy."
+          ]
+        },
+        {
+          "id": "en-bd-088",
+          "answer": "Zlatan Ibrahimović",
+          "clues": [
+            "I have a black belt in taekwondo.",
+            "I scored an amazing overhead kick against England.",
+            "I was born in Malmö.",
+            "I like to compare myself to a lion.",
+            "I'm the very tall, very confident Swedish striker."
+          ],
+          "secrets": [
+            "I won league titles in four countries.",
+            "I never won the Champions League.",
+            "I often tied my long hair up."
+          ],
+          "hard": [
+            "I refused to do a trial for Arsenal.",
+            "I bought part of a club in Stockholm.",
+            "I scored from far out on my debut in Los Angeles.",
+            "My father was born in Bosnia."
+          ]
+        },
+        {
+          "id": "en-bd-089",
+          "answer": "Luka Modrić",
+          "clues": [
+            "War forced my family out of our home.",
+            "I lived in a hotel as a child refugee.",
+            "I took a small country to the 2018 World Cup final.",
+            "I won the Ballon d'Or in 2018.",
+            "I'm Croatia's midfield genius from Real Madrid."
+          ],
+          "secrets": [
+            "I played for Tottenham.",
+            "I love passing with the outside of my foot.",
+            "I wear a band to hold back my hair."
+          ],
+          "hard": [
+            "A film shows me looking after goats as a small boy.",
+            "I was sent on loan to a tough league in Bosnia.",
+            "Spanish fans once voted me the worst signing of the year.",
+            "I won the Champions League six times."
+          ]
+        },
+        {
+          "id": "en-bd-090",
+          "answer": "Andrés Iniesta",
+          "clues": [
+            "I cried a lot when I left home at 12 to join an academy.",
+            "I showed a message to a lost friend under my shirt.",
+            "I was the best player at EURO 2012.",
+            "I scored the winning goal of the 2010 World Cup final.",
+            "I ran Barcelona's midfield with Xavi."
+          ],
+          "secrets": [
+            "I scored a last-minute goal at Chelsea in 2009.",
+            "Fans of other Spanish clubs clapped for me.",
+            "I'm Spanish, quiet and small."
+          ],
+          "hard": [
+            "My family makes wine.",
+            "I finished my career at a club in the Emirates.",
+            "I played in Kobe.",
+            "I gave money to save my first club, Albacete."
+          ]
+        },
+        {
+          "id": "en-bd-091",
+          "answer": "Gianluigi Buffon",
+          "clues": [
+            "I was a midfielder as a boy.",
+            "I stayed with my club when it was sent down in 2006.",
+            "I let in only two goals at the 2006 World Cup.",
+            "I lost three Champions League finals.",
+            "I'm Italy's legendary goalkeeper from Juventus."
+          ],
+          "secrets": [
+            "I was the most expensive in my position for many years.",
+            "I played for Italy more than 170 times.",
+            "I spent one season in Paris."
+          ],
+          "hard": [
+            "My mother threw the discus.",
+            "My first match for my country was in the snow in Moscow.",
+            "I finished where I began, in Parma.",
+            "I made my league debut at 17 against Milan."
+          ]
+        },
+        {
+          "id": "en-bd-092",
+          "answer": "Johan Cruyff",
+          "clues": [
+            "I wore number 14 when almost nobody did.",
+            "My shirt had two stripes when my teammates had three.",
+            "A famous turn is named after me.",
+            "I lost the 1974 World Cup final.",
+            "I'm the Dutch star of Ajax and \"total football\"."
+          ],
+          "secrets": [
+            "I won the Ballon d'Or three times.",
+            "I coached Barcelona to its first European Cup.",
+            "I swapped cigarettes for lollipops as a coach."
+          ],
+          "hard": [
+            "My mother worked as a cleaner at my club.",
+            "I stayed at home instead of playing the 1978 World Cup.",
+            "I won the league with my old club's biggest rival.",
+            "I gave my son a Catalan name."
+          ]
+        },
+        {
+          "id": "en-bd-093",
+          "answer": "Sami Al-Jaber",
+          "clues": [
+            "I had a short spell in England with Wolves.",
+            "I later became president of my old club.",
+            "I played at four World Cups.",
+            "I spent almost my whole career at Al Hilal.",
+            "I'm the Saudi striker nicknamed \"The Wolf\"."
+          ],
+          "secrets": [
+            "I won the Asian Cup in 1996.",
+            "I played for my country more than 150 times.",
+            "I wore number 9."
+          ],
+          "hard": [
+            "I was an assistant coach at Auxerre.",
+            "I scored at three World Cups, 12 years apart.",
+            "I scored a penalty against Morocco in 1994.",
+            "I scored against Tunisia in 2006, just after coming on."
+          ]
+        },
+        {
+          "id": "en-bd-094",
+          "answer": "Riyad Mahrez",
+          "clues": [
+            "People told me I was too thin to make it.",
+            "I started in the lower French leagues.",
+            "I won the Premier League with Leicester in 2016.",
+            "I won three big trophies in one season with Manchester City.",
+            "I was Algeria's captain when it won Africa's cup in 2019."
+          ],
+          "secrets": [
+            "I joined a club in Jeddah in 2023.",
+            "I play on the right but shoot with my left.",
+            "I was voted player of the year in England in 2016."
+          ],
+          "hard": [
+            "When a club called me, I thought it was a rugby team.",
+            "I scored a last-minute free kick against Nigeria in a semi-final.",
+            "I grew up in Sarcelles.",
+            "I played for Quimper and Le Havre."
+          ]
+        },
+        {
+          "id": "en-bd-095",
+          "answer": "Didier Drogba",
+          "clues": [
+            "I studied accounting.",
+            "I went to live with my uncle in France at the age of five.",
+            "On TV, I asked my country's fighters to stop a war.",
+            "I won the 2012 Champions League final with the last penalty.",
+            "I'm the powerful Ivory Coast striker from Chelsea."
+          ],
+          "secrets": [
+            "I played one great season for Marseille.",
+            "I scored in four FA Cup finals.",
+            "I was king of the headers."
+          ],
+          "hard": [
+            "I signed my first professional contract at 21.",
+            "I missed a penalty in the 2012 Africa Cup final.",
+            "I played for Guingamp.",
+            "I played in Turkey and in Canada."
+          ]
+        }
+      ]
+    },
+    {
       "id": "animals",
       "name": "Animals",
       "mysteries": [
@@ -19,6 +465,12 @@
             "My feet are wide and soft.",
             "My milk is a traditional drink.",
             "I can go for days without drinking."
+          ],
+          "hard": [
+            "My ancestors came from North America.",
+            "My red blood cells are oval.",
+            "Many of my family run wild in Australia.",
+            "I was tamed in Arabia about 3,000 years ago."
           ]
         },
         {
@@ -35,6 +487,12 @@
             "I have no bones at all.",
             "I can spray ink to escape.",
             "I'm one of the cleverest animals in the sea."
+          ],
+          "hard": [
+            "Most of my kind live only a year or two.",
+            "A mother of my kind dies soon after her eggs hatch.",
+            "I have a hard beak.",
+            "I can taste with what I touch."
           ]
         },
         {
@@ -51,6 +509,12 @@
             "I have the same number of neck bones as you.",
             "I must spread my front legs to drink.",
             "I eat leaves nobody else can reach."
+          ],
+          "hard": [
+            "My heart weighs about 11 kilos.",
+            "My blood pressure is about twice yours.",
+            "I'm born with horns, lying flat.",
+            "Males of my kind fight by swinging their heads."
           ]
         },
         {
@@ -67,6 +531,12 @@
             "I'm a superb swimmer.",
             "My family huddles together in the cold.",
             "I'm found in the wild mostly south of the equator."
+          ],
+          "hard": [
+            "An ancient relative of mine was as tall as a person.",
+            "I replace all my feathers at once, and can't fish while I do.",
+            "I have knees, but you can't see them.",
+            "Some of my kind live in Africa."
           ]
         },
         {
@@ -83,6 +553,12 @@
             "My family is led by the oldest female.",
             "I use my big ears to cool down.",
             "I shower myself with water and dust."
+          ],
+          "hard": [
+            "One of my closest living relatives is the sea cow.",
+            "I go through six sets of teeth in my life.",
+            "I can't jump.",
+            "I can send messages through the ground."
           ]
         },
         {
@@ -99,6 +575,12 @@
             "I see far better than you.",
             "I sometimes wear a little leather hood.",
             "I have a sharp, curved beak."
+          ],
+          "hard": [
+            "My beak has a notch that works like a tooth.",
+            "I'm more closely related to parrots than to eagles.",
+            "The female of my kind is bigger than the male.",
+            "I don't build my own nest."
           ]
         },
         {
@@ -115,6 +597,12 @@
             "My wings beat about 200 times a second.",
             "Farmers need me for their fruit.",
             "My home is full of six-sided rooms."
+          ],
+          "hard": [
+            "The males of my kind have no father.",
+            "I can see ultraviolet light, but not red.",
+            "Scientists say I can count to four.",
+            "My body builds up a little electricity."
           ]
         },
         {
@@ -131,6 +619,12 @@
             "I'm a mammal.",
             "I live in groups called pods.",
             "I feed my babies milk."
+          ],
+          "hard": [
+            "My ancestors walked on land.",
+            "I have almost no sense of smell.",
+            "Some of my kind wear sponges to protect their noses.",
+            "I have to remember to breathe."
           ]
         },
         {
@@ -147,6 +641,12 @@
             "I shoot my tongue out to catch insects.",
             "My tail can curl round a branch.",
             "My feet look like little pliers."
+          ],
+          "hard": [
+            "About half of my species live in Madagascar.",
+            "Tiny crystals in my skin do the trick.",
+            "I change to show my mood more than to hide.",
+            "One of my family may be the smallest reptile in the world."
           ]
         },
         {
@@ -163,6 +663,12 @@
             "My baby is called a joey.",
             "I can box with my front paws.",
             "I'm on a national coat of arms."
+          ],
+          "hard": [
+            "Scientists found that I'm mostly left-handed.",
+            "I can put a pregnancy on pause.",
+            "I lick my arms to cool down.",
+            "My group is called a mob."
           ]
         },
         {
@@ -179,6 +685,12 @@
             "My whiskers help me judge gaps.",
             "I usually land on my feet.",
             "I spend hours washing myself."
+          ],
+          "hard": [
+            "My nose print is as unique as your fingerprint.",
+            "My collarbone isn't joined to any other bone.",
+            "I can't see what is right under my nose.",
+            "Farmers of the Middle East were my first human friends."
           ]
         },
         {
@@ -195,6 +707,12 @@
             "The biggest of my kind eats tiny plankton.",
             "My skin feels like sandpaper.",
             "I can smell very well under water."
+          ],
+          "hard": [
+            "One of my kind can live for hundreds of years.",
+            "A big oily liver helps me float.",
+            "Some of my kind lay eggs, and others don't.",
+            "My gut is shaped like a spiral."
           ]
         },
         {
@@ -211,6 +729,12 @@
             "I swallow mice whole.",
             "In some stories I stand for wisdom.",
             "My face is round and flat."
+          ],
+          "hard": [
+            "One of my ears is often higher than the other.",
+            "I have 14 neck bones, twice as many as you.",
+            "My eyes are shaped like tubes.",
+            "I cough up little balls of bones."
           ]
         },
         {
@@ -227,6 +751,12 @@
             "I carry my babies in my mouth.",
             "My bite is one of the strongest there is.",
             "People say my tears are fake."
+          ],
+          "hard": [
+            "The heat of the nest decides if I'm male or female.",
+            "I can't stick out my tongue.",
+            "I'm more closely related to birds than to lizards.",
+            "Some of my kind can gallop."
           ]
         },
         {
@@ -243,6 +773,12 @@
             "I'm the largest land hunter.",
             "My cubs are born in a den under the snow.",
             "I have never met a penguin in the wild."
+          ],
+          "hard": [
+            "My liver is poisonous to people.",
+            "I'm counted as a sea mammal.",
+            "My paws have small bumps to stop me slipping.",
+            "My closest cousin is brown."
           ]
         }
       ]
@@ -265,6 +801,12 @@
             "Old wooden boats still cross my water.",
             "I have a driverless metro.",
             "I hosted a world expo that opened in 2021."
+          ],
+          "hard": [
+            "Traders came to me around 1900 because I dropped my taxes.",
+            "Oil was found here in 1966.",
+            "I used to pay with Indian rupees.",
+            "My first airport had a runway of sand."
           ]
         },
         {
@@ -281,6 +823,12 @@
             "One of the oldest universities in the world is here.",
             "I'm one of Africa's biggest cities.",
             "My traffic is legendary."
+          ],
+          "hard": [
+            "I grew up next to an older city called Fustat.",
+            "I was founded in 969.",
+            "I had the first metro in Africa.",
+            "One of my old gates is called Bab Zuweila."
           ]
         },
         {
@@ -297,6 +845,12 @@
             "I was clever at collecting water.",
             "Camel caravans used to stop here.",
             "My most famous building is called the Treasury."
+          ],
+          "hard": [
+            "An earthquake damaged me badly in 363.",
+            "My builders called me Raqmu.",
+            "I have a theatre cut from the mountain.",
+            "I was in an Indiana Jones film."
           ]
         },
         {
@@ -313,6 +867,12 @@
             "The River Seine runs through me.",
             "I'm nicknamed the City of Light.",
             "I hosted the Olympics in 1900, 1924 and 2024."
+          ],
+          "hard": [
+            "Bones of about six million people lie in tunnels under me.",
+            "My 20 districts curl round like a snail.",
+            "My oldest bridge is called the New Bridge.",
+            "My great cathedral stands on an island."
           ]
         },
         {
@@ -329,6 +889,12 @@
             "A strait called the Bosphorus cuts me in two.",
             "I have a famous Blue Mosque.",
             "I was the capital of great empires."
+          ],
+          "hard": [
+            "A Viking scratched his name in one of my great buildings.",
+            "Two Medusa heads hold up columns in my old water store.",
+            "A giant chain used to close my harbour.",
+            "My little underground line opened in 1875."
           ]
         },
         {
@@ -345,6 +911,12 @@
             "Cherry trees in bloom are a big event here.",
             "My highest mountain is a volcano.",
             "Many people bow to say hello here."
+          ],
+          "hard": [
+            "I have a family business that started in the year 578.",
+            "For over 200 years I was almost closed to foreigners.",
+            "One of my small islands is full of rabbits.",
+            "My royal family is the oldest in the world."
           ]
         },
         {
@@ -361,6 +933,12 @@
             "I once had a smooth white cover.",
             "A lion with a human face sits near me.",
             "My sides are triangles."
+          ],
+          "hard": [
+            "My four sides are slightly bent inwards.",
+            "I point almost perfectly north.",
+            "A wooden ship was buried next to me.",
+            "Robbers emptied me long ago."
           ]
         },
         {
@@ -377,6 +955,12 @@
             "I sometimes flood in winter.",
             "One of my bridges is called the Bridge of Sighs.",
             "Marco Polo came from here."
+          ],
+          "hard": [
+            "The word \"quarantine\" comes from my old rules for ships.",
+            "I stand on millions of wooden posts.",
+            "My glassmakers were moved to another island in 1291.",
+            "My ruler was called the Doge."
           ]
         },
         {
@@ -393,6 +977,12 @@
             "My capital was planned and built in a few years.",
             "A giant statue looks over one of my cities.",
             "I'm famous for samba and carnival."
+          ],
+          "hard": [
+            "A European king once moved his court to me.",
+            "I was named after a tree with red wood.",
+            "Many people with Japanese roots live here.",
+            "I have white sand dunes with lakes between them."
           ]
         },
         {
@@ -409,6 +999,12 @@
             "My top has less than half the usual air to breathe.",
             "Sherpas know me best.",
             "I'm part of the Himalayas."
+          ],
+          "hard": [
+            "I was once called Peak XV.",
+            "In Tibet, my name is Chomolungma.",
+            "Two men climbed me without extra oxygen in 1978.",
+            "Part of me is made of limestone."
           ]
         },
         {
@@ -425,6 +1021,12 @@
             "I was famous for natural pearls.",
             "My capital is Manama.",
             "I'm the smallest Arab country by area."
+          ],
+          "hard": [
+            "Oil was found here in 1932, before my Arab Gulf neighbours.",
+            "I have thousands of ancient burial mounds.",
+            "The Portuguese held a fort here.",
+            "I opened a school for girls in 1928."
           ]
         },
         {
@@ -441,6 +1043,12 @@
             "The River Thames runs through me.",
             "One of my palaces has famous guards in tall fur hats.",
             "I've hosted the Olympics three times."
+          ],
+          "hard": [
+            "In 1952, a thick smog covered me for five days.",
+            "A fire that began in a bakery burned much of me.",
+            "My taxi drivers must learn thousands of streets by heart.",
+            "You can still see parts of my Roman wall."
           ]
         },
         {
@@ -457,6 +1065,12 @@
             "Almost nothing can live in me.",
             "Jordan is on one of my sides.",
             "Don't get me in your eyes!"
+          ],
+          "hard": [
+            "Ancient Egyptians used my tar for mummies.",
+            "Very old scrolls were found in caves near me in 1947.",
+            "The air around me has more oxygen than at the beach.",
+            "Salt crystals grow on my shores."
           ]
         },
         {
@@ -473,6 +1087,12 @@
             "You can't really see me from the Moon.",
             "Some parts of me are more than 2,000 years old.",
             "Millions of tourists walk on me."
+          ],
+          "hard": [
+            "In a legend, a widow's tears made part of me fall.",
+            "Some of my bricks carry their maker's name.",
+            "One of my ends is called the Old Dragon's Head.",
+            "Wheelbarrows helped to build me."
           ]
         },
         {
@@ -489,6 +1109,12 @@
             "More than 8 million people live here.",
             "One of my squares is full of bright screens.",
             "The United Nations has its home here."
+          ],
+          "hard": [
+            "I was my country's capital in 1789.",
+            "The Dutch had a trading town here.",
+            "Tonnes of gold are stored deep under one of my streets.",
+            "My underground has more than 400 stations."
           ]
         }
       ]
@@ -511,6 +1137,12 @@
             "People drizzle olive oil over me.",
             "I'm part of a mezze.",
             "I'm beige, smooth and creamy."
+          ],
+          "hard": [
+            "Dishes like me are in cookbooks from 13th-century Cairo.",
+            "My cooking water can replace egg whites.",
+            "A record plate of me weighed more than 10 tonnes.",
+            "I'm served both cold and warm."
           ]
         },
         {
@@ -527,6 +1159,12 @@
             "I grow in big bunches.",
             "I'm often served with Arabic coffee.",
             "I can be stuffed with nuts."
+          ],
+          "hard": [
+            "Seeds of mine, about 2,000 years old, have grown again.",
+            "My stone can be roasted to make a hot drink.",
+            "My syrup is called dibs.",
+            "I'm about two thirds sugar."
           ]
         },
         {
@@ -543,6 +1181,12 @@
             "I can be served in a tiny cup.",
             "With milk, I become a latte.",
             "I contain caffeine."
+          ],
+          "hard": [
+            "Bach wrote music about loving me.",
+            "A king of Sweden tried to prove that I was poison.",
+            "Sufis in Yemen used me to stay awake at night.",
+            "My fruit is called a cherry."
           ]
         },
         {
@@ -559,6 +1203,12 @@
             "My dough is sometimes thrown in the air.",
             "Putting pineapple on me starts arguments.",
             "I like very hot ovens."
+          ],
+          "hard": [
+            "I was delivered to the space station in 2001.",
+            "The art of making me is on a UNESCO list.",
+            "In the right oven, I need only about 90 seconds.",
+            "My first shop in America opened in 1905."
           ]
         },
         {
@@ -575,6 +1225,12 @@
             "I melt at about the heat of your mouth.",
             "Switzerland and Belgium are proud of me.",
             "I'm a popular gift."
+          ],
+          "hard": [
+            "My plant's scientific name means \"food of the gods\".",
+            "The US army once asked for me to taste not too good.",
+            "My beans are left to ferment first.",
+            "Most of my beans come from West Africa."
           ]
         },
         {
@@ -591,6 +1247,12 @@
             "I grow in bunches called hands.",
             "I contain potassium.",
             "Slipping on me is an old joke."
+          ],
+          "hard": [
+            "Almost all of me in shops are clones.",
+            "The type your grandparents ate was nearly wiped out.",
+            "I float in water.",
+            "People in New Guinea grew me thousands of years ago."
           ]
         },
         {
@@ -607,6 +1269,12 @@
             "Some of my types are wrapped in seaweed.",
             "I'm often eaten with chopsticks.",
             "You can dip me in soy sauce."
+          ],
+          "hard": [
+            "Long ago, people threw away my rice and ate only the rest.",
+            "One of my popular types was invented in North America.",
+            "It's fine to eat me with your fingers.",
+            "In Tokyo I was once sold as fast food on the street."
           ]
         },
         {
@@ -623,6 +1291,12 @@
             "I'm a favourite late-night snack.",
             "Pickles go well with me.",
             "My cousins are doner and gyros."
+          ],
+          "hard": [
+            "My family tree goes back to the Ottoman city of Bursa.",
+            "Lebanese families took me to Mexico, where I became a taco.",
+            "A lump of fat often sits on top of me.",
+            "I bathe in spices the night before."
           ]
         },
         {
@@ -639,6 +1313,12 @@
             "I was used on wounds long ago.",
             "People put me in tea for a sore throat.",
             "Bears in stories love me."
+          ],
+          "hard": [
+            "Pots of me were found in ancient Egyptian tombs.",
+            "Wings are used to dry me.",
+            "One rare type of me can make you dizzy.",
+            "The pollen in me shows where I come from."
           ]
         },
         {
@@ -655,6 +1335,12 @@
             "Iran grows most of me.",
             "I'm red, but I colour things gold.",
             "A little of me goes a long way."
+          ],
+          "hard": [
+            "My flower can't spread without people's help.",
+            "I was once the reason for a small war in Europe.",
+            "People were once put to death for faking me.",
+            "It takes about 150 flowers to make one gram of me."
           ]
         },
         {
@@ -671,6 +1357,12 @@
             "Vanilla is one of my best-known flavours.",
             "A van with music may bring me.",
             "I'm often served in round balls."
+          ],
+          "hard": [
+            "Before electricity, salt helped to make me.",
+            "A fair in St. Louis in 1904 made me easier to carry.",
+            "The pain I cause has a very long medical name.",
+            "I was a luxury for kings."
           ]
         },
         {
@@ -687,6 +1379,12 @@
             "A famous party in Boston was about me.",
             "In Morocco I'm served with mint.",
             "India and China grow a lot of me."
+          ],
+          "hard": [
+            "I was pressed into bricks and used as money.",
+            "Fast sailing ships raced each other to bring me home.",
+            "My plant is a kind of camellia.",
+            "Left alone, my bush grows into a tree."
           ]
         },
         {
@@ -703,6 +1401,12 @@
             "I'm full of herbs.",
             "Vegetarians love me.",
             "I'm a common breakfast in some Arab countries."
+          ],
+          "hard": [
+            "A story says Egypt's Christians made me for fasting days.",
+            "A global burger chain once sold me in Egypt.",
+            "My beans are soaked but not cooked first.",
+            "I'm shaped with a small metal tool."
           ]
         },
         {
@@ -719,6 +1423,12 @@
             "People knock on me before buying me.",
             "Some people eat me with white cheese.",
             "I'm a summer favourite."
+          ],
+          "hard": [
+            "My seeds were found in Tutankhamun's tomb.",
+            "I'm a cousin of the cucumber and the pumpkin.",
+            "You can eat every part of me.",
+            "My first ancestors tasted bitter."
           ]
         },
         {
@@ -735,6 +1445,12 @@
             "I can be salty or sweet.",
             "I'm made from a special kind of corn.",
             "I can be made in a microwave."
+          ],
+          "hard": [
+            "My two shapes are called butterfly and mushroom.",
+            "I became a hit when sugar was short in a world war.",
+            "The place that sells me most once banned me.",
+            "Very old pieces of me were found in caves."
           ]
         }
       ]
@@ -757,6 +1473,12 @@
             "I told my stories to a writer when I came home.",
             "I saw India and China.",
             "A crater on the Moon has my name."
+          ],
+          "hard": [
+            "I served a sultan in Delhi.",
+            "I travelled about 117,000 km.",
+            "I lost gifts meant for China in a storm.",
+            "I visited the empire of Mali."
           ]
         },
         {
@@ -773,6 +1495,12 @@
             "I became ruler at about 18.",
             "My capital was Alexandria.",
             "Legend says a snake ended my life."
+          ],
+          "hard": [
+            "I lived closer to the Moon landing than to the pyramids' birth.",
+            "I was married to two of my brothers, as was the custom.",
+            "My daughter became a queen in North Africa.",
+            "Plutarch wrote that I rarely needed an interpreter."
           ]
         },
         {
@@ -789,6 +1517,12 @@
             "I played the violin.",
             "I was born in Germany in 1879.",
             "In a famous photo I stick out my tongue."
+          ],
+          "hard": [
+            "I helped to invent a fridge.",
+            "My brain was taken away after I died.",
+            "I failed my first entrance exam in Zurich.",
+            "I never learned to drive."
           ]
         },
         {
@@ -805,6 +1539,12 @@
             "I ruled Egypt and Syria.",
             "My tomb is in Damascus.",
             "My real first name was Yusuf."
+          ],
+          "hard": [
+            "I sent fruit and snow to an enemy king who was ill.",
+            "I died with almost no money.",
+            "Dante wrote kindly about me.",
+            "My family was Kurdish."
           ]
         },
         {
@@ -821,6 +1561,12 @@
             "I was left-handed.",
             "I studied how the human body works.",
             "I was born in Italy in 1452."
+          ],
+          "hard": [
+            "A king of France gave me a house.",
+            "Bill Gates bought one of my notebooks.",
+            "I designed a mechanical knight.",
+            "I planned a giant bronze horse but never finished it."
           ]
         },
         {
@@ -837,6 +1583,12 @@
             "My book was taught in Europe for centuries.",
             "I was also a philosopher.",
             "I was born in about the year 980."
+          ],
+          "hard": [
+            "I said I read one book by Aristotle 40 times.",
+            "I'm buried in Hamadan.",
+            "I asked people to imagine a man floating in the air.",
+            "I wrote part of my work in prison."
           ]
         },
         {
@@ -853,6 +1605,12 @@
             "I drove X-ray cars in a war.",
             "My daughter won a Nobel Prize too.",
             "I was the first woman to win a Nobel Prize."
+          ],
+          "hard": [
+            "I studied at a secret \"flying\" university.",
+            "My coffin is lined with lead.",
+            "Element number 96 honours me.",
+            "My husband was killed by a horse cart."
           ]
         },
         {
@@ -869,6 +1627,12 @@
             "I wrote about numbers from India.",
             "I also studied the stars.",
             "Every computer programmer owes me something."
+          ],
+          "hard": [
+            "I corrected Ptolemy's work on geography.",
+            "My family came from south of the Aral Sea.",
+            "I wrote about the Jewish calendar.",
+            "I wrote about the astrolabe and sundials."
           ]
         },
         {
@@ -885,6 +1649,12 @@
             "I was born in Stratford.",
             "I wrote 154 sonnets.",
             "I'm one of the most famous writers in English."
+          ],
+          "hard": [
+            "My grave has a curse on it.",
+            "I had a son called Hamnet.",
+            "My father made gloves.",
+            "Plague closed the places where I worked."
           ]
         },
         {
@@ -901,6 +1671,12 @@
             "I often held a scarf on stage.",
             "I was born in Egypt.",
             "One of my most famous songs is Enta Omri."
+          ],
+          "hard": [
+            "I gave concerts to raise money for the army after 1967.",
+            "Millions of people came to my funeral in 1975.",
+            "I sang many poems by Ahmed Rami.",
+            "I sang in Paris in 1967."
           ]
         },
         {
@@ -917,6 +1693,12 @@
             "I lit the Olympic flame in Atlanta.",
             "I refused to go to a war.",
             "I loved to make rhymes about my rivals."
+          ],
+          "hard": [
+            "I once talked a stranger out of jumping from a building.",
+            "I made a record album in 1963.",
+            "My star in Hollywood is on a wall, not on the ground.",
+            "I lost three years of my career."
           ]
         },
         {
@@ -933,6 +1715,12 @@
             "I died before I was 20.",
             "Some people talk about my curse.",
             "My tomb was in the Valley of the Kings."
+          ],
+          "hard": [
+            "I changed my name when I was young.",
+            "My trumpets were played on the radio in 1939.",
+            "Board games were buried with me.",
+            "My tomb was very small for someone like me."
           ]
         },
         {
@@ -949,6 +1737,12 @@
             "I left footprints that are still there.",
             "I talked about one small step.",
             "Buzz was right behind me."
+          ],
+          "hard": [
+            "My first trip into space spun out of control.",
+            "I carried a piece of the Wright brothers' plane.",
+            "I later taught at a university.",
+            "I spent three weeks in quarantine."
           ]
         },
         {
@@ -965,6 +1759,12 @@
             "I wrote more than 600 works.",
             "I died at only 35.",
             "My sister was a gifted musician too."
+          ],
+          "hard": [
+            "A pope made me a knight when I was 14.",
+            "I wrote down a secret piece of music from memory.",
+            "I died before finishing my Requiem.",
+            "My father took me on tour around Europe."
           ]
         },
         {
@@ -981,6 +1781,12 @@
             "I took an army to Egypt.",
             "Russia's winter beat my army.",
             "I was sent away to an island, twice."
+          ],
+          "hard": [
+            "I wrote a love story when I was young.",
+            "I sold a huge piece of America.",
+            "My soldiers found the Rosetta Stone.",
+            "My law book shaped many countries."
           ]
         }
       ]
@@ -1003,6 +1809,12 @@
             "I can be made of brass.",
             "Cardamom knows me well.",
             "There are big statues of me on some roundabouts."
+          ],
+          "hard": [
+            "Palm fibre in my mouth works as a strainer.",
+            "My types are named after places, such as Hasawi and Baghdadi.",
+            "I often have an older, blacker sister by the fire.",
+            "I'm never filled to the top for a guest."
           ]
         },
         {
@@ -1019,6 +1831,12 @@
             "Stones helped people go down fast.",
             "Nobody had air tanks.",
             "Families waited on the shore for the boats."
+          ],
+          "hard": [
+            "My last day was called the Guffal.",
+            "My captain was called the nokhada.",
+            "I left many men in debt.",
+            "My workers ate very little before work."
           ]
         },
         {
@@ -1035,6 +1853,12 @@
             "I usually have 11 strings.",
             "I'm played with a long thin plectrum.",
             "My belly is round and my neck is short."
+          ],
+          "hard": [
+            "A story says Ziryab gave me a fifth string.",
+            "My oldest ancestors are carved on stones from Mesopotamia.",
+            "An eagle's feather was once used on me.",
+            "I have a back made of thin curved strips."
           ]
         },
         {
@@ -1051,6 +1875,12 @@
             "I can colour hair too.",
             "One wedding night is named after me.",
             "I'm squeezed out of a little cone."
+          ],
+          "hard": [
+            "I was found on the hair of Egyptian mummies.",
+            "My scientific name is Lawsonia.",
+            "Lemon juice brings out the best in me.",
+            "People once used me to cool their feet."
           ]
         },
         {
@@ -1067,6 +1897,12 @@
             "I'm often black, brown or cream.",
             "Lionel Messi wore me when he lifted the World Cup.",
             "I'm light and partly see-through."
+          ],
+          "hard": [
+            "My decoration is beaten flat with a small hammer.",
+            "Cloth from Najaf was famous for making me.",
+            "You'll often see me on judges and imams.",
+            "I have a summer type and a winter type."
           ]
         },
         {
@@ -1083,6 +1919,12 @@
             "The monsoon winds pushed me along.",
             "Today I take tourists to dinner.",
             "Sinbad could have sailed in me."
+          ],
+          "hard": [
+            "I was rubbed with fish oil to keep me safe.",
+            "The navigator Ibn Majid knew my family well.",
+            "I'm on the emblem of Kuwait.",
+            "I found my way with the stars."
           ]
         },
         {
@@ -1099,6 +1941,12 @@
             "Lanterns are hung up for me.",
             "TV channels save their best series for me.",
             "I start when the new moon is seen."
+          ],
+          "hard": [
+            "I come twice in the year 2030.",
+            "I return to the same season about every 33 years.",
+            "I can last 29 or 30 days.",
+            "I'm number nine of twelve."
           ]
         },
         {
@@ -1115,6 +1963,12 @@
             "A king wants to hear how it ends.",
             "Aladdin was added to me later.",
             "I kept one woman alive."
+          ],
+          "hard": [
+            "A Frenchman made me famous in Europe in 1704.",
+            "A torn page of me is over 1,100 years old.",
+            "My roots go back to an old Persian book.",
+            "A Russian composer wrote music about my teller."
           ]
         },
         {
@@ -1131,6 +1985,12 @@
             "A mirage can pretend to be me.",
             "Travellers are very happy to see me.",
             "I'm fed by water under the ground."
+          ],
+          "hard": [
+            "The largest of my kind is in Al-Ahsa.",
+            "Alexander the Great visited one of me in Egypt.",
+            "Farmers grow food in me in three layers.",
+            "A falaj carries my treasure."
           ]
         },
         {
@@ -1147,6 +2007,12 @@
             "I hold my tail high.",
             "My family tree is written down with care.",
             "I'm in the family of most racers today."
+          ],
+          "hard": [
+            "Legend says my family began with five mares, the Khamsa.",
+            "Napoleon rode one of me, called Marengo.",
+            "Poland is proud of raising me.",
+            "I have a small bulge on my forehead called the jibbah."
           ]
         },
         {
@@ -1163,6 +2029,12 @@
             "I can be shaped like a bird or a ship.",
             "I need ink and patience.",
             "The Ottomans loved me."
+          ],
+          "hard": [
+            "Ibn Muqla wrote my rules in the 10th century.",
+            "Soot was used to make what I need.",
+            "My students earn a licence called an ijaza.",
+            "One of my styles was made for the sultan's secret papers."
           ]
         },
         {
@@ -1179,6 +2051,12 @@
             "I need a burner called a mabkhara.",
             "Agarwood is often part of me.",
             "I'm brought out at weddings and Eid."
+          ],
+          "hard": [
+            "One of my best parts comes from a tree with an infection.",
+            "Every family keeps its own recipe for me.",
+            "Clothes are hung over a wooden frame to meet me.",
+            "I can contain sandalwood and musk."
           ]
         },
         {
@@ -1195,6 +2073,12 @@
             "I'm busy in the evenings.",
             "It's easy to get lost in me.",
             "I smell of spices and perfume."
+          ],
+          "hard": [
+            "An official called the muhtasib used to check my weights.",
+            "One of me, near Taif, was famous for its poets.",
+            "Aleppo has one of my longest ones, with a roof.",
+            "Caravans ended their journey in me."
           ]
         },
         {
@@ -1211,6 +2095,12 @@
             "People climb me with a rope.",
             "I'm in many old Arabic poems.",
             "My cut leaves leave marks on my trunk."
+          ],
+          "hard": [
+            "Scientists say I'm closer to grass than to an oak.",
+            "People have helped me make babies by hand since ancient times.",
+            "If you cut off my head, I die.",
+            "Basra was once famous for millions of me."
           ]
         },
         {
@@ -1227,6 +2117,12 @@
             "I'm made from sheep, goat or camel hair.",
             "UNESCO has me on its heritage list.",
             "You see me on cushions in a majlis."
+          ],
+          "hard": [
+            "A gazelle's horn was used to make me tight.",
+            "A house in Kuwait City is named after me.",
+            "My colours came from plants and insects.",
+            "My signs can tell you about a tribe."
           ]
         }
       ]

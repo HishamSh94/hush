@@ -13,7 +13,7 @@ describe('Behind the Door content', () => {
       const all = file.categories.flatMap((c) => c.mysteries);
 
       it('every category the leader can pick is there, with enough for the longest game', () => {
-        const picks = behindTheDoorInfo.options!.find((o) => o.id === 'category')!.choices.map((c) => c.id).filter((id) => id !== 'mix');
+        const picks = behindTheDoorInfo.options!.find((o) => o.id === 'category')!.choices.map((c) => c.id);
         expect(file.categories.map((c) => c.id).sort()).toEqual([...picks].sort());
         for (const c of file.categories) {
           expect(c.mysteries.length, c.id).toBeGreaterThanOrEqual(15);
@@ -29,12 +29,13 @@ describe('Behind the Door content', () => {
         expect(answers.filter((a, i) => answers.indexOf(a) !== i)).toEqual([]);
       });
 
-      it('5 clues and 3 secret clues each: different, short, in this language, friendly', () => {
+      it('5 clues, 3 secret clues and 4 hard clues each: different, short, in this language, friendly', () => {
         for (const m of all) {
           expect(m.clues.length, m.id).toBe(5);
           expect(m.secrets.length, m.id).toBe(3);
-          const lines = [...m.clues, ...m.secrets];
-          expect(new Set(lines).size, m.id).toBe(8);
+          expect(m.hard.length, m.id).toBe(4);
+          const lines = [...m.clues, ...m.secrets, ...m.hard];
+          expect(new Set(lines).size, m.id).toBe(12);
           expect([...m.answer].length, m.answer).toBeLessThanOrEqual(ANSWER_MAX);
           for (const text of [m.answer, ...lines]) {
             expect(text.trim(), m.id).toBe(text);
@@ -48,7 +49,7 @@ describe('Behind the Door content', () => {
       it('no clue says the answer', () => {
         for (const m of all) {
           const answer = ` ${answerKey(m.answer)} `;
-          for (const text of [...m.clues, ...m.secrets]) {
+          for (const text of [...m.clues, ...m.secrets, ...m.hard]) {
             expect(` ${answerKey(text)} `.includes(answer), `${m.id}: ${text}`).toBe(false);
           }
         }
