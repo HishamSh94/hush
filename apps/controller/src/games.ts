@@ -18,6 +18,8 @@ import { goalRushInfo } from '@hush/game-goal-rush/info';
 import { GoalRushArt } from '@hush/game-goal-rush/art';
 import { imposterInfo } from '@hush/game-imposter/info';
 import { ImposterArt } from '@hush/game-imposter/art';
+import { behindTheDoorInfo } from '@hush/game-behind-the-door/info';
+import { BehindTheDoorArt } from '@hush/game-behind-the-door/art';
 
 export interface PhoneGame {
   info: GameInfo;
@@ -29,6 +31,7 @@ export interface PhoneGame {
 
 export const PHONE_GAMES: Record<string, PhoneGame> = {
   [quickQuizInfo.id]: { info: quickQuizInfo, Phone: lazyScreen(() => import('@hush/game-quick-quiz/phone').then((m) => m.QuickQuizPhone)), Art: QuickQuizArt },
+  [behindTheDoorInfo.id]: { info: behindTheDoorInfo, Phone: lazyScreen(() => import('@hush/game-behind-the-door/phone').then((m) => m.BehindTheDoorPhone)), Art: BehindTheDoorArt },
   [fakeFactsInfo.id]: { info: fakeFactsInfo, Phone: lazyScreen(() => import('@hush/game-fake-facts/phone').then((m) => m.FakeFactsPhone)), Art: FakeFactsArt },
   [clueCardInfo.id]: { info: clueCardInfo, Phone: lazyScreen(() => import('@hush/game-clue-card/phone').then((m) => m.ClueCardPhone)), Art: ClueCardArt },
   [imposterInfo.id]: { info: imposterInfo, Phone: lazyScreen(() => import('@hush/game-imposter/phone').then((m) => m.ImposterPhone)), Art: ImposterArt },

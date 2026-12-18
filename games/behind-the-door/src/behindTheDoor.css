@@ -1,0 +1,97 @@
+/* Behind the Door screens. Class names start with bd- so they never clash with other games.
+   Colours and the "sticker" outline come from @hush/theme (pop.css), loaded by the app. */
+
+/* ---------- TV ---------- */
+.bd-tv { position: relative; height: 100%; padding: 4vh 5vw; display: flex; flex-direction: column; gap: 3vh; overflow: hidden; }
+.bd-center { justify-content: center; align-items: center; }
+.bd-tag { font-size: 2.8vh; padding: 0.3vh 2.2vh; text-transform: none; letter-spacing: 0; }
+.bd-title { margin: 0; font-size: 6vh; line-height: 1.1; text-align: center; }
+.bd-how { max-width: 84vw; padding: 4vh 5vh; border-radius: 4vh; }
+.bd-how h1 { margin: 1.5vh 0; font-size: 6vh; line-height: 1.1; }
+.bd-how ol { margin: 0 0 2vh; padding-inline-start: 4vh; display: grid; gap: 1vh; font-size: 3.2vh; font-weight: 700; }
+.bd-soon { margin: 0; font-size: 2.8vh; font-weight: 700; color: var(--ink-soft); }
+
+.bd-bar { display: flex; align-items: center; gap: 2vh; min-height: 8vh; }
+.bd-category { padding: 0.8vh 2.6vh; border-radius: 99px; background: var(--butter); font-size: 3.4vh; font-weight: 800; }
+.bd-timer { margin-inline-start: auto; min-width: 8vh; text-align: center; padding: 0.6vh 2vh; border-radius: 99px; font-size: 4vh; font-weight: 800; font-variant-numeric: tabular-nums; }
+
+.bd-teams { list-style: none; margin: 0; padding: 0; display: flex; gap: 1.6vh; }
+.bd-team { display: flex; gap: 1.6vh; align-items: center; padding: 0.6vh 2.2vh; border-radius: 99px; font-size: 2.8vh; font-weight: 700; }
+.bd-teams.big { flex: 1; min-height: 0; gap: 4vh; }
+.bd-teams.big .bd-team { flex: 1; min-width: 0; flex-direction: column; gap: 1vh; border-radius: 4vh; padding: 3vh; font-size: 4vh; }
+.bd-teams.big .bd-team strong { font-size: 5vh; }
+
+.bd-stage { flex: 1; min-height: 0; display: grid; grid-template-columns: 44vh 1fr; gap: 6vh; align-items: center; }
+.bd-side { min-width: 0; display: flex; flex-direction: column; gap: 1.6vh; }
+.bd-knock { margin: 0; font-size: 10vh; font-weight: 800; line-height: 1.1; }
+.bd-read { margin: 0; font-size: 4.4vh; font-weight: 700; }
+
+/* The door: a dark frame with light inside, and a leaf that swings open on its hinge. */
+.bd-door { position: relative; height: 62vh; width: 40vh; margin-inline: auto; }
+.bd-frame { position: absolute; inset: 0; border: 1.4vh solid var(--ink); border-bottom-width: 0.6vh; border-radius: 2vh 2vh 0 0; background: var(--yellow); perspective: 260vh; }
+.bd-light { position: absolute; inset: 0; display: grid; place-items: center; font-size: 22vh; color: var(--card-face); -webkit-text-stroke: 0.5vh var(--on-tone); }
+.bd-leaf { position: absolute; inset: 0; background: var(--coral); border-radius: 0.8vh 0.8vh 0 0; transform-origin: 0 50%; padding: 3vh; display: grid; gap: 3vh; }
+.bd-leaf i { border: 0.5vh solid var(--ink); border-radius: 1vh; }
+.bd-leaf b { position: absolute; inset-inline-end: 1vh; top: 50%; width: 3vh; height: 3vh; border-radius: 50%; border: 0.5vh solid var(--ink); background: var(--yellow); }
+.bd-q { position: absolute; inset: 0; display: grid; place-items: center; font-size: 26vh; font-weight: 800; color: var(--on-tone); }
+.bd-door.open .bd-leaf { transform: rotateY(-72deg); animation: bd-open 0.9s cubic-bezier(.3, 1.3, .5, 1) both; }
+[dir='rtl'] .bd-leaf { transform-origin: 100% 50%; }
+[dir='rtl'] .bd-door.open .bd-leaf { transform: rotateY(72deg); animation-name: bd-open-rtl; }
+@keyframes bd-open { from { transform: rotateY(0); } }
+@keyframes bd-open-rtl { from { transform: rotateY(0); } }
+.bd-worth { position: absolute; bottom: 4vh; inset-inline: 2vh; display: flex; flex-direction: column; align-items: center; border-radius: 3vh; background: var(--yellow); color: var(--on-tone); padding: 1vh; animation: bd-pop 0.4s cubic-bezier(.2, 1.6, .4, 1) both; }
+.bd-worth small { font-size: 2.6vh; font-weight: 700; }
+.bd-worth strong { font-size: 8vh; line-height: 1; }
+
+.bd-clues { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 1.6vh; }
+.bd-clue { display: flex; align-items: center; gap: 2vh; padding: 1.2vh 2.6vh; border-radius: 3vh; font-size: 3.5vh; font-weight: 700; line-height: 1.2; }
+.bd-clue.new { background: var(--butter); font-size: 4.4vh; font-weight: 800; animation: bd-pop 0.4s cubic-bezier(.2, 1.6, .4, 1) both; }
+.bd-clue-no { flex: none; display: grid; place-items: center; width: 5vh; height: 5vh; border-radius: 50%; background: var(--lavender); color: var(--on-tone); font-weight: 800; font-size: 3vh; }
+
+.bd-marks { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 1.2vh; }
+.bd-foot { min-height: 7vh; justify-content: center; }
+.bd-mark { display: flex; align-items: center; gap: 1.2vh; padding: 0.6vh 2vh; border-radius: 99px; font-size: 2.6vh; font-weight: 700; }
+.bd-mark.in { background: var(--lavender); color: var(--on-tone); }
+.bd-mark .name, .bd-row .name { max-width: 24vh; }
+.bd-dot { flex: none; width: 3vh; height: 3vh; border-radius: 50%; border: 0.4vh solid var(--ink); }
+
+.bd-answer { margin: 0; font-size: 11vh; font-weight: 800; line-height: 1.1; animation: bd-pop 0.6s 0.4s cubic-bezier(.2, 1.6, .4, 1) both; }
+.bd-answer.long { font-size: 8vh; }
+.bd-answer::first-letter, .bd-choice::first-letter, .bd-result strong::first-letter { text-transform: uppercase; }
+.bd-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.2vh; }
+.bd-rows.many { grid-template-columns: 1fr 1fr; }
+.bd-row { display: flex; align-items: center; gap: 1.6vh; padding: 0.5vh 2vh; border-radius: 99px; font-size: 2.8vh; font-weight: 700; min-width: 0; }
+.bd-row.right { background: var(--teal); color: var(--on-tone); }
+.bd-row strong { margin-inline-start: auto; }
+.bd-guess { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 2.5vh; }
+.bd-rows.many .name { max-width: 16vh; }
+.bd-x2 { padding: 0 1.2vh; border-radius: 99px; background: var(--yellow); color: var(--on-tone); }
+@keyframes bd-pop { from { scale: 0.6; opacity: 0; } to { scale: 1; opacity: 1; } }
+
+/* ---------- Phone ---------- */
+.bd-phone { display: flex; flex-direction: column; align-items: stretch; gap: 14px; padding: 6px 0; text-align: center; }
+.bd-phone-title { margin: 0; font-size: 22px; font-weight: 800; }
+.bd-secret { padding: 14px 16px; border-radius: 22px; background: var(--butter); display: grid; gap: 4px; }
+.bd-secret p { margin: 0; font-size: 21px; font-weight: 800; line-height: 1.25; }
+.bd-secret-label { font-weight: 700; }
+.bd-secret small { color: var(--ink-soft); font-weight: 700; font-size: 14px; }
+.bd-double, .bd-know, .bd-choice, .bd-second, .bd-sort-player { cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.bd-double { display: grid; gap: 4px; padding: 16px; border-radius: 22px; }
+.bd-double strong { font-size: 21px; }
+.bd-double small { font-size: 15px; font-weight: 700; }
+.bd-know { display: grid; place-content: center; gap: 4px; min-height: 210px; border-radius: 36px; }
+.bd-know strong { font-size: 44px; line-height: 1.1; }
+.bd-know span { font-size: 20px; font-weight: 700; }
+.bd-know:active { translate: 3px 3px; box-shadow: none; }
+.bd-choices { display: grid; gap: 12px; }
+.bd-choice { padding: 18px 14px; border-radius: 20px; font-size: 22px; font-weight: 800; color: var(--text); }
+.bd-fuse { height: 14px; border: 2px solid var(--ink); border-radius: 99px; overflow: hidden; background: var(--paper); }
+.bd-fuse i { display: block; height: 100%; background: var(--coral); animation: bd-fuse 6s linear both; }
+@keyframes bd-fuse { to { width: 0; } }
+.bd-result { display: grid; gap: 6px; padding: 24px 16px; border-radius: 26px; font-size: 19px; font-weight: 700; }
+.bd-result strong { font-size: 34px; line-height: 1.15; }
+.bd-result strong.small { font-size: 24px; }
+.bd-sort { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.bd-sort-team { min-width: 0; display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 20px; }
+.bd-sort-player { min-height: 48px; padding: 8px; border: 2px solid var(--ink); border-radius: 14px; background: var(--paper); color: var(--text); font-weight: 700; overflow-wrap: anywhere; }
+.bd-second { min-height: 48px; border: 2px solid var(--ink); border-radius: 99px; background: var(--paper); color: var(--text); font-weight: 800; }

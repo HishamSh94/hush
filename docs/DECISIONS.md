@@ -98,6 +98,8 @@
     when reviewing the privacy policy. Minimum age stays 7.
 31. Hero prices (2026-12-18, owner): day pass $1.99, monthly $4.49, yearly $20.99 (USD; local prices per country
     can come later through Google Play / Apple). Avatars stay $1 each, separate (#24).
+32. Behind the Door / مين ورا الباب؟ (2026-12-18, owner): an original clue game (ours: secret clues on phones, hidden
+    results until the door opens, double door). No photos, nobody living, no religious figures behind the door.
 
 ## Open questions
 - None right now.

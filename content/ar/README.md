@@ -77,3 +77,9 @@ Arabic game content (questions, prompts, words).
   from the same category, so each category needs at least 4 pairs (a test checks; aim for 15).
 - Up to 24 characters, everyday things, no brand names, no people, friendly for families. In this file's
   language only. Ids never change once used: `ar-im-<number>`.
+
+
+## Behind the Door (مين ورا الباب؟): behind-the-door/mysteries.json
+
+Same format and rules as content/en/README.md, ids `ar-bd-<number>`. The clues are written for Arabic, not
+translated: check that a clue about a name's meaning doesn't give the answer away in Arabic.

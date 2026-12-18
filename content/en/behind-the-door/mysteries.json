@@ -1,0 +1,1235 @@
+{
+  "title": "Behind the Door",
+  "categories": [
+    {
+      "id": "animals",
+      "name": "Animals",
+      "mysteries": [
+        {
+          "id": "en-bd-001",
+          "answer": "camel",
+          "clues": [
+            "I have three eyelids on each eye.",
+            "I can close my nostrils.",
+            "I can drink over 100 litres of water in one go.",
+            "I store fat, not water, on my back.",
+            "I'm called the ship of the desert."
+          ],
+          "secrets": [
+            "My feet are wide and soft.",
+            "My milk is a traditional drink.",
+            "I can go for days without drinking."
+          ]
+        },
+        {
+          "id": "en-bd-002",
+          "answer": "octopus",
+          "clues": [
+            "Two thirds of my brain cells are not in my head.",
+            "My blood is blue.",
+            "I have three hearts.",
+            "I can change colour and squeeze through tiny gaps.",
+            "I have eight arms."
+          ],
+          "secrets": [
+            "I have no bones at all.",
+            "I can spray ink to escape.",
+            "I'm one of the cleverest animals in the sea."
+          ]
+        },
+        {
+          "id": "en-bd-003",
+          "answer": "giraffe",
+          "clues": [
+            "I sleep very little, often less than two hours a day.",
+            "My tongue is dark purple.",
+            "My babies fall almost two metres when they are born.",
+            "My coat has brown patches.",
+            "I'm the tallest animal in the world."
+          ],
+          "secrets": [
+            "I have the same number of neck bones as you.",
+            "I must spread my front legs to drink.",
+            "I eat leaves nobody else can reach."
+          ]
+        },
+        {
+          "id": "en-bd-004",
+          "answer": "penguin",
+          "clues": [
+            "I have a special organ that takes salt out of my blood.",
+            "Some of us give a pebble to a partner.",
+            "Our dads can keep an egg warm on their feet.",
+            "I'm a bird, but I can't fly.",
+            "I look like I'm wearing a black and white suit."
+          ],
+          "secrets": [
+            "I'm a superb swimmer.",
+            "My family huddles together in the cold.",
+            "I'm found in the wild mostly south of the equator."
+          ]
+        },
+        {
+          "id": "en-bd-005",
+          "answer": "elephant",
+          "clues": [
+            "I can hear sounds too low for humans.",
+            "I'm pregnant for about 22 months.",
+            "I have tusks, which are really teeth.",
+            "People say I never forget.",
+            "I'm the biggest land animal, with a long trunk."
+          ],
+          "secrets": [
+            "My family is led by the oldest female.",
+            "I use my big ears to cool down.",
+            "I shower myself with water and dust."
+          ]
+        },
+        {
+          "id": "en-bd-006",
+          "answer": "falcon",
+          "clues": [
+            "I have an extra see-through eyelid to protect my eyes.",
+            "My cousin the peregrine is the fastest animal on Earth.",
+            "In some countries I can have my own passport.",
+            "I'm a hunting bird.",
+            "People in the Gulf train me and carry me on a glove."
+          ],
+          "secrets": [
+            "I see far better than you.",
+            "I sometimes wear a little leather hood.",
+            "I have a sharp, curved beak."
+          ]
+        },
+        {
+          "id": "en-bd-007",
+          "answer": "bee",
+          "clues": [
+            "I have five eyes.",
+            "I dance to give my friends directions.",
+            "I visit about two million flowers with my friends to fill one jar.",
+            "I live with thousands of sisters and one queen.",
+            "I make honey."
+          ],
+          "secrets": [
+            "My wings beat about 200 times a second.",
+            "Farmers need me for their fruit.",
+            "My home is full of six-sided rooms."
+          ]
+        },
+        {
+          "id": "en-bd-008",
+          "answer": "dolphin",
+          "clues": [
+            "I sleep with half my brain at a time.",
+            "I have a whistle that works like my own name.",
+            "I find things using sound.",
+            "I breathe air, but I live in the sea.",
+            "I'm friendly, clever and love to jump out of the water."
+          ],
+          "secrets": [
+            "I'm a mammal.",
+            "I live in groups called pods.",
+            "I feed my babies milk."
+          ]
+        },
+        {
+          "id": "en-bd-009",
+          "answer": "chameleon",
+          "clues": [
+            "My tongue can be longer than my body.",
+            "My two eyes can look in different directions.",
+            "I walk slowly, rocking like a leaf.",
+            "I'm a lizard that lives mostly in trees.",
+            "I'm famous for changing colour."
+          ],
+          "secrets": [
+            "I shoot my tongue out to catch insects.",
+            "My tail can curl round a branch.",
+            "My feet look like little pliers."
+          ]
+        },
+        {
+          "id": "en-bd-010",
+          "answer": "kangaroo",
+          "clues": [
+            "I can't easily walk backwards.",
+            "My newborn baby is the size of a bean.",
+            "I use my tail like a fifth leg.",
+            "I come from Australia.",
+            "I hop, and carry my baby in a pouch."
+          ],
+          "secrets": [
+            "My baby is called a joey.",
+            "I can box with my front paws.",
+            "I'm on a national coat of arms."
+          ]
+        },
+        {
+          "id": "en-bd-011",
+          "answer": "cat",
+          "clues": [
+            "I have no taste for sweet things.",
+            "I have about 32 muscles in each ear.",
+            "I sleep 12 to 16 hours a day.",
+            "The ancient Egyptians adored me.",
+            "I purr, and I say meow."
+          ],
+          "secrets": [
+            "My whiskers help me judge gaps.",
+            "I usually land on my feet.",
+            "I spend hours washing myself."
+          ]
+        },
+        {
+          "id": "en-bd-012",
+          "answer": "shark",
+          "clues": [
+            "I've been around longer than trees.",
+            "My skeleton has no bones, only cartilage.",
+            "I can sense the electricity of other animals.",
+            "I lose thousands of teeth in my life and grow new ones.",
+            "I'm the sea hunter with the scary fin."
+          ],
+          "secrets": [
+            "The biggest of my kind eats tiny plankton.",
+            "My skin feels like sandpaper.",
+            "I can smell very well under water."
+          ]
+        },
+        {
+          "id": "en-bd-013",
+          "answer": "owl",
+          "clues": [
+            "I can't move my eyes inside my head.",
+            "I can turn my head about 270 degrees.",
+            "My feathers make almost no noise when I fly.",
+            "I hunt at night.",
+            "I'm the bird that says hoo hoo."
+          ],
+          "secrets": [
+            "I swallow mice whole.",
+            "In some stories I stand for wisdom.",
+            "My face is round and flat."
+          ]
+        },
+        {
+          "id": "en-bd-014",
+          "answer": "crocodile",
+          "clues": [
+            "Some of my teeth still show when my mouth is shut.",
+            "I swallow stones that stay in my stomach.",
+            "My family lived alongside the dinosaurs.",
+            "I float like a log and wait.",
+            "I'm the big toothy reptile of the River Nile."
+          ],
+          "secrets": [
+            "I carry my babies in my mouth.",
+            "My bite is one of the strongest there is.",
+            "People say my tears are fake."
+          ]
+        },
+        {
+          "id": "en-bd-015",
+          "answer": "polar bear",
+          "clues": [
+            "My skin is black.",
+            "My fur is really see-through.",
+            "I can smell a seal from very far away.",
+            "I live in the Arctic and swim very well.",
+            "I'm big, white and love the ice."
+          ],
+          "secrets": [
+            "I'm the largest land hunter.",
+            "My cubs are born in a den under the snow.",
+            "I have never met a penguin in the wild."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "places",
+      "name": "Places",
+      "mysteries": [
+        {
+          "id": "en-bd-016",
+          "answer": "Dubai",
+          "clues": [
+            "I grew up around a creek.",
+            "I have an indoor ski slope, though I'm in the desert.",
+            "I built an island shaped like a palm tree.",
+            "I'm one of the seven emirates.",
+            "I have the tallest building in the world."
+          ],
+          "secrets": [
+            "Old wooden boats still cross my water.",
+            "I have a driverless metro.",
+            "I hosted a world expo that opened in 2021."
+          ]
+        },
+        {
+          "id": "en-bd-017",
+          "answer": "Cairo",
+          "clues": [
+            "My name in Arabic means \"the victorious\".",
+            "I'm nicknamed the city of a thousand minarets.",
+            "I have a famous old bazaar called Khan el-Khalili.",
+            "The River Nile runs through me.",
+            "I'm the capital of Egypt."
+          ],
+          "secrets": [
+            "One of the oldest universities in the world is here.",
+            "I'm one of Africa's biggest cities.",
+            "My traffic is legendary."
+          ]
+        },
+        {
+          "id": "en-bd-018",
+          "answer": "Petra",
+          "clues": [
+            "A Swiss traveller told Europe about me in 1812.",
+            "I was built by the Nabataeans.",
+            "You reach me through a narrow canyon.",
+            "I'm in Jordan.",
+            "I'm the rose-red city carved into rock."
+          ],
+          "secrets": [
+            "I was clever at collecting water.",
+            "Camel caravans used to stop here.",
+            "My most famous building is called the Treasury."
+          ]
+        },
+        {
+          "id": "en-bd-019",
+          "answer": "Paris",
+          "clues": [
+            "I was once called Lutetia.",
+            "I have a smaller Statue of Liberty on my river.",
+            "The Mona Lisa lives here.",
+            "I'm the capital of France.",
+            "My most famous tower is made of iron."
+          ],
+          "secrets": [
+            "The River Seine runs through me.",
+            "I'm nicknamed the City of Light.",
+            "I hosted the Olympics in 1900, 1924 and 2024."
+          ]
+        },
+        {
+          "id": "en-bd-020",
+          "answer": "Istanbul",
+          "clues": [
+            "I've had several names, including Byzantium.",
+            "I have one of the oldest covered markets in the world.",
+            "I'm famous for my street cats.",
+            "I'm the biggest city in Turkey.",
+            "I sit on two continents."
+          ],
+          "secrets": [
+            "A strait called the Bosphorus cuts me in two.",
+            "I have a famous Blue Mosque.",
+            "I was the capital of great empires."
+          ]
+        },
+        {
+          "id": "en-bd-021",
+          "answer": "Japan",
+          "clues": [
+            "I have more than 14,000 islands.",
+            "I have far more old people than most countries.",
+            "My fast trains are almost never late.",
+            "My flag has a red circle on white.",
+            "I'm the home of sushi and samurai."
+          ],
+          "secrets": [
+            "Cherry trees in bloom are a big event here.",
+            "My highest mountain is a volcano.",
+            "Many people bow to say hello here."
+          ]
+        },
+        {
+          "id": "en-bd-022",
+          "answer": "Great Pyramid of Giza",
+          "clues": [
+            "I was the tallest building in the world for over 3,800 years.",
+            "I'm made of more than two million blocks.",
+            "I was built for a king called Khufu.",
+            "I'm the only ancient wonder of the world still standing.",
+            "I'm in Egypt, with a point at the top."
+          ],
+          "secrets": [
+            "I once had a smooth white cover.",
+            "A lion with a human face sits near me.",
+            "My sides are triangles."
+          ]
+        },
+        {
+          "id": "en-bd-023",
+          "answer": "Venice",
+          "clues": [
+            "I'm built on more than 100 small islands.",
+            "I have about 400 bridges.",
+            "I'm famous for my masked carnival.",
+            "I'm in Italy.",
+            "People travel here by gondola, not by car."
+          ],
+          "secrets": [
+            "I sometimes flood in winter.",
+            "One of my bridges is called the Bridge of Sighs.",
+            "Marco Polo came from here."
+          ]
+        },
+        {
+          "id": "en-bd-024",
+          "answer": "Brazil",
+          "clues": [
+            "I share a border with almost every country in South America.",
+            "I grow more coffee than anyone else.",
+            "People here speak Portuguese.",
+            "Most of the Amazon rainforest is here.",
+            "I've won the football World Cup five times."
+          ],
+          "secrets": [
+            "My capital was planned and built in a few years.",
+            "A giant statue looks over one of my cities.",
+            "I'm famous for samba and carnival."
+          ]
+        },
+        {
+          "id": "en-bd-025",
+          "answer": "Mount Everest",
+          "clues": [
+            "I grow by a few millimetres a year.",
+            "Sea fossils have been found near my top.",
+            "I was first climbed in 1953.",
+            "I'm on the border of Nepal and China.",
+            "I'm the highest mountain in the world."
+          ],
+          "secrets": [
+            "My top has less than half the usual air to breathe.",
+            "Sherpas know me best.",
+            "I'm part of the Himalayas."
+          ]
+        },
+        {
+          "id": "en-bd-026",
+          "answer": "Bahrain",
+          "clues": [
+            "My name means \"two seas\".",
+            "A lonely tree in my desert is about 400 years old.",
+            "I was home to the ancient Dilmun civilisation.",
+            "My Formula 1 race is run at night.",
+            "I'm an island country linked to Saudi Arabia by a causeway."
+          ],
+          "secrets": [
+            "I was famous for natural pearls.",
+            "My capital is Manama.",
+            "I'm the smallest Arab country by area."
+          ]
+        },
+        {
+          "id": "en-bd-027",
+          "answer": "London",
+          "clues": [
+            "One of my train lines has run underground since 1863.",
+            "Ravens are kept in one of my castles, by tradition.",
+            "I have a huge wheel next to my river.",
+            "My buses are red.",
+            "I'm home to Big Ben."
+          ],
+          "secrets": [
+            "The River Thames runs through me.",
+            "One of my palaces has famous guards in tall fur hats.",
+            "I've hosted the Olympics three times."
+          ]
+        },
+        {
+          "id": "en-bd-028",
+          "answer": "Dead Sea",
+          "clues": [
+            "I'm really a lake.",
+            "I'm getting smaller every year.",
+            "My mud is used on people's skin.",
+            "I'm the lowest place on dry land.",
+            "I'm so salty that you float without trying."
+          ],
+          "secrets": [
+            "Almost nothing can live in me.",
+            "Jordan is on one of my sides.",
+            "Don't get me in your eyes!"
+          ]
+        },
+        {
+          "id": "en-bd-029",
+          "answer": "Great Wall of China",
+          "clues": [
+            "In some places, sticky rice helped hold me together.",
+            "I was built by many different dynasties.",
+            "Soldiers sent smoke signals along me.",
+            "I'm more than 20,000 km long in total.",
+            "I was built to keep invaders out, in Asia."
+          ],
+          "secrets": [
+            "You can't really see me from the Moon.",
+            "Some parts of me are more than 2,000 years old.",
+            "Millions of tourists walk on me."
+          ]
+        },
+        {
+          "id": "en-bd-030",
+          "answer": "New York",
+          "clues": [
+            "I was once called New Amsterdam.",
+            "I have a big park right in my middle.",
+            "My taxis are yellow.",
+            "The Statue of Liberty is here.",
+            "I'm called the Big Apple."
+          ],
+          "secrets": [
+            "More than 8 million people live here.",
+            "One of my squares is full of bright screens.",
+            "The United Nations has its home here."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "name": "Food & drink",
+      "mysteries": [
+        {
+          "id": "en-bd-031",
+          "answer": "hummus",
+          "clues": [
+            "My name is just the Arabic word for my main ingredient.",
+            "I'm a purée.",
+            "Countries have competed to make the biggest plate of me.",
+            "I'm made with tahini and lemon.",
+            "I'm the chickpea dip you scoop up with bread."
+          ],
+          "secrets": [
+            "People drizzle olive oil over me.",
+            "I'm part of a mezze.",
+            "I'm beige, smooth and creamy."
+          ]
+        },
+        {
+          "id": "en-bd-032",
+          "answer": "dates",
+          "clues": [
+            "My tree can live for more than a hundred years.",
+            "I have different names as I ripen.",
+            "I travel well, so desert people loved me.",
+            "I'm brown, sweet and have a stone inside.",
+            "Many people break their Ramadan fast with me."
+          ],
+          "secrets": [
+            "I grow in big bunches.",
+            "I'm often served with Arabic coffee.",
+            "I can be stuffed with nuts."
+          ]
+        },
+        {
+          "id": "en-bd-033",
+          "answer": "coffee",
+          "clues": [
+            "A story says goats discovered me.",
+            "One of my types is named after the Yemeni port of Mocha.",
+            "I'm made from the seeds of a fruit.",
+            "I'm roasted and ground.",
+            "I help people wake up in the morning."
+          ],
+          "secrets": [
+            "I can be served in a tiny cup.",
+            "With milk, I become a latte.",
+            "I contain caffeine."
+          ]
+        },
+        {
+          "id": "en-bd-034",
+          "answer": "pizza",
+          "clues": [
+            "A famous version of me is named after a queen.",
+            "I come from Naples.",
+            "I travel in a flat square box.",
+            "I'm round, but people eat me in triangles.",
+            "I'm baked with tomato sauce and melted cheese."
+          ],
+          "secrets": [
+            "My dough is sometimes thrown in the air.",
+            "Putting pineapple on me starts arguments.",
+            "I like very hot ovens."
+          ]
+        },
+        {
+          "id": "en-bd-035",
+          "answer": "chocolate",
+          "clues": [
+            "I was once used as money, in a way.",
+            "The Aztecs drank me bitter and spicy.",
+            "I'm dangerous for dogs.",
+            "I'm made from cocoa beans.",
+            "I come in sweet bars: dark, milk or white."
+          ],
+          "secrets": [
+            "I melt at about the heat of your mouth.",
+            "Switzerland and Belgium are proud of me.",
+            "I'm a popular gift."
+          ]
+        },
+        {
+          "id": "en-bd-036",
+          "answer": "banana",
+          "clues": [
+            "I'm a berry, but a strawberry isn't.",
+            "My plant is really a giant herb.",
+            "I'm slightly radioactive.",
+            "I'm picked green and I ripen later.",
+            "I'm yellow, and monkeys are said to love me."
+          ],
+          "secrets": [
+            "I grow in bunches called hands.",
+            "I contain potassium.",
+            "Slipping on me is an old joke."
+          ]
+        },
+        {
+          "id": "en-bd-037",
+          "answer": "sushi",
+          "clues": [
+            "I started as a way to keep fish fresh.",
+            "My chefs train for years.",
+            "My rice is mixed with vinegar.",
+            "I'm served with wasabi and ginger.",
+            "I'm the Japanese dish often made with raw fish."
+          ],
+          "secrets": [
+            "Some of my types are wrapped in seaweed.",
+            "I'm often eaten with chopsticks.",
+            "You can dip me in soy sauce."
+          ]
+        },
+        {
+          "id": "en-bd-038",
+          "answer": "shawarma",
+          "clues": [
+            "My name comes from a Turkish word for turning.",
+            "I'm cooked very slowly, standing up.",
+            "I'm cut in thin slices with a long knife.",
+            "I'm often eaten with garlic sauce.",
+            "I'm meat or chicken from a spinning spit, wrapped in bread."
+          ],
+          "secrets": [
+            "I'm a favourite late-night snack.",
+            "Pickles go well with me.",
+            "My cousins are doner and gyros."
+          ]
+        },
+        {
+          "id": "en-bd-039",
+          "answer": "honey",
+          "clues": [
+            "I can stay good for thousands of years.",
+            "My colour and taste depend on flowers.",
+            "Babies under one year should not eat me.",
+            "I'm golden and sticky.",
+            "Bees make me."
+          ],
+          "secrets": [
+            "I was used on wounds long ago.",
+            "People put me in tea for a sore throat.",
+            "Bears in stories love me."
+          ]
+        },
+        {
+          "id": "en-bd-040",
+          "answer": "saffron",
+          "clues": [
+            "I'm picked by hand, early in the morning.",
+            "I come from a purple flower.",
+            "Each flower gives only three threads of me.",
+            "I turn rice yellow.",
+            "I'm the most expensive spice in the world."
+          ],
+          "secrets": [
+            "Iran grows most of me.",
+            "I'm red, but I colour things gold.",
+            "A little of me goes a long way."
+          ]
+        },
+        {
+          "id": "en-bd-041",
+          "answer": "ice cream",
+          "clues": [
+            "Long ago, I needed snow from the mountains.",
+            "I'm full of air, or I'd be hard as a rock.",
+            "Eating me too fast can hurt your head.",
+            "I come in a cone or a cup.",
+            "I'm cold, sweet and melt in the sun."
+          ],
+          "secrets": [
+            "Vanilla is one of my best-known flavours.",
+            "A van with music may bring me.",
+            "I'm often served in round balls."
+          ]
+        },
+        {
+          "id": "en-bd-042",
+          "answer": "tea",
+          "clues": [
+            "A legend says a leaf fell into an emperor's hot water.",
+            "Only water is drunk more than me.",
+            "Black or green, I come from the same plant.",
+            "The British love me with milk.",
+            "Make me with hot water and a bag."
+          ],
+          "secrets": [
+            "A famous party in Boston was about me.",
+            "In Morocco I'm served with mint.",
+            "India and China grow a lot of me."
+          ]
+        },
+        {
+          "id": "en-bd-043",
+          "answer": "falafel",
+          "clues": [
+            "Egypt may be where I was born.",
+            "There I'm made with fava beans.",
+            "I'm green inside and brown outside.",
+            "I'm fried in little balls.",
+            "I'm the crunchy chickpea ball you eat in bread with tahini."
+          ],
+          "secrets": [
+            "I'm full of herbs.",
+            "Vegetarians love me.",
+            "I'm a common breakfast in some Arab countries."
+          ]
+        },
+        {
+          "id": "en-bd-044",
+          "answer": "watermelon",
+          "clues": [
+            "I grew in Africa thousands of years ago.",
+            "In Japan I'm sometimes grown as a cube.",
+            "I'm about 92% liquid.",
+            "I'm often heavy and grow on the ground.",
+            "I'm green outside, red inside, with black seeds."
+          ],
+          "secrets": [
+            "People knock on me before buying me.",
+            "Some people eat me with white cheese.",
+            "I'm a summer favourite."
+          ]
+        },
+        {
+          "id": "en-bd-045",
+          "answer": "popcorn",
+          "clues": [
+            "I'm thousands of years old.",
+            "There's a drop of water inside me that turns to steam.",
+            "I can grow to 40 times my size.",
+            "I jump around when I'm hot.",
+            "I'm the snack you eat at the cinema."
+          ],
+          "secrets": [
+            "I can be salty or sweet.",
+            "I'm made from a special kind of corn.",
+            "I can be made in a microwave."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "people",
+      "name": "People from history",
+      "mysteries": [
+        {
+          "id": "en-bd-046",
+          "answer": "Ibn Battuta",
+          "clues": [
+            "I worked as a judge in the Maldives.",
+            "I was born in Tangier in 1304.",
+            "I left home at 21 to go on the Hajj.",
+            "I travelled for nearly 30 years.",
+            "I'm the great Moroccan traveller."
+          ],
+          "secrets": [
+            "I told my stories to a writer when I came home.",
+            "I saw India and China.",
+            "A crater on the Moon has my name."
+          ]
+        },
+        {
+          "id": "en-bd-047",
+          "answer": "Cleopatra",
+          "clues": [
+            "My family was Greek, not Egyptian.",
+            "I spoke many languages.",
+            "A story says I hid in a carpet or sack to meet Caesar.",
+            "Mark Antony loved me.",
+            "I was the last queen of ancient Egypt."
+          ],
+          "secrets": [
+            "I became ruler at about 18.",
+            "My capital was Alexandria.",
+            "Legend says a snake ended my life."
+          ]
+        },
+        {
+          "id": "en-bd-048",
+          "answer": "Albert Einstein",
+          "clues": [
+            "I was once offered the job of a country's president, and said no.",
+            "I once worked in a patent office.",
+            "I didn't like wearing socks.",
+            "I won the Nobel Prize in Physics.",
+            "I had wild white hair, and E = mc² is mine."
+          ],
+          "secrets": [
+            "I played the violin.",
+            "I was born in Germany in 1879.",
+            "In a famous photo I stick out my tongue."
+          ]
+        },
+        {
+          "id": "en-bd-049",
+          "answer": "Saladin",
+          "clues": [
+            "I was born in Tikrit.",
+            "I founded the Ayyubid dynasty.",
+            "Even my enemies admired my good manners.",
+            "I faced Richard the Lionheart.",
+            "I took back Jerusalem in 1187."
+          ],
+          "secrets": [
+            "I ruled Egypt and Syria.",
+            "My tomb is in Damascus.",
+            "My real first name was Yusuf."
+          ]
+        },
+        {
+          "id": "en-bd-050",
+          "answer": "Leonardo da Vinci",
+          "clues": [
+            "I wrote my notes backwards.",
+            "I'm said to have bought caged birds to set them free.",
+            "I drew flying machines 400 years before planes.",
+            "I painted The Last Supper.",
+            "I painted the Mona Lisa."
+          ],
+          "secrets": [
+            "I was left-handed.",
+            "I studied how the human body works.",
+            "I was born in Italy in 1452."
+          ]
+        },
+        {
+          "id": "en-bd-051",
+          "answer": "Ibn Sina",
+          "clues": [
+            "I said I had learned medicine by the age of 16.",
+            "A sultan let me use his great library.",
+            "I was born near Bukhara.",
+            "In the West I'm called Avicenna.",
+            "I wrote The Canon of Medicine."
+          ],
+          "secrets": [
+            "My book was taught in Europe for centuries.",
+            "I was also a philosopher.",
+            "I was born in about the year 980."
+          ]
+        },
+        {
+          "id": "en-bd-052",
+          "answer": "Marie Curie",
+          "clues": [
+            "My notebooks are still radioactive.",
+            "I named an element after the country I was born in.",
+            "I was born in Warsaw.",
+            "I won two Nobel Prizes, in two sciences.",
+            "I discovered radium with my husband Pierre."
+          ],
+          "secrets": [
+            "I drove X-ray cars in a war.",
+            "My daughter won a Nobel Prize too.",
+            "I was the first woman to win a Nobel Prize."
+          ]
+        },
+        {
+          "id": "en-bd-053",
+          "answer": "Al-Khwarizmi",
+          "clues": [
+            "I worked in the House of Wisdom in Baghdad.",
+            "I helped make a map of the world.",
+            "The word \"algorithm\" comes from my name.",
+            "I lived in the 9th century.",
+            "I'm called the father of algebra."
+          ],
+          "secrets": [
+            "I wrote about numbers from India.",
+            "I also studied the stars.",
+            "Every computer programmer owes me something."
+          ]
+        },
+        {
+          "id": "en-bd-054",
+          "answer": "William Shakespeare",
+          "clues": [
+            "I left my wife my second-best bed.",
+            "Nobody is sure of my exact birthday.",
+            "My theatre was called the Globe.",
+            "I wrote Hamlet.",
+            "I wrote Romeo and Juliet."
+          ],
+          "secrets": [
+            "I was born in Stratford.",
+            "I wrote 154 sonnets.",
+            "I'm one of the most famous writers in English."
+          ]
+        },
+        {
+          "id": "en-bd-055",
+          "answer": "Umm Kulthum",
+          "clues": [
+            "As a child I sometimes sang dressed as a boy.",
+            "My father led prayers in a village.",
+            "One of my songs could last more than an hour.",
+            "Streets emptied on Thursday nights when I was on the radio.",
+            "I'm called the Star of the East."
+          ],
+          "secrets": [
+            "I often held a scarf on stage.",
+            "I was born in Egypt.",
+            "One of my most famous songs is Enta Omri."
+          ]
+        },
+        {
+          "id": "en-bd-056",
+          "answer": "Muhammad Ali",
+          "clues": [
+            "I started my sport because someone stole my bike.",
+            "I won Olympic gold in Rome in 1960.",
+            "I was born in Kentucky with a different name.",
+            "I said I float like a butterfly.",
+            "I'm the boxer called The Greatest."
+          ],
+          "secrets": [
+            "I lit the Olympic flame in Atlanta.",
+            "I refused to go to a war.",
+            "I loved to make rhymes about my rivals."
+          ]
+        },
+        {
+          "id": "en-bd-057",
+          "answer": "Tutankhamun",
+          "clues": [
+            "I was buried with a dagger made of metal from space.",
+            "I walked with canes.",
+            "I became king at about nine years old.",
+            "Howard Carter found my tomb in 1922.",
+            "I'm the boy king with the golden mask."
+          ],
+          "secrets": [
+            "I died before I was 20.",
+            "Some people talk about my curse.",
+            "My tomb was in the Valley of the Kings."
+          ]
+        },
+        {
+          "id": "en-bd-058",
+          "answer": "Neil Armstrong",
+          "clues": [
+            "I could fly before I could drive a car.",
+            "I had to land by hand, with very little fuel left.",
+            "I was a test pilot.",
+            "My crew was called Apollo 11.",
+            "I was the first person to walk on the Moon."
+          ],
+          "secrets": [
+            "I left footprints that are still there.",
+            "I talked about one small step.",
+            "Buzz was right behind me."
+          ]
+        },
+        {
+          "id": "en-bd-059",
+          "answer": "Mozart",
+          "clues": [
+            "I had a pet starling.",
+            "I was playing for kings and queens at the age of six.",
+            "I was born in Salzburg.",
+            "I wrote The Magic Flute.",
+            "I was a musical child genius from Austria."
+          ],
+          "secrets": [
+            "I wrote more than 600 works.",
+            "I died at only 35.",
+            "My sister was a gifted musician too."
+          ]
+        },
+        {
+          "id": "en-bd-060",
+          "answer": "Napoleon",
+          "clues": [
+            "Rabbits are said to have attacked me once.",
+            "I wasn't really short for my time.",
+            "I was born on the island of Corsica.",
+            "I lost the Battle of Waterloo.",
+            "I was the French emperor with the famous hat."
+          ],
+          "secrets": [
+            "I took an army to Egypt.",
+            "Russia's winter beat my army.",
+            "I was sent away to an island, twice."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "heritage",
+      "name": "Gulf & Arab heritage",
+      "mysteries": [
+        {
+          "id": "en-bd-061",
+          "answer": "dallah",
+          "clues": [
+            "I'm often part of a set with little cups.",
+            "I'm a symbol on some Gulf coins.",
+            "My spout looks like a bird's beak.",
+            "I'm held in the left hand while serving.",
+            "I'm the pot used for Arabic coffee."
+          ],
+          "secrets": [
+            "I can be made of brass.",
+            "Cardamom knows me well.",
+            "There are big statues of me on some roundabouts."
+          ]
+        },
+        {
+          "id": "en-bd-062",
+          "answer": "pearl diving",
+          "clues": [
+            "I had a season that lasted about four months.",
+            "Men used a nose clip for me.",
+            "A singer kept the crew's spirits up.",
+            "I almost ended when Japan started farming.",
+            "I was the Gulf's old job of looking for treasure in oysters."
+          ],
+          "secrets": [
+            "Stones helped people go down fast.",
+            "Nobody had air tanks.",
+            "Families waited on the shore for the boats."
+          ]
+        },
+        {
+          "id": "en-bd-063",
+          "answer": "oud",
+          "clues": [
+            "My name is linked to an Arabic word for wood.",
+            "I have no frets.",
+            "I'm shaped like half a pear.",
+            "The European lute comes from me.",
+            "I'm the most famous Arab instrument with strings."
+          ],
+          "secrets": [
+            "I usually have 11 strings.",
+            "I'm played with a long thin plectrum.",
+            "My belly is round and my neck is short."
+          ]
+        },
+        {
+          "id": "en-bd-064",
+          "answer": "henna",
+          "clues": [
+            "I come from a small plant with fragrant flowers.",
+            "I'm a green powder first.",
+            "I need a few hours to dry.",
+            "I last for a week or two.",
+            "I make brown patterns on the hands of brides."
+          ],
+          "secrets": [
+            "I can colour hair too.",
+            "One wedding night is named after me.",
+            "I'm squeezed out of a little cone."
+          ]
+        },
+        {
+          "id": "en-bd-065",
+          "answer": "bisht",
+          "clues": [
+            "Good ones of me take weeks to sew by hand.",
+            "Al-Ahsa is famous for making me.",
+            "My edges are often gold.",
+            "Grooms wear me at weddings.",
+            "I'm the long cloak worn over a thobe on special days."
+          ],
+          "secrets": [
+            "I'm often black, brown or cream.",
+            "Lionel Messi wore me when he lifted the World Cup.",
+            "I'm light and partly see-through."
+          ]
+        },
+        {
+          "id": "en-bd-066",
+          "answer": "dhow",
+          "clues": [
+            "I was built without drawings, from memory.",
+            "My planks were once sewn together with rope.",
+            "My sail is a triangle.",
+            "I carried dates and spices to India and Africa.",
+            "I'm the traditional wooden boat of the Gulf."
+          ],
+          "secrets": [
+            "The monsoon winds pushed me along.",
+            "Today I take tourists to dinner.",
+            "Sinbad could have sailed in me."
+          ]
+        },
+        {
+          "id": "en-bd-067",
+          "answer": "Ramadan",
+          "clues": [
+            "I move about 11 days earlier every year.",
+            "Shops change their hours for me.",
+            "A cannon is fired every evening in some cities.",
+            "I end with Eid.",
+            "I'm the month of fasting."
+          ],
+          "secrets": [
+            "Lanterns are hung up for me.",
+            "TV channels save their best series for me.",
+            "I start when the new moon is seen."
+          ]
+        },
+        {
+          "id": "en-bd-068",
+          "answer": "One Thousand and One Nights",
+          "clues": [
+            "My stories come from many countries.",
+            "I hold a story inside a story.",
+            "My teller always stops at the best part.",
+            "Scheherazade tells me.",
+            "I'm the book with Sinbad and Ali Baba."
+          ],
+          "secrets": [
+            "A king wants to hear how it ends.",
+            "Aladdin was added to me later.",
+            "I kept one woman alive."
+          ]
+        },
+        {
+          "id": "en-bd-069",
+          "answer": "oasis",
+          "clues": [
+            "Trade routes were drawn from one of me to the next.",
+            "Birds can show you the way to me.",
+            "Cities like Palmyra grew up around me.",
+            "Palm trees love me.",
+            "I'm the green place with water in the desert."
+          ],
+          "secrets": [
+            "A mirage can pretend to be me.",
+            "Travellers are very happy to see me.",
+            "I'm fed by water under the ground."
+          ]
+        },
+        {
+          "id": "en-bd-070",
+          "answer": "Arabian horse",
+          "clues": [
+            "I have fewer ribs than most of my relatives.",
+            "Bedouins let me sleep in their tents.",
+            "My nose curves in.",
+            "I'm famous for running long distances.",
+            "I'm the beautiful riding animal named after Arabia."
+          ],
+          "secrets": [
+            "I hold my tail high.",
+            "My family tree is written down with care.",
+            "I'm in the family of most racers today."
+          ]
+        },
+        {
+          "id": "en-bd-071",
+          "answer": "Arabic calligraphy",
+          "clues": [
+            "My tool is cut from a reed.",
+            "I measure everything in dots.",
+            "Two of my styles are Kufic and Diwani.",
+            "I decorate mosques and palaces.",
+            "I'm the art of beautiful writing from right to left."
+          ],
+          "secrets": [
+            "I can be shaped like a bird or a ship.",
+            "I need ink and patience.",
+            "The Ottomans loved me."
+          ]
+        },
+        {
+          "id": "en-bd-072",
+          "answer": "bakhoor",
+          "clues": [
+            "I'm made of small chips or pressed pieces.",
+            "I'm mixed with perfumed oils.",
+            "I'm passed around to guests.",
+            "I sit on hot charcoal.",
+            "I'm the scented smoke that makes homes and clothes smell good."
+          ],
+          "secrets": [
+            "I need a burner called a mabkhara.",
+            "Agarwood is often part of me.",
+            "I'm brought out at weddings and Eid."
+          ]
+        },
+        {
+          "id": "en-bd-073",
+          "answer": "souq",
+          "clues": [
+            "I used to be put in order by trade: gold here, spices there.",
+            "Some of my kind have a roof.",
+            "You should bargain in me.",
+            "Damascus and Marrakech are famous for theirs.",
+            "I'm a traditional Arab market."
+          ],
+          "secrets": [
+            "I'm busy in the evenings.",
+            "It's easy to get lost in me.",
+            "I smell of spices and perfume."
+          ]
+        },
+        {
+          "id": "en-bd-074",
+          "answer": "date palm",
+          "clues": [
+            "I'm male or female, and only one of us gives fruit.",
+            "My leaves become roofs, mats and baskets.",
+            "I'm on the emblem of Saudi Arabia.",
+            "I love hot sun, but need water at my feet.",
+            "I'm the tall tree that gives the Gulf its sweetest fruit."
+          ],
+          "secrets": [
+            "People climb me with a rope.",
+            "I'm in many old Arabic poems.",
+            "My cut leaves leave marks on my trunk."
+          ]
+        },
+        {
+          "id": "en-bd-075",
+          "answer": "sadu",
+          "clues": [
+            "I use simple shapes: triangles and lines.",
+            "I'm made on a loom on the ground.",
+            "Bedouin women taught me to their daughters.",
+            "I'm often red, black and white.",
+            "I'm the woven wool pattern of Bedouin tents."
+          ],
+          "secrets": [
+            "I'm made from sheep, goat or camel hair.",
+            "UNESCO has me on its heritage list.",
+            "You see me on cushions in a majlis."
+          ]
+        }
+      ]
+    }
+  ]
+}

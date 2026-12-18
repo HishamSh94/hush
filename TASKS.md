@@ -18,6 +18,9 @@ Cloudflare server (2026-12-17; since step 3 every party plays on it, no ?server=
 - [ ] After 1-2 good weeks: tell Claude to do move step 4 (remove the old server code), then suspend the Render service
 
 Play on real devices (TV + phones) and send notes:
+- [ ] Behind the Door (new 2026-12-18): alone, with 3+ players, and in two teams. Are the first clues too hard, the
+      last ones too easy? Are 7 s per clue and 6 s to pick right? Review the Arabic clues
+      (content/ar/behind-the-door/mysteries.json)
 - [ ] Who is the Imposter? with 4+ phones, English and Arabic, both modes (now 10 categories)
 - [ ] Goal Rush: 1 v Computer, then 1 v 1 and 2 v 2: is the ball too fast or slow?
 - [ ] Quick Quiz, Easy and Hard, both languages (Kids now has 50 Hard questions)
@@ -38,7 +41,7 @@ Look and read:
 - [ ] The game grid on the phone and the TV slideshow: pictures OK? Any to redraw?
 - [ ] Your avatar on your phone: what do you think of the characters?
 - [ ] The Arabic website: tap العربية at the bottom of hushparty.app, then play each game in an Arabic room
-      (names I chose: سؤال سريع، حقيقة ولا خرط؟، كلمة السر، برا السالفة، تحدّي الساعة، جاكارو، جوول رش، اضغط بسرعة)
+      (names I chose: سؤال سريع، حقيقة ولا خرط؟، كلمة السر، برا السالفة، مين ورا الباب؟، تحدّي الساعة، جاكارو، جوول رش، اضغط بسرعة)
 - [ ] Arabic content: quiz questions (content/ar/quick-quiz), Fake Facts (ids 41+), Clue Card words (ids 175+),
       Imposter word pairs (content/ar/imposter/words.json)
 - [ ] hushparty.app/privacy and /terms in English and the new Arabic draft; have a lawyer check both before charging money
@@ -223,6 +226,14 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
       goals and takes over an offline phone; a goal = 100 points to whoever touched the ball last, winners +300;
       "Full screen, sideways" on Android, "Play upright" fallback; SDK ctx.every() for live games; results say
       "The computer wins!" when it does (Jakaroo too)
+- [x] **Behind the Door** (Arabic: **مين ورا الباب؟**; owner picked it 2026-12-18), 1-10 players: our own clue game.
+      5 clues on the TV from very hard to very easy (500, 400, 300, 200, 100 points), a different secret clue on each
+      phone, "I know!" shows 4 answers with 6 s to pick, one try per door. Right or wrong stays secret until the door
+      opens (so a lucky first guess doesn't end the round). Double door once per game: x2 or -200. Everyone for
+      themselves or two teams (one answer per team), Easy (5 clues) or Hard (the 3 hardest), 5/10/15 doors.
+      Built 2026-12-18 (games/behind-the-door): 75 mysteries per language in 5 categories (animals, places, food,
+      people from history, Gulf & Arab heritage). Played in the browser in English (solo) and Arabic (teams)
+- [ ] Behind the Door, more content (the plan was about 200 per language): inventions, football, more of each category
 - [ ] Owner plays Who is the Imposter? with 4+ real phones (English and Arabic, both modes): are the word pairs
       fun? Are 30 s per hint and 45 s to vote right? Review the Arabic word list (content/ar/imposter/words.json)
 - [ ] Owner plays Goal Rush on the TV + phones (1 v Computer, then 1 v 1 and 2 v 2): is the ball too fast or slow?
