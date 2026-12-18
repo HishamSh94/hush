@@ -1,6 +1,7 @@
 // Hush Party on Cloudflare (test, 2026-12-17): the website plus the game rooms, in one Worker.
 //   /rooms/health           is the server awake? (always: Durable Objects start instantly)
 //   /rooms/stats            play statistics page (counts only), /rooms/stats.json the same as data
+//   /rooms/busy             how many rooms and phones are connected now (look before publishing an update)
 //   /rooms/stats/join       phones report how joining went (POST, once per page visit)
 //   /rooms/new?language=en  the TV opens a WebSocket here: a new room with a fresh 4-letter code
 //   /rooms/ABCD?name=…      a phone joins room ABCD (or ?ticket=… to get its seat back)
@@ -9,7 +10,7 @@
 import { DurableObject } from 'cloudflare:workers';
 import { APP_NAME, PlayStats, generateRoomCode, isValidRoomCode, normalizeRoomCode, statsPage, type PlayStatsData, type ServerHealth, type StatsEvent } from '@hush/shared';
 import { EDGE_GAMES } from './games.ts';
-import { PartyCore, type JoinRequest, type Peer } from './room.ts';
+import { PartyCore, SAVE_VALID_MS, type JoinRequest, type Peer, type SavedRoom } from './room.ts';
 
 interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> };
@@ -54,6 +55,7 @@ export default {
       const body: ServerHealth = { name: `${APP_NAME} rooms`, status: 'ok', time: new Date().toISOString(), lanAddress: env.LAN_ADDRESS ?? null };
       return cors(request, Response.json(body));
     }
+    if (part === 'busy') return cors(request, Response.json(await statsOf(env).busyNow()));
     if (part === 'stats' || part === 'stats.json') {
       const snapshot = await statsOf(env).snapshot();
       if (part === 'stats.json') return cors(request, Response.json(snapshot));
@@ -88,9 +90,38 @@ export default {
   },
 } satisfies ExportedHandler<Env>;
 
-/** One party room. Lives in memory while the TV or a phone is connected (sockets keep it awake). */
+/**
+ * One party room. Lives in memory while the TV or a phone is connected (sockets keep it awake).
+ * Cloudflare restarts it after every published update: the players and settings are saved, so the screens'
+ * automatic reconnect finds the same room (in the lobby: a running game is lost).
+ */
 export class PartyRoomObject extends DurableObject<Env> {
   private core: PartyCore | null = null;
+
+  constructor(ctx: DurableObjectState, env: Env) {
+    super(ctx, env);
+    void ctx.blockConcurrencyWhile(async () => {
+      const kept = await ctx.storage.get<{ code: string; room: SavedRoom }>('room');
+      if (!kept) return;
+      if (Date.now() - kept.room.savedAt > SAVE_VALID_MS) {
+        await ctx.storage.deleteAll();
+        return;
+      }
+      console.log(`[rooms] ${kept.code} is back after a restart`);
+      this.core = this.makeCore(kept.code, kept.room);
+    });
+  }
+
+  private makeCore(code: string, saved?: SavedRoom): PartyCore {
+    return new PartyCore(code, realClock(), EDGE_GAMES, () => void this.ctx.storage.deleteAll(), this.statsSink(), {
+      saved,
+      onSave: (room) => {
+        // Saving must never stop a party.
+        this.ctx.storage.put('room', { code, room }).catch((error: unknown) => console.error(`[${code}] could not save`, error));
+      },
+      onBusy: (players, playing) => void statsOf(this.env).busy(code, players, playing).catch(() => {}),
+    });
+  }
 
   async fetch(request: Request): Promise<Response> {
     const url = new URL(request.url);
@@ -123,7 +154,7 @@ export class PartyRoomObject extends DurableObject<Env> {
 
     let core = this.core && !this.core.isClosed ? this.core : null;
     if (opening) {
-      core = this.core = new PartyCore(params.get('code') ?? '', realClock(), EDGE_GAMES, undefined, this.statsSink());
+      core = this.core = this.makeCore(params.get('code') ?? '');
     }
 
     let request_: JoinRequest;
@@ -197,6 +228,19 @@ export class StatsObject extends DurableObject<Env> {
     if (now - this.reportWindow.start > 3_600_000) this.reportWindow = { start: now, count: 0 };
     if (++this.reportWindow.count > REPORTS_PER_HOUR) return;
     await this.record([['joinReport', report]]);
+  }
+
+  /** Rooms with people in them (memory only; every such room reports about once a minute). */
+  private readonly rooms = new Map<string, { at: number; players: number; playing: boolean }>();
+
+  async busy(code: string, players: number, playing: boolean) {
+    this.rooms.set(code, { at: Date.now(), players, playing });
+  }
+
+  async busyNow() {
+    for (const [code, room] of this.rooms) if (Date.now() - room.at > 130_000) this.rooms.delete(code);
+    const rooms = [...this.rooms.values()];
+    return { rooms: rooms.length, playing: rooms.filter((r) => r.playing).length, players: rooms.reduce((sum, r) => sum + r.players, 0) };
   }
 
   async snapshot() {

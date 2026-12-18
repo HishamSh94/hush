@@ -4,8 +4,60 @@ import { CLOSE_KICKED, MAX_PLAYERS, RECONNECT_SECONDS } from '@hush/shared';
 import { stopwatch } from '@hush/game-stopwatch/rules';
 import { EDGE_CLOSE, HEARTBEAT_TIMEOUT_MS } from './protocol.ts';
 import { flush, setup as setupWith } from './fakes.ts';
+import { SAVE_EVERY_MS, type SavedRoom } from './room.ts';
 
-const setup = () => setupWith(new Map([[stopwatch.info.id, stopwatch]]));
+const setup = (saved?: SavedRoom) => setupWith(new Map([[stopwatch.info.id, stopwatch]]), saved);
+
+describe('Cloudflare room: the server restarts (a new version was published)', () => {
+  it('in the middle of a game: every ticket gets the same seat back, in the lobby, and they can play again', async () => {
+    const before = setup();
+    const ali = before.connect({ role: 'player', name: 'Ali', language: 'ar' });
+    const sara = before.connect({ role: 'player', name: 'Sara' });
+    before.say(ali, { type: 'makeLeader', playerId: sara.id });
+    before.say(sara, { type: 'night', on: true });
+    before.say(sara, { type: 'start', gameId: 'stopwatch', options: { rounds: '5' } });
+    await flush();
+    expect(before.tv.state().phase).toBe('playing');
+
+    const after = setup(before.saves.at(-1));
+    const tv = after.connect({ role: 'rejoin', ticket: before.tv.ticket() });
+    const ali2 = after.connect({ role: 'rejoin', ticket: ali.ticket() });
+    const sara2 = after.connect({ role: 'rejoin', ticket: sara.ticket() });
+    await flush();
+    const s = tv.state();
+    expect(s).toMatchObject({ code: 'ABCD', phase: 'lobby', game: null, hostConnected: true, night: true, language: 'ar', leaderId: sara.id });
+    expect(s.players.map((p) => [p.id, p.name, p.seat, p.connected])).toEqual([[ali.id, 'Ali', 1, true], [sara.id, 'Sara', 2, true]]);
+    expect(after.events).not.toContainEqual(['roomOpened']);
+
+    const omar = after.connect({ role: 'player', name: 'Omar' });
+    expect([ali.id, sara.id, before.tv.id]).not.toContain(omar.id);
+    after.say(sara2, { type: 'start', gameId: 'stopwatch' });
+    await flush();
+    expect(ali2.state().phase).toBe('playing');
+  });
+
+  it('a wrong ticket is still refused, and a room nobody comes back to closes', async () => {
+    const before = setup();
+    const ali = before.connect({ role: 'player', name: 'Ali' });
+    await flush();
+    const after = setup(before.saves.at(-1));
+    expect(after.connect({ role: 'rejoin', ticket: ali.ticket().replace(/\.\w+$/, '.wrong') }).error()).toBe('SEAT_GONE');
+    await after.wait(RECONNECT_SECONDS * 1000 + 1);
+    expect(after.isClosed()).toBe(true);
+  });
+
+  it('someone who left stays gone, and a quiet room is saved again now and then', async () => {
+    const room = setup();
+    const ali = room.connect({ role: 'player', name: 'Ali' });
+    room.connect({ role: 'player', name: 'Sara' });
+    room.say(ali, { type: 'leave' });
+    await flush();
+    expect(room.saves.at(-1)!.players.map((p) => p.name)).toEqual(['Sara']);
+    const count = room.saves.length;
+    await room.wait(SAVE_EVERY_MS + 10_000);
+    expect(room.saves.length).toBe(count + 1);
+  });
+});
 
 describe('Cloudflare room: joining', () => {
   it('gives seats in order, makes the first phone the leader, and tells everyone', async () => {

@@ -1,7 +1,7 @@
 // Test helpers for the Cloudflare room server: a fake clock and fake phones (no network).
 import type { GameRules } from '@hush/sdk/game';
 import type { StatsEvent } from '@hush/shared';
-import { PartyCore, type JoinRequest, type Peer } from './room.ts';
+import { PartyCore, type JoinRequest, type Peer, type SavedRoom } from './room.ts';
 import type { EdgeServerMessage } from './protocol.ts';
 
 export function fakeClock() {
@@ -67,12 +67,17 @@ export class FakePhone implements Peer {
   }
 }
 
-export function setup(games: ReadonlyMap<string, GameRules>) {
+/** `saved`: the room starts again from what an earlier one saved (a server restart); no TV connects by itself. */
+export function setup(games: ReadonlyMap<string, GameRules>, saved?: SavedRoom) {
   const clock = fakeClock();
+  const saves: SavedRoom[] = [];
   let closed = false;
   /** Play statistics the room reported. */
   const events: StatsEvent[] = [];
-  const room = new PartyCore('ABCD', clock, games, () => (closed = true), (event) => events.push(event));
+  const room = new PartyCore('ABCD', clock, games, () => (closed = true), (event) => events.push(event), {
+    saved,
+    onSave: (s) => saves.push(s),
+  });
   const awake = new Set<FakePhone>();
   const connect = (request: JoinRequest) => {
     const phone = new FakePhone();
@@ -93,6 +98,6 @@ export function setup(games: ReadonlyMap<string, GameRules>) {
     awake.delete(phone);
     room.dropped(phone.id!, phone);
   };
-  const tv = connect({ role: 'host', language: 'en' });
-  return { clock, room, connect, say, wait, drop, tv, events, isClosed: () => closed };
+  const tv = saved ? new FakePhone() : connect({ role: 'host', language: 'en' });
+  return { saves, clock, room, connect, say, wait, drop, tv, events, isClosed: () => closed };
 }

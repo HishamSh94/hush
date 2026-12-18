@@ -59,6 +59,41 @@ interface Seat {
 /** Where a room's play statistics go (the statistics Durable Object; a list in tests). Counts only, no names. */
 export type StatsSink = (event: StatsEvent) => void;
 
+/**
+ * The part of a room that outlives a server restart (Cloudflare restarts every room some minutes after a new
+ * version is published). A running game can't be saved, so the room comes back in the lobby. Plain data.
+ */
+export interface SavedRoom {
+  savedAt: number;
+  nextId: number;
+  hostSecret: string;
+  seats: { id: string; secret: string }[];
+  players: PlayerInfo[];
+  leaderId: string;
+  night: boolean;
+  language: RoomLanguage;
+  languagePicked: boolean;
+  sound: boolean;
+  openedAt: number;
+  mostPlayers: number;
+  gamesPlayed: string[];
+  lastOptions: [string, GameOptions][];
+  memories: [string, Record<string, unknown>][];
+}
+
+/** An open room is saved again at least this often, so an old save means the room is long gone. */
+export const SAVE_EVERY_MS = 5 * 60_000;
+export const SAVE_VALID_MS = 12 * 60_000;
+
+export interface RoomKeeping {
+  /** Keep this for the next start. */
+  onSave?: (saved: SavedRoom) => void;
+  /** About once a minute while phones are connected: "people are here". */
+  onBusy?: (players: number, playing: boolean) => void;
+  /** Bring this room back instead of opening a new one. */
+  saved?: SavedRoom;
+}
+
 export class PartyCore {
   /** How long a dropped phone (or the TV) keeps its place. Tests shorten it. */
   holdMs = RECONNECT_SECONDS * 1000;
@@ -102,14 +137,28 @@ export class PartyCore {
   /** Players who lost connection and haven't come back yet. */
   private readonly droppedIds = new Set<string>();
 
-  constructor(code: string, clock: RoomClock, games: ReadonlyMap<string, GameRules>, onClosed: () => void = () => {}, stat: StatsSink = () => {}) {
+  private readonly keeping: RoomKeeping;
+  private lastSaved = '';
+  private lastSavedAt = 0;
+  private lastBusyAt = 0;
+
+  constructor(
+    code: string,
+    clock: RoomClock,
+    games: ReadonlyMap<string, GameRules>,
+    onClosed: () => void = () => {},
+    stat: StatsSink = () => {},
+    keeping: RoomKeeping = {},
+  ) {
+    this.keeping = keeping;
     this.code = code;
     this.clock = clock;
     this.games = games;
     this.onClosed = onClosed;
     this.stat = stat;
-    this.openedAt = clock.now();
-    stat(['roomOpened']);
+    this.openedAt = keeping.saved?.openedAt ?? clock.now();
+    if (keeping.saved) this.restore(keeping.saved);
+    else stat(['roomOpened']);
     // Every few seconds: a socket that went silent (phone asleep, Wi-Fi gone) counts as dropped.
     const beat = () => {
       const now = this.clock.now();
@@ -120,6 +169,12 @@ export class PartyCore {
           peer.close(EDGE_CLOSE.dropped);
         }
       }
+      if (now - this.lastSavedAt >= SAVE_EVERY_MS) this.save(true);
+      const here = [...this.seats.values()].filter((s) => s.peer).length;
+      if (here > 0 && now - this.lastBusyAt >= 60_000) {
+        this.lastBusyAt = now;
+        this.keeping.onBusy?.(here, this.phase === 'playing');
+      }
       if (!this.closed) cancel = this.clock.setTimer(5000, beat);
     };
     let cancel = this.clock.setTimer(5000, beat);
@@ -128,6 +183,58 @@ export class PartyCore {
 
   get isClosed() {
     return this.closed;
+  }
+
+  // ---------- Surviving a server restart ----------
+
+  /** Saves the room if anything worth keeping changed (always with `force`). */
+  private save(force = false) {
+    if (!this.keeping.onSave || !this.host || this.closed) return;
+    const room: Omit<SavedRoom, 'savedAt'> = {
+      nextId: this.nextId,
+      hostSecret: this.host.secret,
+      seats: [...this.seats.values()].map((s) => ({ id: s.id, secret: s.secret })),
+      // Scores and who is online change all the time and don't matter after a restart.
+      players: [...this.players.values()].map((p) => ({ ...p, connected: false, away: true, awayCount: 0, score: 0 })),
+      leaderId: this.leaderId,
+      night: this.night,
+      language: this.language,
+      languagePicked: this.languagePicked,
+      sound: this.sound,
+      openedAt: this.openedAt,
+      mostPlayers: this.mostPlayers,
+      gamesPlayed: this.gamesPlayed,
+      lastOptions: [...this.lastOptions],
+      memories: [...this.memories],
+    };
+    const text = JSON.stringify(room);
+    if (!force && text === this.lastSaved) return;
+    this.lastSaved = text;
+    this.lastSavedAt = this.clock.now();
+    this.keeping.onSave({ ...(JSON.parse(text) as typeof room), savedAt: this.lastSavedAt });
+  }
+
+  /** The same room after a restart: everyone's seat is held until their screen reconnects (by itself). */
+  private restore(saved: SavedRoom) {
+    this.nextId = saved.nextId;
+    this.leaderId = saved.leaderId;
+    this.night = saved.night;
+    this.language = saved.language;
+    this.languagePicked = saved.languagePicked;
+    this.sound = saved.sound;
+    this.mostPlayers = saved.mostPlayers;
+    this.gamesPlayed.push(...saved.gamesPlayed);
+    for (const [id, options] of saved.lastOptions) this.lastOptions.set(id, options);
+    for (const [id, memory] of saved.memories) this.memories.set(id, memory);
+    for (const p of saved.players) this.players.set(p.id, p);
+    const held = (id: string, secret: string): Seat => ({
+      ...this.newSeat(id),
+      secret,
+      cancelHold: this.clock.setTimer(this.holdMs, () => this.leave(id)),
+    });
+    this.host = held('tv', saved.hostSecret);
+    this.hostConnected = false;
+    for (const s of saved.seats) this.seats.set(s.id, held(s.id, s.secret));
   }
 
   // ---------- Sockets coming and going ----------
@@ -409,6 +516,8 @@ export class PartyCore {
         any = true;
       }
       if (!any) return;
+      // Not for the game's own changes (up to 30 a second): they are not part of what is saved.
+      if (Object.keys(patch).some((key) => key !== 'game')) this.save();
       const message: EdgeServerMessage = { t: 'patch', p: patch };
       for (const seat of this.allSeats()) seat.peer?.send(message);
     }
