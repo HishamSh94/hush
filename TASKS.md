@@ -47,8 +47,8 @@ Decide:
 - [x] Tap Rush in Arabic rooms: Arabic (owner 2026-12-18): انطلق! and Arabic fake words. Try it in an Arabic room
       and say if any fake word is too easy or too hard to tell apart
 - [x] Names: Jakaroo, Who is the Imposter?, برا السالفة are free to use (owner 2026-12-18)
-- [ ] Phase 2: how under-13s play (a parent signs in, or kids play without an account); Hero prices (day / month / year)
-      (Claude explained both on 2026-12-18; waiting for the owner's choice)
+- [x] Phase 2 (owner 2026-12-18): under-13s play as guests, only the paying adult (Hero) signs in (DECISIONS #30);
+      Hero prices $1.99 day / $4.49 month / $20.99 year (#31)
 
 Set up (free unless noted; I give click-by-click steps):
 - [ ] Turn on hello@hushparty.app: Cloudflare dashboard > hushparty.app > Email > Email Routing > forward hello@ to your inbox
@@ -282,11 +282,12 @@ Players log in; the TV never does. The game is free for 2 players. One Hero in t
 - [ ] Hero plan: one Hero in the room is enough to play with more than 2 players
 - [ ] The Hero becomes the party leader by default, with a "Hero" badge on the TV and phones
 - [ ] "Buy Hero to play with more friends" screen when a 3rd player tries to join a free room
-- [ ] Hero plans: day pass, monthly, yearly (owner picks the prices)
+- [ ] Hero plans: day pass $1.99, monthly $4.49, yearly $20.99 (owner 2026-12-18, DECISIONS #31)
 - [ ] Payments: Stripe on the website; Google Play / Apple in-app purchase inside the phone apps (their store rules)
       Owner opens the Stripe account; nothing is charged until the owner switches it on
 - [ ] Privacy policy + terms updated for accounts and payments (before charging anyone); add the governing country
-- [ ] Under-13 rule for login: the minimum age is 7, but Google/Apple sign-in and children's data laws need a decision (e.g. a parent signs in, or kids play without an account)
+- [ ] Under-13s play as guests (no sign-in, no personal data); only the Hero signs in and must be an adult
+      (owner 2026-12-18, DECISIONS #30). Update the privacy policy and terms (both languages) to say so
 
 ## Phase 2 - Owner admin dashboard (owner 2026-12-16)
 A private page at hushparty.app/admin, only for the owner.

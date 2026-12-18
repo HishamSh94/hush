@@ -9,6 +9,7 @@ is the CONTROLLER. Players join a room with a QR code or a 4-letter PIN. The pla
 (quiz, bluff, guess-the-word, reflex, later drawing and team games). Players log in (Google / Apple) on
 their phone; the TV needs no login. Free for 2 players; one player with the paid "Hero" plan (day / month / year)
 lets the room play with more, and the Hero is the party leader by default (docs/DECISIONS.md #22).
+Under-13s play as guests (no sign-in); only the Hero signs in and must be an adult (#30). Prices: #31.
 Full plan: docs/Party-Game-Platform-Product-Document.pdf
 
 ## Language policy

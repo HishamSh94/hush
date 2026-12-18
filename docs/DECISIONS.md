@@ -92,6 +92,12 @@
 28. Tap Rush in Arabic rooms (2026-12-18, owner): the signal is انطلق! and the fake words are Arabic look-alikes
     (انطلق؟، انزلق!، انطق!…), in games/tap-rush/src/types.ts. English rooms keep GO! and the English fakes.
 29. Names (2026-12-18, owner): Jakaroo, Who is the Imposter? and برا السالفة are free to use; we keep them.
+30. Children (2026-12-18, owner): under-13s play as guests: scan the QR code, type a name, play. No sign-in and
+    no personal data from children. Only the Hero (the one who pays) must sign in, and must be an adult; in a
+    family the parent is the Hero. Keeps us clear of children's-data rules (COPPA, GDPR); the lawyer confirms
+    when reviewing the privacy policy. Minimum age stays 7.
+31. Hero prices (2026-12-18, owner): day pass $1.99, monthly $4.49, yearly $20.99 (USD; local prices per country
+    can come later through Google Play / Apple). Avatars stay $1 each, separate (#24).
 
 ## Open questions
 - None right now.
