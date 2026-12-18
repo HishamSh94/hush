@@ -4,12 +4,13 @@ import { TAP_GUARD_MS } from '@hush/sdk/game';
 import { stopwatch } from './rules.ts';
 import { pointsFor } from './types.ts';
 
-// random 0.5 -> target = 100 + floor(0.5 * 1901) = 1050 = 10.50 s.
+// First random 0 -> round 1 is the long one; then 0.098 -> target = 1001 + floor(0.098 * 500) = 1050 = 10.50 s.
 const TARGET = 1050;
+const RANDOM = [0, 0.098];
 
 /** Starts a game and skips the how-to-play (Ali is the leader). */
 function play(names = ['Ali', 'Sara', 'Omar'], rounds = '5') {
-  const t = testGame(stopwatch, names, { options: { rounds } });
+  const t = testGame(stopwatch, names, { options: { rounds }, random: RANDOM });
   t.start();
   t.input('Ali', { next: true });
   return t;
@@ -17,7 +18,7 @@ function play(names = ['Ali', 'Sara', 'Omar'], rounds = '5') {
 
 describe('Stopwatch Challenge', () => {
   it('shows how to play, then a target time with no clock on screen', () => {
-    const t = testGame(stopwatch, ['Ali', 'Sara']);
+    const t = testGame(stopwatch, ['Ali', 'Sara'], { random: RANDOM });
     t.start();
     expect(t.view()).toMatchObject({ stage: 'intro', total: 5 });
     t.input('Sara', { next: true }); // not the leader: ignored
@@ -28,9 +29,38 @@ describe('Stopwatch Challenge', () => {
     expect(t.privateView('Sara')).toEqual({ round: 1, state: 'waiting' });
   });
 
-  it('targets are between 1.00 and 20.00 seconds', () => {
-    expect(testTarget(0)).toBe(100);
-    expect(testTarget(0.9999)).toBe(2000);
+  it('targets are 1.00 to 10.00 seconds, or 10.01 to 15.00 in the long round', () => {
+    expect(testTarget([0.5, 0])).toBe(100);
+    expect(testTarget([0.5, 0.9999])).toBe(1000);
+    expect(testTarget([0, 0])).toBe(1001);
+    expect(testTarget([0, 0.9999])).toBe(1500);
+  });
+
+  it('exactly one round of every 5 is a long one, not always the same', () => {
+    let seed = 7;
+    const random = Array.from({ length: 400 }, () => (seed = (seed * 16807) % 2147483647) / 2147483647);
+    const places = new Set<number>();
+    for (let game = 0; game < 12; game++) {
+      const t = testGame(stopwatch, ['Ali'], { options: { rounds: '15' }, random: random.slice(game * 20) });
+      t.start();
+      t.input('Ali', { next: true });
+      const long: boolean[] = [];
+      for (let round = 1; round <= 15; round++) {
+        expect(t.view()).toMatchObject({ stage: 'play', round });
+        expect(t.view().target).toBeLessThanOrEqual(1500);
+        long.push(t.view().target > 1000);
+        t.input('Ali', { start: round });
+        t.input('Ali', { stop: round, ms: 0 });
+        t.advance(TAP_GUARD_MS);
+        t.input('Ali', { next: true });
+      }
+      for (let i = 0; i < 15; i += 5) {
+        const five = long.slice(i, i + 5);
+        expect(five.filter(Boolean)).toHaveLength(1);
+        places.add(five.indexOf(true));
+      }
+    }
+    expect(places.size).toBe(5);
   });
 
   it('scores by distance: exact to the hundredth = PERFECT, closest first', () => {
@@ -172,8 +202,8 @@ describe('Stopwatch Challenge', () => {
   });
 });
 
-function testTarget(random: number) {
-  const t = testGame(stopwatch, ['Ali'], { random: [random] });
+function testTarget(random: number[]) {
+  const t = testGame(stopwatch, ['Ali'], { random });
   t.start();
   t.input('Ali', { next: true });
   return t.view().target;

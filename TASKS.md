@@ -292,7 +292,7 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
       the PC's Wi-Fi address for the QR code); npm run dev:render runs the old one
 - [x] Rooms survive a server restart (2026-12-19): the owner's Behind the Door game was cut off at 01:14 because Claude had
       published Act It Out at 01:09 and Cloudflare restarted the room. Players, leader and settings are now saved and
-      everyone reconnects to the lobby; hushparty.app/rooms/busy shows if anyone is playing (look before every push)
+      everyone reconnects to the lobby. Owner: no need to check for players before publishing
 - [ ] Move step 4: remove the Colyseus server code; owner suspends the Render service
 - [ ] Low-end device performance check (owner: time how long hushparty.app/tv takes to show the code on the TCL, first and second visit)
 

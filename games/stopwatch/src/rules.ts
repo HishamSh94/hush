@@ -1,4 +1,4 @@
-// Stopwatch Challenge: the TV shows a target time (1.00 to 20.00 s). Each player taps the big red button
+// Stopwatch Challenge: the TV shows a target time (1.00 to 15.00 s, rarely above 10). Each player taps the big red button
 // once to start a secret stopwatch, and again to stop it when they think the target time has passed.
 // No clock is shown anywhere. Closest gets the most points; exactly right (to the hundredth) = PERFECT.
 // A stopwatch still running after 25 seconds is stopped for the player: 25.00 s, 0 points.
@@ -7,10 +7,12 @@ import { stopwatchInfo } from './info.ts';
 import {
   INTRO_SECONDS,
   LIMIT_CS,
+  LONG_EVERY,
   MAX_TARGET_CS,
   MIN_TARGET_CS,
   REVEAL_SECONDS,
   ROUND_SECONDS,
+  SHORT_MAX_CS,
   pointsFor,
   type RoundResult,
   type StopwatchPrivate,
@@ -28,6 +30,8 @@ export const stopwatch: GameRules = {
     const total = Number(options.rounds) || 5;
     let round = 0;
     let target = 0;
+    /** Which of the current 5 rounds (0-4) has the long target. */
+    let longRound = 0;
     /** When the results appeared (a "next" right after is a ghost tap from the STOP button). */
     let revealAt = 0;
     /** Server time each player tapped START this round. */
@@ -56,7 +60,10 @@ export const stopwatch: GameRules = {
       round++;
       startedAt.clear();
       stopped.clear();
-      target = MIN_TARGET_CS + Math.floor(ctx.random() * (MAX_TARGET_CS - MIN_TARGET_CS + 1));
+      const place = (round - 1) % LONG_EVERY;
+      if (place === 0) longRound = Math.floor(ctx.random() * LONG_EVERY);
+      const [min, max] = place === longRound ? [SHORT_MAX_CS + 1, MAX_TARGET_CS] : [MIN_TARGET_CS, SHORT_MAX_CS];
+      target = min + Math.floor(ctx.random() * (max - min + 1));
       // No countdown on screen: the only clock is in each player's head.
       ctx.setPhase('play', ROUND_SECONDS, { hideTimer: true });
       for (const p of ctx.players()) tell(ctx, p.id);

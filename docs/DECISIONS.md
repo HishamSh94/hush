@@ -76,7 +76,8 @@
 22. Business model (2026-12-16, owner; replaces "host pays, guests play free"): players log in with Google or
     Apple on their phone; the TV/host needs no login. Free for 2 players. The "Hero" plan (day pass, monthly,
     yearly) unlocks more players; one Hero in the room is enough, and the Hero is the party leader by default.
-23. Stopwatch Challenge (2026-12-16, owner): free for all (no 1 v 1 / teams), solo allowed. Target 1.00-20.00 s,
+23. Stopwatch Challenge (2026-12-16, owner): free for all (no 1 v 1 / teams), solo allowed. Target 1.00-15.00 s, above
+    10 s in only one round of every 5 (owner 2026-12-19; was 1.00-20.00),
     hidden stopwatch, one red button: first tap starts, second stops (the phone measures, so no network delay).
     Points by distance; exact to the hundredth = PERFECT celebration; 25 s limit = 25.00 and 0 points; 5/10/15 rounds.
 25. Tap Rush replaces Quick Tap (2026-12-16, owner): Tap Rush becomes a mixed reflex game (Quick Tap's GO round is

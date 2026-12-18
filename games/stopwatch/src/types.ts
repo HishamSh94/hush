@@ -9,9 +9,11 @@ export const LIMIT_CS = 2500;
 export const ROUND_SECONDS = 45;
 /** The results of a round stay up this long (the leader can skip). */
 export const REVEAL_SECONDS = 12;
-/** Target times: 1.00 to 20.00 seconds. */
+/** Target times: 1.00 to 10.00 seconds, and in one round of every 5 a long one, 10.01 to 15.00. */
 export const MIN_TARGET_CS = 100;
-export const MAX_TARGET_CS = 2000;
+export const SHORT_MAX_CS = 1000;
+export const MAX_TARGET_CS = 1500;
+export const LONG_EVERY = 5;
 /** Exactly right, to the hundredth. */
 export const PERFECT_POINTS = 1500;
 /** Closest possible without being exact; minus 4 points per hundredth off (40 per 0.1 s). */
