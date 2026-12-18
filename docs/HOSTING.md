@@ -104,3 +104,7 @@ Cloudflare's dashboard now offers Workers first (Pages is hidden); `wrangler.jso
 3. Tell Claude what you see. If something fails, send a screenshot.
 
 After this, every `git push` to `main` updates both the website and the server by itself.
+
+**Not while people are playing.** Cloudflare restarts every open room about 5 minutes after an update. Since 2026-12-19
+the room is saved, so everyone gets back in by themselves, but a running game ends (they land in the lobby).
+Before a push, open hushparty.app/rooms/busy: `"playing":0` means nobody is in a game.

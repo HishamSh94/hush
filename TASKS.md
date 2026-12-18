@@ -290,6 +290,9 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
       a phone that can't find a code on Cloudflare asks Render for 4 s (TV pages opened before the switch), and seats
       taken on Render are taken back there. npm run dev runs the Cloudflare server (apps/edge/dev.ts, port 8787, with
       the PC's Wi-Fi address for the QR code); npm run dev:render runs the old one
+- [x] Rooms survive a server restart (2026-12-19): the owner's Behind the Door game was cut off at 01:14 because Claude had
+      published Act It Out at 01:09 and Cloudflare restarted the room. Players, leader and settings are now saved and
+      everyone reconnects to the lobby; hushparty.app/rooms/busy shows if anyone is playing (look before every push)
 - [ ] Move step 4: remove the Colyseus server code; owner suspends the Render service
 - [ ] Low-end device performance check (owner: time how long hushparty.app/tv takes to show the code on the TCL, first and second visit)
 
