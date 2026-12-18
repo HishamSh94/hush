@@ -83,3 +83,8 @@ Arabic game content (questions, prompts, words).
 
 Same format and rules as content/en/README.md, ids `ar-bd-<number>`. The clues are written for Arabic, not
 translated: check that a clue about a name's meaning doesn't give the answer away in Arabic.
+
+## Act It Out (مثّلها): act-it-out/titles.json
+
+Same format and rules as content/en/README.md, ids `ar-act-<number>`. Its own list: Arabic movies, series and songs,
+plus famous foreign ones under the name people use in Arabic.

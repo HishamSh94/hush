@@ -94,3 +94,13 @@ English game content (questions, prompts, words).
 - Only true facts that don't go out of date. People: only from history, nobody living, no religious figures. The exception
   is "Who is the player?": famous footballers, living too, with friendly facts about their football and career only.
 - The Arabic file has its own clues: a word's meaning often gives it away in Arabic.
+
+## Act It Out: act-it-out/titles.json
+
+```json
+{ "id": "en-act-001", "text": "Titanic", "kind": "movie", "level": "easy" }
+```
+
+- `kind`: movie, series or song. `level`: easy (1 point: famous, simple to act) or hard (2 points).
+- Titles only: no lyrics, quotes or artist names. Family friendly, nothing religious. Up to 34 characters.
+- At least 15 of every kind and level (a test checks).

@@ -18,6 +18,8 @@ Cloudflare server (2026-12-17; since step 3 every party plays on it, no ?server=
 - [ ] After 1-2 good weeks: tell Claude to do move step 4 (remove the old server code), then suspend the Render service
 
 Play on real devices (TV + phones) and send notes:
+- [ ] Act It Out (new 2026-12-19): with 3 players (everyone guesses) and with 4+ in two teams, once with silly rules.
+      Is 90 s right? Which titles are too hard, unknown or missing? Review the Arabic list (content/ar/act-it-out/titles.json)
 - [ ] Behind the Door (new 2026-12-18): alone, with 3+ players, and in two teams. Are the first clues too hard, the
       last ones too easy? Are 7 s per clue and 6 s to pick right? Review the Arabic clues
       (content/ar/behind-the-door/mysteries.json)
@@ -234,6 +236,12 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
       Built 2026-12-18 (games/behind-the-door): 75 mysteries per language in 5 categories (animals, places, food,
       people from history, Gulf & Arab heritage). 2026-12-19: mix category removed, "Who is the player?" added (60
       football stars, today's and retired), and Hard has its own clues (4 for each of the 135 mysteries, both languages). Played in the browser in English (solo) and Arabic (teams)
+- [x] **Act It Out** (Arabic: **مثّلها**; owner picked it 2026-12-19), 3-10 players: one player acts without a sound.
+      Only movies, series and songs, mixed, no category to choose (owner). The actor's phone offers an easy one
+      (1 point) and a hard one (2). Two teams (the other team sees the answer and taps "They spoke!") or everyone
+      guesses (the actor taps who got it, both score). Optional silly rule each turn (slow motion, like a robot…).
+      Built 2026-12-19 (games/act-it-out): 140 titles per language, checked by a test. Played in the browser in
+      English (teams) and Arabic (teams and everyone guesses)
 - [ ] Behind the Door, more content (the plan was about 200 per language): inventions, more players, more of each category
 - [ ] Owner plays Who is the Imposter? with 4+ real phones (English and Arabic, both modes): are the word pairs
       fun? Are 30 s per hint and 45 s to vote right? Review the Arabic word list (content/ar/imposter/words.json)

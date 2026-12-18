@@ -12,6 +12,7 @@
     "@colyseus/core": "^0.18.30",
     "@colyseus/schema": "^5.0.53",
     "@colyseus/ws-transport": "^0.18.5",
+    "@hush/game-act-it-out": "*",
     "@hush/game-behind-the-door": "*",
     "@hush/game-clue-card": "*",
     "@hush/game-fake-facts": "*",

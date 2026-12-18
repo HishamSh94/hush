@@ -8,12 +8,14 @@ import { stopwatch } from '@hush/game-stopwatch/rules';
 import { jakaroo } from '@hush/game-jakaroo/rules';
 import { goalRush } from '@hush/game-goal-rush/rules';
 import { imposter } from '@hush/game-imposter/rules';
+import { actItOut } from '@hush/game-act-it-out/rules';
 import { behindTheDoor } from '@hush/game-behind-the-door/rules';
 
 /** In the order the leader's game picker shows them. */
 export const GAMES = new Map<string, GameRules>([
   [quickQuiz.info.id, quickQuiz],
   [behindTheDoor.info.id, behindTheDoor],
+  [actItOut.info.id, actItOut],
   [fakeFacts.info.id, fakeFacts],
   [clueCard.info.id, clueCard],
   [imposter.info.id, imposter],

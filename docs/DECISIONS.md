@@ -102,6 +102,8 @@
     results until the door opens, double door). No photos, nobody living, no religious figures behind the door.
     2026-12-19, owner: no "mix" category; added "Who is the player?" (football stars, living ones too: only friendly
     facts about their career, no photos or logos); Hard has its own, really hard clues.
+33. Act It Out / مثّلها (2026-12-19, owner): act movies, series and songs only, no category choice. We use titles only:
+    no posters, pictures, clips, music or lyrics. No religious titles.
 
 ## Open questions
 - None right now.

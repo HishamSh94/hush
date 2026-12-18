@@ -9,11 +9,13 @@ import { stopwatch } from '@hush/game-stopwatch/rules';
 import { jakaroo } from '@hush/game-jakaroo/rules';
 import { goalRush } from '@hush/game-goal-rush/rules';
 import { imposter } from '@hush/game-imposter/rules';
+import { actItOut } from '@hush/game-act-it-out/rules';
 import { behindTheDoor } from '@hush/game-behind-the-door/rules';
 
 export const EDGE_GAMES: ReadonlyMap<string, GameRules> = new Map([
   [quickQuiz.info.id, quickQuiz],
   [behindTheDoor.info.id, behindTheDoor],
+  [actItOut.info.id, actItOut],
   [fakeFacts.info.id, fakeFacts],
   [clueCard.info.id, clueCard],
   [imposter.info.id, imposter],
