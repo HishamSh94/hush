@@ -8,10 +8,10 @@ import { CHALLENGE_INFO, CHALLENGES, type Challenge, type TapRushView } from './
 import './tapRush.css';
 import { arCount, texts, useTexts } from '@hush/sdk/language';
 
-/** The challenges in Arabic. GO! and the fake words stay as they are: they are signals to read, not sentences. */
+/** The challenges in Arabic. In Arabic rooms the signal is انطلق! (and the fake words are Arabic too). */
 const CHALLENGE_AR: Record<Challenge, { name: string; rule: string }> = {
-  go: { name: 'GO!', rule: 'اضغط لحظة ظهور GO. إذا ضغطت مبكرًا تخرج!' },
-  traps: { name: 'الفخاخ', rule: 'اضغط فقط عند GO! الكلمات المزيّفة ستحاول خداعك.' },
+  go: { name: 'انطلق!', rule: 'اضغط لحظة ظهور «انطلق!». إذا ضغطت مبكرًا تخرج!' },
+  traps: { name: 'الفخاخ', rule: 'اضغط فقط عند «انطلق!». الكلمات المزيّفة ستحاول خداعك.' },
   colour: { name: 'لونك', rule: 'اضغط فقط عندما يومض التلفاز بلونك أنت.' },
   race: { name: 'سباق الضغط', rule: 'اضغط بأسرع ما يمكن حتى ينتهي الوقت!' },
   count: { name: 'بالضبط', rule: 'اضغط العدد الظاهر بالضبط. لا أكثر ولا أقل!' },
@@ -101,12 +101,12 @@ export const TEXT = texts(
     tap: 'اضغط',
     watch: 'انظر إلى التلفاز!',
     outLabel: 'خرجت!',
-    tricked: 'خُدعت! اضغط فقط عند GO! انتظر الجولة التالية',
+    tricked: 'خُدعت! اضغط فقط عند «انطلق!». انتظر الجولة التالية',
     early: 'مبكر جدًا! انتظر الجولة التالية',
     tappedLabel: 'ضغطت!',
     waiting: 'ننتظر الآخرين…',
-    onlyGo: 'اضغط فقط عند GO! وليس على الكلمات المزيّفة',
-    momentGo: 'اضغط لحظة ظهور GO على التلفاز',
+    onlyGo: 'اضغط فقط عند «انطلق!» وليس على الكلمات المزيّفة',
+    momentGo: 'اضغط لحظة ظهور «انطلق!» على التلفاز',
     tapOn: (colour) => `اضغط على ${colour}`,
     onlyColour: 'اضغط فقط عندما يعرض التلفاز لونك',
     tapTap: 'اضغط اضغط اضغط!',

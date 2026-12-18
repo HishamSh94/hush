@@ -21,7 +21,7 @@ import {
   MIN_TAP_GAP_MS,
   RACE_SECONDS,
   RESULT_SECONDS,
-  TRAP_WORDS,
+  signalWords,
   placePoints,
   type Challenge,
   type ResultRow,
@@ -41,6 +41,7 @@ export const tapRush: GameRules = {
   create(options) {
     // The room's language, for the result lines the server writes ("0.42 s", "3 right, 1 wrong"…).
     const ar = options.language === 'ar';
+    const words = signalWords(ar);
     const total = Number(options.rounds) || 5;
     let round = 0;
     let challenge: Challenge = 'go';
@@ -126,7 +127,7 @@ export const tapRush: GameRules = {
           const fakes = 2 + Math.floor(ctx.random() * 3); // 2 to 4 fakes
           for (let i = 0; i < fakes; i++) {
             steps.push({ signal: '', seconds: 0.6 + ctx.random() * 1.2 });
-            steps.push({ signal: TRAP_WORDS[Math.floor(ctx.random() * TRAP_WORDS.length)]!, seconds: 0.9 + ctx.random() * 0.5 });
+            steps.push({ signal: words.traps[Math.floor(ctx.random() * words.traps.length)]!, seconds: 0.9 + ctx.random() * 0.5 });
           }
           steps.push({ signal: '', seconds: 0.6 + ctx.random() * 1.2 });
         } else {
@@ -169,7 +170,7 @@ export const tapRush: GameRules = {
     function startGo(ctx: GameContext) {
       goAt = ctx.now();
       ctx.setPhase('go', GO_SECONDS);
-      showSignal(ctx, 'GO!');
+      showSignal(ctx, words.go);
     }
 
     /** 14 colours, no colour twice in a row, every player's colour at least twice. */
@@ -287,7 +288,7 @@ export const tapRush: GameRules = {
         tell(ctx, p);
         // Everyone still in has tapped: no need to wait.
         if (ctx.players().every((q) => out.has(q.id) || reactions.has(q.id))) results(ctx);
-        else showSignal(ctx, 'GO!');
+        else showSignal(ctx, words.go);
       }
     }
 

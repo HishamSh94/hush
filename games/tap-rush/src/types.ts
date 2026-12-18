@@ -65,6 +65,15 @@ export function placePoints(place: number): number {
 /** Fake words for the Traps challenge (all look or sound a bit like GO). */
 export const TRAP_WORDS = ['NO!', 'GO?', 'SO!', 'GOAL', 'GOLD', 'NOW?', 'OH!', 'G0!', 'WAIT', 'GOOD'];
 
+/** Arabic rooms (owner decision 2026-12-18): the signal is انطلق! and the fakes look close to it. */
+export const GO_WORD_AR = 'انطلق!';
+export const TRAP_WORDS_AR = ['انطلق؟', 'انزلق!', 'انطق!', 'انتظر!', 'انتبه!', 'انقلب!', 'اطلق!', 'انطلاق', 'قف!', 'لا!'];
+
+/** The GO signal and the fake words for the room's language. */
+export function signalWords(ar: boolean): { go: string; traps: readonly string[] } {
+  return ar ? { go: GO_WORD_AR, traps: TRAP_WORDS_AR } : { go: 'GO!', traps: TRAP_WORDS };
+}
+
 export interface Counter {
   round: number;
   total: number;

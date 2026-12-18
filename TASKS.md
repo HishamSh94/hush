@@ -44,9 +44,11 @@ Look and read:
 - [ ] hushparty.app/privacy and /terms in English and the new Arabic draft; have a lawyer check both before charging money
 
 Decide:
-- [ ] Tap Rush in Arabic rooms: should GO! and the trap words be in Arabic?
-- [ ] Names are free to use: Jakaroo, Who is the Imposter?, برا السالفة (before the Play Store launch)
+- [x] Tap Rush in Arabic rooms: Arabic (owner 2026-12-18): انطلق! and Arabic fake words. Try it in an Arabic room
+      and say if any fake word is too easy or too hard to tell apart
+- [x] Names: Jakaroo, Who is the Imposter?, برا السالفة are free to use (owner 2026-12-18)
 - [ ] Phase 2: how under-13s play (a parent signs in, or kids play without an account); Hero prices (day / month / year)
+      (Claude explained both on 2026-12-18; waiting for the owner's choice)
 
 Set up (free unless noted; I give click-by-click steps):
 - [ ] Turn on hello@hushparty.app: Cloudflare dashboard > hushparty.app > Email > Email Routing > forward hello@ to your inbox
@@ -132,7 +134,7 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
       first leader's phone language starts the room's; server-written words (Jakaroo buttons, Tap Rush results) too
 - [x] Arabic privacy policy and terms: DRAFT translation (2026-12-17), shown on Arabic pages with a note that the
       English text counts until a lawyer has checked it (apps/controller/src/LegalAr.tsx)
-- [ ] Tap Rush in Arabic rooms: GO! and the trap words stay in English letters; decide if they should be Arabic
+- [x] Tap Rush in Arabic rooms: انطلق! and Arabic fake words (DECISIONS #28, 2026-12-18)
 - [x] Error tracking: phones, TV, server -> Sentry (EU), projects hush-party-web and hush-party-server; own small code, no library; IP storage off in both projects; test errors confirmed
 - [ ] Error tracking later: readable code locations for website errors (source maps uploaded at build; needs a Sentry auth token in Cloudflare)
 
@@ -186,7 +188,7 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
       playing cards stay white; theme rule: text never in --ink
 - [x] Jakaroo: marbles hop square by square (about 0.1 s a square, long moves capped near 1.3 s); the knocked
       marble flies Home, the POW and bonk come when the hitter lands
-- [ ] Before the Play Store launch: check "Jakaroo" is not a registered trademark for games (owner)
+- [x] Before the Play Store launch: check "Jakaroo" is free to use (owner 2026-12-18: free)
 - [x] Stopwatch Challenge v1 (games/stopwatch): free for all, solo works too; 5/10/15 rounds; target 1.00-20.00 s;
       one round red button (tap = start, tap = stop), no clock anywhere; points by distance (1000 - 40 per 0.1 s),
       exact to the hundredth = PERFECT (1500 + confetti + fanfare); past 25 s = stopped at 25.00, 0 points
@@ -224,7 +226,7 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
       fun? Are 30 s per hint and 45 s to vote right? Review the Arabic word list (content/ar/imposter/words.json)
 - [ ] Owner plays Goal Rush on the TV + phones (1 v Computer, then 1 v 1 and 2 v 2): is the ball too fast or slow?
       the computer too strong or weak? do the buttons feel instant over Wi-Fi / mobile data?
-- [ ] Owner: check the names "Who is the Imposter?" and "برا السالفة" are free to use (an Arabic party app
+- [x] Owner: check the names "Who is the Imposter?" and "برا السالفة" are free to use (owner 2026-12-18: free) (an Arabic party app
       already uses "برا السالفة"; ours must stay our own format, look and words)
 
 ## Step 5 - Content, polish, deploy (weeks 20-22)

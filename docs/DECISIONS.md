@@ -89,6 +89,9 @@
     room language once; the TV, every phone and every game follow it (no language question per game). Before
     joining, a phone shows its own main language and has an English / العربية switch. Arabic mirrors the layout
     right-to-left. The owner reviews the Arabic UI texts. Legal pages stay English until a reviewed translation.
+28. Tap Rush in Arabic rooms (2026-12-18, owner): the signal is انطلق! and the fake words are Arabic look-alikes
+    (انطلق؟، انزلق!، انطق!…), in games/tap-rush/src/types.ts. English rooms keep GO! and the English fakes.
+29. Names (2026-12-18, owner): Jakaroo, Who is the Imposter? and برا السالفة are free to use; we keep them.
 
 ## Open questions
 - None right now.

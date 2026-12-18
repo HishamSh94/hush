@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { testGame, type TestGame } from '@hush/sdk/testing';
 import { TAP_GUARD_MS } from '@hush/sdk/game';
 import { tapRush } from './rules.ts';
-import { CHALLENGES, type Challenge } from './types.ts';
+import { CHALLENGES, GO_WORD_AR, TRAP_WORDS_AR, type Challenge } from './types.ts';
 
 // With ctx.random() = 0.5 (the test default) the order is: go, traps, count, colour, race.
 // GO waits 3.5 s; Traps shows 3 fakes ("NOW?"), GO after 8.25 s; Exactly asks for 9 taps; flashes last 0.95 s.
@@ -92,6 +92,27 @@ describe('Tap Rush', () => {
       t.advance(3_500 + 3_000);
       expect(t.view().rows.map((r: { detail: string }) => r.detail)).toEqual(['No tap', 'No tap']);
     });
+  });
+
+  it('Arabic room: the signal is انطلق! and the fake words are Arabic', () => {
+    const t = testGame(tapRush, ['Ali', 'Sara'], { options: { rounds: '5', language: 'ar' } });
+    t.start();
+    t.input('Ali', { next: true });
+    t.advance(4_000);
+    t.advance(3_500);
+    expect(t.view().signal).toBe(GO_WORD_AR);
+    finishRound(t);
+    nextRound(t);
+    t.advance(1_300);
+    expect(TRAP_WORDS_AR).toContain(t.view().signal);
+    t.input('Sara', { tap: 2 });
+    t.advance(8_250 - 1_300);
+    expect(t.view().signal).toBe(GO_WORD_AR);
+    t.advance(150);
+    t.input('Ali', { tap: 2 });
+    const sara = t.view().rows.find((r: { name: string }) => r.name === 'Sara');
+    expect(sara.detail).toMatch(/^خرج: ضغط على /);
+    expect(sara.detail).not.toMatch(/[A-Z]{2}/);
   });
 
   it('Traps: tapping on a fake word puts you out', () => {

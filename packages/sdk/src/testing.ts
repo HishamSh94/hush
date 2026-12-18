@@ -46,8 +46,11 @@ export function testGame(
   names: string[],
   options: { random?: number[]; options?: Record<string, string>; memory?: Record<string, unknown> } = {},
 ): TestGame {
-  const gameOptions = resolveOptions(rules.info, options.options);
-  if (!gameOptions) throw new Error('testGame: invalid game options');
+  const resolved = resolveOptions(rules.info, options.options);
+  if (!resolved) throw new Error('testGame: invalid game options');
+  // Like the room: the room's language always reaches the game, even one without a language option.
+  const language = options.options?.language;
+  const gameOptions = language ? { ...resolved, language } : resolved;
   let clock = 1_000_000;
   const timers: Timer[] = [];
   const randoms = [...(options.random ?? [0.5])];
