@@ -52,7 +52,7 @@ Decide:
 
 Set up (free unless noted; I give click-by-click steps):
 - [x] Turn on hello@hushparty.app (owner 2026-12-18; Cloudflare Email Routing forwards it to the owner's inbox, mail settings checked live)
-- [ ] Send a test email to hello@hushparty.app from another account (a friend's or a work one): it should reach your Gmail
+- [x] (owner 2026-12-18: test email received) Send a test email to hello@hushparty.app from another account (a friend's or a work one): it should reach your Gmail
 - [ ] Share hushparty.app in a WhatsApp chat: the card with the logo and games should show; on your phone,
       Add to Home Screen: the yellow "h!" icon should appear and open full-screen
 - [ ] For Phase 2: a Supabase account and a Google sign-in setup (both free)
