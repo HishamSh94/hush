@@ -93,7 +93,7 @@
 28. Tap Rush in Arabic rooms (2026-12-18, owner): the signal is انطلق! and the fake words are Arabic look-alikes
     (انطلق؟، انزلق!، انطق!…), in games/tap-rush/src/types.ts. English rooms keep GO! and the English fakes.
 29. Names (2026-12-18, owner): Jakaroo, Who is the Imposter? and برا السالفة are free to use; we keep them.
-30. Children (2026-12-18, owner): under-13s play as guests: scan the QR code, type a name, play. No sign-in and
+30. (Replaced by #35 once accounts are switched on.) Children (2026-12-18, owner): under-13s play as guests: scan the QR code, type a name, play. No sign-in and
     no personal data from children. Only the Hero (the one who pays) must sign in, and must be an adult; in a
     family the parent is the Hero. Keeps us clear of children's-data rules (COPPA, GDPR); the lawyer confirms
     when reviewing the privacy policy. Minimum age stays 7.
@@ -108,6 +108,11 @@
 34. Goal Rush (2026-12-19, owner): the ball takes the colour of the player who hit it last. Two against two is a race:
     the first team to score 5 goals wins, no lives, no goal closes, and "How many lives?" is only asked with 1-2 players.
     Goals about 16% wider (290 of the 356 long side; were 250).
+35. Accounts (2026-12-19, owner; replaces the guest rule in #30): everyone needs an account to play, and the game is 13+.
+    No age question: the create-account screen says "Hush Party is for ages 13 and up". Two ways in: Google, or email
+    (name + email, then a code we send; no password, Claude's suggestion). The TV needs no login. The Hero (who pays)
+    must still be an adult. Built behind an on/off setting: the site stays open to all until the owner switches it on.
+    Before switching on: terms and privacy say 13+ (now 7+), lawyer check, Supabase paid plan (the free one pauses).
 
 ## Open questions
 - None right now.

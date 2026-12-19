@@ -300,7 +300,8 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
 
 ## Phase 2 - Player accounts and the Hero plan (owner decision 2026-12-16)
 Players log in; the TV never does. The game is free for 2 players. One Hero in the room unlocks more players.
-- [ ] Player login on the phone: "Continue with Google" and "Sign in with Apple" (Supabase Auth)
+- [ ] Player login on the phone, required to play, 13+ (owner 2026-12-19, DECISIONS #35): "Continue with Google" or
+      email + code (Supabase Auth; needs an email-sending account); behind an on/off setting. Apple sign-in later
       Owner sets up (I give click-by-click steps): Supabase project (free), Google Cloud sign-in keys (free),
       Apple Developer account (about $99/year, needed for Sign in with Apple)
 - [ ] TV / host page stays login-free (open the site, get a room code)
@@ -312,8 +313,8 @@ Players log in; the TV never does. The game is free for 2 players. One Hero in t
 - [ ] Payments: Stripe on the website; Google Play / Apple in-app purchase inside the phone apps (their store rules)
       Owner opens the Stripe account; nothing is charged until the owner switches it on
 - [ ] Privacy policy + terms updated for accounts and payments (before charging anyone); add the governing country
-- [ ] Under-13s play as guests (no sign-in, no personal data); only the Hero signs in and must be an adult
-      (owner 2026-12-18, DECISIONS #30). Update the privacy policy and terms (both languages) to say so
+- [ ] Before accounts become required: privacy policy and terms (both languages) say 13+ instead of 7+, lawyer check,
+      "Delete my account" works, Supabase paid plan
 
 ## Phase 2 - Owner admin dashboard (owner 2026-12-16)
 A private page at hushparty.app/admin, only for the owner.
