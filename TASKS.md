@@ -7,7 +7,7 @@ Easiest way: one test party with 4+ friends on hushparty.app ticks off most of t
 
 Security review (2026-12-20, done and live; docs/SECURITY-REPORT.md):
 - [x] Two-step login for the Cloudflare account (owner 2026-12-20; confirmed at Cloudflare)
-- [ ] Check that GitHub and Google have two-step login too
+- [x] GitHub and Google have two-step login too (owner 2026-12-20)
 - [x] Visitor statistics stay on (owner 2026-12-20); named on the privacy page in both languages
 - [x] (Owner 2026-12-20: done) Lawyer: check the additions to the privacy page (Visitor statistics; codes for two-step sign-in), both languages
 - [x] workers.dev and preview addresses closed, TLS 1.2 or newer required (owner 2026-12-20; checked live)
