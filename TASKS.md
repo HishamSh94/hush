@@ -5,6 +5,12 @@ Legend: [ ] todo, [x] done. Update this file at the end of every session.
 ## Owner to-do (Hisham; tidied 2026-12-17: everything waiting for you, in one list)
 Easiest way: one test party with 4+ friends on hushparty.app ticks off most of the first group.
 
+Security review (2026-12-20, done and live; docs/SECURITY-REPORT.md):
+- [ ] Turn on two-step login for your Cloudflare account, and check GitHub and Google (important)
+- [ ] Decide: visitor statistics off, or named on the privacy page
+- [ ] Decide: close the workers.dev address, TLS 1.2, DNSSEC, private statistics page, delete the old Colyseus server
+- [ ] Try the two-step switch in My account with your own account
+
 Cloudflare server (2026-12-17; since step 3 every party plays on it, no ?server= needed):
 - [x] On the TV open hushparty.app/tv/?server=edge, scan the QR with 1-2 phones, play Stopwatch Challenge
       (owner 2026-12-17: "felt the same and works well")

@@ -128,6 +128,9 @@
 39. Player names stay out of the logs (2026-12-19, Claude): Cloudflare's line-per-request log is off, because the address a phone
     uses to join holds the typed name. Only the lines our own code writes are kept.
 40. Accounts are on for everyone (2026-12-20, owner). Phones must sign in to join; the TV still needs no login.
+41. Security review (2026-12-20, owner asked; docs/SECURITY-REPORT.md). Stronger rule for new passwords, optional two-step sign-in (code by
+    email after the password, off by default), limits per internet address, security headers, alerts by email to hello@hushparty.app.
+    A new outside service in the pages must be added to the Content-Security-Policy in scripts/build-web.mjs, or it is blocked.
 
 ## Open questions
 - None right now.
