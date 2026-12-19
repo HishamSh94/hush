@@ -95,6 +95,7 @@ Cloudflare's dashboard now offers Workers first (Pages is hidden); `wrangler.jso
    - Deploy command: `npx wrangler deploy` (already filled in)
    - Under advanced settings → Build variables: `NODE_VERSION` = `26`
 3. **Deploy**. Wait for Success and open the `….workers.dev` address: the home page appears.
+   (Since 2026-12-20 that address is closed on purpose: use hushparty.app.)
    (Joining from that address is refused on purpose: the server only accepts hushparty.app.)
 4. In the project: **Settings → Domains & Routes → Add → Custom domain** → `hushparty.app`.
    Do the same for `www.hushparty.app`.

@@ -5,6 +5,9 @@
   "name": "hushparty",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat"], // for scrypt (node:crypto): the passwords of player accounts
+  // Only hushparty.app and www: no second address that goes around the domain's security settings.
+  "workers_dev": false,
+  "preview_urls": false,
   "main": "./apps/edge/src/worker.ts",
   "assets": {
     "directory": "./apps/controller/dist",
