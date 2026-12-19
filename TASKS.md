@@ -320,7 +320,7 @@ Players log in; the TV never does. The game is free for 2 players. One Hero in t
       - [x] (2026-12-19) Privacy policy and terms for accounts, 13+, English and Arabic draft. Everyone sees them once accounts are
             switched on; until then: hushparty.app/privacy?accounts=on and /terms?accounts=on
       - [x] Owner confirmed (2026-12-20): the new texts are read and checked by a lawyer
-      - [ ] Owner confirms whether that check covered the Arabic too; if so, remove the "draft" note (LegalAr.tsx)
+      - [x] The check covered the Arabic too (owner, 2026-12-20): "draft" note removed from the version with accounts
       - [x] (2026-12-19) Kept true to the policy: expired sign-ups and try-counts are cleared every hour, a room nobody came back to
             is cleared after a few minutes, and Cloudflare no longer logs web addresses (they held the names of joining players)
       - [ ] ACCOUNTS is 'test' (2026-12-19): try it on real phones with ?accounts=on, then decide about 'on'

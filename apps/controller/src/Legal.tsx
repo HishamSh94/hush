@@ -3,8 +3,7 @@
 // Two versions in one: `withAccounts` (accounts, 13+) is what everybody gets once ACCOUNTS is 'on'. Until then only
 // phones opened with ?accounts=on see it, which is also how the owner and the lawyer read it: /privacy?accounts=on.
 // Update both pages (and LAST_UPDATED) BEFORE adding the Hero plan, analytics or anything else that collects data.
-// The Arabic pages (LegalAr.tsx) are a DRAFT translation: the English text is the one that counts until a lawyer
-// has checked the Arabic. Change both languages together.
+// A lawyer checked the version with accounts in both languages (owner, 2026-12-20). Change both languages together.
 import { useEffect, useState, type ReactNode } from 'react';
 import { ACCOUNT_AGE, APP_NAME, PASSWORD_MIN, SITE } from '@hush/shared';
 import { LogoFace } from '@hush/theme/logo';
@@ -20,7 +19,7 @@ export const MIN_AGE = 7;
 
 export const mail = <a href={`mailto:${CONTACT_EMAIL}`} dir="ltr">{CONTACT_EMAIL}</a>;
 
-/** One legal page. `draft`: a note above the text (the Arabic translation is not checked by a lawyer yet). */
+/** One legal page. `draft`: a note above the text (the Arabic version without accounts was never checked by a lawyer). */
 export function Page({ title, date, draft, children }: { title: string; date: string; draft?: ReactNode; children: ReactNode }) {
   useEffect(() => {
     document.title = `${title} · ${APP_NAME}`;

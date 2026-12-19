@@ -1,5 +1,6 @@
-// The Arabic privacy policy and terms of use: a DRAFT translation of Legal.tsx, marked as such on the page.
-// The English text is the one that counts until a lawyer has checked this one. Change both languages together.
+// The Arabic privacy policy and terms of use. The version with accounts was checked by a lawyer (owner, 2026-12-20).
+// The older version (no accounts) was not: it keeps its "draft" note, and goes away when accounts are switched on.
+// Change both languages together, and ask the owner to have changes checked.
 import { ACCOUNT_AGE, APP_NAME, PASSWORD_MIN, SITE } from '@hush/shared';
 import { LAST_UPDATED_AR, MIN_AGE, Page, mail, type Version } from './Legal.tsx';
 
@@ -15,7 +16,7 @@ const draft = (page: string) => (
 
 export function PrivacyPolicyAr({ withAccounts }: Version) {
   return (
-    <Page title="سياسة الخصوصية" date={`آخر تحديث: ${LAST_UPDATED_AR}`} draft={draft('سياسة الخصوصية')}>
+    <Page title="سياسة الخصوصية" date={`آخر تحديث: ${LAST_UPDATED_AR}`} draft={!withAccounts && draft('سياسة الخصوصية')}>
       <p>
         {name} ({site}) لعبة جماعية تُلعب على شاشة التلفاز باستخدام الهواتف. يديرها فريق {name} («نحن»). توضّح هذه
         الصفحة ما المعلومات التي تستخدمها اللعبة، ولماذا، وإلى متى.
@@ -193,7 +194,7 @@ export function PrivacyPolicyAr({ withAccounts }: Version) {
 
 export function TermsOfUseAr({ withAccounts }: Version) {
   return (
-    <Page title="شروط الاستخدام" date={`آخر تحديث: ${LAST_UPDATED_AR}`} draft={draft('شروط الاستخدام')}>
+    <Page title="شروط الاستخدام" date={`آخر تحديث: ${LAST_UPDATED_AR}`} draft={!withAccounts && draft('شروط الاستخدام')}>
       <p>
         تنطبق هذه الشروط عند استخدامك {name} ({site})، التي يديرها فريق {name} («نحن»). باللعب فإنك توافق عليها. وإذا لم
         توافق عليها، فالرجاء عدم استخدام {name}.
