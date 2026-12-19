@@ -1,18 +1,21 @@
 // The privacy policy (/privacy) and the terms of use (/terms).
-// Plain-language, written for how Hush Party works today: no accounts, no payments, no ads, no tracking.
-// Update both (and LAST_UPDATED) BEFORE adding login, the Hero plan, analytics or anything else that collects data.
+// Plain-language, written for how Hush Party works today: no payments, no ads, no tracking.
+// Two versions in one: `withAccounts` (accounts, 13+) is what everybody gets once ACCOUNTS is 'on'. Until then only
+// phones opened with ?accounts=on see it, which is also how the owner and the lawyer read it: /privacy?accounts=on.
+// Update both pages (and LAST_UPDATED) BEFORE adding the Hero plan, analytics or anything else that collects data.
 // The Arabic pages (LegalAr.tsx) are a DRAFT translation: the English text is the one that counts until a lawyer
 // has checked the Arabic. Change both languages together.
-import { useEffect, type ReactNode } from 'react';
-import { APP_NAME, SITE } from '@hush/shared';
+import { useEffect, useState, type ReactNode } from 'react';
+import { ACCOUNT_AGE, APP_NAME, PASSWORD_MIN, SITE } from '@hush/shared';
 import { LogoFace } from '@hush/theme/logo';
 import { SiteFooter } from './SiteFooter.tsx';
 import { useLanguage } from '@hush/sdk/language';
 import { PrivacyPolicyAr, TermsOfUseAr } from './LegalAr.tsx';
-
+import { accountsWanted } from './account.ts';
 import { CONTACT_EMAIL } from './site.ts';
-export const LAST_UPDATED = '17 December 2026';
-export const LAST_UPDATED_AR = '17 ديسمبر 2026';
+export const LAST_UPDATED = '19 December 2026';
+export const LAST_UPDATED_AR = '19 ديسمبر 2026';
+/** While people can play without an account. With accounts: ACCOUNT_AGE. */
 export const MIN_AGE = 7;
 
 export const mail = <a href={`mailto:${CONTACT_EMAIL}`} dir="ltr">{CONTACT_EMAIL}</a>;
@@ -43,15 +46,21 @@ export function Page({ title, date, draft, children }: { title: string; date: st
 
 /** /privacy in the page's language (Arabic: the draft translation). */
 export function PrivacyPolicy() {
-  return useLanguage() === 'ar' ? <PrivacyPolicyAr /> : <PrivacyPolicyEn />;
+  const [withAccounts] = useState(accountsWanted);
+  return useLanguage() === 'ar' ? <PrivacyPolicyAr withAccounts={withAccounts} /> : <PrivacyPolicyEn withAccounts={withAccounts} />;
 }
 
 /** /terms in the page's language (Arabic: the draft translation). */
 export function TermsOfUse() {
-  return useLanguage() === 'ar' ? <TermsOfUseAr /> : <TermsOfUseEn />;
+  const [withAccounts] = useState(accountsWanted);
+  return useLanguage() === 'ar' ? <TermsOfUseAr withAccounts={withAccounts} /> : <TermsOfUseEn withAccounts={withAccounts} />;
 }
 
-function PrivacyPolicyEn() {
+export interface Version {
+  withAccounts: boolean;
+}
+
+function PrivacyPolicyEn({ withAccounts }: Version) {
   return (
     <Page title="Privacy policy" date={`Last updated: ${LAST_UPDATED}`}>
       <p>
@@ -61,25 +70,83 @@ function PrivacyPolicyEn() {
 
       <h2>The short version</h2>
       <ul>
-        <li>You don't need an account to play.</li>
+        {withAccounts ? (
+          <>
+            <li>You need an account to play, and you must be {ACCOUNT_AGE} or older.</li>
+            <li>We keep only what the account needs: your email, name, date of birth, character, and a scrambled password.</li>
+            <li>You can delete your account yourself, at any time, in "My account".</li>
+          </>
+        ) : (
+          <li>You don't need an account to play.</li>
+        )}
         <li>No ads, no tracking, and no cookies for any of those.</li>
         <li>We count how games go (for example how long joining takes) as plain numbers that never include who you are.</li>
         <li>If the game breaks, it sends us an error report so we can fix it. It never includes your name or answers.</li>
         <li>We never sell or share your information for advertising.</li>
-        <li>Your name and answers exist only while your game room is open. Then they are gone.</li>
+        <li>
+          {withAccounts
+            ? 'Your answers exist only while your game room is open. Then they are gone.'
+            : 'Your name and answers exist only while your game room is open. Then they are gone.'}
+        </li>
       </ul>
 
       <h2>What we use, and why</h2>
+      {withAccounts && (
+        <>
+          <h3>Your account</h3>
+          <p>You can create an account with your email address or with Google. We keep:</p>
+          <ul>
+            <li>
+              <strong>Your email address</strong>, to sign you in, to send you a code when you create an account or
+              choose a new password, and to answer you if you write to us. Other players never see it, and we don't send
+              advertising.
+            </li>
+            <li>
+              <strong>Your date of birth</strong> (when you sign up with your email), to check that you are{' '}
+              {ACCOUNT_AGE} or older, and later to check that someone buying a paid plan is an adult. Other players never
+              see it. If you are too young we refuse the sign-up and don't keep what you typed.
+            </li>
+            <li>
+              <strong>Your password</strong> (when you sign up with your email), only in a scrambled form (a hash) that
+              nobody can read, including us.
+            </li>
+            <li>
+              <strong>Your name and character</strong>, so you don't choose them again every time. Everyone in your room
+              sees them.
+            </li>
+            <li>
+              <strong>The dates</strong> when you created the account and last signed in.
+            </li>
+          </ul>
+          <p>
+            If you choose "Continue with Google", Google tells us your name, your email address and a number that stands
+            for your Google account. We use the name as your first player name. We never see your Google password, and we
+            can't see anything else in your Google account.
+          </p>
+          <p>
+            We keep your account until you delete it: "My account" on the join page, then "Delete my account". That
+            removes all of the above from our database at once. Our database provider also keeps automatic safety copies,
+            from which it disappears within 30 days. A sign-up you don't finish expires after 10 minutes and is then
+            cleared out.
+          </p>
+          <p>
+            To stop people guessing passwords or flooding us with sign-ups, we count tries per email address and per
+            internet (IP) address. These counts hold a scrambled fingerprint, not the address itself, and are cleared out
+            after about a day.
+          </p>
+        </>
+      )}
       <h3>The name you type</h3>
       <p>
         When you join a room you type a name. Everyone in that room sees it on the TV and on their phones. Please use a
-        first name or a nickname, never your full name. The name is kept in the game server's memory only while the
-        room is open. It is not saved in a database, and it is deleted when the room closes.
+        first name or a nickname, never your full name. The game server keeps the names in a room only while the room is
+        open, with a saved copy so the party survives a restart, and deletes them when the room closes.
+        {withAccounts && ' The name in your account stays until you change it or delete the account.'}
       </p>
       <h3>What you type and tap during games</h3>
       <p>
         Answers, fake answers, clues, votes and taps are sent to the game server so the game can run and show them to
-        the room. Like names, they are kept only in memory while the room is open, and are deleted when it closes. A
+        the room. They are kept only in the server's memory while the room is open, and are gone when it closes. A
         word filter checks names and typed answers for offensive words.
       </p>
       <h3>What stays on your device</h3>
@@ -89,6 +156,13 @@ function PrivacyPolicyEn() {
         cookies) and never leave your device except to rejoin. You can remove them by clearing this site's data in your
         browser.
       </p>
+      {withAccounts && (
+        <p>
+          When you sign in, we also set one cookie that keeps you signed in on that phone. It lasts 180 days after your
+          last visit, or until you sign out. Signing in with Google uses a second one for up to 10 minutes. Both are
+          needed for signing in, and we use them for nothing else.
+        </p>
+      )}
       <h3>Technical information</h3>
       <p>
         Like every website, our hosting providers see technical details such as your IP address, browser type and the
@@ -117,11 +191,14 @@ function PrivacyPolicyEn() {
       <h2>Who helps us run the game</h2>
       <ul>
         <li>
-          <strong>Cloudflare</strong> delivers the website.
+          <strong>Cloudflare</strong> delivers the website and runs the game server
+          {withAccounts && ', stores the accounts (in Europe), and sends our emails'}.
         </li>
-        <li>
-          <strong>Render</strong> runs the game server, in Frankfurt, Germany.
-        </li>
+        {withAccounts && (
+          <li>
+            <strong>Google</strong> confirms who you are, only if you choose "Continue with Google".
+          </li>
+        )}
         <li>
           <strong>Sentry</strong> receives the error reports described above.
         </li>
@@ -132,6 +209,14 @@ function PrivacyPolicyEn() {
       </p>
 
       <h2>Children</h2>
+      {withAccounts ? (
+        <p>
+          {APP_NAME} is for players aged {ACCOUNT_AGE} and over. Children under {ACCOUNT_AGE} may not create an account
+          or play. We ask for your date of birth when you sign up with your email, and everyone who signs up confirms that
+          they are {ACCOUNT_AGE} or older. If we learn that a younger child has an account, we delete it. If you think
+          that has happened, write to {mail} and we will help.
+        </p>
+      ) : (
       <p>
         {APP_NAME} is for players aged {MIN_AGE} and over. Children under 13 should play only with permission from a
         parent or guardian, ideally with an adult in the room. Children should use a nickname, never their full name or
@@ -139,18 +224,24 @@ function PrivacyPolicyEn() {
         nickname, which is deleted when the room closes. If you think a child has shared personal information with us,
         write to {mail} and we will help.
       </p>
+      )}
 
       <h2>Your rights</h2>
       <p>
         Depending on where you live, you may have the right to ask what information we hold about you, and to have it
-        corrected or deleted. Because we don't keep names or answers after a room closes, we usually hold nothing about
-        you. To ask a question or make a request, write to {mail}. We answer within 30 days.
+        corrected or deleted.{' '}
+        {withAccounts
+          ? 'You can change your name and character, and delete your account, in "My account". For anything else, such as a copy of what we hold or a correction of your date of birth, write to us.'
+          : "Because we don't keep names or answers after a room closes, we usually hold nothing about you."}{' '}
+        To ask a question or make a request, write to {mail}. We answer within 30 days.
       </p>
 
       <h2>Changes</h2>
       <p>
-        We plan to add optional sign-in (with Google or Apple) and a paid plan. Before they launch we will update this
-        policy to explain what they collect, and change the date at the top. If a change matters, we will also say so
+        {withAccounts
+          ? 'We plan to add sign-in with Apple and a paid plan.'
+          : 'We plan to add accounts (with an email address or Google) and a paid plan.'}{' '}
+        Before they launch we will update this policy to explain what they collect, and change the date at the top. If a change matters, we will also say so
         in the game.
       </p>
 
@@ -160,7 +251,7 @@ function PrivacyPolicyEn() {
   );
 }
 
-function TermsOfUseEn() {
+function TermsOfUseEn({ withAccounts }: Version) {
   return (
     <Page title="Terms of use" date={`Last updated: ${LAST_UPDATED}`}>
       <p>
@@ -175,12 +266,37 @@ function TermsOfUseEn() {
         unavailable. We provide it as it is, without promises that it will always work perfectly.
       </p>
 
-      <h2>2. Who can play</h2>
+      <h2>{withAccounts ? '2. Who can play, and your account' : '2. Who can play'}</h2>
+      {withAccounts && (
+        <>
+          <p>
+            You must be {ACCOUNT_AGE} or older, and you need an account to play. If the law where you live says you are
+            not an adult yet, a parent or guardian must agree to these terms for you. The person hosting a party on their
+            screen is responsible for the people they invite and for what is shown on that screen.
+          </p>
+          <p>About your account:</p>
+          <ul>
+            <li>give your real date of birth and an email address that is yours;</li>
+            <li>
+              choose a password of at least {PASSWORD_MIN} characters that you don't use anywhere else, and keep it to
+              yourself;
+            </li>
+            <li>the account is for you alone: don't share or sell it;</li>
+            <li>write to {mail} if you think someone else is using it;</li>
+            <li>
+              you can delete it at any time in "My account". We may close an account that breaks these terms, or that
+              belongs to someone under {ACCOUNT_AGE}.
+            </li>
+          </ul>
+        </>
+      )}
+      {!withAccounts && (
       <p>
         Players must be {MIN_AGE} or older. Children under 13 may play only with permission from a parent or guardian,
         who is responsible for how they use {APP_NAME}. The person hosting a party on their screen is responsible for
         the people they invite and for what is shown on that screen.
       </p>
+      )}
 
       <h2>3. Play nice</h2>
       <p>When you play, please don't:</p>

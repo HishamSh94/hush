@@ -1,8 +1,5 @@
 // Where things are, at home (npm run dev) and online (hushparty.app).
-import { PORTS, SITE, TV_PATH } from '@hush/shared';
-
-/** The game server: a setting for test builds, the real one online, the PC itself at home (null). */
-export const SERVER_URL: string | null = import.meta.env.VITE_SERVER_URL || (import.meta.env.PROD ? SITE.server : null);
+import { PORTS, TV_PATH } from '@hush/shared';
 
 /** The TV page. At home it's the PC's second web server (port 5173); online it's /tv/ on the same site. */
 export function tvUrl(): string {

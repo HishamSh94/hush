@@ -7,6 +7,7 @@ import {
   CODE_VALID_MS,
   LIMITS,
   cleanEmail,
+  cleanUpAccounts,
   handleAccounts,
   isSignedIn,
   type AccountDb,
@@ -507,5 +508,22 @@ describe('Google', () => {
     for (const bad of ['//evil.example', 'https://evil.example', '/\\evil.example', '/j/../../x?y']) {
       expect(await trip(phone(deps), bad)).toBe(`${SITE}/join`);
     }
+  });
+});
+
+describe('the hourly clean-up', () => {
+  it('removes unfinished sign-ups, try-counts and old sign-ins, and keeps the accounts', async () => {
+    const p = phone(deps);
+    await signIn(p);
+    await ask(phone(deps), form('omar@example.com'));
+    await cleanUpAccounts(store.db, now);
+    expect([store.count('requests'), store.count('sessions')]).toEqual([1, 1]); // still valid: kept
+    now += DAY + 1;
+    await cleanUpAccounts(store.db, now);
+    expect([store.count('requests'), store.count('limits')]).toEqual([0, 0]);
+    expect(await p.me()).not.toBeNull();
+    now += 181 * DAY;
+    await cleanUpAccounts(store.db, now);
+    expect([store.count('sessions'), store.count('accounts'), store.count('account_secrets')]).toEqual([0, 1, 1]);
   });
 });

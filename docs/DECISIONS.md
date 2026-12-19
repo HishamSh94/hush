@@ -122,7 +122,11 @@
     account is made only after the right code. Sign in: email + password, no code. "Forgot your password?": new password, then a
     code; it also signs the other phones out. Under 13 is refused by the server and nothing about them is kept. Passwords
     (at least 8 characters, not a well-known one) are stored only as scrypt hashes; the date of birth is stored (the Hero must
-    be an adult), never shown to others, and deleted with the account. Google players are not asked for a date of birth yet.
+    be an adult), never shown to others, and deleted with the account. Google players are not asked for a date of birth (owner, 2026-12-19).
+38. Render is retired (2026-12-19, owner). Everything online runs on Cloudflare; the website no longer falls back to the old server.
+    The Colyseus code stays in the repo for now, because many room tests run on it.
+39. Player names stay out of the logs (2026-12-19, Claude): Cloudflare's line-per-request log is off, because the address a phone
+    uses to join holds the typed name. Only the lines our own code writes are kept.
 
 ## Open questions
 - None right now.

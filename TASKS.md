@@ -12,10 +12,10 @@ Cloudflare server (2026-12-17; since step 3 every party plays on it, no ?server=
 - [x] (No longer needed: Cloudflare is now the default. ?server=render on a device tries the old Render server.)
 - [x] Decide: move every game to Cloudflare (owner 2026-12-17: yes, in 4 steps)
 - [ ] Play a few games with friends at hushparty.app as usual (Goal Rush and Tap Rush especially): as smooth as before?
-      If something is wrong, tell Claude: going back to Render for everyone is a one-line change
+      (Until 2026-12-19; Render is retired now.) If something is wrong, tell Claude: going back to Render for everyone is a one-line change
 - [ ] At home (npm run dev): the first time, Windows may ask to let "workerd" use the network: allow it on
       Private networks, or phones on the Wi-Fi can't join
-- [ ] After 1-2 good weeks: tell Claude to do move step 4 (remove the old server code), then suspend the Render service
+- [x] Owner said go ahead with retiring Render (2026-12-19); what is left: move step 4b and 4c below
 
 Play on real devices (TV + phones) and send notes:
 - [ ] Act It Out (new 2026-12-19): with 3 players (everyone guesses) and with 4+ in two teams, once with silly rules.
@@ -296,7 +296,9 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
 - [x] Rooms survive a server restart (2026-12-19): the owner's Behind the Door game was cut off at 01:14 because Claude had
       published Act It Out at 01:09 and Cloudflare restarted the room. Players, leader and settings are now saved and
       everyone reconnects to the lobby. Owner: no need to check for players before publishing
-- [ ] Move step 4: remove the Colyseus server code; owner suspends the Render service
+- [x] Move step 4a (2026-12-19): the website no longer uses Render for anything (no standby, ?server=render works only on the PC)
+- [ ] Move step 4b: the Render service is suspended (Render > hush-party-server > Settings > Suspend), then remove the "play" DNS record
+- [ ] Move step 4c: remove the Colyseus server code (its room tests first have to move to the Cloudflare rooms)
 - [ ] Low-end device performance check (owner: time how long hushparty.app/tv takes to show the code on the TCL, first and second visit)
 
 ## Phase 2 - Player accounts and the Hero plan (owner decision 2026-12-16)
@@ -314,8 +316,12 @@ Players log in; the TV never does. The game is free for 2 players. One Hero in t
       - [x] Owner signed in with an email code on the live site (2026-12-19, an address confirmed in Cloudflare)
       - [x] (2026-12-19) Create account with name, date of birth (13+), email, password, confirm, then the emailed code; sign in with
             the password; "Forgot your password?" (DECISIONS #37)
-      - [ ] Owner decides: ask Google players for their date of birth too? (now only email sign-ups are asked)
-      - [ ] Privacy policy must name the new data: date of birth and password (hashed)
+      - [x] Owner decided (2026-12-19): Google players are not asked for a date of birth
+      - [x] (2026-12-19) Privacy policy and terms for accounts, 13+, English and Arabic draft. Everyone sees them once accounts are
+            switched on; until then: hushparty.app/privacy?accounts=on and /terms?accounts=on
+      - [ ] Owner reads the new texts; a lawyer checks them (the Arabic too)
+      - [x] (2026-12-19) Kept true to the policy: expired sign-ups and try-counts are cleared every hour, a room nobody came back to
+            is cleared after a few minutes, and Cloudflare no longer logs web addresses (they held the names of joining players)
       - [ ] ACCOUNTS is 'test' (2026-12-19): try it on real phones with ?accounts=on, then decide about 'on'
       Owner sets up (I give click-by-click steps): Google Cloud sign-in keys (free),
       Apple Developer account (about $99/year, needed for Sign in with Apple)
@@ -328,8 +334,9 @@ Players log in; the TV never does. The game is free for 2 players. One Hero in t
 - [ ] Payments: Stripe on the website; Google Play / Apple in-app purchase inside the phone apps (their store rules)
       Owner opens the Stripe account; nothing is charged until the owner switches it on
 - [ ] Privacy policy + terms updated for accounts and payments (before charging anyone); add the governing country
-- [ ] Before accounts become required: privacy policy and terms (both languages) say 13+ instead of 7+, lawyer check,
-      more than 200 emails a day (ask Cloudflare: Manage account > Settings > Limits), and the Render standby server off (it does not ask for accounts)
+- [ ] Before accounts become required: lawyer check of the new privacy policy and terms, more than 200 emails a day (ask Cloudflare:
+      Manage account > Settings > Limits; owner: later), publish the app at Google (Audience page; owner: later), the Render server off,
+      and the home page must stop saying "no sign-up" (Landing.tsx, both languages)
 
 ## Phase 2 - Owner admin dashboard (owner 2026-12-16)
 A private page at hushparty.app/admin, only for the owner.

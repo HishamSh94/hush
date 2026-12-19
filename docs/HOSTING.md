@@ -1,5 +1,8 @@
 # Hosting plan: putting Hush Party online (2026-12-16)
 
+> **Out of date since 2026-12-19:** the game server moved to Cloudflare (same website, /rooms/) and Render is retired.
+> Everything about Render below is history; do not set it up again.
+
 Status: **decided, code ready** (one website, see below). Nothing is bought or set up yet. The owner creates every account and pays for every service.
 
 ## What has to be online
@@ -45,7 +48,7 @@ Players are in Jordan / the Middle East first (DECISIONS.md #2). No option below
 | What | Where |
 |---|---|
 | Online addresses (website, game server) | `packages/shared/src/site.ts` |
-| Which game server everyone plays on: Cloudflare (`edge`, rooms at hushparty.app/rooms/, since 2026-12-17) or Render (`render`) | `DEFAULT_GAME_SERVER` in `packages/shared/src/site.ts`; `apps/edge` |
+| The game server: Cloudflare (`edge`, rooms at hushparty.app/rooms/, since 2026-12-17); `render` = the old server, only on the PC | `DEFAULT_GAME_SERVER` in `packages/shared/src/site.ts`; `apps/edge` |
 | Pages use the online game server when built; the PC itself during `npm run dev` | `apps/*/src/site.ts`, `configureServer` in `packages/sdk` |
 | TV shows `hushparty.app` + the code; the QR code opens `hushparty.app/j/CODE` | `apps/host/src/Lobby.tsx` |
 | Phone or computer/TV check at hushparty.app | `apps/controller/src/main.tsx`, `isPhoneLike` in `site.ts` |
@@ -53,8 +56,7 @@ Players are in Jordan / the Middle East first (DECISIONS.md #2). No option below
 | Server: only our website may use it (`ALLOWED_ORIGINS`); the home Wi-Fi address is hidden online | `apps/server/src/origins.ts`, `app.ts` |
 | Render settings (Frankfurt, health check, auto-deploy, domain) | `render.yaml` |
 
-No secrets are needed: the addresses are public. For a test build against another server:
-`VITE_SERVER_URL=https://… VITE_PUBLIC_URL=https://… npm run build:web` (set them in the shell, never commit a `.env`).
+No secrets are needed: the addresses are public.
 
 ## What the owner does, click by click
 

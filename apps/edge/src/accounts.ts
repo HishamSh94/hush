@@ -105,6 +105,16 @@ function ready(db: AccountDb): Promise<unknown> {
   return making;
 }
 
+/** Removes what has expired: unfinished sign-ups, old sign-ins and try-counts. Runs every hour (wrangler.jsonc), as the privacy policy promises. */
+export async function cleanUpAccounts(db: AccountDb, now: number): Promise<void> {
+  await ready(db);
+  await db.batch([
+    db.prepare('DELETE FROM requests WHERE expires_at <= ?1').bind(now),
+    db.prepare('DELETE FROM sessions WHERE expires_at <= ?1').bind(now),
+    db.prepare('DELETE FROM limits WHERE reset_at <= ?1').bind(now),
+  ]);
+}
+
 // ---------- Small helpers ----------
 
 async function sha256(text: string): Promise<string> {

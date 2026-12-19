@@ -5,14 +5,14 @@ import { texts, useTexts } from '@hush/sdk/language';
 import type { AvatarId } from '@hush/shared';
 import type { JoinFailure } from '@hush/sdk';
 import { AvatarPicker } from './AvatarPicker.tsx';
-import { SERVER_URL, tvUrl } from './site.ts';
+import { tvUrl } from './site.ts';
 import { SiteFooter } from './SiteFooter.tsx';
 
 const TEXT = texts(
   {
     failure: {
       ...JOIN_ERROR_TEXT,
-      SERVER_UNREACHABLE: SERVER_URL
+      SERVER_UNREACHABLE: import.meta.env.PROD
         ? "Can't reach the game. Check your internet connection and try again."
         : "Can't reach the game. Make sure your phone is on the same Wi-Fi as the TV.",
     } as Record<JoinFailure, string>,
@@ -37,7 +37,7 @@ const TEXT = texts(
       EMPTY: 'اكتب اسمك من فضلك.',
       TOO_LONG: 'هذا الاسم طويل جدًا.',
       NOT_ALLOWED: 'لنجعل الأسماء لطيفة. جرّب اسمًا آخر.',
-      SERVER_UNREACHABLE: SERVER_URL
+      SERVER_UNREACHABLE: import.meta.env.PROD
         ? 'تعذّر الوصول إلى اللعبة. تحقق من اتصالك بالإنترنت وحاول مجددًا.'
         : 'تعذّر الوصول إلى اللعبة. تأكد أن هاتفك على شبكة الواي فاي نفسها التي عليها التلفاز.',
     },

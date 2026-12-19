@@ -1,7 +1,6 @@
 // Cloudflare settings for the website (hushparty.app). See docs/HOSTING.md.
 // Cloudflare runs "npm run build:web", then "npx wrangler deploy", which uploads apps/controller/dist.
-// Test (2026-12-17): the same Worker also runs game rooms under /rooms/ (apps/edge, Durable Objects).
-// The real game server is still Render (play.hushparty.app); only pages opened with ?server=edge use /rooms/.
+// The same Worker also runs the game rooms under /rooms/ (apps/edge, Durable Objects) and the accounts under /auth/.
 {
   "name": "hushparty",
   "compatibility_date": "2026-12-01",
@@ -33,9 +32,13 @@
   "d1_databases": [
     { "binding": "ACCOUNTS_DB", "database_name": "hush-accounts", "database_id": "b93e3cd6-1366-425d-8e35-d3da3a5b5593" }
   ],
+  // Every hour: clear expired sign-ups, sign-ins and try-counts from the accounts database.
+  "triggers": { "crons": ["17 * * * *"] },
   "migrations": [
     { "tag": "v1", "new_sqlite_classes": ["PartyRoomObject"] },
     { "tag": "v2", "new_sqlite_classes": ["StatsObject"] }
   ],
-  "observability": { "enabled": true }
+  // Logs: only the lines our code writes. Not one line per request: those hold the web address, and a phone's
+  // address for joining a room has the player's name in it (the privacy policy says names are not kept).
+  "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": false } }
 }

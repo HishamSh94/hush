@@ -10,7 +10,7 @@
 // Everything else is the website (apps/controller/dist), served as before.
 import { DurableObject } from 'cloudflare:workers';
 import { ACCOUNTS, APP_NAME, PORTS, PlayStats, generateRoomCode, isValidRoomCode, normalizeRoomCode, statsPage, type PlayStatsData, type ServerHealth, type StatsEvent } from '@hush/shared';
-import { handleAccounts, isSignedIn, type AccountDeps } from './accounts.ts';
+import { cleanUpAccounts, handleAccounts, isSignedIn, type AccountDeps } from './accounts.ts';
 import { CODE_SENDER, codeEmail } from './codeEmail.ts';
 import { EDGE_GAMES } from './games.ts';
 import { EDGE_CLOSE } from './protocol.ts';
@@ -91,6 +91,11 @@ function cors(request: Request, response: Response): Response {
 }
 
 export default {
+  /** Every hour (triggers in wrangler.jsonc). */
+  async scheduled(_event: unknown, env: Env): Promise<void> {
+    if (env.ACCOUNTS_DB && accountsMode(env) !== 'off') await cleanUpAccounts(env.ACCOUNTS_DB, Date.now());
+  },
+
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
     if (url.pathname.startsWith('/auth/')) {
@@ -177,10 +182,19 @@ export class PartyRoomObject extends DurableObject<Env> {
       saved,
       onSave: (room) => {
         // Saving must never stop a party.
-        this.ctx.storage.put('room', { code, room }).catch((error: unknown) => console.error(`[${code}] could not save`, error));
+        Promise.all([
+          this.ctx.storage.put('room', { code, room }),
+          this.ctx.storage.setAlarm(Date.now() + SAVE_VALID_MS + 60_000), // an open room saves again long before this
+        ]).catch((error: unknown) => console.error(`[${code}] could not save`, error));
       },
       onBusy: (players, playing) => void statsOf(this.env).busy(code, players, playing).catch(() => {}),
     });
+  }
+
+  /** Cut off by a restart and nobody came back: the saved names must not stay behind. */
+  async alarm(): Promise<void> {
+    if (this.core && !this.core.isClosed) return;
+    await this.ctx.storage.deleteAll();
   }
 
   async fetch(request: Request): Promise<Response> {
