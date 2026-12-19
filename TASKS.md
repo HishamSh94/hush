@@ -308,7 +308,8 @@ Players log in; the TV never does. The game is free for 2 players. One Hero in t
       - [x] (2026-12-19) Built and tested at home with npm run dev:accounts: create account, sign in, email code,
             My account (name, character, sign out, delete), straight into the room next time, English and Arabic
       - [x] Google button (2026-12-19): the owner signed in with Google on the live site (hushparty.app/join?accounts=on)
-      - [ ] Before 'on': publish the app at Google (Audience page; while "Testing", only listed test users get in)
+      - [x] App published at Google (owner, 2026-12-20: "In production"), without a logo, so no Google review
+      - [ ] After 'on': Google branding verification and logo, if wanted (a reviewer needs the privacy page with accounts)
       - [x] Real emails connected (2026-12-19): Cloudflare Email Sending for hushparty.app (free plan: confirmed addresses only)
       - [x] Cloudflare $5/month plan bought by the owner (2026-12-19)
       - [x] Owner tried the new sign-up on the live site (2026-12-19): form, emailed code, sign out, sign in with the password, delete
@@ -336,7 +337,7 @@ Players log in; the TV never does. The game is free for 2 players. One Hero in t
       Owner opens the Stripe account; nothing is charged until the owner switches it on
 - [ ] Privacy policy + terms updated for accounts and payments (before charging anyone); add the governing country
 - [ ] Before accounts become required (lawyer check: done 2026-12-20): more than 200 emails a day (ask Cloudflare:
-      Manage account > Settings > Limits; owner: later), publish the app at Google (Audience page; owner: later),
+      Manage account > Settings > Limits; owner: later), (publishing at Google: done 2026-12-20),
       and the home page must stop saying "no sign-up" (Landing.tsx, both languages)
 
 ## Phase 2 - Owner admin dashboard (owner 2026-12-16)
