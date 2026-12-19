@@ -26,7 +26,7 @@ export const DEFAULT_GAME_SERVER: 'edge' | 'render' = 'edge';
  * Before 'on': the checklist in TASKS.md (Phase 2). At home: npm run dev:accounts.
  */
 export type AccountsMode = 'off' | 'test' | 'on';
-export const ACCOUNTS = 'off' as AccountsMode;
+export const ACCOUNTS = 'test' as AccountsMode;
 
 /** Where the TV page is on the website. */
 export const TV_PATH = '/tv/';

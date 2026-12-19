@@ -305,9 +305,10 @@ Players log in; the TV never does. The game is free for 2 players. One Hero in t
       email + code, on Cloudflare (#36), behind ACCOUNTS in packages/shared/src/site.ts. Apple sign-in later
       - [x] (2026-12-19) Built and tested at home with npm run dev:accounts: create account, sign in, email code,
             My account (name, character, sign out, delete), straight into the room next time, English and Arabic
-      - [ ] Google button: written and tested against a fake Google; needs the owner's keys
+      - [ ] Google button: written and tested against a fake Google; the owner's keys are in (2026-12-19);
+            test on a real phone: hushparty.app/join?accounts=on
       - [ ] Real emails: switch on Cloudflare Email Sending for hushparty.app, add the EMAIL binding to wrangler.jsonc
-      - [ ] Set ACCOUNTS to 'test', try it on real phones with ?accounts=on, then decide about 'on'
+      - [ ] ACCOUNTS is 'test' (2026-12-19): try it on real phones with ?accounts=on, then decide about 'on'
       Owner sets up (I give click-by-click steps): Google Cloud sign-in keys (free),
       Apple Developer account (about $99/year, needed for Sign in with Apple)
 - [ ] TV / host page stays login-free (open the site, get a room code)

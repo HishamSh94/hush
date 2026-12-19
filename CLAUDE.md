@@ -34,7 +34,7 @@ Full plan: docs/Party-Game-Platform-Product-Document.pdf
 - Realtime server: Node + Colyseus. All game code talks to the server only through the Game SDK
   (packages/sdk) so the transport can be swapped later.
 - Player accounts: our own, on Cloudflare (D1 database, apps/edge/src/accounts.ts; #36), behind ACCOUNTS in
-  packages/shared/src/site.ts ('off' until the owner says so). Try at home: npm run dev:accounts. Payments (Phase 2): Stripe on web, Google Play Billing in apps.
+  packages/shared/src/site.ts ('test' since 2026-12-19: only with ?accounts=on; 'on' only when the owner says so). Try at home: npm run dev:accounts. Payments (Phase 2): Stripe on web, Google Play Billing in apps.
 - Google TV app (Phase 2): Kotlin shell with WebView around the host web app.
 - Mobile app (Phase 2): Capacitor wrapper around the controller web app.
 
