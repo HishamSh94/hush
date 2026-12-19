@@ -10,7 +10,9 @@ Security review (2026-12-20, done and live; docs/SECURITY-REPORT.md):
 - [ ] Check that GitHub and Google have two-step login too
 - [x] Visitor statistics stay on (owner 2026-12-20); named on the privacy page in both languages
 - [x] (Owner 2026-12-20: done) Lawyer: check the additions to the privacy page (Visitor statistics; codes for two-step sign-in), both languages
-- [ ] Decide: close the workers.dev address, TLS 1.2, DNSSEC, private statistics page, delete the old Colyseus server
+- [x] workers.dev and preview addresses closed, TLS 1.2 or newer required (owner 2026-12-20; checked live)
+- [ ] DNSSEC: switched on 2026-12-20; Claude checks that it went from "pending" to "active"
+- [ ] Decide: private statistics page, delete the old Colyseus server
 - [ ] Try the two-step switch in My account with your own account
 
 Cloudflare server (2026-12-17; since step 3 every party plays on it, no ?server= needed):
