@@ -319,7 +319,8 @@ Players log in; the TV never does. The game is free for 2 players. One Hero in t
       - [x] Owner decided (2026-12-19): Google players are not asked for a date of birth
       - [x] (2026-12-19) Privacy policy and terms for accounts, 13+, English and Arabic draft. Everyone sees them once accounts are
             switched on; until then: hushparty.app/privacy?accounts=on and /terms?accounts=on
-      - [ ] Owner reads the new texts; a lawyer checks them (the Arabic too)
+      - [x] Owner confirmed (2026-12-20): the new texts are read and checked by a lawyer
+      - [ ] Owner confirms whether that check covered the Arabic too; if so, remove the "draft" note (LegalAr.tsx)
       - [x] (2026-12-19) Kept true to the policy: expired sign-ups and try-counts are cleared every hour, a room nobody came back to
             is cleared after a few minutes, and Cloudflare no longer logs web addresses (they held the names of joining players)
       - [ ] ACCOUNTS is 'test' (2026-12-19): try it on real phones with ?accounts=on, then decide about 'on'
@@ -334,7 +335,7 @@ Players log in; the TV never does. The game is free for 2 players. One Hero in t
 - [ ] Payments: Stripe on the website; Google Play / Apple in-app purchase inside the phone apps (their store rules)
       Owner opens the Stripe account; nothing is charged until the owner switches it on
 - [ ] Privacy policy + terms updated for accounts and payments (before charging anyone); add the governing country
-- [ ] Before accounts become required: lawyer check of the new privacy policy and terms, more than 200 emails a day (ask Cloudflare:
+- [ ] Before accounts become required (lawyer check: done 2026-12-20): more than 200 emails a day (ask Cloudflare:
       Manage account > Settings > Limits; owner: later), publish the app at Google (Audience page; owner: later),
       and the home page must stop saying "no sign-up" (Landing.tsx, both languages)
 
