@@ -20,7 +20,8 @@ Cloudflare server (2026-12-17; since step 3 every party plays on it, no ?server=
 Play on real devices (TV + phones) and send notes:
 - [ ] Act It Out (new 2026-12-19): with 3 players (everyone guesses) and with 4+ in two teams, once with silly rules.
       Is 90 s right? Which titles are too hard, unknown or missing? Review the Arabic list (content/ar/act-it-out/titles.json)
-- [ ] Behind the Door (new 2026-12-18): alone, with 3+ players, and in two teams. Are the first clues too hard, the
+- [x] Behind the Door: played by the owner (2026-12-19)
+- [ ] Behind the Door, if anything felt off: are the first clues too hard, the
       last ones too easy? Are 7 s per clue and 6 s to pick right? Review the Arabic clues
       (content/ar/behind-the-door/mysteries.json)
 - [ ] Who is the Imposter? with 4+ phones, English and Arabic, both modes (now 10 categories)
