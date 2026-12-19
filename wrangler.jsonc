@@ -25,6 +25,9 @@
   // Google sign-in: the ID is public (it is in every sign-in link). Its secret, GOOGLE_CLIENT_SECRET, is only in
   // the Cloudflare dashboard (hushparty > Settings > Variables and Secrets).
   "vars": { "GOOGLE_CLIENT_ID": "741797133778-94o224dal5qtimjfoc5guulo9n4r334l.apps.googleusercontent.com" },
+  // Sends the sign-in codes (Cloudflare Email Sending), only ever as hello@hushparty.app. On the free plan it reaches
+  // only addresses confirmed in Cloudflare; the $5/month plan reaches everyone.
+  "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["hello@hushparty.app"] }],
   // Player accounts (apps/edge/src/accounts.ts). Not used while ACCOUNTS is 'off' (packages/shared/src/site.ts).
   "d1_databases": [
     { "binding": "ACCOUNTS_DB", "database_name": "hush-accounts", "database_id": "b93e3cd6-1366-425d-8e35-d3da3a5b5593" }

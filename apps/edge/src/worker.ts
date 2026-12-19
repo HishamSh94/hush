@@ -23,7 +23,7 @@ interface Env {
   /** At home only (npm run dev): this computer's Wi-Fi address, for the TV's QR code. */
   LAN_ADDRESS?: string;
   ACCOUNTS_DB?: D1Database;
-  /** Cloudflare's email sender: added to wrangler.jsonc once the owner has set it up. */
+  /** Cloudflare's email sender (send_email in wrangler.jsonc). */
   EMAIL?: SendEmail;
   /** Google sign-in keys. The secret is set in the Cloudflare dashboard, never in the repo. */
   GOOGLE_CLIENT_ID?: string;

@@ -307,7 +307,8 @@ Players log in; the TV never does. The game is free for 2 players. One Hero in t
             My account (name, character, sign out, delete), straight into the room next time, English and Arabic
       - [x] Google button (2026-12-19): the owner signed in with Google on the live site (hushparty.app/join?accounts=on)
       - [ ] Before 'on': publish the app at Google (Audience page; while "Testing", only listed test users get in)
-      - [ ] Real emails: switch on Cloudflare Email Sending for hushparty.app, add the EMAIL binding to wrangler.jsonc
+      - [x] Real emails connected (2026-12-19): Cloudflare Email Sending for hushparty.app (free plan: confirmed addresses only)
+      - [ ] Owner: sign in with an email code on the live site, with the Gmail that receives hello@
       - [ ] ACCOUNTS is 'test' (2026-12-19): try it on real phones with ?accounts=on, then decide about 'on'
       Owner sets up (I give click-by-click steps): Google Cloud sign-in keys (free),
       Apple Developer account (about $99/year, needed for Sign in with Apple)
