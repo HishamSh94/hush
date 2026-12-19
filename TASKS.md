@@ -6,9 +6,10 @@ Legend: [ ] todo, [x] done. Update this file at the end of every session.
 Easiest way: one test party with 4+ friends on hushparty.app ticks off most of the first group.
 
 Security review (2026-12-20, done and live; docs/SECURITY-REPORT.md):
-- [ ] Turn on two-step login for your Cloudflare account, and check GitHub and Google (important)
+- [x] Two-step login for the Cloudflare account (owner 2026-12-20; confirmed at Cloudflare)
+- [ ] Check that GitHub and Google have two-step login too
 - [x] Visitor statistics stay on (owner 2026-12-20); named on the privacy page in both languages
-- [ ] Lawyer: check the additions to the privacy page (Visitor statistics; codes for two-step sign-in), both languages
+- [x] (Owner 2026-12-20: done) Lawyer: check the additions to the privacy page (Visitor statistics; codes for two-step sign-in), both languages
 - [ ] Decide: close the workers.dev address, TLS 1.2, DNSSEC, private statistics page, delete the old Colyseus server
 - [ ] Try the two-step switch in My account with your own account
 

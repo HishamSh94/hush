@@ -1,5 +1,4 @@
-// The Arabic privacy policy and terms of use. The version with accounts was checked by a lawyer (owner, 2026-12-20),
-// except what was added later (see Legal.tsx).
+// The Arabic privacy policy and terms of use. The version with accounts was checked by a lawyer (owner, 2026-12-20).
 // The older version (no accounts) was not: it keeps its "draft" note, and goes away when accounts are switched on.
 // Change both languages together, and ask the owner to have changes checked.
 import { ACCOUNT_AGE, APP_NAME, PASSWORD_MIN, SITE } from '@hush/shared';

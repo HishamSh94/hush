@@ -4,8 +4,8 @@
 // Two versions in one: `withAccounts` (accounts, 13+) is what everybody gets once ACCOUNTS is 'on'. Until then only
 // phones opened with ?accounts=on see it, which is also how the owner and the lawyer read it: /privacy?accounts=on.
 // Update both pages (and LAST_UPDATED) BEFORE adding the Hero plan, analytics or anything else that collects data.
-// A lawyer checked the version with accounts in both languages (owner, 2026-12-20), but not yet what was added after
-// that: "Visitor statistics" and codes for two-step sign-in. Change both languages together.
+// A lawyer checked the version with accounts in both languages (owner, 2026-12-20), also what was added
+// that day: "Visitor statistics" and codes for two-step sign-in. Change both languages together.
 import { useEffect, useState, type ReactNode } from 'react';
 import { ACCOUNT_AGE, APP_NAME, PASSWORD_MIN, SITE } from '@hush/shared';
 import { LogoFace } from '@hush/theme/logo';
