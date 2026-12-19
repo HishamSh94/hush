@@ -108,7 +108,7 @@
 34. Goal Rush (2026-12-19, owner): the ball takes the colour of the player who hit it last. Two against two is a race:
     the first team to score 5 goals wins, no lives, no goal closes, and "How many lives?" is only asked with 1-2 players.
     Goals about 16% wider (290 of the 356 long side; were 250).
-35. Accounts (2026-12-19, owner; replaces the guest rule in #30): everyone needs an account to play, and the game is 13+.
+35. (Email part replaced by #37.) Accounts (2026-12-19, owner; replaces the guest rule in #30): everyone needs an account to play, and the game is 13+.
     No age question: the create-account screen says "Hush Party is for ages 13 and up". Two ways in: Google, or email
     (name + email, then a code we send; no password, Claude's suggestion). The TV needs no login. The Hero (who pays)
     must still be an adult. Built behind an on/off setting: the site stays open to all until the owner switches it on.
@@ -117,6 +117,12 @@
     real players need emailed codes, then Cloudflare's $5/month plan. Our own code (apps/edge/src/accounts.ts), no
     login library: no passwords are stored; codes last 10 minutes, work once and allow 5 tries; the phone stays signed
     in for 180 days after its last visit. Kept per player: email, name, character, Google id, first and last sign-in.
+37. Email accounts have a password (2026-12-19, owner; replaces "no password" and "no age question" in #35 and #36). Create account asks:
+    name, date of birth (DD/MM/YYYY), email, password, confirm password; then a 6-digit code goes to that email and the
+    account is made only after the right code. Sign in: email + password, no code. "Forgot your password?": new password, then a
+    code; it also signs the other phones out. Under 13 is refused by the server and nothing about them is kept. Passwords
+    (at least 8 characters, not a well-known one) are stored only as scrypt hashes; the date of birth is stored (the Hero must
+    be an adult), never shown to others, and deleted with the account. Google players are not asked for a date of birth yet.
 
 ## Open questions
 - None right now.

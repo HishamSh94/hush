@@ -6,7 +6,7 @@ Read this file and TASKS.md at the start of every session.
 ## Product in one paragraph
 Name: **Hush Party** (domain: hushparty.app). Any screen (Google TV app or a browser on a TV/PC) is the HOST. Any phone (mobile app or browser)
 is the CONTROLLER. Players join a room with a QR code or a 4-letter PIN. The platform runs many mini-games
-(quiz, bluff, guess-the-word, reflex, later drawing and team games). Players log in (Google / email code, Apple later) on
+(quiz, bluff, guess-the-word, reflex, later drawing and team games). Players log in (Google, or email + password; Apple later) on
 their phone; the TV needs no login. Free for 2 players; one player with the paid "Hero" plan (day / month / year)
 lets the room play with more, and the Hero is the party leader by default (docs/DECISIONS.md #22).
 Planned: everyone needs an account to play, 13+ (#35; until it is switched on, all play without one). The Hero must be an adult. Prices: #31.

@@ -53,9 +53,22 @@ async function ask<T>(path: string, body?: object): Promise<T> {
 }
 
 export const accountStatus = () => ask<AccountStatus>('me');
-export const sendCode = (email: string, language: RoomLanguage) => ask<object>('code', { email, language });
-export const verifyCode = async (email: string, code: string, name?: string) =>
-  (await ask<{ me: AccountInfo }>('verify', { email, code, name })).me;
+/** The "create account" form. The birthday as typed: day, month, year. */
+export interface NewAccount {
+  name: string;
+  birthday: string;
+  email: string;
+  password: string;
+}
+/** Both send a code by email; the ticket goes back with the code. Nothing is made or changed before the right code. */
+export const createAccount = async (form: NewAccount, language: RoomLanguage) =>
+  (await ask<{ ticket: string }>('create', { ...form, language })).ticket;
+export const newPassword = async (email: string, password: string, language: RoomLanguage) =>
+  (await ask<{ ticket: string }>('reset', { email, password, language })).ticket;
+export const sendAgain = (ticket: string, language: RoomLanguage) => ask<object>('again', { ticket, language });
+export const verifyCode = async (ticket: string, code: string) => (await ask<{ me: AccountInfo }>('verify', { ticket, code })).me;
+export const signInWith = async (email: string, password: string) =>
+  (await ask<{ me: AccountInfo }>('signin', { email, password })).me;
 export const saveProfile = async (change: { name?: string; avatar?: AvatarId }) =>
   (await ask<{ me: AccountInfo }>('profile', change)).me;
 export const signOut = () => ask<object>('signout', {});
@@ -82,16 +95,18 @@ export function googleProblem(): 'failed' | 'email' | null {
 const WAITING_KEY = 'hush.signin';
 const WAITING_MS = 10 * 60_000;
 
+/** Never the password: the server already has it (as a hash), waiting for the code. */
 export interface Waiting {
   email: string;
-  name?: string;
+  ticket: string;
+  from: 'create' | 'reset';
   sentAt: number;
 }
 
 export function loadWaiting(): Waiting | null {
   try {
     const saved = JSON.parse(sessionStorage.getItem(WAITING_KEY) ?? 'null') as Waiting | null;
-    return saved && typeof saved.email === 'string' && Date.now() - saved.sentAt < WAITING_MS ? saved : null;
+    return saved && typeof saved.email === 'string' && typeof saved.ticket === 'string' && Date.now() - saved.sentAt < WAITING_MS ? saved : null;
   } catch {
     return null;
   }

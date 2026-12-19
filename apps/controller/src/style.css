@@ -403,7 +403,15 @@ button.me:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--i
 .google-button { display: flex; align-items: center; justify-content: center; gap: 12px; padding-inline: 16px; font-size: 19px; text-decoration: none; }
 .or-line { margin: 0; text-align: center; font-size: 16px; font-weight: 700; color: var(--ink-soft); }
 .email-input { font-size: 19px; }
-[dir='rtl'] .email-input { text-align: end; }
+[dir='rtl'] .ltr-input { text-align: end; }
+.password-box { position: relative; }
+.password-box .input { padding-inline-end: 92px; } /* the field itself is always left-to-right */
+[dir='rtl'] .password-box .input { padding-inline: 92px 16px; }
+.password-box button {
+  position: absolute; inset-block: 0; inset-inline-end: 4px; min-width: 80px; padding: 0 12px; border: none; background: none;
+  color: var(--ink-soft); font-size: 16px; font-weight: 800; cursor: pointer; touch-action: manipulation;
+}
+.password-box button:focus-visible { outline-offset: -6px; border-radius: 14px; }
 .sent-to { margin: 0; font-size: 18px; font-weight: 500; overflow-wrap: anywhere; }
 .sent-to bdi { font-weight: 800; }
 .digits-input { font-size: 34px; font-weight: 800; letter-spacing: 0.3em; text-align: center; padding-inline-start: calc(16px + 0.3em); }

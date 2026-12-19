@@ -5,6 +5,7 @@
 {
   "name": "hushparty",
   "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"], // for scrypt (node:crypto): the passwords of player accounts
   "main": "./apps/edge/src/worker.ts",
   "assets": {
     "directory": "./apps/controller/dist",

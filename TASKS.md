@@ -311,6 +311,10 @@ Players log in; the TV never does. The game is free for 2 players. One Hero in t
       - [x] Cloudflare $5/month plan bought by the owner (2026-12-19)
       - [ ] Check that a code from the site reaches an address that is not confirmed in Cloudflare (a direct Cloudflare test email was accepted 2026-12-19, minutes after the upgrade)
       - [x] Owner signed in with an email code on the live site (2026-12-19, an address confirmed in Cloudflare)
+      - [x] (2026-12-19) Create account with name, date of birth (13+), email, password, confirm, then the emailed code; sign in with
+            the password; "Forgot your password?" (DECISIONS #37)
+      - [ ] Owner decides: ask Google players for their date of birth too? (now only email sign-ups are asked)
+      - [ ] Privacy policy must name the new data: date of birth and password (hashed)
       - [ ] ACCOUNTS is 'test' (2026-12-19): try it on real phones with ?accounts=on, then decide about 'on'
       Owner sets up (I give click-by-click steps): Google Cloud sign-in keys (free),
       Apple Developer account (about $99/year, needed for Sign in with Apple)

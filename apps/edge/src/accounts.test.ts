@@ -87,119 +87,241 @@ beforeEach(() => {
   };
 });
 
-async function signIn(p: ReturnType<typeof phone>, email = 'sara@example.com', name?: string) {
+const PASSWORD = 'blue-horse-7';
+const form = (email = 'sara@example.com', more: object = {}) => ({ name: 'Sara', birthday: '05/03/2000', email, password: PASSWORD, ...more });
+
+/** Asks for a code; gives what "verify" needs. */
+async function ask(p: ReturnType<typeof phone>, body: object = form(), path = '/auth/create') {
   now += CODE_PAUSE_MS;
-  expect((await p.post('/auth/code', { email })).status).toBe(200);
-  const result = await p.post('/auth/verify', { email, code: sent.at(-1)!.code, name });
+  const result = await p.post(path, body);
+  expect(result.body).toEqual({ ticket: expect.any(String) });
+  return { ticket: result.body.ticket as string, code: sent.at(-1)!.code };
+}
+
+/** Creates the account. */
+async function signIn(p: ReturnType<typeof phone>, email = 'sara@example.com', name = 'Sara') {
+  const result = await p.post('/auth/verify', await ask(p, form(email, { name })));
   expect(result.status).toBe(200);
   return result;
 }
 
+const TABLES = ['accounts', 'account_secrets', 'sessions', 'requests', 'limits'];
+const everything = () => JSON.stringify(TABLES.map((t) => store.sqlite.prepare(`SELECT * FROM ${t}`).all()));
 const wrong = (code: string) => (code === '000000' ? '000001' : '000000');
 
-describe('email codes', () => {
-  it('creates an account and keeps the phone signed in', async () => {
+describe('create account', () => {
+  it('makes the account after the code, and keeps the phone signed in', async () => {
     const p = phone(deps);
     expect(await p.me()).toBeNull();
-    await p.post('/auth/code', { email: '  Sara@Example.com ', language: 'ar' });
+    const asked = await ask(p, form('  Sara@Example.com ', { language: 'ar' }));
     expect(sent).toEqual([{ email: 'sara@example.com', code: expect.stringMatching(/^\d{6}$/), language: 'ar' }]);
-    const done = await p.post('/auth/verify', { email: 'sara@example.com', code: sent[0]!.code, name: 'Sara' });
+    expect(store.count('accounts')).toBe(0);
+    const done = await p.post('/auth/verify', asked);
     expect(done.body).toEqual({ me: { email: 'sara@example.com', name: 'Sara', avatar: null } });
     expect(await p.me()).toEqual({ email: 'sara@example.com', name: 'Sara', avatar: null });
     expect(await isSignedIn(p.request('/rooms/ABCD'), deps)).toBe(true);
     expect(await isSignedIn(phone(deps).request('/rooms/ABCD'), deps)).toBe(false);
   });
 
-  it('signs the same email in on a second phone, keeping the name', async () => {
-    await signIn(phone(deps), 'sara@example.com', 'Sara');
-    const second = await signIn(phone(deps), 'SARA@example.com', 'Someone else');
-    expect(second.body).toMatchObject({ me: { name: 'Sara' } });
+  it.each([
+    ['a name not allowed in a room', { name: 'x'.repeat(40) }, 'BAD_NAME'],
+    ['no name', { name: undefined }, 'BAD_NAME'],
+    ['a day that does not exist', { birthday: '31/02/2000' }, 'BAD_BIRTHDAY'],
+    ['no date of birth', { birthday: undefined }, 'BAD_BIRTHDAY'],
+    ['a day still to come', { birthday: '01/01/2090' }, 'BAD_BIRTHDAY'],
+    ['something that is not an email address', { email: 'sara' }, 'BAD_EMAIL'],
+    ['a short password', { password: 'short' }, 'WEAK_PASSWORD'],
+    ['a password everybody guesses', { password: 'Password123' }, 'WEAK_PASSWORD'],
+    ['no password', { password: undefined }, 'WEAK_PASSWORD'],
+  ])('refuses %s', async (_what, change, error) => {
+    expect((await phone(deps).post('/auth/create', form(undefined, change))).body).toEqual({ error });
+    expect(sent).toHaveLength(0);
+  });
+
+  it('is for 13 and up, and keeps nothing about younger children', async () => {
+    const today = new Date(now);
+    const born = (years: number, days = 0) => {
+      const d = new Date(Date.UTC(today.getUTCFullYear() - years, today.getUTCMonth(), today.getUTCDate() + days));
+      return [d.getUTCDate(), d.getUTCMonth() + 1].map((n) => String(n).padStart(2, '0')).join('') + d.getUTCFullYear();
+    };
+    expect((await phone(deps).post('/auth/create', form('kid@b.co', { birthday: born(13, 1) }))).body).toEqual({ error: 'TOO_YOUNG' });
+    expect(everything()).toBe(JSON.stringify(TABLES.map(() => [])));
+    await ask(phone(deps), form('teen@b.co', { birthday: born(13) }));
+  });
+
+  it('keeps the password only as a hash, each with its own salt', async () => {
+    await signIn(phone(deps), 'a@b.co');
+    await signIn(phone(deps), 'c@d.co');
+    expect(everything()).not.toContain(PASSWORD);
+    const rows = store.sqlite.prepare('SELECT password, birthday FROM account_secrets').all() as { password: string; birthday: string }[];
+    expect(rows.map((r) => r.birthday)).toEqual(['2000-03-05', '2000-03-05']);
+    expect(rows[0]!.password).toMatch(/^scrypt\$16384\$8\$5\$/);
+    expect(rows[0]!.password).not.toBe(rows[1]!.password);
+  });
+
+  it('with an address that has an account, the code makes it the new password and keeps the name', async () => {
+    const old = phone(deps);
+    await signIn(old);
+    const again = await ask(phone(deps), form('sara@example.com', { name: 'Other', password: 'green-horse-8', birthday: '01/01/1990' }));
+    expect(await old.me()).not.toBeNull(); // nothing happens before the code
+    expect((await phone(deps).post('/auth/verify', again)).body).toMatchObject({ me: { name: 'Sara' } });
     expect(store.count('accounts')).toBe(1);
+    expect(await old.me()).toBeNull();
+    expect((await phone(deps).post('/auth/signin', { email: 'sara@example.com', password: 'green-horse-8' })).status).toBe(200);
+  });
+
+  it("a stranger asking with my address at the same moment can't slip in their password", async () => {
+    const mine = await ask(phone(deps));
+    const theirs = await ask(phone(deps, '6.6.6.6'), form('sara@example.com', { password: 'stranger-pass-1' }));
+    // Both codes are in my mailbox. Whichever I type goes with my own ticket, so only my password can count.
+    if (theirs.code !== mine.code) {
+      expect((await phone(deps).post('/auth/verify', { ticket: mine.ticket, code: theirs.code })).body).toEqual({ error: 'WRONG_CODE' });
+    }
+    expect((await phone(deps).post('/auth/verify', mine)).status).toBe(200);
+    expect((await phone(deps).post('/auth/signin', { email: 'sara@example.com', password: 'stranger-pass-1' })).status).toBe(401);
+    expect((await phone(deps).post('/auth/signin', { email: 'sara@example.com', password: PASSWORD })).status).toBe(200);
+  });
+});
+
+describe('sign in with a password', () => {
+  const login = (p: ReturnType<typeof phone>, password: unknown = PASSWORD, email = 'Sara@example.com') => p.post('/auth/signin', { email, password });
+
+  it('works on a second phone, without an email', async () => {
+    await signIn(phone(deps));
+    const p = phone(deps);
+    expect((await login(p)).body).toEqual({ me: { email: 'sara@example.com', name: 'Sara', avatar: null } });
+    expect(await p.me()).not.toBeNull();
+    expect(sent).toHaveLength(1);
     expect(store.count('sessions')).toBe(2);
   });
 
+  it('gives the same answer for a wrong password and an unknown address', async () => {
+    await signIn(phone(deps));
+    const p = phone(deps);
+    for (const result of [await login(p, 'wrong-horse-7'), await login(p, PASSWORD, 'nobody@b.co'), await login(p, ''), await login(p, null)]) {
+      expect(result).toMatchObject({ status: 401, body: { error: 'WRONG_LOGIN' } });
+    }
+    expect(await p.me()).toBeNull();
+  });
+
+  it('stops somebody guessing, but not the owner at home', async () => {
+    await signIn(phone(deps));
+    const stranger = phone(deps, '6.6.6.6');
+    for (let i = 0; i < LIMITS.triesPerEmailHour; i++) expect((await login(stranger, `guess-number-${i}`)).status).toBe(401);
+    expect((await login(stranger)).body).toEqual({ error: 'TOO_MANY' }); // even the right one
+    expect((await login(phone(deps))).status).toBe(200);
+    now += 3_600_000;
+    expect((await login(stranger)).status).toBe(200);
+  });
+
+  it('does not count the right password as a try', async () => {
+    await signIn(phone(deps));
+    for (let i = 0; i < LIMITS.triesPerEmailHour + 2; i++) expect((await login(phone(deps))).status).toBe(200);
+  });
+});
+
+describe('forgot the password', () => {
+  const fresh = { email: 'sara@example.com', password: 'green-horse-8' };
+
+  it('the code makes it the new password and signs the other phones out', async () => {
+    const old = phone(deps);
+    await signIn(old);
+    const p = phone(deps);
+    const asked = await ask(p, fresh, '/auth/reset');
+    expect((await phone(deps).post('/auth/signin', { ...fresh, password: PASSWORD })).status).toBe(200); // still the old one
+    expect((await p.post('/auth/verify', asked)).body).toMatchObject({ me: { name: 'Sara' } });
+    expect(await old.me()).toBeNull();
+    expect(await p.me()).not.toBeNull();
+    expect((await phone(deps).post('/auth/signin', { ...fresh, password: PASSWORD })).status).toBe(401);
+    expect((await phone(deps).post('/auth/signin', fresh)).status).toBe(200);
+    expect(store.sqlite.prepare('SELECT birthday FROM account_secrets').all()).toEqual([{ birthday: '2000-03-05' }]);
+  });
+
+  it('says that there is no account only to the owner of the mailbox', async () => {
+    const p = phone(deps);
+    const asked = await ask(p, fresh, '/auth/reset');
+    expect((await p.post('/auth/verify', asked)).body).toEqual({ error: 'NO_ACCOUNT' });
+    expect(store.count('accounts')).toBe(0);
+  });
+
+  it('wants a good password too', async () => {
+    expect((await phone(deps).post('/auth/reset', { ...fresh, password: '12345678' })).body).toEqual({ error: 'WEAK_PASSWORD' });
+  });
+});
+
+describe('email codes', () => {
   it('accepts digits typed on an Arabic keyboard', async () => {
     const p = phone(deps);
-    await p.post('/auth/code', { email: 'a@b.co' });
-    const arabic = sent[0]!.code.replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[Number(d)]!);
-    expect((await p.post('/auth/verify', { email: 'a@b.co', code: arabic })).status).toBe(200);
+    const { ticket, code } = await ask(p);
+    const arabic = code.replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[Number(d)]!);
+    expect((await p.post('/auth/verify', { ticket, code: arabic })).status).toBe(200);
   });
 
   it('a code works once', async () => {
-    const p = phone(deps);
-    await p.post('/auth/code', { email: 'a@b.co' });
-    const { code } = sent[0]!;
-    await p.post('/auth/verify', { email: 'a@b.co', code });
-    expect((await phone(deps).post('/auth/verify', { email: 'a@b.co', code })).body).toEqual({ error: 'CODE_EXPIRED' });
+    const asked = await ask(phone(deps));
+    await phone(deps).post('/auth/verify', asked);
+    expect((await phone(deps).post('/auth/verify', asked)).body).toEqual({ error: 'CODE_EXPIRED' });
   });
 
   it('a code stops working after 10 minutes', async () => {
-    const p = phone(deps);
-    await p.post('/auth/code', { email: 'a@b.co' });
+    const asked = await ask(phone(deps));
     now += CODE_VALID_MS;
-    expect((await p.post('/auth/verify', { email: 'a@b.co', code: sent[0]!.code })).body).toEqual({ error: 'CODE_EXPIRED' });
+    expect((await phone(deps).post('/auth/verify', asked)).body).toEqual({ error: 'CODE_EXPIRED' });
+    expect((await phone(deps).post('/auth/again', asked)).body).toEqual({ error: 'CODE_EXPIRED' });
   });
 
   it('after too many wrong tries even the right code is refused', async () => {
     const p = phone(deps);
-    await p.post('/auth/code', { email: 'a@b.co' });
-    const { code } = sent[0]!;
+    const { ticket, code } = await ask(p);
     for (let i = 0; i < CODE_TRIES; i++) {
-      expect((await p.post('/auth/verify', { email: 'a@b.co', code: wrong(code) })).body).toEqual({ error: 'WRONG_CODE' });
+      expect((await p.post('/auth/verify', { ticket, code: wrong(code) })).body).toEqual({ error: 'WRONG_CODE' });
     }
-    expect((await p.post('/auth/verify', { email: 'a@b.co', code })).body).toEqual({ error: 'CODE_EXPIRED' });
+    expect((await p.post('/auth/verify', { ticket, code })).body).toEqual({ error: 'CODE_EXPIRED' });
     expect(await p.me()).toBeNull();
   });
 
-  it("one person's code does not open another account", async () => {
-    const p = phone(deps);
-    await p.post('/auth/code', { email: 'me@b.co' });
-    const mine = sent[0]!.code;
-    await p.post('/auth/code', { email: 'victim@b.co' });
-    const victims = sent[1]!.code;
-    if (mine !== victims) {
-      expect((await p.post('/auth/verify', { email: 'victim@b.co', code: mine })).body).toEqual({ error: 'WRONG_CODE' });
+  it('a code is worth nothing without the ticket of the phone that asked', async () => {
+    const { code } = await ask(phone(deps));
+    for (const ticket of [undefined, '', 'made-up']) {
+      expect((await phone(deps).post('/auth/verify', { ticket, code })).body).toEqual({ error: 'CODE_EXPIRED' });
     }
   });
 
   it('a new code replaces the old one', async () => {
     const p = phone(deps);
-    await p.post('/auth/code', { email: 'a@b.co' });
+    const { ticket, code: old } = await ask(p);
+    expect((await p.post('/auth/again', { ticket })).body).toEqual({ error: 'TOO_MANY' }); // at once
     now += CODE_PAUSE_MS;
-    await p.post('/auth/code', { email: 'a@b.co' });
-    const [old, fresh] = sent.map((s) => s.code);
-    if (old !== fresh) expect((await p.post('/auth/verify', { email: 'a@b.co', code: old })).body).toEqual({ error: 'WRONG_CODE' });
-    expect((await p.post('/auth/verify', { email: 'a@b.co', code: fresh })).status).toBe(200);
+    expect((await p.post('/auth/again', { ticket })).status).toBe(200);
+    const fresh = sent.at(-1)!.code;
+    if (old !== fresh) expect((await p.post('/auth/verify', { ticket, code: old })).body).toEqual({ error: 'WRONG_CODE' });
+    expect((await p.post('/auth/verify', { ticket, code: fresh })).status).toBe(200);
   });
 
   it('limits how many codes one address gets', async () => {
     const p = phone(deps);
-    await p.post('/auth/code', { email: 'a@b.co' });
-    expect((await p.post('/auth/code', { email: 'a@b.co' })).status).toBe(429); // at once
-    for (let i = 1; i < LIMITS.codesPerEmailHour; i++) {
-      now += CODE_PAUSE_MS;
-      expect((await p.post('/auth/code', { email: 'a@b.co' })).status).toBe(200);
-    }
+    await ask(p);
+    expect((await p.post('/auth/create', form())).status).toBe(429); // at once
+    for (let i = 1; i < LIMITS.codesPerEmailHour; i++) await ask(p);
     now += CODE_PAUSE_MS;
-    expect((await p.post('/auth/code', { email: 'a@b.co' })).body).toEqual({ error: 'TOO_MANY' });
+    expect((await p.post('/auth/create', form())).body).toEqual({ error: 'TOO_MANY' });
     expect(sent).toHaveLength(LIMITS.codesPerEmailHour);
     now += 3_600_000;
-    expect((await p.post('/auth/code', { email: 'a@b.co' })).status).toBe(200);
+    await ask(p);
   });
 
   it('limits one internet address, but a full party at one home gets in', async () => {
     for (let i = 0; i < LIMITS.codesPerAddressHour; i++) {
-      expect((await phone(deps).post('/auth/code', { email: `p${i}@b.co` })).status).toBe(200);
+      expect((await phone(deps).post('/auth/create', form(`p${i}@b.co`))).status).toBe(200);
     }
-    expect((await phone(deps).post('/auth/code', { email: 'more@b.co' })).status).toBe(429);
-    expect((await phone(deps, '5.6.7.8').post('/auth/code', { email: 'more@b.co' })).status).toBe(200);
-  });
+    expect((await phone(deps).post('/auth/create', form('more@b.co'))).status).toBe(429);
+    expect((await phone(deps, '5.6.7.8').post('/auth/create', form('more@b.co'))).status).toBe(200);
+  }, 30_000);
 
-  it('refuses what is not an email address', async () => {
+  it('refuses what is not an email address', () => {
     for (const email of ['', 'sara', 'sara@home', 'a b@c.com', 'a@b.co\nBcc: x@y.com', '<a@b.co>', 'a@b.co,c@d.co', 5, null]) {
       expect(cleanEmail(email)).toBeNull();
     }
-    expect((await phone(deps).post('/auth/code', { email: 'sara' })).body).toEqual({ error: 'BAD_EMAIL' });
   });
 
   it('can be asked again at once when the email could not be sent', async () => {
@@ -207,14 +329,9 @@ describe('email codes', () => {
     deps.sendCode = async () => {
       throw new Error('mail is down');
     };
-    expect((await phone(deps).post('/auth/code', { email: 'a@b.co' })).body).toEqual({ error: 'SEND_FAILED' });
+    expect((await phone(deps).post('/auth/create', form())).body).toEqual({ error: 'SEND_FAILED' });
     deps.sendCode = working;
-    expect((await phone(deps).post('/auth/code', { email: 'a@b.co' })).status).toBe(200);
-  });
-
-  it('leaves out a name that is not allowed in a room', async () => {
-    const result = await signIn(phone(deps), 'a@b.co', 'x'.repeat(40));
-    expect(result.body).toMatchObject({ me: { name: null } });
+    expect((await phone(deps).post('/auth/create', form())).status).toBe(200);
   });
 
   it('the email has the code and nothing from outside', () => {
@@ -232,8 +349,7 @@ describe('the session', () => {
     const line = response.headers.getSetCookie().find((c) => c.startsWith('__Host-hush='))!;
     for (const flag of ['HttpOnly', 'Secure', 'SameSite=Lax', 'Path=/']) expect(line).toContain(flag);
     const token = p.jar.get('__Host-hush')!;
-    const everything = JSON.stringify(['accounts', 'sessions', 'codes', 'limits'].map((t) => store.sqlite.prepare(`SELECT * FROM ${t}`).all()));
-    expect(everything).not.toContain(token);
+    expect(everything()).not.toContain(token);
   });
 
   it('is renewed while in use and ends when unused for long', async () => {
@@ -250,7 +366,7 @@ describe('the session', () => {
   it('sign out ends it on this phone only', async () => {
     const [a, b] = [phone(deps), phone(deps)];
     await signIn(a);
-    await signIn(b);
+    await b.post('/auth/signin', { email: 'sara@example.com', password: PASSWORD });
     const stolen = a.jar.get('__Host-hush')!;
     await a.post('/auth/signout');
     expect(await a.me()).toBeNull();
@@ -285,16 +401,15 @@ describe('the session', () => {
   it('deleting the account removes everything about it, on every phone', async () => {
     const [a, b, other] = [phone(deps), phone(deps), phone(deps)];
     await signIn(a, 'sara@example.com', 'Sara');
-    await signIn(b, 'sara@example.com');
+    await b.post('/auth/signin', { email: 'sara@example.com', password: PASSWORD });
     await signIn(other, 'omar@example.com', 'Omar');
-    now += CODE_PAUSE_MS;
-    await a.post('/auth/code', { email: 'sara@example.com' });
+    await ask(a, { email: 'sara@example.com', password: 'green-horse-8' }, '/auth/reset');
     expect((await a.post('/auth/delete')).status).toBe(200);
     expect(await a.me()).toBeNull();
     expect(await b.me()).toBeNull();
     expect(await other.me()).toMatchObject({ name: 'Omar' });
-    const everything = JSON.stringify(['accounts', 'sessions', 'codes', 'limits'].map((t) => store.sqlite.prepare(`SELECT * FROM ${t}`).all()));
-    expect(everything).not.toContain('sara');
+    expect(store.count('account_secrets')).toBe(1);
+    expect(everything()).not.toContain('sara');
   });
 });
 
@@ -351,7 +466,7 @@ describe('Google', () => {
     expect(store.count('accounts')).toBe(1);
   });
 
-  it('opens the account made with an email code for the same Gmail address', async () => {
+  it('opens the account made with a password for the same Gmail address', async () => {
     await signIn(phone(deps), 'sara@gmail.com', 'Sara');
     const p = phone(deps);
     await trip(p);

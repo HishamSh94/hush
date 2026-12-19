@@ -1,9 +1,37 @@
-// Create an account or sign in, before joining a room: Google, or an email address and the code we send there.
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
-import { APP_NAME, PLAYER_NAME_MAX, ROOM_CODE_LENGTH, checkPlayerName, type AccountInfo, type AccountStatus } from '@hush/shared';
+// Create an account or sign in, before joining a room: with Google, or with an email address and a password.
+// A new account and a new password both end with the code we email (DECISIONS #37).
+import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import {
+  ACCOUNT_AGE,
+  APP_NAME,
+  PASSWORD_MAX,
+  PASSWORD_MIN,
+  PLAYER_NAME_MAX,
+  ROOM_CODE_LENGTH,
+  ageOn,
+  checkPlayerName,
+  onlyDigits,
+  passwordOk,
+  readBirthday,
+  type AccountInfo,
+  type AccountStatus,
+} from '@hush/shared';
 import { LogoFace } from '@hush/theme/logo';
 import { texts, useLanguage, useTexts } from '@hush/sdk/language';
-import { failureOf, googleProblem, googleUrl, loadWaiting, saveWaiting, sendCode, verifyCode, type AccountFailure, type Waiting } from './account.ts';
+import {
+  createAccount,
+  failureOf,
+  googleProblem,
+  googleUrl,
+  loadWaiting,
+  newPassword,
+  saveWaiting,
+  sendAgain,
+  signInWith,
+  verifyCode,
+  type AccountFailure,
+  type Waiting,
+} from './account.ts';
 import { SiteFooter } from './SiteFooter.tsx';
 import { tvUrl } from './site.ts';
 
@@ -16,6 +44,11 @@ export const ACCOUNT_TEXT = texts(
     failure: {
       BAD_EMAIL: "That email address doesn't look right.",
       BAD_NAME: "We can't use that name. Try another one.",
+      BAD_BIRTHDAY: "That date of birth doesn't look right. Type day, month, year, like 25/03/2001.",
+      TOO_YOUNG: `Sorry, ${APP_NAME} is for ages ${ACCOUNT_AGE} and up.`,
+      WEAK_PASSWORD: `Choose a password with at least ${PASSWORD_MIN} characters that is hard to guess.`,
+      WRONG_LOGIN: 'Wrong email or password. If you joined with Google, use the Google button.',
+      NO_ACCOUNT: 'There is no account with this email yet. Create one.',
       WRONG_CODE: 'Wrong code. Check the email and try again.',
       CODE_EXPIRED: 'This code no longer works. Ask for a new one.',
       TOO_MANY: 'Too many tries. Wait a little, then try again.',
@@ -30,6 +63,11 @@ export const ACCOUNT_TEXT = texts(
     failure: {
       BAD_EMAIL: 'عنوان البريد الإلكتروني غير صحيح.',
       BAD_NAME: 'لا يمكن استخدام هذا الاسم. جرّب اسمًا آخر.',
+      BAD_BIRTHDAY: 'تاريخ الميلاد غير صحيح. اكتب اليوم ثم الشهر ثم السنة، مثل 25/03/2001.',
+      TOO_YOUNG: `عذرًا، هش بارتي لمن هم في سن ${ACCOUNT_AGE} فما فوق.`,
+      WEAK_PASSWORD: `اختر كلمة مرور من ${PASSWORD_MIN} أحرف أو أكثر يصعب تخمينها.`,
+      WRONG_LOGIN: 'البريد الإلكتروني أو كلمة المرور غير صحيحة. إذا سجّلت عبر Google فاستخدم زر Google.',
+      NO_ACCOUNT: 'لا يوجد حساب بهذا البريد الإلكتروني بعد. أنشئ حسابًا.',
       WRONG_CODE: 'الرمز غير صحيح. تأكد من الرسالة وحاول مجددًا.',
       CODE_EXPIRED: 'لم يعد هذا الرمز صالحًا. اطلب رمزًا جديدًا.',
       TOO_MANY: 'محاولات كثيرة. انتظر قليلًا ثم حاول مجددًا.',
@@ -57,8 +95,21 @@ const TEXT = texts(
     nameHelp: `English or Arabic, up to ${PLAYER_NAME_MAX} characters`,
     email: 'Your email',
     emailHelp: 'Other players never see it',
-    sendCode: 'Email me a code',
-    sending: 'Sending…',
+    birthday: 'Date of birth',
+    birthdayHelp: 'Day, month, year. Other players never see it',
+    password: 'Password',
+    newPassword: 'New password',
+    passwordHelp: `At least ${PASSWORD_MIN} characters`,
+    confirm: 'Confirm password',
+    mismatch: "The two passwords aren't the same.",
+    show: 'Show',
+    hide: 'Hide',
+    showPassword: 'Show password',
+    codeNext: 'Next, we email you a code to confirm your address.',
+    forgot: 'Forgot your password?',
+    reset: 'New password',
+    resetNote: 'Choose a new password. We email you a code to confirm it is you.',
+    sending: 'One moment…',
     agreeBefore: 'By continuing you confirm you are 13 or older and accept the ',
     terms: 'terms',
     and: ' and ',
@@ -76,7 +127,7 @@ const TEXT = texts(
     sentAgain: 'We sent a new code.',
     host: 'Host a party on this screen instead',
     googleFailed: "Google sign-in didn't finish. Try again, or use your email.",
-    googleEmail: 'You already have an account with this email. Sign in with your email below.',
+    googleEmail: 'You already have an account with this email. Sign in with your password below.',
   },
   {
     joiningRoom: 'أنت تدخل الغرفة',
@@ -92,8 +143,21 @@ const TEXT = texts(
     nameHelp: `بالعربية أو الإنجليزية، حتى ${PLAYER_NAME_MAX} حرفًا`,
     email: 'بريدك الإلكتروني',
     emailHelp: 'لا يراه اللاعبون الآخرون أبدًا',
-    sendCode: 'أرسل لي رمزًا',
-    sending: 'جارٍ الإرسال…',
+    birthday: 'تاريخ الميلاد',
+    birthdayHelp: 'اليوم ثم الشهر ثم السنة. لا يراه اللاعبون الآخرون أبدًا',
+    password: 'كلمة المرور',
+    newPassword: 'كلمة المرور الجديدة',
+    passwordHelp: `${PASSWORD_MIN} أحرف على الأقل`,
+    confirm: 'تأكيد كلمة المرور',
+    mismatch: 'كلمتا المرور غير متطابقتين.',
+    show: 'إظهار',
+    hide: 'إخفاء',
+    showPassword: 'إظهار كلمة المرور',
+    codeNext: 'بعد ذلك نرسل إليك رمزًا لتأكيد بريدك الإلكتروني.',
+    forgot: 'نسيت كلمة المرور؟',
+    reset: 'كلمة مرور جديدة',
+    resetNote: 'اختر كلمة مرور جديدة. سنرسل إليك رمزًا لنتأكد أنه أنت.',
+    sending: 'لحظة…',
     agreeBefore: 'بالمتابعة تؤكد أن عمرك 13 عامًا أو أكثر وتوافق على ',
     terms: 'الشروط',
     and: ' و',
@@ -111,11 +175,11 @@ const TEXT = texts(
     sentAgain: 'أرسلنا رمزًا جديدًا.',
     host: 'أو استضف حفلة على هذه الشاشة',
     googleFailed: 'لم يكتمل الدخول عبر Google. حاول مجددًا، أو استخدم بريدك الإلكتروني.',
-    googleEmail: 'لديك حساب بهذا البريد الإلكتروني. سجّل الدخول ببريدك في الأسفل.',
+    googleEmail: 'لديك حساب بهذا البريد الإلكتروني. سجّل الدخول بكلمة المرور في الأسفل.',
   },
 );
 
-type Step = 'start' | 'create' | 'signin' | 'code';
+type Step = 'start' | 'create' | 'signin' | 'reset' | 'code';
 
 interface Props {
   /** The room from the QR code, or ''. */
@@ -133,8 +197,11 @@ export function SignIn({ roomCode, ways, failure: firstFailure, onSignedIn }: Pr
   const [google] = useState(googleProblem);
   const [waiting, setWaiting] = useState<Waiting | null>(loadWaiting);
   const [step, setStep] = useState<Step>(() => (google ? 'signin' : waiting ? 'code' : 'start'));
-  const [name, setName] = useState(waiting?.name ?? '');
+  const [name, setName] = useState('');
+  const [birthday, setBirthday] = useState('');
   const [email, setEmail] = useState(waiting?.email ?? '');
+  const [password, setPassword] = useState('');
+  const [confirm, setConfirm] = useState('');
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState<string | null>(() =>
     google === 'failed' ? t.googleFailed : google === 'email' ? t.googleEmail : firstFailure ? failureText[firstFailure] : null,
@@ -142,36 +209,48 @@ export function SignIn({ roomCode, ways, failure: firstFailure, onSignedIn }: Pr
 
   const goTo = (next: Step) => {
     setProblem(null);
+    setPassword('');
+    setConfirm('');
     setStep(next);
   };
 
-  /** Asks for a code. True when it is on its way. */
-  async function request(newEmail: string, newName?: string): Promise<boolean> {
-    setBusy(true);
-    setProblem(null);
-    try {
-      await sendCode(newEmail, language);
-      const next: Waiting = { email: newEmail.trim(), sentAt: Date.now(), ...(newName ? { name: newName } : {}) };
-      saveWaiting(next);
-      setWaiting(next);
-      return true;
-    } catch (error) {
-      setProblem(failureText[failureOf(error)]);
-      return false;
-    } finally {
-      setBusy(false);
+  /** What is wrong with the form, before asking the server (which checks it all again). */
+  function wrongWith(step: Step): string | null {
+    if (step === 'create') {
+      if (!checkPlayerName(name).ok) return failureText.BAD_NAME;
+      const day = readBirthday(birthday);
+      const age = day ? ageOn(day, Date.now()) : -1;
+      if (age < 0) return failureText.BAD_BIRTHDAY;
+      if (age < ACCOUNT_AGE) return failureText.TOO_YOUNG;
     }
+    if (!/^\S+@\S+\.\S+$/.test(email.trim())) return failureText.BAD_EMAIL;
+    if (step === 'signin') return null;
+    if (!passwordOk(password, email)) return failureText.WEAK_PASSWORD;
+    return password === confirm ? null : t.mismatch;
   }
 
   async function submit(event: FormEvent) {
     event.preventDefault();
     if (busy) return;
-    if (step === 'create') {
-      const checked = checkPlayerName(name);
-      if (!checked.ok) return setProblem(failureText.BAD_NAME);
-      if (await request(email, checked.name)) setStep('code');
-    } else if (await request(email)) {
-      setStep('code');
+    const wrong = wrongWith(step);
+    setProblem(wrong);
+    if (wrong) return;
+    setBusy(true);
+    try {
+      if (step === 'signin') return onSignedIn(await signInWith(email, password));
+      const from = step === 'create' ? 'create' : 'reset';
+      const ticket =
+        from === 'create'
+          ? await createAccount({ name, birthday, email, password }, language)
+          : await newPassword(email, password, language);
+      const next: Waiting = { email: email.trim(), ticket, from, sentAt: Date.now() };
+      saveWaiting(next);
+      setWaiting(next);
+      goTo('code');
+    } catch (error) {
+      setProblem(failureText[failureOf(error)]);
+    } finally {
+      setBusy(false);
     }
   }
 
@@ -192,10 +271,15 @@ export function SignIn({ roomCode, ways, failure: firstFailure, onSignedIn }: Pr
   if (step === 'code' && waiting) {
     return (
       <CodeStep
-        key={waiting.email}
+        key={waiting.ticket}
         waiting={waiting}
-        top={top(t.checkEmail, waiting.name ? 'create' : 'signin')}
-        onAgain={() => request(waiting.email, waiting.name)}
+        top={top(t.checkEmail, waiting.from)}
+        onAgain={async () => {
+          await sendAgain(waiting.ticket, language);
+          const next = { ...waiting, sentAt: Date.now() };
+          saveWaiting(next);
+          setWaiting(next);
+        }}
         onSignedIn={(me) => {
           saveWaiting(null);
           onSignedIn(me);
@@ -204,61 +288,102 @@ export function SignIn({ roomCode, ways, failure: firstFailure, onSignedIn }: Pr
     );
   }
 
-  if (step === 'create' || step === 'signin') {
-    const ready = email.trim() !== '' && (step === 'signin' || name.trim() !== '');
+  if (step === 'create' || step === 'signin' || step === 'reset') {
+    const ready =
+      email.trim() !== '' &&
+      password !== '' &&
+      (step === 'signin' || confirm !== '') &&
+      (step !== 'create' || (name.trim() !== '' && birthday !== ''));
+    const title = { create: t.create, signin: t.signIn, reset: t.reset }[step];
+    const google = ways.google && step !== 'reset';
     return (
       <main className="screen">
         <form className="join-form" onSubmit={(e) => void submit(e)} noValidate>
-          {top(step === 'create' ? t.create : t.signIn, 'start')}
-          {alert}
-          {ways.google && (
+          {top(title, step === 'reset' ? 'signin' : 'start')}
+          {google && (
             <a className="button secondary google-button" href={googleUrl(roomCode)}>
               <GoogleMark />
               {t.google}
             </a>
           )}
-          {ways.google && ways.email && <p className="or-line">{t.or}</p>}
+          {google && ways.email && <p className="or-line">{t.or}</p>}
+          {step === 'reset' && <p className="sent-to">{t.resetNote}</p>}
           {ways.email && step === 'create' && (
-            <label className="field">
-              <span className="label">{t.name}</span>
-              <input
-                className="input"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                placeholder={t.namePlaceholder}
-                dir="auto"
-                autoComplete="nickname"
-                autoCorrect="off"
-                spellCheck={false}
-                maxLength={PLAYER_NAME_MAX * 4}
-                enterKeyHint="next"
-              />
-              <span className="help">{t.nameHelp}</span>
-            </label>
+            <>
+              <label className="field">
+                <span className="label">{t.name}</span>
+                <input
+                  className="input"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder={t.namePlaceholder}
+                  dir="auto"
+                  autoComplete="nickname"
+                  autoCorrect="off"
+                  spellCheck={false}
+                  maxLength={PLAYER_NAME_MAX * 4}
+                  enterKeyHint="next"
+                />
+                <span className="help">{t.nameHelp}</span>
+              </label>
+              <label className="field">
+                <span className="label">{t.birthday}</span>
+                <input
+                  className="input ltr-input"
+                  value={birthday}
+                  onChange={(e) => setBirthday(withSlashes(e.target.value))}
+                  placeholder="DD/MM/YYYY"
+                  dir="ltr"
+                  inputMode="numeric"
+                  autoComplete="off"
+                  enterKeyHint="next"
+                />
+                <span className="help">{t.birthdayHelp}</span>
+              </label>
+            </>
           )}
           {ways.email && (
-            <label className="field">
-              <span className="label">{t.email}</span>
-              <input
-                className="input email-input"
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="name@example.com"
-                dir="ltr"
-                autoComplete="email"
-                autoCapitalize="none"
-                autoCorrect="off"
-                spellCheck={false}
-                maxLength={254}
-                enterKeyHint="send"
+            <>
+              <label className="field">
+                <span className="label">{t.email}</span>
+                <input
+                  className="input email-input ltr-input"
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="name@example.com"
+                  dir="ltr"
+                  autoComplete={step === 'create' ? 'email' : 'username'}
+                  autoCapitalize="none"
+                  autoCorrect="off"
+                  spellCheck={false}
+                  maxLength={254}
+                  enterKeyHint="next"
+                />
+                {step === 'create' && <span className="help">{t.emailHelp}</span>}
+              </label>
+              <PasswordField
+                key={step}
+                label={step === 'reset' ? t.newPassword : t.password}
+                help={step === 'signin' ? undefined : t.passwordHelp}
+                value={password}
+                onChange={setPassword}
+                isNew={step !== 'signin'}
+                last={step === 'signin'}
               />
-              <span className="help">{t.emailHelp}</span>
-            </label>
+              {step !== 'signin' && <PasswordField label={t.confirm} value={confirm} onChange={setConfirm} isNew last />}
+            </>
           )}
+          {alert}
           {ways.email && (
             <button className="button" type="submit" disabled={!ready || busy}>
-              {busy ? t.sending : t.sendCode}
+              {busy ? t.sending : step === 'signin' ? t.signIn : t.go}
+            </button>
+          )}
+          {ways.email && step === 'create' && <p className="help agree">{t.codeNext}</p>}
+          {ways.email && step === 'signin' && (
+            <button type="button" className="switch-link plain" onClick={() => goTo('reset')}>
+              {t.forgot}
             </button>
           )}
           {!ways.email && !ways.google && <p className="alert">{failureText.NOT_SET_UP}</p>}
@@ -316,13 +441,61 @@ export function SignIn({ roomCode, ways, failure: firstFailure, onSignedIn }: Pr
   );
 }
 
-/** Western digits only, whatever keyboard they came from. */
-const cleanCode = (text: string) =>
-  text
-    .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x660))
-    .replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x6f0))
-    .replace(/\D/g, '')
-    .slice(0, CODE_LENGTH);
+/** "25032001" as "25/03/2001", while typing. The slash comes with the digit after it, so deleting works. */
+const withSlashes = (text: string) => {
+  const d = onlyDigits(text).slice(0, 8);
+  return [d.slice(0, 2), d.slice(2, 4), d.slice(4)].filter(Boolean).join('/');
+};
+
+const cleanCode = (text: string) => onlyDigits(text).slice(0, CODE_LENGTH);
+
+function PasswordField({
+  label,
+  help,
+  value,
+  onChange,
+  isNew,
+  last = false,
+}: {
+  label: string;
+  help?: string | undefined;
+  value: string;
+  onChange: (value: string) => void;
+  /** Tells the phone's password manager to suggest one, or to fill in the saved one. */
+  isNew: boolean;
+  last?: boolean;
+}) {
+  const t = useTexts(TEXT);
+  const id = useId();
+  const [shown, setShown] = useState(false);
+  return (
+    <div className="field">
+      <label className="label" htmlFor={id}>
+        {label}
+      </label>
+      <div className="password-box">
+        <input
+          id={id}
+          className="input ltr-input"
+          type={shown ? 'text' : 'password'}
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          dir="ltr"
+          autoComplete={isNew ? 'new-password' : 'current-password'}
+          autoCapitalize="none"
+          autoCorrect="off"
+          spellCheck={false}
+          maxLength={PASSWORD_MAX}
+          enterKeyHint={last ? 'go' : 'next'}
+        />
+        <button type="button" onClick={() => setShown(!shown)} aria-label={t.showPassword} aria-pressed={shown}>
+          {shown ? t.hide : t.show}
+        </button>
+      </div>
+      {help && <span className="help">{help}</span>}
+    </div>
+  );
+}
 
 function CodeStep({
   waiting,
@@ -332,8 +505,8 @@ function CodeStep({
 }: {
   waiting: Waiting;
   top: ReactNode;
-  /** Sends a new code; the problem, if any, is shown by the parent's state, so we only need to know if it worked. */
-  onAgain: () => Promise<boolean>;
+  /** Sends a new code. */
+  onAgain: () => Promise<void>;
   onSignedIn: (me: AccountInfo) => void;
 }) {
   const t = useTexts(TEXT);
@@ -358,7 +531,7 @@ function CodeStep({
     setProblem(null);
     setNote(null);
     try {
-      onSignedIn(await verifyCode(waiting.email, full, waiting.name));
+      onSignedIn(await verifyCode(waiting.ticket, full));
     } catch (error) {
       const reason = failureOf(error);
       setProblem(failureText[reason]);
@@ -421,7 +594,13 @@ function CodeStep({
           onClick={() => {
             setProblem(null);
             setNote(null);
-            void onAgain().then((ok) => (ok ? setNote(t.sentAgain) : setProblem(failureText.SEND_FAILED)));
+            setBusy(true);
+            onAgain()
+              .then(
+                () => setNote(t.sentAgain),
+                (error: unknown) => setProblem(failureText[failureOf(error)]),
+              )
+              .finally(() => setBusy(false));
           }}
         >
           {wait > 0 ? t.againIn(wait) : t.again}

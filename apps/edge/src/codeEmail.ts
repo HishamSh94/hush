@@ -10,13 +10,13 @@ export function codeEmail(code: string, language: 'en' | 'ar') {
       ? {
           subject: `${code} هو رمز الدخول إلى هش بارتي`,
           title: 'رمز الدخول',
-          body: 'اكتب هذا الرمز على هاتفك لتدخل الحفلة. يعمل الرمز لمدة 10 دقائق ولمرة واحدة.',
+          body: 'اكتب هذا الرمز على هاتفك للمتابعة. يعمل الرمز لمدة 10 دقائق ولمرة واحدة.',
           ignore: 'لم تطلب هذا الرمز؟ تجاهل هذه الرسالة، ولا تعطِ الرمز لأحد.',
         }
       : {
           subject: `${code} is your ${APP_NAME} code`,
           title: 'Your sign-in code',
-          body: 'Type this code on your phone to join the party. It works once, for 10 minutes.',
+          body: 'Type this code on your phone to continue. It works once, for 10 minutes.',
           ignore: "Didn't ask for this code? Ignore this email, and don't give the code to anyone.",
         };
   const dir = language === 'ar' ? 'rtl' : 'ltr';
