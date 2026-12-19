@@ -308,6 +308,8 @@ Players log in; the TV never does. The game is free for 2 players. One Hero in t
       - [x] Google button (2026-12-19): the owner signed in with Google on the live site (hushparty.app/join?accounts=on)
       - [ ] Before 'on': publish the app at Google (Audience page; while "Testing", only listed test users get in)
       - [x] Real emails connected (2026-12-19): Cloudflare Email Sending for hushparty.app (free plan: confirmed addresses only)
+      - [x] Cloudflare $5/month plan bought by the owner (2026-12-19)
+      - [ ] Check that a code reaches an address that is not confirmed in Cloudflare (refused right after the upgrade)
       - [ ] Owner: sign in with an email code on the live site, with the Gmail that receives hello@
       - [ ] ACCOUNTS is 'test' (2026-12-19): try it on real phones with ?accounts=on, then decide about 'on'
       Owner sets up (I give click-by-click steps): Google Cloud sign-in keys (free),
@@ -322,7 +324,7 @@ Players log in; the TV never does. The game is free for 2 players. One Hero in t
       Owner opens the Stripe account; nothing is charged until the owner switches it on
 - [ ] Privacy policy + terms updated for accounts and payments (before charging anyone); add the governing country
 - [ ] Before accounts become required: privacy policy and terms (both languages) say 13+ instead of 7+, lawyer check,
-      Cloudflare $5/month plan (emails to everyone), and the Render standby server off (it does not ask for accounts)
+      more than 200 emails a day (ask Cloudflare: Manage account > Settings > Limits), and the Render standby server off (it does not ask for accounts)
 
 ## Phase 2 - Owner admin dashboard (owner 2026-12-16)
 A private page at hushparty.app/admin, only for the owner.
