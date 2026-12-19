@@ -7,6 +7,7 @@ export * from './ranking.ts';
 export * from './text.ts';
 export * from './site.ts';
 export * from './avatar.ts';
+export * from './account.ts';
 export * from './stats.ts';
 export * from './statsPage.ts';
 

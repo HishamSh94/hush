@@ -25,6 +25,7 @@ const TEXT = texts(
     joining: 'Joining…',
     join: 'Join',
     host: 'Host a party on this screen instead',
+    account: 'My account',
   },
   {
     failure: {
@@ -32,6 +33,7 @@ const TEXT = texts(
       ROOM_NOT_FOUND: 'لم نجد هذه الغرفة. تأكد من الرمز على التلفاز.',
       ROOM_FULL: 'هذه الغرفة ممتلئة.',
       GAME_STARTED: 'بدأت اللعبة بالفعل. انتظر الجولة القادمة.',
+      SIGN_IN: 'سجّل الدخول لتنضم إلى الحفلة.',
       EMPTY: 'اكتب اسمك من فضلك.',
       TOO_LONG: 'هذا الاسم طويل جدًا.',
       NOT_ALLOWED: 'لنجعل الأسماء لطيفة. جرّب اسمًا آخر.',
@@ -48,6 +50,7 @@ const TEXT = texts(
     joining: 'جارٍ الدخول…',
     join: 'ادخل',
     host: 'أو استضف حفلة على هذه الشاشة',
+    account: 'حسابي',
   },
 );
 
@@ -58,6 +61,8 @@ interface Props {
   busy: boolean;
   failure: JoinFailure | null;
   onJoin: (code: string, name: string, avatar: AvatarId | null) => void;
+  /** Signed in: opens "My account". */
+  onAccount?: (() => void) | undefined;
 }
 
 /** Keeps only letters that can appear in a room code, in capitals. */
@@ -70,7 +75,7 @@ function cleanCodeInput(text: string): string {
     .slice(0, ROOM_CODE_LENGTH);
 }
 
-export function JoinForm({ initialCode, initialName, initialAvatar, busy, failure, onJoin }: Props) {
+export function JoinForm({ initialCode, initialName, initialAvatar, busy, failure, onJoin, onAccount }: Props) {
   const t = useTexts(TEXT);
   const [code, setCode] = useState(cleanCodeInput(initialCode));
   const [name, setName] = useState(initialName);
@@ -156,6 +161,11 @@ export function JoinForm({ initialCode, initialName, initialAvatar, busy, failur
           {busy ? t.joining : t.join}
         </button>
       </form>
+      {onAccount && (
+        <button type="button" className="switch-link plain" onClick={onAccount}>
+          {t.account}
+        </button>
+      )}
       <a className="switch-link" href={tvUrl()}>
         {t.host}
       </a>

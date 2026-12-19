@@ -9,6 +9,7 @@
   ],
   "scripts": {
     "dev": "concurrently --names rooms,host,phone --prefix-colors blue,magenta,green --kill-others-on-fail \"npm run dev -w @hush/edge\" \"npm run dev -w @hush/host\" \"npm run dev -w @hush/controller\"",
+    "dev:accounts": "node scripts/dev-accounts.mjs",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "test": "vitest run --passWithNoTests",
     "build:web": "node scripts/build-web.mjs",

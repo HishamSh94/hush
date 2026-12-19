@@ -6,7 +6,7 @@
 - Product: multi-game party platform (quiz, bluff, guess-the-word, reflex; more in Phase 2).
 - Business: commercial. Host pays, guests play free.
 - UI language: English and Arabic (decision 27 below; was English only). Game content: English and Arabic.
-- Stack: TypeScript, npm workspaces, React + Vite, Node + Colyseus, Supabase (Phase 2), Kotlin Android TV shell, Capacitor.
+- Stack: TypeScript, npm workspaces, React + Vite, Node + Colyseus, Supabase (Phase 2; dropped, see #36), Kotlin Android TV shell, Capacitor.
 
 ## Answered questions (2026-12-15)
 1. Product name: **Hush Party** (owner, 2026-12-16; was "Hush"). Domain: **hushparty.app** (owner likes it; to buy on
@@ -112,7 +112,11 @@
     No age question: the create-account screen says "Hush Party is for ages 13 and up". Two ways in: Google, or email
     (name + email, then a code we send; no password, Claude's suggestion). The TV needs no login. The Hero (who pays)
     must still be an adult. Built behind an on/off setting: the site stays open to all until the owner switches it on.
-    Before switching on: terms and privacy say 13+ (now 7+), lawyer check, Supabase paid plan (the free one pauses).
+    Before switching on: terms and privacy say 13+ (now 7+), lawyer check, and the set-up steps in TASKS.md (Phase 2).
+36. Accounts live on Cloudflare, not Supabase (2026-12-19, owner). One account fewer, no pausing, and cheaper: free until
+    real players need emailed codes, then Cloudflare's $5/month plan. Our own code (apps/edge/src/accounts.ts), no
+    login library: no passwords are stored; codes last 10 minutes, work once and allow 5 tries; the phone stays signed
+    in for 180 days after its last visit. Kept per player: email, name, character, Google id, first and last sign-in.
 
 ## Open questions
 - None right now.

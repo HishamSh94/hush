@@ -109,6 +109,7 @@ export type JoinError =
   | 'ROOM_NOT_FOUND'
   | 'ROOM_FULL'
   | 'GAME_STARTED'
+  | 'SIGN_IN' // accounts are required and this phone is not signed in
   | PlayerNameProblem; // 'EMPTY' | 'TOO_LONG' | 'NOT_ALLOWED'
 
 /** Friendly English text for each join error (product UI is English only). */
@@ -117,6 +118,7 @@ export const JOIN_ERROR_TEXT: Record<JoinError, string> = {
   ROOM_NOT_FOUND: "We can't find that room. Check the code on the TV.",
   ROOM_FULL: 'This room is full.',
   GAME_STARTED: 'This game has already started. Wait for the next round.',
+  SIGN_IN: 'Sign in to join the party.',
   EMPTY: 'Please enter your name.',
   TOO_LONG: 'That name is too long.',
   NOT_ALLOWED: "Let's keep names friendly. Try another one.",

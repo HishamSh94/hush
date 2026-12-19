@@ -9,6 +9,15 @@
         "dev"
       ],
       "port": 3000
+    },
+    {
+      "name": "accounts",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev:accounts"
+      ],
+      "port": 5174
     }
   ]
 }

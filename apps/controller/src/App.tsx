@@ -1,5 +1,14 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { APP_NAME, CLOSE_KICKED, isAvatarId, type AvatarId, type RoomSnapshot } from '@hush/shared';
+import {
+  APP_NAME,
+  CLOSE_KICKED,
+  isAvatarId,
+  isValidRoomCode,
+  type AccountInfo,
+  type AccountStatus,
+  type AvatarId,
+  type RoomSnapshot,
+} from '@hush/shared';
 import { LogoFace } from '@hush/theme/logo';
 import {
   JoinFailedError,
@@ -12,9 +21,12 @@ import {
   type PartyConnection,
 } from '@hush/sdk';
 import { LanguageProvider, texts, usePageLanguage, useTexts } from '@hush/sdk/language';
+import { accountStatus, accountsWanted, failureOf, saveProfile, type AccountFailure } from './account.ts';
 import { useDeviceLanguage } from './deviceLanguage.tsx';
 import { JoinForm } from './JoinForm.tsx';
 import { Joined } from './Joined.tsx';
+import { MyAccount } from './MyAccount.tsx';
+import { ACCOUNT_TEXT, SignIn } from './SignIn.tsx';
 import { clearTicket, loadTicket, saveTicket } from './ticket.ts';
 import { useNightMode } from './useNightMode.ts';
 
@@ -90,6 +102,8 @@ const TEXT = texts(
     kicked: 'You were removed from the room by the party leader.',
     closed: 'The room was closed.',
     joinRoom: 'Join a room',
+    loading: 'One moment…',
+    tryAgain: 'Try again',
   },
   {
     rejoining: 'نعيد لك مقعدك…',
@@ -97,6 +111,8 @@ const TEXT = texts(
     kicked: 'أخرجك قائد الحفلة من الغرفة.',
     closed: 'أُغلقت الغرفة.',
     joinRoom: 'ادخل غرفة',
+    loading: 'لحظة من فضلك…',
+    tryAgain: 'حاول مجددًا',
   },
 );
 
@@ -115,6 +131,7 @@ export function App() {
 
 function PhoneApp({ onRoomLanguage }: { onRoomLanguage: (language: RoomSnapshot['language'] | null) => void }) {
   const t = useTexts(TEXT);
+  const accountText = useTexts(ACCOUNT_TEXT);
   const own = useDeviceLanguage();
   const [screen, setScreen] = useState<Screen>(() =>
     ticketForThisPage() ? { kind: 'rejoining' } : { kind: 'form', failure: null, busy: false },
@@ -127,6 +144,49 @@ function PhoneApp({ onRoomLanguage }: { onRoomLanguage: (language: RoomSnapshot[
   // Inside a room, the whole page follows the room's language.
   const roomLanguage = screen.kind === 'joined' ? (screen.snapshot?.language ?? null) : null;
   useEffect(() => onRoomLanguage(roomLanguage), [roomLanguage, onRoomLanguage]);
+
+  // Player accounts (only when they are switched on): who is signed in on this phone?
+  const [withAccounts] = useState(accountsWanted);
+  const [account, setAccount] = useState<AccountStatus | 'loading' | 'unreachable'>('loading');
+  const [accountFailure, setAccountFailure] = useState<AccountFailure | null>(null);
+  const [showAccount, setShowAccount] = useState(false);
+  const me = typeof account === 'object' ? account.me : null;
+  const keepAccount = useCallback((info: AccountInfo) => {
+    if (info.name) setName(info.name);
+    if (info.avatar) setAvatar(info.avatar);
+    setAccountFailure(null);
+    setAccount((a) => (typeof a === 'object' ? { ...a, me: info } : a));
+  }, []);
+  const signedOut = useCallback((why: AccountFailure | null) => {
+    setAccountFailure(why);
+    setShowAccount(false);
+    if (!why) {
+      // Signed out or deleted on purpose: the next person on this phone starts fresh.
+      setName('');
+      setAvatar(null);
+      try {
+        localStorage.removeItem(NAME_KEY);
+        localStorage.removeItem(AVATAR_KEY);
+      } catch {
+        /* private browsing */
+      }
+    }
+    setAccount((a) => (typeof a === 'object' ? { ...a, me: null } : a));
+  }, []);
+  const loadAccount = useCallback(async () => {
+    setAccount('loading');
+    try {
+      const status = await accountStatus();
+      setAccount(status);
+      if (status.me) keepAccount(status.me);
+    } catch (error) {
+      setAccountFailure(failureOf(error));
+      setAccount('unreachable');
+    }
+  }, [keepAccount]);
+  useEffect(() => {
+    if (withAccounts) void loadAccount();
+  }, [withAccounts, loadAccount]);
 
   /** Set while we leave on purpose, so the closed connection isn't shown as "The room was closed". */
   const leaving = useRef(false);
@@ -165,14 +225,27 @@ function PhoneApp({ onRoomLanguage }: { onRoomLanguage: (language: RoomSnapshot[
         } catch {
           /* private browsing: fine, we just won't remember the name */
         }
+        // The account remembers the last name and character, for this player's other phones.
+        if (withAccounts) {
+          saveProfile({ name: newName, ...(newAvatar ? { avatar: newAvatar } : {}) }).then(keepAccount, () => undefined);
+        }
         enter(connection);
       } catch (error) {
         const failure = error instanceof JoinFailedError ? error.reason : 'SERVER_UNREACHABLE';
+        if (withAccounts && failure === 'SIGN_IN') signedOut('SIGN_IN'); // the session ended meanwhile
         setScreen({ kind: 'form', failure, busy: false });
       }
     },
-    [enter, own],
+    [enter, own, withAccounts, keepAccount, signedOut],
   );
+
+  // Signed in, and here from the QR code: straight into the room (once; if it fails, the form says why).
+  const wentStraightIn = useRef(false);
+  useEffect(() => {
+    if (!me?.name || screen.kind !== 'form' || wentStraightIn.current || !isValidRoomCode(code)) return;
+    wentStraightIn.current = true;
+    void join(code, me.name, me.avatar);
+  }, [me, screen.kind, code, join]);
 
   // While joined: follow room updates and connection status; handle the end of the connection.
   const connection = screen.kind === 'joined' ? screen.connection : null;
@@ -293,11 +366,13 @@ function PhoneApp({ onRoomLanguage }: { onRoomLanguage: (language: RoomSnapshot[
       } catch {
         /* private browsing */
       }
+      if (withAccounts) saveProfile({ name: newName }).then(keepAccount, () => undefined);
     };
     const changeAvatar = (newAvatar: AvatarId) => {
       joined.connection.send({ type: 'avatar', avatar: newAvatar });
       setAvatar(newAvatar);
       rememberAvatar(newAvatar);
+      if (withAccounts) saveProfile({ avatar: newAvatar }).then(keepAccount, () => undefined);
     };
     const leave = async () => {
       leaving.current = true;
@@ -348,6 +423,35 @@ function PhoneApp({ onRoomLanguage }: { onRoomLanguage: (language: RoomSnapshot[
     );
   }
 
+  if (withAccounts && typeof account !== 'object') {
+    return (
+      <main className="screen">
+        <div className="brand-lockup">
+          <LogoFace />
+          <h1 className="logo brand">{APP_NAME.toLowerCase()}!</h1>
+        </div>
+        {account === 'loading' ? (
+          <p className="hint">{t.loading}</p>
+        ) : (
+          <>
+            <p className="hint" role="alert">
+              {accountText.failure[accountFailure ?? 'UNREACHABLE']}
+            </p>
+            <button className="button" onClick={() => void loadAccount()}>
+              {t.tryAgain}
+            </button>
+          </>
+        )}
+      </main>
+    );
+  }
+  if (withAccounts && typeof account === 'object' && !me) {
+    return <SignIn roomCode={code} ways={account} failure={accountFailure} onSignedIn={keepAccount} />;
+  }
+  if (me && showAccount) {
+    return <MyAccount me={me} onChanged={keepAccount} onGone={() => signedOut(null)} onClose={() => setShowAccount(false)} />;
+  }
+
   return (
     <JoinForm
       // A new key resets the form fields when we come back from the "ended" screen.
@@ -358,6 +462,7 @@ function PhoneApp({ onRoomLanguage }: { onRoomLanguage: (language: RoomSnapshot[
       busy={screen.busy}
       failure={screen.failure}
       onJoin={join}
+      onAccount={me ? () => setShowAccount(true) : undefined}
     />
   );
 }

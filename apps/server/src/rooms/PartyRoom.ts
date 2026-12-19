@@ -86,6 +86,7 @@ export type JoinOptions =
 /** Close / error codes. The phone shows friendly text based on the message (a JoinError). */
 const ERROR_STATUS: Record<JoinError, number> = {
   INVALID_CODE: 400,
+  SIGN_IN: 401, // only the Cloudflare server asks for accounts
   EMPTY: 400,
   TOO_LONG: 400,
   NOT_ALLOWED: 400,

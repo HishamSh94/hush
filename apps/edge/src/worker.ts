@@ -5,11 +5,15 @@
 //   /rooms/stats/join       phones report how joining went (POST, once per page visit)
 //   /rooms/new?language=en  the TV opens a WebSocket here: a new room with a fresh 4-letter code
 //   /rooms/ABCD?name=…      a phone joins room ABCD (or ?ticket=… to get its seat back)
+//   /auth/…                 player accounts (accounts.ts), only when they are switched on
 // Each room is one Durable Object, named by its code, running PartyCore (room.ts).
 // Everything else is the website (apps/controller/dist), served as before.
 import { DurableObject } from 'cloudflare:workers';
-import { APP_NAME, PlayStats, generateRoomCode, isValidRoomCode, normalizeRoomCode, statsPage, type PlayStatsData, type ServerHealth, type StatsEvent } from '@hush/shared';
+import { ACCOUNTS, APP_NAME, PORTS, PlayStats, generateRoomCode, isValidRoomCode, normalizeRoomCode, statsPage, type PlayStatsData, type ServerHealth, type StatsEvent } from '@hush/shared';
+import { handleAccounts, isSignedIn, type AccountDeps } from './accounts.ts';
+import { CODE_SENDER, codeEmail } from './codeEmail.ts';
 import { EDGE_GAMES } from './games.ts';
+import { EDGE_CLOSE } from './protocol.ts';
 import { PartyCore, SAVE_VALID_MS, type JoinRequest, type Peer, type SavedRoom } from './room.ts';
 
 interface Env {
@@ -18,6 +22,48 @@ interface Env {
   STATS: DurableObjectNamespace<StatsObject>;
   /** At home only (npm run dev): this computer's Wi-Fi address, for the TV's QR code. */
   LAN_ADDRESS?: string;
+  ACCOUNTS_DB?: D1Database;
+  /** Cloudflare's email sender: added to wrangler.jsonc once the owner has set it up. */
+  EMAIL?: SendEmail;
+  /** Google sign-in keys. The secret is set in the Cloudflare dashboard, never in the repo. */
+  GOOGLE_CLIENT_ID?: string;
+  GOOGLE_CLIENT_SECRET?: string;
+  /** At home only (npm run dev:accounts): switches accounts on for this computer. */
+  DEV_ACCOUNTS?: string;
+}
+
+const accountsMode = (env: Env) => (env.DEV_ACCOUNTS === 'on' ? 'on' : ACCOUNTS);
+
+function accountDeps(env: Env, url: URL): AccountDeps | null {
+  if (!env.ACCOUNTS_DB) return null;
+  const home = env.DEV_ACCOUNTS === 'on';
+  const mailer = env.EMAIL;
+  let sendCode: AccountDeps['sendCode'] = null;
+  if (home) sendCode = async (email, code) => console.log(`[accounts] code for ${email}: ${code}`); // no email at home
+  else if (mailer) {
+    sendCode = async (email, code, language) => {
+      await mailer.send({ from: CODE_SENDER, to: email, ...codeEmail(code, language) });
+    };
+  }
+  return {
+    db: env.ACCOUNTS_DB,
+    now: () => Date.now(),
+    sendCode,
+    google:
+      env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET
+        ? { clientId: env.GOOGLE_CLIENT_ID, clientSecret: env.GOOGLE_CLIENT_SECRET, fetch: (...args) => fetch(...args) }
+        : null,
+    pages: home ? `${url.protocol}//${url.hostname}:${PORTS.controller}` : url.origin,
+  };
+}
+
+/** Says no to a phone the way a room does, so it can show why. */
+function refuseJoin(reason: 'SIGN_IN'): Response {
+  const pair = new WebSocketPair();
+  pair[1].accept();
+  pair[1].send(JSON.stringify({ t: 'error', reason }));
+  pair[1].close(EDGE_CLOSE.refused, '');
+  return new Response(null, { status: 101, webSocket: pair[0] });
 }
 
 /** The one statistics object every room reports to. */
@@ -47,6 +93,15 @@ function cors(request: Request, response: Response): Response {
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
+    if (url.pathname.startsWith('/auth/')) {
+      const deps = accountsMode(env) === 'off' ? null : accountDeps(env, url);
+      if (!deps) return new Response('Not found', { status: 404 });
+      if (!originAllowed(request, url)) return new Response('Not allowed', { status: 403 });
+      const response = cors(request, await handleAccounts(request, deps));
+      // At home the phone page is on another port: let it send its cookie along.
+      if (request.headers.get('Origin')) response.headers.set('Access-Control-Allow-Credentials', 'true');
+      return response;
+    }
     if (!url.pathname.startsWith('/rooms/')) return env.ASSETS.fetch(request);
     if (!originAllowed(request, url)) return new Response('Not allowed', { status: 403 });
 
@@ -86,6 +141,11 @@ export default {
 
     if (!isValidRoomCode(part)) return new Response('Bad room code', { status: 404 });
     const code = normalizeRoomCode(part);
+    // Coming back to a seat (ticket) needs no second check.
+    if (accountsMode(env) === 'on' && !url.searchParams.get('ticket')) {
+      const deps = accountDeps(env, url);
+      if (!deps || !(await isSignedIn(request, deps))) return refuseJoin('SIGN_IN');
+    }
     return env.ROOMS.get(env.ROOMS.idFromName(code)).fetch(new Request(`${url.origin}/join?code=${code}&${url.searchParams}`, request));
   },
 } satisfies ExportedHandler<Env>;

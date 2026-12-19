@@ -391,6 +391,26 @@ button.me:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--i
 }
 .switch-link:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; border-radius: 10px; }
 
+/* ---------- Sign in and My account ---------- */
+.switch-link.plain { border: none; background: none; cursor: pointer; align-self: center; margin: 0; }
+.switch-link.plain:disabled { text-decoration: none; cursor: default; }
+.danger-link { color: var(--danger-text); }
+.small-hint { font-size: 16px; }
+.signin-room { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; font-size: 20px; font-weight: 700; }
+.signin-room bdi { padding: 4px 22px; border-radius: 18px; font-size: 36px; font-weight: 800; letter-spacing: 0.2em; padding-inline-end: calc(22px - 0.2em); }
+.signin-head { display: flex; align-items: center; gap: 12px; }
+.signin-head h1, .signin-title { margin: 0; font-size: 28px; font-weight: 800; line-height: 1.2; }
+.google-button { display: flex; align-items: center; justify-content: center; gap: 12px; padding-inline: 16px; font-size: 19px; text-decoration: none; }
+.or-line { margin: 0; text-align: center; font-size: 16px; font-weight: 700; color: var(--ink-soft); }
+.email-input { font-size: 19px; }
+[dir='rtl'] .email-input { text-align: end; }
+.sent-to { margin: 0; font-size: 18px; font-weight: 500; overflow-wrap: anywhere; }
+.sent-to bdi { font-weight: 800; }
+.digits-input { font-size: 34px; font-weight: 800; letter-spacing: 0.3em; text-align: center; padding-inline-start: calc(16px + 0.3em); }
+.digits-input::placeholder { opacity: 0.6; }
+.agree { margin: 0; text-align: center; }
+.agree a { color: inherit; font-weight: 700; text-underline-offset: 3px; }
+
 /* The leader's room switches (Night mode, Sound on TV), side by side when they fit. */
 .room-switches { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 

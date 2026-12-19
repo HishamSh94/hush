@@ -12,8 +12,8 @@
     // /j/ABCD and /join are pages of the phone app: answer them with the home page's index.html.
     // /tv/ has its own index.html, so the TV page still loads there.
     "not_found_handling": "single-page-application",
-    // Only the game rooms go to the Worker's code; every other address is the website, as before.
-    "run_worker_first": ["/rooms/*"]
+    // Only the game rooms and sign-in go to the Worker's code; every other address is the website, as before.
+    "run_worker_first": ["/rooms/*", "/auth/*"]
   },
   // One Durable Object per party room, named by its 4-letter code, and one for the play statistics.
   "durable_objects": {
@@ -22,6 +22,10 @@
       { "name": "STATS", "class_name": "StatsObject" }
     ]
   },
+  // Player accounts (apps/edge/src/accounts.ts). Not used while ACCOUNTS is 'off' (packages/shared/src/site.ts).
+  "d1_databases": [
+    { "binding": "ACCOUNTS_DB", "database_name": "hush-accounts", "database_id": "b93e3cd6-1366-425d-8e35-d3da3a5b5593" }
+  ],
   "migrations": [
     { "tag": "v1", "new_sqlite_classes": ["PartyRoomObject"] },
     { "tag": "v2", "new_sqlite_classes": ["StatsObject"] }

@@ -62,7 +62,8 @@ Set up (free unless noted; I give click-by-click steps):
 - [x] (owner 2026-12-18: test email received) Send a test email to hello@hushparty.app from another account (a friend's or a work one): it should reach your Gmail
 - [ ] Share hushparty.app in a WhatsApp chat: the card with the logo and games should show; on your phone,
       Add to Home Screen: the yellow "h!" icon should appear and open full-screen
-- [ ] For Phase 2: a Supabase account and a Google sign-in setup (both free)
+- [ ] For Phase 2: the Google sign-in keys (free; I give click-by-click steps). Supabase is not needed (DECISIONS #36)
+- [ ] Review the Arabic texts of the sign-in screens and the code email (apps/controller/src/SignIn.tsx, MyAccount.tsx, apps/edge/src/codeEmail.ts)
 
 ## Step 0 - Setup (week 1)
 - [x] Claude plan that includes Claude Code (Pro, Max, Team, Enterprise or Console account)
@@ -301,8 +302,13 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
 ## Phase 2 - Player accounts and the Hero plan (owner decision 2026-12-16)
 Players log in; the TV never does. The game is free for 2 players. One Hero in the room unlocks more players.
 - [ ] Player login on the phone, required to play, 13+ (owner 2026-12-19, DECISIONS #35): "Continue with Google" or
-      email + code (Supabase Auth; needs an email-sending account); behind an on/off setting. Apple sign-in later
-      Owner sets up (I give click-by-click steps): Supabase project (free), Google Cloud sign-in keys (free),
+      email + code, on Cloudflare (#36), behind ACCOUNTS in packages/shared/src/site.ts. Apple sign-in later
+      - [x] (2026-12-19) Built and tested at home with npm run dev:accounts: create account, sign in, email code,
+            My account (name, character, sign out, delete), straight into the room next time, English and Arabic
+      - [ ] Google button: written and tested against a fake Google; needs the owner's keys
+      - [ ] Real emails: switch on Cloudflare Email Sending for hushparty.app, add the EMAIL binding to wrangler.jsonc
+      - [ ] Set ACCOUNTS to 'test', try it on real phones with ?accounts=on, then decide about 'on'
+      Owner sets up (I give click-by-click steps): Google Cloud sign-in keys (free),
       Apple Developer account (about $99/year, needed for Sign in with Apple)
 - [ ] TV / host page stays login-free (open the site, get a room code)
 - [ ] Free plan: up to 2 players in a room
@@ -314,7 +320,7 @@ Players log in; the TV never does. The game is free for 2 players. One Hero in t
       Owner opens the Stripe account; nothing is charged until the owner switches it on
 - [ ] Privacy policy + terms updated for accounts and payments (before charging anyone); add the governing country
 - [ ] Before accounts become required: privacy policy and terms (both languages) say 13+ instead of 7+, lawyer check,
-      "Delete my account" works, Supabase paid plan
+      Cloudflare $5/month plan (emails to everyone), and the Render standby server off (it does not ask for accounts)
 
 ## Phase 2 - Owner admin dashboard (owner 2026-12-16)
 A private page at hushparty.app/admin, only for the owner.

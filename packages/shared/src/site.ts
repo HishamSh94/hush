@@ -18,5 +18,15 @@ export const SITE = {
  */
 export const DEFAULT_GAME_SERVER: 'edge' | 'render' = 'edge';
 
+/**
+ * Player accounts (docs/DECISIONS.md #35).
+ *   'off'   nobody sees them, everyone plays without one
+ *   'test'  only phones opened once with ?accounts=on see the sign-in screens; everyone else plays as before
+ *   'on'    everyone needs an account to join a room
+ * Before 'on': the checklist in TASKS.md (Phase 2). At home: npm run dev:accounts.
+ */
+export type AccountsMode = 'off' | 'test' | 'on';
+export const ACCOUNTS = 'off' as AccountsMode;
+
 /** Where the TV page is on the website. */
 export const TV_PATH = '/tv/';

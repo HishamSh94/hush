@@ -1,0 +1,167 @@
+// "My account" (from the join form): name, character, sign out, delete the account.
+import { useState, type FormEvent } from 'react';
+import { PLAYER_NAME_MAX, checkPlayerName, type AccountInfo } from '@hush/shared';
+import { texts, useLanguage, useTexts } from '@hush/sdk/language';
+import { AvatarPicker } from './AvatarPicker.tsx';
+import { deleteAccount, failureOf, saveProfile, signOut, type AccountFailure } from './account.ts';
+import { ACCOUNT_TEXT } from './SignIn.tsx';
+
+const TEXT = texts(
+  {
+    title: 'My account',
+    back: 'Back',
+    name: 'Your name',
+    character: 'Your character',
+    save: 'Save',
+    signOut: 'Sign out on this phone',
+    remove: 'Delete my account',
+    removeTitle: 'Delete your account?',
+    removeNote: 'We delete your email, name and character for good. This cannot be undone.',
+    removeYes: 'Delete for good',
+    keep: 'Keep my account',
+  },
+  {
+    title: 'حسابي',
+    back: 'رجوع',
+    name: 'اسمك',
+    character: 'شخصيتك',
+    save: 'احفظ',
+    signOut: 'سجّل الخروج من هذا الهاتف',
+    remove: 'احذف حسابي',
+    removeTitle: 'حذف حسابك؟',
+    removeNote: 'سنحذف بريدك الإلكتروني واسمك وشخصيتك نهائيًا. لا يمكن التراجع عن ذلك.',
+    removeYes: 'احذفه نهائيًا',
+    keep: 'أبقِ حسابي',
+  },
+);
+
+interface Props {
+  me: AccountInfo;
+  onChanged: (me: AccountInfo) => void;
+  /** Signed out or deleted. */
+  onGone: () => void;
+  onClose: () => void;
+}
+
+export function MyAccount({ me, onChanged, onGone, onClose }: Props) {
+  const t = useTexts(TEXT);
+  const failureText = useTexts(ACCOUNT_TEXT).failure;
+  const language = useLanguage();
+  const [name, setName] = useState(me.name ?? '');
+  const [avatar, setAvatar] = useState(me.avatar);
+  const [deleting, setDeleting] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [failure, setFailure] = useState<AccountFailure | null>(null);
+
+  async function run(task: () => Promise<void>) {
+    if (busy) return;
+    setBusy(true);
+    setFailure(null);
+    try {
+      await task();
+    } catch (error) {
+      const reason = failureOf(error);
+      if (reason === 'SIGN_IN') return onGone(); // signed out or deleted from another phone
+      setFailure(reason);
+      setBusy(false);
+    }
+  }
+
+  function save(event: FormEvent) {
+    event.preventDefault();
+    const checked = checkPlayerName(name);
+    if (!checked.ok) return setFailure('BAD_NAME');
+    void run(async () => {
+      onChanged(await saveProfile({ name: checked.name, ...(avatar ? { avatar } : {}) }));
+      onClose();
+    });
+  }
+
+  const alert = failure && (
+    <p className="alert" role="alert">
+      {failureText[failure]}
+    </p>
+  );
+
+  if (deleting) {
+    return (
+      <main className="screen">
+        <div className="join-form">
+          <h1 className="signin-title">{t.removeTitle}</h1>
+          <p className="sent-to">{t.removeNote}</p>
+          {alert}
+          <button type="button" className="button" onClick={() => setDeleting(false)} disabled={busy} autoFocus>
+            {t.keep}
+          </button>
+          <button
+            type="button"
+            className="button danger"
+            disabled={busy}
+            onClick={() =>
+              void run(async () => {
+                await deleteAccount();
+                onGone();
+              })
+            }
+          >
+            {t.removeYes}
+          </button>
+        </div>
+      </main>
+    );
+  }
+
+  return (
+    <main className="screen">
+      <form className="join-form" onSubmit={save} noValidate>
+        <div className="signin-head">
+          <button type="button" className="setup-back" onClick={onClose} aria-label={t.back}>
+            <span aria-hidden="true">{language === 'ar' ? '›' : '‹'}</span>
+          </button>
+          <h1>{t.title}</h1>
+        </div>
+        <p className="sent-to">
+          <bdi dir="ltr">{me.email}</bdi>
+        </p>
+        <label className="field">
+          <span className="label">{t.name}</span>
+          <input
+            className="input"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            dir="auto"
+            autoComplete="nickname"
+            autoCorrect="off"
+            spellCheck={false}
+            maxLength={PLAYER_NAME_MAX * 4}
+            enterKeyHint="done"
+          />
+        </label>
+        <div className="field">
+          <span className="label">{t.character}</span>
+          <AvatarPicker value={avatar} onPick={setAvatar} label={t.character} />
+        </div>
+        {alert}
+        <button className="button" type="submit" disabled={busy || name.trim() === ''}>
+          {t.save}
+        </button>
+        <button
+          type="button"
+          className="button secondary"
+          disabled={busy}
+          onClick={() =>
+            void run(async () => {
+              await signOut();
+              onGone();
+            })
+          }
+        >
+          {t.signOut}
+        </button>
+        <button type="button" className="switch-link plain danger-link" onClick={() => setDeleting(true)}>
+          {t.remove}
+        </button>
+      </form>
+    </main>
+  );
+}
