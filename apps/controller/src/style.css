@@ -404,6 +404,11 @@ button.me:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--i
 .or-line { margin: 0; text-align: center; font-size: 16px; font-weight: 700; color: var(--ink-soft); }
 .email-input { font-size: 19px; }
 [dir='rtl'] .ltr-input { text-align: end; }
+.birthday { margin: 0; padding: 0; border: none; min-width: 0; }
+.birthday legend { padding: 0; margin-bottom: 6px; }
+.birthday-lists { display: grid; grid-template-columns: 4fr 6fr 5fr; gap: 8px; }
+.birthday-lists select { min-width: 0; padding-inline: 10px 4px; font-family: inherit; font-size: 18px; color: var(--text); cursor: pointer; }
+.birthday-lists select:has(option[value='']:checked) { color: var(--ink-faint); font-weight: 500; }
 .password-box { position: relative; }
 .password-box .input { padding-inline-end: 92px; } /* the field itself is always left-to-right */
 [dir='rtl'] .password-box .input { padding-inline: 92px 16px; }

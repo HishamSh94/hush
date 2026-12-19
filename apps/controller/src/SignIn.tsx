@@ -44,7 +44,7 @@ export const ACCOUNT_TEXT = texts(
     failure: {
       BAD_EMAIL: "That email address doesn't look right.",
       BAD_NAME: "We can't use that name. Try another one.",
-      BAD_BIRTHDAY: "That date of birth doesn't look right. Type day, month, year, like 25/03/2001.",
+      BAD_BIRTHDAY: "That date of birth doesn't look right. Check the day, month and year.",
       TOO_YOUNG: `Sorry, ${APP_NAME} is for ages ${ACCOUNT_AGE} and up.`,
       WEAK_PASSWORD: `Choose a password with at least ${PASSWORD_MIN} characters that is hard to guess.`,
       WRONG_LOGIN: 'Wrong email or password. If you joined with Google, use the Google button.',
@@ -63,7 +63,7 @@ export const ACCOUNT_TEXT = texts(
     failure: {
       BAD_EMAIL: 'عنوان البريد الإلكتروني غير صحيح.',
       BAD_NAME: 'لا يمكن استخدام هذا الاسم. جرّب اسمًا آخر.',
-      BAD_BIRTHDAY: 'تاريخ الميلاد غير صحيح. اكتب اليوم ثم الشهر ثم السنة، مثل 25/03/2001.',
+      BAD_BIRTHDAY: 'تاريخ الميلاد غير صحيح. تأكد من اليوم والشهر والسنة.',
       TOO_YOUNG: `عذرًا، هش بارتي لمن هم في سن ${ACCOUNT_AGE} فما فوق.`,
       WEAK_PASSWORD: `اختر كلمة مرور من ${PASSWORD_MIN} أحرف أو أكثر يصعب تخمينها.`,
       WRONG_LOGIN: 'البريد الإلكتروني أو كلمة المرور غير صحيحة. إذا سجّلت عبر Google فاستخدم زر Google.',
@@ -96,7 +96,11 @@ const TEXT = texts(
     email: 'Your email',
     emailHelp: 'Other players never see it',
     birthday: 'Date of birth',
-    birthdayHelp: 'Day, month, year. Other players never see it',
+    birthdayHelp: 'Other players never see it',
+    day: 'Day',
+    month: 'Month',
+    year: 'Year',
+    months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
     password: 'Password',
     newPassword: 'New password',
     passwordHelp: `At least ${PASSWORD_MIN} characters`,
@@ -144,7 +148,11 @@ const TEXT = texts(
     email: 'بريدك الإلكتروني',
     emailHelp: 'لا يراه اللاعبون الآخرون أبدًا',
     birthday: 'تاريخ الميلاد',
-    birthdayHelp: 'اليوم ثم الشهر ثم السنة. لا يراه اللاعبون الآخرون أبدًا',
+    birthdayHelp: 'لا يراه اللاعبون الآخرون أبدًا',
+    day: 'اليوم',
+    month: 'الشهر',
+    year: 'السنة',
+    months: ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'],
     password: 'كلمة المرور',
     newPassword: 'كلمة المرور الجديدة',
     passwordHelp: `${PASSWORD_MIN} أحرف على الأقل`,
@@ -198,7 +206,8 @@ export function SignIn({ roomCode, ways, failure: firstFailure, onSignedIn }: Pr
   const [waiting, setWaiting] = useState<Waiting | null>(loadWaiting);
   const [step, setStep] = useState<Step>(() => (google ? 'signin' : waiting ? 'code' : 'start'));
   const [name, setName] = useState('');
-  const [birthday, setBirthday] = useState('');
+  const [born, setBorn] = useState<Born>({ day: '', month: '', year: '' });
+  const birthday = born.day && born.month && born.year ? `${born.day}/${born.month}/${born.year}` : '';
   const [email, setEmail] = useState(waiting?.email ?? '');
   const [password, setPassword] = useState('');
   const [confirm, setConfirm] = useState('');
@@ -326,20 +335,7 @@ export function SignIn({ roomCode, ways, failure: firstFailure, onSignedIn }: Pr
                 />
                 <span className="help">{t.nameHelp}</span>
               </label>
-              <label className="field">
-                <span className="label">{t.birthday}</span>
-                <input
-                  className="input ltr-input"
-                  value={birthday}
-                  onChange={(e) => setBirthday(withSlashes(e.target.value))}
-                  placeholder="DD/MM/YYYY"
-                  dir="ltr"
-                  inputMode="numeric"
-                  autoComplete="off"
-                  enterKeyHint="next"
-                />
-                <span className="help">{t.birthdayHelp}</span>
-              </label>
+              <BirthdayLists value={born} onChange={setBorn} />
             </>
           )}
           {ways.email && (
@@ -441,11 +437,52 @@ export function SignIn({ roomCode, ways, failure: firstFailure, onSignedIn }: Pr
   );
 }
 
-/** "25032001" as "25/03/2001", while typing. The slash comes with the digit after it, so deleting works. */
-const withSlashes = (text: string) => {
-  const d = onlyDigits(text).slice(0, 8);
-  return [d.slice(0, 2), d.slice(2, 4), d.slice(4)].filter(Boolean).join('/');
-};
+/** What is chosen in the three lists ("05", "03", "2001"); '' = nothing yet. */
+interface Born {
+  day: string;
+  month: string;
+  year: string;
+}
+
+const two = (n: number) => String(n).padStart(2, '0');
+
+/** Date of birth as three lists, newest year first: a phone shows each one in its own picker, nothing to type. */
+function BirthdayLists({ value, onChange }: { value: Born; onChange: (value: Born) => void }) {
+  const t = useTexts(TEXT);
+  const thisYear = new Date().getFullYear();
+  // February without a year yet: 29 days. Day 0 of the next month is the last day of this one.
+  const daysIn = (b: Born) => (b.month ? new Date(Number(b.year || 2000), Number(b.month), 0).getDate() : 31);
+  const pick = (part: keyof Born, choice: string) => {
+    const next = { ...value, [part]: choice };
+    // 31, then "April": there is no such day, so it has to be chosen again.
+    onChange(Number(next.day) > daysIn(next) ? { ...next, day: '' } : next);
+  };
+  const lists: [keyof Born, string, [string, string][]][] = [
+    ['day', t.day, Array.from({ length: daysIn(value) }, (_, i) => [two(i + 1), String(i + 1)])],
+    ['month', t.month, t.months.map((name, i) => [two(i + 1), name])],
+    ['year', t.year, Array.from({ length: 110 }, (_, i) => [String(thisYear - i), String(thisYear - i)])],
+  ];
+  return (
+    <fieldset className="field birthday">
+      <legend className="label">{t.birthday}</legend>
+      <div className="birthday-lists">
+        {lists.map(([part, label, options]) => (
+          <select key={part} className="input" aria-label={label} value={value[part]} onChange={(e) => pick(part, e.target.value)}>
+            <option value="" disabled>
+              {label}
+            </option>
+            {options.map(([choice, text]) => (
+              <option key={choice} value={choice}>
+                {text}
+              </option>
+            ))}
+          </select>
+        ))}
+      </div>
+      <span className="help">{t.birthdayHelp}</span>
+    </fieldset>
+  );
+}
 
 const cleanCode = (text: string) => onlyDigits(text).slice(0, CODE_LENGTH);
 

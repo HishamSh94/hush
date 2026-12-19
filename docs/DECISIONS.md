@@ -118,7 +118,7 @@
     login library: no passwords are stored; codes last 10 minutes, work once and allow 5 tries; the phone stays signed
     in for 180 days after its last visit. Kept per player: email, name, character, Google id, first and last sign-in.
 37. Email accounts have a password (2026-12-19, owner; replaces "no password" and "no age question" in #35 and #36). Create account asks:
-    name, date of birth (DD/MM/YYYY), email, password, confirm password; then a 6-digit code goes to that email and the
+    name, date of birth (three lists: day, month, year), email, password, confirm password; then a 6-digit code goes to that email and the
     account is made only after the right code. Sign in: email + password, no code. "Forgot your password?": new password, then a
     code; it also signs the other phones out. Under 13 is refused by the server and nothing about them is kept. Passwords
     (at least 8 characters, not a well-known one) are stored only as scrypt hashes; the date of birth is stored (the Hero must
