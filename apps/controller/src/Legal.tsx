@@ -3,7 +3,7 @@
 // only Cloudflare's cookie-free visitor statistics (owner keeps them on, 2026-12-20).
 // Two versions in one: `withAccounts` (accounts, 13+) is what everybody gets once ACCOUNTS is 'on'. Until then only
 // phones opened with ?accounts=on see it, which is also how the owner and the lawyer read it: /privacy?accounts=on.
-// Update both pages (and LAST_UPDATED) BEFORE adding the Hero plan, analytics or anything else that collects data.
+// Update both pages (and LAST_UPDATED) BEFORE adding the Hush Pro plan, analytics or anything else that collects data.
 // A lawyer checked the version with accounts in both languages (owner, 2026-12-20), also what was added
 // that day: "Visitor statistics" and codes for two-step sign-in. Change both languages together.
 import { useEffect, useState, type ReactNode } from 'react';
@@ -17,8 +17,8 @@ import { CONTACT_EMAIL } from './site.ts';
 export const PRIVACY_UPDATED = '20 December 2026';
 export const PRIVACY_UPDATED_AR = '20 ديسمبر 2026';
 /** The terms of use. */
-export const LAST_UPDATED = '19 December 2026';
-export const LAST_UPDATED_AR = '19 ديسمبر 2026';
+export const LAST_UPDATED = '20 December 2026';
+export const LAST_UPDATED_AR = '20 ديسمبر 2026';
 /** While people can play without an account. With accounts: ACCOUNT_AGE. */
 export const MIN_AGE = 7;
 
@@ -333,7 +333,7 @@ function TermsOfUseEn({ withAccounts }: Version) {
 
       <h2>5. Paid features</h2>
       <p>
-        Nothing is for sale yet. When we add paid features (such as the Hero plan or extra avatars), we will add their
+        Nothing is for sale yet. When we add paid features (such as the Hush Pro plan or extra avatars), we will add their
         terms, including prices, renewals and refunds, here before anyone can buy them.
       </p>
 

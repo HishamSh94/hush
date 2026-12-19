@@ -46,7 +46,7 @@ During the work, the new page rules stopped Cloudflare's visitor statistics for 
 15. Cookies: already HttpOnly, Secure, SameSite=Lax; changes are refused from other websites (CSRF).
 16. Password recovery: a code, not a link. 10 minutes, works once; a change now cancels the others (10).
 17. File uploads: does not apply, there are none.
-18. Prices and payments: does not apply yet. To do with the Hero plan: prices and checks on the server only.
+18. Prices and payments: does not apply yet. To do with the Hush Pro plan: prices and checks on the server only.
 19. Development mode: off online; players only see general error messages.
 20. Libraries: fixed (8).
 21. Unused parts: the old Colyseus server and render.yaml. Not deleted: needs the owner's OK, many tests still use them.

@@ -1,5 +1,5 @@
 // Player avatars: original drawn characters (no emoji). The drawings live in @hush/theme/avatar.
-// Free ones now; the paid EPIC ones (1 USD each, not in the Hero plan) come in Phase 2.
+// Free ones now; the paid EPIC ones (1 USD each, not in the Hush Pro plan) come in Phase 2.
 
 export const AVATARS = [
   { id: 'curly', name: 'Curly' },

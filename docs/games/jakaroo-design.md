@@ -56,7 +56,7 @@ The party leader picks these in the game options:
   team). The leader taps Start when everyone has chosen; after 45 seconds anyone who hasn't chosen gets
   a free colour and team. Team 1 sits on two opposite arms, Team 2 on the other two.
 - 2 v 2 needs 4 players, so on the free plan (2 players) a room plays 1 v 1 or 1 v Computer;
-  2 v 2 needs a Hero in the room (docs/DECISIONS.md #22).
+  2 v 2 needs a Hush Pro player in the room (docs/DECISIONS.md #22).
 
 ## 3. Cards and turns
 

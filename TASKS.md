@@ -14,6 +14,8 @@ Security review (2026-12-20, done and live; docs/SECURITY-REPORT.md):
 - [ ] DNSSEC: switched on 2026-12-20; Claude checks that it went from "pending" to "active"
 - [ ] Decide: private statistics page, delete the old Colyseus server
 - [ ] Try the two-step switch in My account with your own account
+- [ ] Before charging money or opening store pages: a lawyer checks the name "Hush Party" (US application 97780613 for HUSH PARTY,
+      filed 2023-02-03 for organizing social events; its status today is unknown) and "Hush Pro"
 
 Cloudflare server (2026-12-17; since step 3 every party plays on it, no ?server= needed):
 - [x] On the TV open hushparty.app/tv/?server=edge, scan the QR with 1-2 phones, play Stopwatch Challenge
@@ -64,8 +66,8 @@ Decide:
 - [x] Tap Rush in Arabic rooms: Arabic (owner 2026-12-18): انطلق! and Arabic fake words. Try it in an Arabic room
       and say if any fake word is too easy or too hard to tell apart
 - [x] Names: Jakaroo, Who is the Imposter?, برا السالفة are free to use (owner 2026-12-18)
-- [x] Phase 2 (owner 2026-12-18): under-13s play as guests, only the paying adult (Hero) signs in (DECISIONS #30);
-      Hero prices $1.99 day / $4.49 month / $20.99 year (#31)
+- [x] Phase 2 (owner 2026-12-18): under-13s play as guests, only the paying adult (Hush Pro) signs in (DECISIONS #30);
+      Hush Pro prices $1.99 day / $4.49 month / $20.99 year (#31)
 
 Set up (free unless noted; I give click-by-click steps):
 - [x] Turn on hello@hushparty.app (owner 2026-12-18; Cloudflare Email Routing forwards it to the owner's inbox, mail settings checked live)
@@ -119,7 +121,7 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
       - [x] Show avatars inside the games too: scoreboards, results rows, voters, team lists, colour key
       - Paid (players buy them): 3 male + 3 female EPIC characters, clearly cooler than the free ones
         (e.g. special outfits, glow, animated details on the TV). Bought avatars stay with the player's account
-      - Price: 1 USD per epic avatar, bought one at a time. NOT included in the Hero plan (sold separately)
+      - Price: 1 USD per epic avatar, bought one at a time. NOT included in the Hush Pro plan (sold separately)
       - Free avatars can ship first; paid ones need player login + payments (Phase 2)
 - [x] Party leader: hand leadership to another player (player menu); leader picks the game and ends the game
 - [x] Leader controls on the phone: pick game, start, end game, play again, remove a player
@@ -311,8 +313,8 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
 - [ ] Move step 4c: remove the Colyseus server code (its room tests first have to move to the Cloudflare rooms)
 - [ ] Low-end device performance check (owner: time how long hushparty.app/tv takes to show the code on the TCL, first and second visit)
 
-## Phase 2 - Player accounts and the Hero plan (owner decision 2026-12-16)
-Players log in; the TV never does. The game is free for 2 players. One Hero in the room unlocks more players.
+## Phase 2 - Player accounts and the Hush Pro plan (owner decision 2026-12-16)
+Players log in; the TV never does. The game is free for 2 players. One Pro player in the room unlocks more players.
 - [ ] Player login on the phone, required to play, 13+ (owner 2026-12-19, DECISIONS #35): "Continue with Google" or
       email + code, on Cloudflare (#36), behind ACCOUNTS in packages/shared/src/site.ts. Apple sign-in later
       - [x] (2026-12-19) Built and tested at home with npm run dev:accounts: create account, sign in, email code,
@@ -339,10 +341,10 @@ Players log in; the TV never does. The game is free for 2 players. One Hero in t
       Apple Developer account (about $99/year, needed for Sign in with Apple)
 - [ ] TV / host page stays login-free (open the site, get a room code)
 - [ ] Free plan: up to 2 players in a room
-- [ ] Hero plan: one Hero in the room is enough to play with more than 2 players
-- [ ] The Hero becomes the party leader by default, with a "Hero" badge on the TV and phones
-- [ ] "Buy Hero to play with more friends" screen when a 3rd player tries to join a free room
-- [ ] Hero plans: day pass $1.99, monthly $4.49, yearly $20.99 (owner 2026-12-18, DECISIONS #31)
+- [ ] Hush Pro plan: one Pro player in the room is enough to play with more than 2 players
+- [ ] The Pro player becomes the party leader by default, with a "Pro" badge on the TV and phones
+- [ ] "Get Hush Pro to play with more friends" screen when a 3rd player tries to join a free room
+- [ ] Hush Pro plans: day pass $1.99, monthly $4.49, yearly $20.99 (owner 2026-12-18, DECISIONS #31)
 - [ ] Payments: Stripe on the website; Google Play / Apple in-app purchase inside the phone apps (their store rules)
       Owner opens the Stripe account; nothing is charged until the owner switches it on
 - [ ] Privacy policy + terms updated for accounts and payments (before charging anyone); add the governing country
@@ -355,10 +357,10 @@ Players log in; the TV never does. The game is free for 2 players. One Hero in t
 A private page at hushparty.app/admin, only for the owner.
 - [ ] Locked: only the owner's own Google/Apple login gets in (everyone else sees "not allowed"); no password in the code
 - [ ] Players and logins: new sign-ups, daily/monthly active players, Google vs Apple, search a player
-- [ ] Money: Hero sales by plan (day / month / year), revenue after store and Stripe fees, active subscriptions, cancellations
+- [ ] Money: Hush Pro sales by plan (day / month / year), revenue after store and Stripe fees, active subscriptions, cancellations
 - [ ] Play statistics: rooms opened, games played per game, players per room, join success, average party length
-- [ ] Give Hero to a player (search by name or email): an on/off toggle per player, optional end date, for testing and gifts
-- [ ] A list of every Hero given by hand (who, when, until when), so gifts are never mixed up with real sales
+- [ ] Give Hush Pro to a player (search by name or email): an on/off toggle per player, optional end date, for testing and gifts
+- [ ] A list of every Hush Pro given by hand (who, when, until when), so gifts are never mixed up with real sales
 
 ## Phase 2 - Apps (required, owner 2026-12-16)
 The apps wrap the same website, so every game and fix reaches the apps too.
@@ -368,7 +370,7 @@ The apps wrap the same website, so every game and fix reaches the apps too.
 - [ ] Phone app for Android: Capacitor wrapper around the player page; Google login; publish on Google Play
 - [ ] Phone app for iPhone: Capacitor wrapper; Sign in with Apple; publish on the App Store
       Building iPhone apps needs a Mac (Xcode), or a cloud build service; decide before starting
-- [ ] Hero plan inside the apps: Google Play Billing (Android) and Apple in-app purchase (iPhone), as the stores require
+- [ ] Hush Pro plan inside the apps: Google Play Billing (Android) and Apple in-app purchase (iPhone), as the stores require
 - [ ] Store pages: name, icon, screenshots, description, age rating, privacy details
 - [ ] Owner sets up (I give click-by-click steps): Google Play developer account ($25 one time),
       Apple Developer account (about $99/year, the same one as Sign in with Apple)

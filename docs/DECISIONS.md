@@ -131,6 +131,8 @@
 41. Security review (2026-12-20, owner asked; docs/SECURITY-REPORT.md). Stronger rule for new passwords, optional two-step sign-in (code by
     email after the password, off by default), limits per internet address, security headers, alerts by email to hello@hushparty.app.
     A new outside service in the pages must be added to the Content-Security-Policy in scripts/build-web.mjs, or it is blocked.
+42. The paid plan is called "Hush Pro" (2026-12-20, owner; was "Hero"). Arabic: برو. Badge: Pro. Older decisions above still say
+    Hero; the rules and prices are the same (#22, #30, #31).
 
 ## Open questions
 - None right now.
