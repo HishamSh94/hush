@@ -62,7 +62,7 @@ Set up (free unless noted; I give click-by-click steps):
 - [x] (owner 2026-12-18: test email received) Send a test email to hello@hushparty.app from another account (a friend's or a work one): it should reach your Gmail
 - [ ] Share hushparty.app in a WhatsApp chat: the card with the logo and games should show; on your phone,
       Add to Home Screen: the yellow "h!" icon should appear and open full-screen
-- [ ] For Phase 2: the Google sign-in keys (free; I give click-by-click steps). Supabase is not needed (DECISIONS #36)
+- [x] For Phase 2: the Google sign-in keys (2026-12-19). Supabase is not needed (DECISIONS #36)
 - [ ] Review the Arabic texts of the sign-in screens and the code email (apps/controller/src/SignIn.tsx, MyAccount.tsx, apps/edge/src/codeEmail.ts)
 
 ## Step 0 - Setup (week 1)
@@ -305,8 +305,8 @@ Players log in; the TV never does. The game is free for 2 players. One Hero in t
       email + code, on Cloudflare (#36), behind ACCOUNTS in packages/shared/src/site.ts. Apple sign-in later
       - [x] (2026-12-19) Built and tested at home with npm run dev:accounts: create account, sign in, email code,
             My account (name, character, sign out, delete), straight into the room next time, English and Arabic
-      - [ ] Google button: written and tested against a fake Google; the owner's keys are in (2026-12-19);
-            test on a real phone: hushparty.app/join?accounts=on
+      - [x] Google button (2026-12-19): the owner signed in with Google on the live site (hushparty.app/join?accounts=on)
+      - [ ] Before 'on': publish the app at Google (Audience page; while "Testing", only listed test users get in)
       - [ ] Real emails: switch on Cloudflare Email Sending for hushparty.app, add the EMAIL binding to wrangler.jsonc
       - [ ] ACCOUNTS is 'test' (2026-12-19): try it on real phones with ?accounts=on, then decide about 'on'
       Owner sets up (I give click-by-click steps): Google Cloud sign-in keys (free),
