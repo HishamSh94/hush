@@ -5,7 +5,9 @@
 //   POST /auth/reset             { email, password, language }   a new password: emails a code; answers { ticket }
 //   POST /auth/again             { ticket, language }            one more code
 //   POST /auth/verify            { ticket, code }                right code: account made or password changed, signed in
-//   POST /auth/signin            { email, password }
+//   POST /auth/signin            { email, password, language }   signed in, or { ticket } when the account wants a code too
+//   GET  /auth/security          { password, twoStep }           how this account is protected
+//   POST /auth/security          { twoStep }                     a code by email at every password sign-in: on or off
 //   POST /auth/profile           { name?, avatar? }              my name and character
 //   POST /auth/signout           this phone only
 //   POST /auth/delete            deletes the account and everything we keep about it
@@ -26,8 +28,10 @@ import {
   readBirthday,
   type AccountError,
   type AccountInfo,
+  type AccountSecurity,
   type AccountStatus,
 } from '@hush/shared';
+import { networkOf, readSmall, watch, type Watched } from './security.ts';
 
 /** The parts of Cloudflare's D1 database we use (the tests run the same SQL on Node's own SQLite). */
 export interface AccountDb {
@@ -45,6 +49,8 @@ export interface AccountDeps {
   now(): number;
   /** Sends the code; null = email sign-in is not set up (the phone hides it). */
   sendCode: ((email: string, code: string, language: 'en' | 'ar') => Promise<void>) | null;
+  /** Emails the owner when something suspicious keeps happening; null = only log it. */
+  alert?: ((subject: string, text: string) => Promise<void>) | null;
   /** Null = Google sign-in is not set up (the phone hides it). */
   google: { clientId: string; clientSecret: string; fetch: typeof fetch } | null;
   /** Where the phone pages are, to come back from Google: the same website online, port 5174 at home. */
@@ -92,6 +98,8 @@ const TABLES = [
     code_hash TEXT NOT NULL, salt TEXT NOT NULL, tries INTEGER NOT NULL, sent_at INTEGER NOT NULL, expires_at INTEGER NOT NULL)`,
   'CREATE INDEX IF NOT EXISTS requests_email ON requests (email)',
   'DROP TABLE IF EXISTS codes', // the first version (a code and no password)
+  // Accounts that want a code by email at every password sign-in.
+  'CREATE TABLE IF NOT EXISTS two_step (account_id TEXT PRIMARY KEY)',
   'CREATE TABLE IF NOT EXISTS limits (key TEXT PRIMARY KEY, count INTEGER NOT NULL, reset_at INTEGER NOT NULL)',
 ];
 const prepared = new WeakMap<AccountDb, Promise<unknown>>();
@@ -193,8 +201,8 @@ async function samePassword(password: string, stored: string | null): Promise<bo
   return stored !== null && wanted.length === key.length && timingSafeEqual(key, wanted);
 }
 
-/** Counts one more use of `key`; refuses when it is over `max` in this period. */
-async function limit(deps: AccountDeps, key: string, max: number, periodMs: number) {
+/** Counts one more use of `key`; says how many there are in this period. */
+async function countUse(deps: Pick<AccountDeps, 'db' | 'now'>, key: string, periodMs: number): Promise<number> {
   const now = deps.now();
   const row = await deps.db
     .prepare(
@@ -206,12 +214,32 @@ async function limit(deps: AccountDeps, key: string, max: number, periodMs: numb
     )
     .bind(key, now + periodMs, now)
     .first<{ count: number }>();
-  if ((row?.count ?? 1) > max) throw new Refused('TOO_MANY');
+  return row?.count ?? 1;
+}
+
+/** Counts one more use of `key`; refuses when it is over `max` in this period. */
+async function limit(deps: AccountDeps, key: string, max: number, periodMs: number) {
+  if ((await countUse(deps, key, periodMs)) > max) throw new Refused('TOO_MANY');
+}
+
+/** Something suspicious: logged, and emailed to the owner when it keeps happening (security.ts). */
+export async function report(deps: Pick<AccountDeps, 'db' | 'now' | 'alert'>, what: Watched, who = ''): Promise<void> {
+  await watch(
+    {
+      count: async (key, periodMs) => {
+        await ready(deps.db);
+        return countUse(deps, key, periodMs);
+      },
+      alert: deps.alert ?? null,
+    },
+    what,
+    who,
+  );
 }
 
 /** Internet addresses are only kept as a fingerprint, and only until the limit resets. */
 const addressKey = async (request: Request) =>
-  (await sha256(`address ${request.headers.get('CF-Connecting-IP') ?? 'local'}`)).slice(0, 32);
+  (await sha256(`address ${networkOf(request.headers.get('CF-Connecting-IP') ?? 'local')}`)).slice(0, 32);
 
 // ---------- Sessions ----------
 
@@ -319,6 +347,11 @@ export async function handleAccounts(request: Request, deps: AccountDeps): Promi
         };
         return answer(status);
       }
+      if (part === 'security') {
+        const session = await findSession(request, deps);
+        if (!session) throw new Refused('SIGN_IN');
+        return answer(await securityOf(deps, session.account.id));
+      }
       if (part === 'google') return await toGoogle(url, deps);
       if (part === 'google/callback') return await fromGoogle(request, url, deps);
       return answer({ error: 'NOT_FOUND' }, 404);
@@ -327,10 +360,12 @@ export async function handleAccounts(request: Request, deps: AccountDeps): Promi
     // Browsers always say where a POST comes from (the worker already checked that it is one of our pages).
     if (!request.headers.get('Origin')) return answer({ error: 'NOT_FOUND' }, 403);
 
+    const sent = await readSmall(request, MAX_FORM_BYTES);
+    if (sent === null) return answer({ error: 'SERVER' }, 413);
     let body: Record<string, unknown> = {};
     try {
-      const parsed: unknown = JSON.parse((await request.text()).slice(0, 2000));
-      if (parsed && typeof parsed === 'object') body = parsed as Record<string, unknown>;
+      const parsed: unknown = JSON.parse(sent);
+      if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) body = parsed as Record<string, unknown>;
     } catch {
       /* empty */
     }
@@ -342,6 +377,10 @@ export async function handleAccounts(request: Request, deps: AccountDeps): Promi
     }
     if (part === 'verify' || part === 'signin') {
       const account = part === 'verify' ? await checkCode(request, deps, body) : await checkPassword(request, deps, body);
+      // Right password, and this account wants a code as well: not signed in yet.
+      if (part === 'signin' && (await securityOf(deps, account.id)).twoStep) {
+        return answer({ ticket: await emailCode(request, deps, { email: account.email, language: languageOf(body) }) });
+      }
       cookies.push(await startSession(url, deps, account.id));
       return answer({ me: info(account) });
     }
@@ -361,13 +400,27 @@ export async function handleAccounts(request: Request, deps: AccountDeps): Promi
       await deps.db.prepare('UPDATE accounts SET name = ?1, avatar = ?2 WHERE id = ?3').bind(name, avatar, account.id).run();
       return answer({ me: info({ ...account, name, avatar }) });
     }
+    if (part === 'security') {
+      const now = await securityOf(deps, account.id);
+      if (typeof body.twoStep === 'boolean' && body.twoStep !== now.twoStep) {
+        if (body.twoStep && (!now.password || !deps.sendCode)) throw new Refused('NOT_SET_UP');
+        await deps.db
+          .prepare(body.twoStep ? 'INSERT OR IGNORE INTO two_step (account_id) VALUES (?1)' : 'DELETE FROM two_step WHERE account_id = ?1')
+          .bind(account.id)
+          .run();
+        await report(deps, 'two-step sign-in changed', account.id.slice(0, 8));
+      }
+      return answer(await securityOf(deps, account.id));
+    }
     if (part === 'delete') {
       await deps.db.batch([
+        deps.db.prepare('DELETE FROM two_step WHERE account_id = ?1').bind(account.id),
         deps.db.prepare('DELETE FROM sessions WHERE account_id = ?1').bind(account.id),
         deps.db.prepare('DELETE FROM requests WHERE email = ?1').bind(account.email),
         deps.db.prepare('DELETE FROM account_secrets WHERE account_id = ?1').bind(account.id),
         deps.db.prepare('DELETE FROM accounts WHERE id = ?1').bind(account.id),
       ]);
+      await report(deps, 'account deleted', account.id.slice(0, 8));
       cookies.push(cookie(url, sessionCookieName(url), '', 0));
       return answer({ ok: true });
     }
@@ -375,8 +428,24 @@ export async function handleAccounts(request: Request, deps: AccountDeps): Promi
   } catch (error) {
     if (error instanceof Refused) return answer({ error: error.reason }, STATUS[error.reason] ?? 400);
     console.error('[accounts]', part, error instanceof Error ? error.message : 'failed');
+    await report(deps, 'server error');
     return answer({ error: 'SERVER' }, 500);
   }
+}
+
+/** The longest form is far shorter than this. */
+const MAX_FORM_BYTES = 8_000;
+
+/** Has this account a password, and does it want a code as well? */
+async function securityOf(deps: AccountDeps, accountId: string): Promise<AccountSecurity> {
+  const row = await deps.db
+    .prepare(
+      `SELECT (SELECT password FROM account_secrets WHERE account_id = ?1) IS NOT NULL AS password,
+              EXISTS (SELECT 1 FROM two_step WHERE account_id = ?1) AS two_step`,
+    )
+    .bind(accountId)
+    .first<{ password: number; two_step: number }>();
+  return { password: Boolean(row?.password), twoStep: Boolean(row?.two_step) };
 }
 
 type Body = Record<string, unknown>;
@@ -402,6 +471,9 @@ async function newCode() {
   return { code, salt, hash: await sha256(`${salt} ${code}`) };
 }
 
+/** In `requests.password`: this code changes nothing, it only finishes a sign-in. */
+const SIGN_IN_ONLY = '';
+
 /** A new account (the whole form) or a new password (email and password). Nothing is made or changed before the code. */
 async function askForCode(request: Request, deps: AccountDeps, body: Body, create: boolean): Promise<string> {
   if (!deps.sendCode) throw new Refused('NOT_SET_UP');
@@ -417,6 +489,22 @@ async function askForCode(request: Request, deps: AccountDeps, body: Body, creat
   if (!email) throw new Refused('BAD_EMAIL');
   const password = textOf(body.password);
   if (!passwordOk(password, email)) throw new Refused('WEAK_PASSWORD');
+  return emailCode(request, deps, { email, name, birthday, password, language: languageOf(body) });
+}
+
+interface CodeWanted {
+  email: string;
+  name?: string | null;
+  birthday?: string | null;
+  /** The password the code will set; none when the code only finishes a sign-in. */
+  password?: string;
+  language: 'en' | 'ar';
+}
+
+/** Emails a code and remembers what it is for. Gives the ticket that has to come back with the code. */
+async function emailCode(request: Request, deps: AccountDeps, wanted: CodeWanted): Promise<string> {
+  if (!deps.sendCode) throw new Refused('NOT_SET_UP');
+  const { email, name = null, birthday = null, password, language } = wanted;
   await mayEmail(request, deps, email);
 
   const now = deps.now();
@@ -431,13 +519,14 @@ async function askForCode(request: Request, deps: AccountDeps, body: Body, creat
         `INSERT INTO requests (ticket_hash, email, name, birthday, password, code_hash, salt, tries, sent_at, expires_at)
          VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, 0, ?8, ?9)`,
       )
-      .bind(ticketHash, email, name, birthday, await hashPassword(password), hash, salt, now, now + CODE_VALID_MS),
+      .bind(ticketHash, email, name, birthday, password === undefined ? SIGN_IN_ONLY : await hashPassword(password), hash, salt, now, now + CODE_VALID_MS),
   ]);
   try {
-    await deps.sendCode(email, code, languageOf(body));
+    await deps.sendCode(email, code, language);
   } catch (error) {
     console.error('[accounts] could not send a code:', error instanceof Error ? error.message : 'failed');
     await deps.db.prepare('DELETE FROM requests WHERE ticket_hash = ?1').bind(ticketHash).run(); // they may try again at once
+    await report(deps, 'email could not be sent');
     throw new Refused('SEND_FAILED');
   }
   return ticket;
@@ -478,13 +567,22 @@ async function checkCode(request: Request, deps: AccountDeps, body: Body): Promi
     .bind(ticketHash, deps.now(), CODE_TRIES)
     .first<{ code_hash: string; salt: string }>();
   if (!row) throw new Refused('CODE_EXPIRED');
-  if ((await sha256(`${row.salt} ${code}`)) !== row.code_hash) throw new Refused('WRONG_CODE');
+  if ((await sha256(`${row.salt} ${code}`)) !== row.code_hash) {
+    await report(deps, 'wrong code');
+    throw new Refused('WRONG_CODE');
+  }
   // Works once: whoever deletes it signs in.
   const asked = await deps.db
     .prepare('DELETE FROM requests WHERE ticket_hash = ?1 AND code_hash = ?2 RETURNING email, name, birthday, password')
     .bind(ticketHash, row.code_hash)
     .first<{ email: string; name: string | null; birthday: string | null; password: string }>();
   if (!asked) throw new Refused('CODE_EXPIRED');
+
+  if (asked.password === SIGN_IN_ONLY) {
+    const known = await deps.db.prepare(`SELECT ${ACCOUNT_COLUMNS} FROM accounts WHERE email = ?1`).bind(asked.email).first<AccountRow>();
+    if (!known) throw new Refused('CODE_EXPIRED'); // deleted meanwhile
+    return known;
+  }
 
   // "Create account" with an address that has one already: it is their mailbox, so it simply becomes the new password.
   const account = asked.birthday
@@ -500,7 +598,10 @@ async function checkCode(request: Request, deps: AccountDeps, body: Body): Promi
       .bind(account.id, asked.password, asked.birthday),
     // A new password signs every other phone out.
     deps.db.prepare('DELETE FROM sessions WHERE account_id = ?1').bind(account.id),
+    // …and makes every other code for this address worthless.
+    deps.db.prepare('DELETE FROM requests WHERE email = ?1').bind(asked.email),
   ]);
+  await report(deps, 'password changed', account.id.slice(0, 8));
   return account;
 }
 
@@ -511,8 +612,13 @@ async function checkPassword(request: Request, deps: AccountDeps, body: Body): P
   const [emailKey, from] = [await sha256(`email ${email}`), await addressKey(request)];
   await limit(deps, `signin:${from}`, LIMITS.signInsPerAddressHour, HOUR);
   const here = `tries:${emailKey}:${from}`;
-  await limit(deps, here, LIMITS.triesPerEmailHour, HOUR);
-  await limit(deps, `tries:${emailKey}`, LIMITS.triesPerEmailDayEverywhere, DAY);
+  try {
+    await limit(deps, here, LIMITS.triesPerEmailHour, HOUR);
+    await limit(deps, `tries:${emailKey}`, LIMITS.triesPerEmailDayEverywhere, DAY);
+  } catch (error) {
+    await report(deps, 'account locked after too many wrong passwords', emailKey.slice(0, 8));
+    throw error;
+  }
   const row = await deps.db
     .prepare(
       `SELECT a.id, a.email, a.google_id, a.name, a.avatar, s.password FROM accounts a
@@ -521,7 +627,10 @@ async function checkPassword(request: Request, deps: AccountDeps, body: Body): P
     .bind(email)
     .first<AccountRow & { password: string | null }>();
   const right = password.length <= PASSWORD_MAX && (await samePassword(password, row?.password ?? null));
-  if (!row || !right) throw new Refused('WRONG_LOGIN');
+  if (!row || !right) {
+    await report(deps, 'wrong password', emailKey.slice(0, 8));
+    throw new Refused('WRONG_LOGIN');
+  }
   await deps.db.prepare('DELETE FROM limits WHERE key = ?1').bind(here).run(); // only wrong tries add up
   return row;
 }

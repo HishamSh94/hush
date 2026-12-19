@@ -51,6 +51,36 @@ describe('every game runs in a Cloudflare room', () => {
   }
 });
 
+/** Things no real phone sends: wrong types, odd numbers, huge lists, names of built-in properties. */
+const ODD: unknown[] = [null, undefined, NaN, Infinity, -1, 1e308, 0.5, 99999, '', '<img src=x onerror=alert(1)>', 'x'.repeat(5000), '__proto__', 'constructor', [], [null], {}, { length: -1 }, true];
+const FIELDS = ['next', 'tap', 'move', 'shoot', 'answer', 'choice', 'vote', 'start', 'stop', 'ms', 'text', 'guess', 'pick', 'ready', 'card', 'marble', 'team', 'teams', 'x', 'y', 'name', 'rename', 'go', 'shuffle', 'clue', 'skip', 'done', 'button', 'playerId', 'target', 'word', 'index', 'id'];
+
+describe('a cheating phone cannot crash a game', () => {
+  for (const [id, rules] of EDGE_GAMES) {
+    it(`${rules.info.name}`, async () => {
+      const room = setup(EDGE_GAMES);
+      const count = Math.max(rules.info.minPlayers, Math.min(4, rules.info.maxPlayers));
+      const phones = Array.from({ length: count }, (_, i) => room.connect({ role: 'player', name: `P${i + 1}` }));
+      room.say(phones[0]!, { type: 'start', gameId: id });
+      await flush();
+      let step = 0;
+      for (let t = 0; t < 4 * 60_000 && room.tv.state().phase === 'playing'; t += 250) {
+        for (const phone of phones) {
+          room.say(phone, { type: 'ping', sentAt: 0 });
+          const odd = ODD[step % ODD.length];
+          const field = FIELDS[(step * 7) % FIELDS.length]!;
+          room.say(phone, { type: 'input', data: step % 11 === 0 ? odd : { [field]: odd, [FIELDS[(step * 13) % FIELDS.length]!]: ODD[(step * 5) % ODD.length] } });
+          room.say(phone, { type: 'input', data: MOVES[step % MOVES.length] }); // real moves too, so the game goes on
+          step++;
+        }
+        room.say(room.tv, { type: 'ping', sentAt: 0 });
+        await room.clock.advance(250);
+      }
+      expect(room.tv.state().phase, 'a crash sends everyone to the lobby').not.toBe('lobby');
+    });
+  }
+});
+
 describe('sending only what changed', () => {
   it('during Goal Rush the 30-times-a-second updates carry only the game', async () => {
     const room = setup(EDGE_GAMES);

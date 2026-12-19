@@ -1,9 +1,9 @@
 // "My account" (from the join form): name, character, sign out, delete the account.
-import { useState, type FormEvent } from 'react';
-import { PLAYER_NAME_MAX, checkPlayerName, type AccountInfo } from '@hush/shared';
+import { useEffect, useState, type FormEvent } from 'react';
+import { PLAYER_NAME_MAX, checkPlayerName, type AccountInfo, type AccountSecurity } from '@hush/shared';
 import { texts, useLanguage, useTexts } from '@hush/sdk/language';
 import { AvatarPicker } from './AvatarPicker.tsx';
-import { deleteAccount, failureOf, saveProfile, signOut, type AccountFailure } from './account.ts';
+import { accountSecurity, deleteAccount, failureOf, saveProfile, setTwoStep, signOut, type AccountFailure } from './account.ts';
 import { ACCOUNT_TEXT } from './SignIn.tsx';
 
 const TEXT = texts(
@@ -13,6 +13,8 @@ const TEXT = texts(
     name: 'Your name',
     character: 'Your character',
     save: 'Save',
+    twoStep: 'Two-step sign-in',
+    twoStepHelp: 'After your password, we also email you a code. Safer if someone learns your password.',
     signOut: 'Sign out on this phone',
     remove: 'Delete my account',
     removeTitle: 'Delete your account?',
@@ -26,6 +28,8 @@ const TEXT = texts(
     name: 'اسمك',
     character: 'شخصيتك',
     save: 'احفظ',
+    twoStep: 'الدخول بخطوتين',
+    twoStepHelp: 'بعد كلمة المرور نرسل إليك رمزًا بالبريد الإلكتروني أيضًا. أكثر أمانًا إذا عرف أحد كلمة مرورك.',
     signOut: 'سجّل الخروج من هذا الهاتف',
     remove: 'احذف حسابي',
     removeTitle: 'حذف حسابك؟',
@@ -52,6 +56,9 @@ export function MyAccount({ me, onChanged, onGone, onClose }: Props) {
   const [deleting, setDeleting] = useState(false);
   const [busy, setBusy] = useState(false);
   const [failure, setFailure] = useState<AccountFailure | null>(null);
+  const [security, setSecurity] = useState<AccountSecurity | null>(null);
+  // Not loaded: the switch just stays away.
+  useEffect(() => void accountSecurity().then(setSecurity, () => undefined), []);
 
   async function run(task: () => Promise<void>) {
     if (busy) return;
@@ -141,6 +148,29 @@ export function MyAccount({ me, onChanged, onGone, onClose }: Props) {
           <span className="label">{t.character}</span>
           <AvatarPicker value={avatar} onPick={setAvatar} label={t.character} />
         </div>
+        {security?.password && (
+          <div className="field">
+            <button
+              type="button"
+              className="night-toggle"
+              role="switch"
+              aria-checked={security.twoStep}
+              disabled={busy}
+              onClick={() =>
+                void run(async () => {
+                  setSecurity(await setTwoStep(!security.twoStep));
+                  setBusy(false);
+                })
+              }
+            >
+              {t.twoStep}
+              <span className="switch" aria-hidden="true">
+                <span className="knob" />
+              </span>
+            </button>
+            <span className="help">{t.twoStepHelp}</span>
+          </div>
+        )}
         {alert}
         <button className="button" type="submit" disabled={busy || name.trim() === ''}>
           {t.save}

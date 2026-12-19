@@ -10,11 +10,12 @@
 // Everything else is the website (apps/controller/dist), served as before.
 import { DurableObject } from 'cloudflare:workers';
 import { ACCOUNTS, APP_NAME, PORTS, PlayStats, generateRoomCode, isValidRoomCode, normalizeRoomCode, statsPage, type PlayStatsData, type ServerHealth, type StatsEvent } from '@hush/shared';
-import { cleanUpAccounts, handleAccounts, isSignedIn, type AccountDeps } from './accounts.ts';
+import { cleanUpAccounts, handleAccounts, isSignedIn, report, type AccountDeps } from './accounts.ts';
 import { CODE_SENDER, codeEmail } from './codeEmail.ts';
 import { EDGE_GAMES } from './games.ts';
 import { EDGE_CLOSE } from './protocol.ts';
 import { PartyCore, SAVE_VALID_MS, type JoinRequest, type Peer, type SavedRoom } from './room.ts';
+import { cors, networkOf, originAllowed, readSmall, withSecurityHeaders, type Watched } from './security.ts';
 
 interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> };
@@ -28,6 +29,10 @@ interface Env {
   /** Google sign-in keys. The secret is set in the Cloudflare dashboard, never in the repo. */
   GOOGLE_CLIENT_ID?: string;
   GOOGLE_CLIENT_SECRET?: string;
+  /** How many requests one internet address may send a minute (ratelimits in wrangler.jsonc). */
+  LIMIT_AUTH?: RateLimit;
+  LIMIT_ROOMS?: RateLimit;
+  LIMIT_NEW_ROOMS?: RateLimit;
   /** At home only: 'on' with npm run dev:accounts, 'off' with npm run dev. */
   DEV_ACCOUNTS?: string;
 }
@@ -49,6 +54,12 @@ function accountDeps(env: Env, url: URL): AccountDeps | null {
     db: env.ACCOUNTS_DB,
     now: () => Date.now(),
     sendCode,
+    alert:
+      mailer && !home
+        ? async (subject, text) => {
+            await mailer.send({ from: CODE_SENDER, to: CODE_SENDER.email, subject, text }); // hello@ goes to the owner
+          }
+        : null,
     google:
       env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET
         ? { clientId: env.GOOGLE_CLIENT_ID, clientSecret: env.GOOGLE_CLIENT_SECRET, fetch: (...args) => fetch(...args) }
@@ -69,25 +80,28 @@ function refuseJoin(reason: 'SIGN_IN'): Response {
 /** The one statistics object every room reports to. */
 const statsOf = (env: Env) => env.STATS.get(env.STATS.idFromName('all'));
 
-/** Only our own pages may open rooms (and, while testing, pages on this computer or Wi-Fi). */
-function originAllowed(request: Request, url: URL): boolean {
-  const origin = request.headers.get('Origin');
-  if (!origin) return true; // not a browser
-  try {
-    const from = new URL(origin);
-    if (from.host === url.host) return true;
-    const local = (host: string) => host === 'localhost' || host === '127.0.0.1' || /^(10|192\.168|172\.(1[6-9]|2\d|3[01]))\./.test(host);
-    return local(url.hostname) && local(from.hostname);
-  } catch {
-    return false;
-  }
+/** Logged, counted and, when it keeps happening, emailed to the owner. */
+async function suspicious(env: Env, url: URL, what: Watched) {
+  const deps = accountDeps(env, url);
+  if (deps) await report(deps, what);
+  else console.warn(`[security] ${what}`);
 }
 
-function cors(request: Request, response: Response): Response {
-  const headers = new Headers(response.headers);
-  headers.set('Access-Control-Allow-Origin', request.headers.get('Origin') ?? '*');
-  headers.set('Vary', 'Origin');
-  return new Response(response.body, { status: response.status, headers });
+/** Each address that is over its limit is reported once a minute, not for every refused request. */
+const reported = new Map<string, number>();
+
+async function tooMany(request: Request, env: Env, url: URL): Promise<Response | null> {
+  const auth = url.pathname.startsWith('/auth/');
+  const limiter = auth ? env.LIMIT_AUTH : url.pathname === '/rooms/new' ? env.LIMIT_NEW_ROOMS : env.LIMIT_ROOMS;
+  const from = networkOf(request.headers.get('CF-Connecting-IP') ?? 'local');
+  if (!limiter || (await limiter.limit({ key: from })).success) return null;
+  const now = Date.now();
+  if (now - (reported.get(from) ?? 0) > 60_000) {
+    if (reported.size > 1000) reported.clear();
+    reported.set(from, now);
+    await suspicious(env, url, 'too many requests');
+  }
+  return Response.json({ error: 'TOO_MANY' }, { status: 429, headers: { 'Retry-After': '60', 'Cache-Control': 'no-store' } });
 }
 
 export default {
@@ -98,62 +112,76 @@ export default {
 
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
-    if (url.pathname.startsWith('/auth/')) {
-      const deps = accountsMode(env) === 'off' ? null : accountDeps(env, url);
-      if (!deps) return new Response('Not found', { status: 404 });
-      if (!originAllowed(request, url)) return new Response('Not allowed', { status: 403 });
-      const response = cors(request, await handleAccounts(request, deps));
-      // At home the phone page is on another port: let it send its cookie along.
-      if (request.headers.get('Origin')) response.headers.set('Access-Control-Allow-Credentials', 'true');
-      return response;
-    }
-    if (!url.pathname.startsWith('/rooms/')) return env.ASSETS.fetch(request);
-    if (!originAllowed(request, url)) return new Response('Not allowed', { status: 403 });
-
-    const part = url.pathname.slice('/rooms/'.length);
-    if (part === 'health') {
-      const body: ServerHealth = { name: `${APP_NAME} rooms`, status: 'ok', time: new Date().toISOString(), lanAddress: env.LAN_ADDRESS ?? null };
-      return cors(request, Response.json(body));
-    }
-    if (part === 'busy') return cors(request, Response.json(await statsOf(env).busyNow()));
-    if (part === 'stats' || part === 'stats.json') {
-      const snapshot = await statsOf(env).snapshot();
-      if (part === 'stats.json') return cors(request, Response.json(snapshot));
-      return new Response(statsPage(snapshot, 'Counting since'), { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
-    }
-    if (part === 'stats/join' && request.method === 'POST') {
-      // Plain text JSON (no "may I?" request first); sendBeacon delivers it even while the page closes.
-      let report: unknown = null;
-      try {
-        report = JSON.parse((await request.text()).slice(0, 500));
-      } catch {
-        /* not a report */
+    if (!url.pathname.startsWith('/auth/') && !url.pathname.startsWith('/rooms/')) return env.ASSETS.fetch(request);
+    try {
+      if (!originAllowed(request, url)) {
+        const refused = await tooMany(request, env, url);
+        if (!refused) await suspicious(env, url, 'request from another website');
+        return withSecurityHeaders(refused ?? new Response('Not allowed', { status: 403 }));
       }
-      await statsOf(env).joinReport(report);
-      return cors(request, Response.json({ ok: true }));
+      const refused = await tooMany(request, env, url);
+      return withSecurityHeaders(refused ? cors(request, refused) : await answer(request, env, url));
+    } catch (error) {
+      // Never show what went wrong inside.
+      console.error('[worker]', url.pathname.split('/')[1], error instanceof Error ? error.message : 'failed');
+      await suspicious(env, url, 'server error');
+      return withSecurityHeaders(new Response('Something went wrong', { status: 500 }));
     }
-    if (request.headers.get('Upgrade') !== 'websocket') return new Response('Expected a WebSocket', { status: 426 });
-
-    if (part === 'new') {
-      // A fresh code nobody is using: the room's Durable Object says no if its code is taken.
-      for (let i = 0; i < 20; i++) {
-        const code = generateRoomCode(() => false);
-        const response = await env.ROOMS.get(env.ROOMS.idFromName(code)).fetch(new Request(`${url.origin}/open?code=${code}&${url.searchParams}`, request));
-        if (response.status !== 409) return response;
-      }
-      return new Response('No free room code', { status: 503 });
-    }
-
-    if (!isValidRoomCode(part)) return new Response('Bad room code', { status: 404 });
-    const code = normalizeRoomCode(part);
-    // Coming back to a seat (ticket) needs no second check.
-    if (accountsMode(env) === 'on' && !url.searchParams.get('ticket')) {
-      const deps = accountDeps(env, url);
-      if (!deps || !(await isSignedIn(request, deps))) return refuseJoin('SIGN_IN');
-    }
-    return env.ROOMS.get(env.ROOMS.idFromName(code)).fetch(new Request(`${url.origin}/join?code=${code}&${url.searchParams}`, request));
   },
 } satisfies ExportedHandler<Env>;
+
+async function answer(request: Request, env: Env, url: URL): Promise<Response> {
+  if (url.pathname.startsWith('/auth/')) {
+    const deps = accountsMode(env) === 'off' ? null : accountDeps(env, url);
+    if (!deps) return new Response('Not found', { status: 404 });
+    const response = cors(request, await handleAccounts(request, deps));
+    // At home the phone page is on another port: let it send its cookie along.
+    if (request.headers.get('Origin')) response.headers.set('Access-Control-Allow-Credentials', 'true');
+    return response;
+  }
+  const part = url.pathname.slice('/rooms/'.length);
+  if (part === 'health') {
+    const body: ServerHealth = { name: `${APP_NAME} rooms`, status: 'ok', time: new Date().toISOString(), lanAddress: env.LAN_ADDRESS ?? null };
+    return cors(request, Response.json(body));
+  }
+  if (part === 'busy') return cors(request, Response.json(await statsOf(env).busyNow()));
+  if (part === 'stats' || part === 'stats.json') {
+    const snapshot = await statsOf(env).snapshot();
+    if (part === 'stats.json') return cors(request, Response.json(snapshot));
+    return new Response(statsPage(snapshot, 'Counting since'), { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
+  }
+  if (part === 'stats/join' && request.method === 'POST') {
+    // Plain text JSON (no "may I?" request first); sendBeacon delivers it even while the page closes.
+    let report: unknown = null;
+    try {
+      report = JSON.parse((await readSmall(request, 500)) ?? '');
+    } catch {
+      /* not a report */
+    }
+    await statsOf(env).joinReport(report);
+    return cors(request, Response.json({ ok: true }));
+  }
+  if (request.headers.get('Upgrade') !== 'websocket') return new Response('Expected a WebSocket', { status: 426 });
+
+  if (part === 'new') {
+    // A fresh code nobody is using: the room's Durable Object says no if its code is taken.
+    for (let i = 0; i < 20; i++) {
+      const code = generateRoomCode(() => false);
+      const response = await env.ROOMS.get(env.ROOMS.idFromName(code)).fetch(new Request(`${url.origin}/open?code=${code}&${url.searchParams}`, request));
+      if (response.status !== 409) return response;
+    }
+    return new Response('No free room code', { status: 503 });
+  }
+
+  if (!isValidRoomCode(part)) return new Response('Bad room code', { status: 404 });
+  const code = normalizeRoomCode(part);
+  // Coming back to a seat (ticket) needs no second check.
+  if (accountsMode(env) === 'on' && !url.searchParams.get('ticket')) {
+    const deps = accountDeps(env, url);
+    if (!deps || !(await isSignedIn(request, deps))) return refuseJoin('SIGN_IN');
+  }
+  return env.ROOMS.get(env.ROOMS.idFromName(code)).fetch(new Request(`${url.origin}/join?code=${code}&${url.searchParams}`, request));
+}
 
 /**
  * One party room. Lives in memory while the TV or a phone is connected (sockets keep it awake).

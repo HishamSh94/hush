@@ -22,6 +22,14 @@ export interface AccountStatus {
   me: AccountInfo | null;
 }
 
+/** GET /auth/security: how the account is protected. */
+export interface AccountSecurity {
+  /** False for an account that only uses Google. */
+  password: boolean;
+  /** A password sign-in also needs a code we email. */
+  twoStep: boolean;
+}
+
 export type AccountError =
   | 'BAD_EMAIL'
   | 'BAD_NAME'
@@ -62,20 +70,40 @@ export function ageOn(birthday: string, now: number): number {
   return today.slice(5, 10) < birthday.slice(5) ? years - 1 : years;
 }
 
+/** Words that so many people use that "word + a few numbers" is guessed at once. */
+const COMMON_WORDS = new Set(
+  ('password passwort parola qwerty qwertyuiop azerty asdfgh asdfghjkl zxcvbn zxcvbnm iloveyou welcome letmein admin administrator ' +
+    'login master secret monkey dragon sunshine princess football soccer baseball basketball superman batman pokemon minecraft ' +
+    'fortnite liverpool barcelona realmadrid arsenal chelsea ronaldo messi hushparty hush party test tester guest user changeme ' +
+    'summer winter spring autumn january february march april june july august september october november december ' +
+    'habibi habibti allah mohammad mohammed muhammad ahmad ahmed palestine jordan amman').split(' '),
+);
+/** Letters people swap for look-alikes: "P@ssw0rd" is still "password". */
+const LOOKALIKE: Record<string, string> = { '0': 'o', '1': 'i', '3': 'e', '4': 'a', '5': 's', '7': 't', '@': 'a', $: 's', '!': 'i' };
+
 const COMMON = new Set(
   ('password password1 password123 passw0rd 12345678 123456789 1234567890 87654321 11223344 12341234 qwertyui qwerty123 ' +
     'qwertyuiop 1q2w3e4r 1qaz2wsx iloveyou sunshine princess football baseball superman letmein1 welcome1 admin123 ' +
     'abcd1234 abc12345 asdfghjk asdf1234 hushparty hushparty1').split(' '),
 );
 
-/** May this be a password? Long enough, not one everybody guesses first, not the email address itself. */
+/** One of the passwords that guessing programs try first? */
+function easyToGuess(low: string, email: string): boolean {
+  if (COMMON.has(low) || new Set(low).size < 5) return true; // also "aaaaaaaa", "12121212"
+  if (/^\d+$/.test(low) && low.length < 12) return true; // a birthday or a phone number
+  const ends = /^[^\p{L}]+|[^\p{L}]+$/gu;
+  const plain = (text: string) => text.replace(/[013457@$!]/g, (c) => LOOKALIKE[c]!);
+  if (COMMON_WORDS.has(low.replace(ends, '')) || COMMON_WORDS.has(plain(low.replace(/[\d\W_]+$/u, '')))) return true;
+  // The email address, or its first part with little around it.
+  const [address, mine = ''] = [email.trim().toLowerCase(), email.trim().toLowerCase().split('@')[0]];
+  return low === address || (mine.length >= 4 && low.includes(mine) && low.length - mine.length < 4);
+}
+
+/** May this be a password? Long enough, and not one that is easy to guess. */
 export function passwordOk(password: string, email: string): boolean {
-  const low = password.toLowerCase();
   return (
     password.length >= PASSWORD_MIN &&
     password.length <= PASSWORD_MAX &&
-    !COMMON.has(low) &&
-    !/^(.)\1*$/u.test(password) &&
-    low !== email.trim().toLowerCase()
+    !easyToGuess(password.toLowerCase(), email)
   );
 }

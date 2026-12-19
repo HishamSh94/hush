@@ -94,6 +94,9 @@ export interface RoomKeeping {
   saved?: SavedRoom;
 }
 
+/** Far longer than anything our own pages send. */
+export const MAX_MESSAGE_LENGTH = 16_000;
+
 export class PartyCore {
   /** How long a dropped phone (or the TV) keeps its place. Tests shorten it. */
   holdMs = RECONNECT_SECONDS * 1000;
@@ -345,7 +348,7 @@ export class PartyCore {
       seat.burstStart = now;
       seat.burst = 0;
     }
-    if (++seat.burst > MAX_MESSAGES_PER_SECOND) {
+    if (++seat.burst > MAX_MESSAGES_PER_SECOND || raw.length > MAX_MESSAGE_LENGTH) {
       // Flooding: cut the socket (the phone reconnects; its seat is held).
       const peer = seat.peer;
       if (peer) {
@@ -602,7 +605,8 @@ export class PartyCore {
   // ---------- Helpers ----------
 
   private newSeat(id: string): Seat {
-    const secret = Array.from({ length: 4 }, () => Math.floor(this.clock.random() * 2 ** 32).toString(36)).join('');
+    // Whoever knows it can take the seat: real randomness, never the games' own (predictable) numbers.
+    const secret = [...crypto.getRandomValues(new Uint32Array(4))].map((n) => n.toString(36)).join('');
     return { id, secret, peer: null, lastSeen: this.clock.now(), burst: 0, burstStart: 0, cancelHold: null };
   }
 

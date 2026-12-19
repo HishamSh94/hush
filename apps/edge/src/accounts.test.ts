@@ -106,7 +106,7 @@ async function signIn(p: ReturnType<typeof phone>, email = 'sara@example.com', n
   return result;
 }
 
-const TABLES = ['accounts', 'account_secrets', 'sessions', 'requests', 'limits'];
+const TABLES = ['accounts', 'account_secrets', 'two_step', 'sessions', 'requests', 'limits'];
 const everything = () => JSON.stringify(TABLES.map((t) => store.sqlite.prepare(`SELECT * FROM ${t}`).all()));
 const wrong = (code: string) => (code === '000000' ? '000001' : '000000');
 
@@ -526,4 +526,112 @@ describe('the hourly clean-up', () => {
     await cleanUpAccounts(store.db, now);
     expect([store.count('sessions'), store.count('accounts'), store.count('account_secrets')]).toEqual([0, 1, 1]);
   });
+});
+
+describe('two-step sign-in', () => {
+  const login = (p: ReturnType<typeof phone>) => p.post('/auth/signin', { email: 'sara@example.com', password: PASSWORD, language: 'ar' });
+
+  it('when switched on, the right password only gets a code, and the code signs in', async () => {
+    const owner = phone(deps);
+    await signIn(owner);
+    expect((await owner.post('/auth/security', { twoStep: true })).body).toEqual({ password: true, twoStep: true });
+    now += CODE_PAUSE_MS;
+    const other = phone(deps);
+    const answer = await login(other);
+    expect(answer.body).toEqual({ ticket: expect.any(String) });
+    expect(other.jar.size).toBe(0);
+    expect(await other.me()).toBeNull();
+    expect(sent.at(-1)).toMatchObject({ email: 'sara@example.com', language: 'ar' });
+    const ticket = answer.body.ticket as string;
+    expect((await other.post('/auth/verify', { ticket, code: wrong(sent.at(-1)!.code) })).body).toEqual({ error: 'WRONG_CODE' });
+    expect((await other.post('/auth/verify', { ticket, code: sent.at(-1)!.code })).body).toMatchObject({ me: { name: 'Sara' } });
+    expect(await owner.me()).not.toBeNull(); // the other phones stay signed in
+    expect((await owner.post('/auth/security', { twoStep: false })).body).toEqual({ password: true, twoStep: false });
+    expect((await login(phone(deps))).body).toHaveProperty('me');
+  });
+
+  it('a wrong password sends no code, and only a signed-in phone can switch it', async () => {
+    const owner = phone(deps);
+    await signIn(owner);
+    await owner.post('/auth/security', { twoStep: true });
+    const before = sent.length;
+    expect((await phone(deps).post('/auth/signin', { email: 'sara@example.com', password: 'wrong-horse-7' })).status).toBe(401);
+    expect(sent).toHaveLength(before);
+    expect((await phone(deps).post('/auth/security', { twoStep: false })).status).toBe(401);
+    expect((await phone(deps).get('/auth/security')).status).toBe(401);
+    expect((await owner.post('/auth/security', { twoStep: 'no' })).body).toMatchObject({ twoStep: true });
+    await owner.post('/auth/delete');
+    expect(store.count('two_step')).toBe(0);
+  });
+});
+
+describe('attacks', () => {
+  it('a new password makes every other code for that address worthless', async () => {
+    await signIn(phone(deps));
+    const fresh = { email: 'sara@example.com', password: 'green-horse-8' };
+    const first = await ask(phone(deps), fresh, '/auth/reset');
+    const second = await ask(phone(deps), { ...fresh, password: 'red-horse-9' }, '/auth/reset');
+    expect((await phone(deps).post('/auth/verify', second)).status).toBe(200);
+    expect((await phone(deps).post('/auth/verify', first)).body).toEqual({ error: 'CODE_EXPIRED' });
+  });
+
+  it('SQL in any field is just text', async () => {
+    await signIn(phone(deps));
+    const evil = ["' OR 1=1 --", "x'; DROP TABLE accounts; --", '" OR ""="', "sara@example.com' --"];
+    for (const text of evil) {
+      const p = phone(deps);
+      await p.post('/auth/signin', { email: text, password: text });
+      await p.post('/auth/signin', { email: 'sara@example.com', password: text });
+      await p.post('/auth/verify', { ticket: text, code: text });
+      await p.post('/auth/again', { ticket: text });
+      p.jar.set('__Host-hush', encodeURIComponent(text));
+      expect(await p.me()).toBeNull();
+    }
+    expect(store.count('accounts')).toBe(1);
+  });
+
+  it('wrong types are refused without a server error', async () => {
+    const odd: unknown[] = [null, 5, [], {}, true, { toString: 'x' }, 'x'.repeat(5000)];
+    for (const value of odd) {
+      for (const path of ['create', 'reset', 'signin', 'verify', 'again', 'profile', 'security']) {
+        const body = { name: value, birthday: value, email: value, password: value, ticket: value, code: value, twoStep: value };
+        const result = await phone(deps).post(`/auth/${path}`, body);
+        expect([400, 401, 413, 429], `${path} ${String(JSON.stringify(value)).slice(0, 20)}`).toContain(result.status);
+      }
+    }
+  });
+
+  it('refuses a huge form without reading it all', async () => {
+    const result = await phone(deps).post('/auth/signin', { email: 'sara@example.com', password: 'x'.repeat(100_000) });
+    expect(result.status).toBe(413);
+  });
+
+  it("changing one's own account never touches another", async () => {
+    const [sara, omar] = [phone(deps), phone(deps)];
+    await signIn(sara);
+    await signIn(omar, 'omar@example.com', 'Omar');
+    const id = (store.sqlite.prepare("SELECT id FROM accounts WHERE email = 'sara@example.com'").get() as { id: string }).id;
+    await omar.post('/auth/profile', { name: 'Hacked', id, account_id: id, email: 'sara@example.com' });
+    await omar.post('/auth/security', { twoStep: true, account_id: id });
+    await omar.post('/auth/delete', { id, account_id: id, email: 'sara@example.com' });
+    expect(await sara.me()).toMatchObject({ name: 'Sara', email: 'sara@example.com' });
+    expect(store.count('accounts')).toBe(1);
+  });
+
+  it('a new address in the same IPv6 home gives no fresh tries', async () => {
+    await signIn(phone(deps));
+    const guess = (i: number) => phone(deps, `2001:db8:1:2::${i.toString(16)}`).post('/auth/signin', { email: 'sara@example.com', password: `guess-no-${i}` });
+    for (let i = 1; i <= LIMITS.triesPerEmailHour; i++) expect((await guess(i)).status).toBe(401);
+    expect((await guess(99)).status).toBe(429);
+  });
+
+  it('emails the owner once when wrong passwords keep coming, without saying whose', async () => {
+    const mails: string[] = [];
+    deps.alert = async (subject, text) => void mails.push(`${subject} ${text}`);
+    await signIn(phone(deps));
+    for (let i = 0; i < 60; i++) await phone(deps, `9.9.9.${i}`).post('/auth/signin', { email: 'sara@example.com', password: `guess-no-${i}` });
+    expect(mails).toHaveLength(1);
+    expect(mails[0]).toContain('wrong password');
+    expect(mails[0]).not.toMatch(/sara|guess-no/);
+  }, 30_000);
 });

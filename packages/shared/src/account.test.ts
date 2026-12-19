@@ -33,4 +33,11 @@ describe('passwords', () => {
   });
 });
 
+it('refuses well-known words with a little decoration, and takes real ones', () => {
+  for (const p of ['P@ssw0rd!', 'password2026', 'Welcome2026!', 'qwerty!!99', 'Barcelona10', '15031999', '0791234567', 'abababab', 'sara.k2026', '1234Football']) {
+    expect(passwordOk(p, 'sara.k2@example.com'), p).toBe(false);
+  }
+  for (const p of ['7 camels by the sea', 'Password-for-my-tv', 'mW4!xq9Lr2', 'قهوة الصباح']) expect(passwordOk(p, 'sara@example.com'), p).toBe(true);
+});
+
 it('keeps only the digits', () => expect(onlyDigits('٤8-۱x')).toBe('481'));

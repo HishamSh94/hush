@@ -211,8 +211,12 @@ function PhoneApp({ onRoomLanguage }: { onRoomLanguage: (language: RoomSnapshot[
     });
   }, [enter]);
 
+  /** Set by the first try to join, by itself or with the button: never go in by itself after that (a second seat). */
+  const wentStraightIn = useRef(false);
+
   const join = useCallback(
     async (newCode: string, newName: string, newAvatar: AvatarId | null) => {
+      wentStraightIn.current = true;
       setCode(newCode);
       setName(newName);
       setAvatar(newAvatar);
@@ -240,10 +244,8 @@ function PhoneApp({ onRoomLanguage }: { onRoomLanguage: (language: RoomSnapshot[
   );
 
   // Signed in, and here from the QR code: straight into the room (once; if it fails, the form says why).
-  const wentStraightIn = useRef(false);
   useEffect(() => {
     if (!me?.name || screen.kind !== 'form' || wentStraightIn.current || !isValidRoomCode(code)) return;
-    wentStraightIn.current = true;
     void join(code, me.name, me.avatar);
   }, [me, screen.kind, code, join]);
 

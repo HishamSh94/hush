@@ -246,12 +246,14 @@ export function SignIn({ roomCode, ways, failure: firstFailure, onSignedIn }: Pr
     if (wrong) return;
     setBusy(true);
     try {
-      if (step === 'signin') return onSignedIn(await signInWith(email, password));
-      const from = step === 'create' ? 'create' : 'reset';
-      const ticket =
-        from === 'create'
-          ? await createAccount({ name, birthday, email, password }, language)
-          : await newPassword(email, password, language);
+      const from = step === 'create' || step === 'signin' ? step : 'reset';
+      let ticket: string;
+      if (from === 'signin') {
+        const answer = await signInWith(email, password, language);
+        if (answer.me) return onSignedIn(answer.me);
+        ticket = answer.ticket; // two-step sign-in: the code we emailed comes next
+      } else if (from === 'create') ticket = await createAccount({ name, birthday, email, password }, language);
+      else ticket = await newPassword(email, password, language);
       const next: Waiting = { email: email.trim(), ticket, from, sentAt: Date.now() };
       saveWaiting(next);
       setWaiting(next);

@@ -1,5 +1,5 @@
 // The phone's side of player accounts (the server's side: apps/edge/src/accounts.ts).
-import { ACCOUNTS, type AccountError, type AccountInfo, type AccountStatus, type AvatarId, type RoomLanguage } from '@hush/shared';
+import { ACCOUNTS, type AccountError, type AccountInfo, type AccountSecurity, type AccountStatus, type AvatarId, type RoomLanguage } from '@hush/shared';
 import { usingEdgeServer } from '@hush/sdk';
 import { edgeServerUrl } from './site.ts';
 
@@ -69,8 +69,11 @@ export const newPassword = async (email: string, password: string, language: Roo
   (await ask<{ ticket: string }>('reset', { email, password, language })).ticket;
 export const sendAgain = (ticket: string, language: RoomLanguage) => ask<object>('again', { ticket, language });
 export const verifyCode = async (ticket: string, code: string) => (await ask<{ me: AccountInfo }>('verify', { ticket, code })).me;
-export const signInWith = async (email: string, password: string) =>
-  (await ask<{ me: AccountInfo }>('signin', { email, password })).me;
+/** Signed in ("me"), or a ticket: this account also wants the code we just emailed. */
+export const signInWith = (email: string, password: string, language: RoomLanguage) =>
+  ask<{ me: AccountInfo; ticket?: undefined } | { ticket: string; me?: undefined }>('signin', { email, password, language });
+export const accountSecurity = () => ask<AccountSecurity>('security');
+export const setTwoStep = (twoStep: boolean) => ask<AccountSecurity>('security', { twoStep });
 export const saveProfile = async (change: { name?: string; avatar?: AvatarId }) =>
   (await ask<{ me: AccountInfo }>('profile', change)).me;
 export const signOut = () => ask<object>('signout', {});
@@ -101,7 +104,7 @@ const WAITING_MS = 10 * 60_000;
 export interface Waiting {
   email: string;
   ticket: string;
-  from: 'create' | 'reset';
+  from: 'create' | 'reset' | 'signin';
   sentAt: number;
 }
 
