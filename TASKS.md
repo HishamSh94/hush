@@ -309,6 +309,7 @@ Players log in; the TV never does. The game is free for 2 players. One Hero in t
       - [ ] Before 'on': publish the app at Google (Audience page; while "Testing", only listed test users get in)
       - [x] Real emails connected (2026-12-19): Cloudflare Email Sending for hushparty.app (free plan: confirmed addresses only)
       - [x] Cloudflare $5/month plan bought by the owner (2026-12-19)
+      - [x] Owner tried the new sign-up on the live site (2026-12-19): form, emailed code, sign out, sign in with the password, delete
       - [ ] Check that a code from the site reaches an address that is not confirmed in Cloudflare (a direct Cloudflare test email was accepted 2026-12-19, minutes after the upgrade)
       - [x] Owner signed in with an email code on the live site (2026-12-19, an address confirmed in Cloudflare)
       - [x] (2026-12-19) Create account with name, date of birth (13+), email, password, confirm, then the emailed code; sign in with
