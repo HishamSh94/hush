@@ -25,11 +25,12 @@ const reports = /SENTRY_DSN_WEB = 'https:\/\/\w+@([\w.]+\.sentry\.io)\//.exec(re
 if (!reports) throw new Error('No Sentry address found: check SENTRY_DSN_WEB and the Content-Security-Policy');
 const policy = [
   "default-src 'self'",
-  "script-src 'self'",
+  // Cloudflare adds its own visitor statistics (Web Analytics) to the pages; nothing else from outside may run.
+  "script-src 'self' https://static.cloudflareinsights.com",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data:",
   "font-src 'self' data:",
-  `connect-src 'self' wss://hushparty.app wss://www.hushparty.app https://${reports}`,
+  `connect-src 'self' wss://hushparty.app wss://www.hushparty.app https://${reports} https://cloudflareinsights.com`,
   "object-src 'none'",
   "base-uri 'none'",
   "form-action 'self'",
