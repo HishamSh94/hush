@@ -19,7 +19,7 @@ const TEXT = texts(
     title: `${APP_NAME}: party games on your TV, played with your phones`,
     players: (min: number, max: number) => (min === max ? `${min} players` : `${min}–${max} players`),
     headline: 'Party games on your TV. Phones are the controllers.',
-    lead: "No app to install and no sign-up. Open Hush Party on a TV or computer, friends join with their phones, and you're playing in a minute.",
+    lead: "No app to install. Open Hush Party on a TV or computer, friends join with their phones and a free account, and you're ready to play. Ages 13 and up.",
     join: 'Join a game',
     hosting: 'Hosting? Open hushparty.app on your TV or computer.',
     start: 'Start a party on this screen',
@@ -49,7 +49,7 @@ const TEXT = texts(
         ? arCount(min, 'لاعب واحد', 'لاعبان', 'لاعبين', 'لاعبًا')
         : `من ${min} إلى ${max} ${max <= 10 ? 'لاعبين' : 'لاعبًا'}`,
     headline: 'ألعاب جماعية على التلفاز، والهواتف هي أجهزة التحكم.',
-    lead: 'بلا تطبيق تنزّله وبلا تسجيل. افتح هش بارتي على التلفاز أو الكمبيوتر، ينضم أصدقاؤك بهواتفهم، وتبدأون اللعب خلال دقيقة.',
+    lead: 'بلا تطبيق تنزّله. افتح هش بارتي على التلفاز أو الكمبيوتر، ينضم أصدقاؤك بهواتفهم وبحساب مجاني، وتبدأون اللعب. لعمر 13 عامًا فما فوق.',
     join: 'ادخل لعبة',
     hosting: 'تستضيف الحفلة؟ افتح hushparty.app على التلفاز أو الكمبيوتر.',
     start: 'ابدأ حفلة على هذه الشاشة',

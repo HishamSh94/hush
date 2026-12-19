@@ -9,7 +9,7 @@ is the CONTROLLER. Players join a room with a QR code or a 4-letter PIN. The pla
 (quiz, bluff, guess-the-word, reflex, later drawing and team games). Players log in (Google, or email + password; Apple later) on
 their phone; the TV needs no login. Free for 2 players; one player with the paid "Hero" plan (day / month / year)
 lets the room play with more, and the Hero is the party leader by default (docs/DECISIONS.md #22).
-Planned: everyone needs an account to play, 13+ (#35; until it is switched on, all play without one). The Hero must be an adult. Prices: #31.
+Everyone needs an account to play, 13+ (#35; switched on 2026-12-20). The Hero must be an adult. Prices: #31.
 Full plan: docs/Party-Game-Platform-Product-Document.pdf
 
 ## Language policy
@@ -34,7 +34,7 @@ Full plan: docs/Party-Game-Platform-Product-Document.pdf
 - Realtime server: Node + Colyseus. All game code talks to the server only through the Game SDK
   (packages/sdk) so the transport can be swapped later.
 - Player accounts: our own, on Cloudflare (D1 database, apps/edge/src/accounts.ts; #36), behind ACCOUNTS in
-  packages/shared/src/site.ts ('test' since 2026-12-19: only with ?accounts=on; 'on' only when the owner says so). Try at home: npm run dev:accounts. Payments (Phase 2): Stripe on web, Google Play Billing in apps.
+  packages/shared/src/site.ts ('on' since 2026-12-20). At home: npm run dev plays without accounts, npm run dev:accounts with them. Payments (Phase 2): Stripe on web, Google Play Billing in apps.
 - Google TV app (Phase 2): Kotlin shell with WebView around the host web app.
 - Mobile app (Phase 2): Capacitor wrapper around the controller web app.
 

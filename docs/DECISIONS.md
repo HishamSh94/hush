@@ -127,6 +127,7 @@
     The Colyseus code stays in the repo for now, because many room tests run on it.
 39. Player names stay out of the logs (2026-12-19, Claude): Cloudflare's line-per-request log is off, because the address a phone
     uses to join holds the typed name. Only the lines our own code writes are kept.
+40. Accounts are on for everyone (2026-12-20, owner). Phones must sign in to join; the TV still needs no login.
 
 ## Open questions
 - None right now.

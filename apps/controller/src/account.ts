@@ -8,7 +8,9 @@ const TEST_KEY = 'hush.accounts';
 /** Does this phone see the sign-in screens? (See ACCOUNTS in packages/shared/src/site.ts.) */
 export function accountsWanted(): boolean {
   if (!usingEdgeServer()) return false; // the standby server has no accounts
-  if (import.meta.env.VITE_ACCOUNTS === 'on' || ACCOUNTS === 'on') return true;
+  if (import.meta.env.VITE_ACCOUNTS === 'on') return true;
+  if (import.meta.env.DEV) return false; // at home: only with npm run dev:accounts
+  if (ACCOUNTS === 'on') return true;
   if (ACCOUNTS !== 'test') return false;
   try {
     const asked = new URLSearchParams(location.search).get('accounts');

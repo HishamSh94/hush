@@ -20,10 +20,11 @@ export const DEFAULT_GAME_SERVER: 'edge' | 'render' = 'edge';
  *   'off'   nobody sees them, everyone plays without one
  *   'test'  only phones opened once with ?accounts=on see the sign-in screens; everyone else plays as before
  *   'on'    everyone needs an account to join a room
- * Before 'on': the checklist in TASKS.md (Phase 2). At home: npm run dev:accounts.
+ * 'on' since 2026-12-20 (owner). To go back: change it to 'test' and push.
+ * At home: npm run dev plays without accounts, npm run dev:accounts with them.
  */
 export type AccountsMode = 'off' | 'test' | 'on';
-export const ACCOUNTS = 'test' as AccountsMode;
+export const ACCOUNTS = 'on' as AccountsMode;
 
 /** Where the TV page is on the website. */
 export const TV_PATH = '/tv/';

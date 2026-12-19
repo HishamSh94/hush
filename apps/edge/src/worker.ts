@@ -28,11 +28,11 @@ interface Env {
   /** Google sign-in keys. The secret is set in the Cloudflare dashboard, never in the repo. */
   GOOGLE_CLIENT_ID?: string;
   GOOGLE_CLIENT_SECRET?: string;
-  /** At home only (npm run dev:accounts): switches accounts on for this computer. */
+  /** At home only: 'on' with npm run dev:accounts, 'off' with npm run dev. */
   DEV_ACCOUNTS?: string;
 }
 
-const accountsMode = (env: Env) => (env.DEV_ACCOUNTS === 'on' ? 'on' : ACCOUNTS);
+const accountsMode = (env: Env) => (env.DEV_ACCOUNTS === 'on' || env.DEV_ACCOUNTS === 'off' ? env.DEV_ACCOUNTS : ACCOUNTS);
 
 function accountDeps(env: Env, url: URL): AccountDeps | null {
   if (!env.ACCOUNTS_DB) return null;

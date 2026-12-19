@@ -336,9 +336,10 @@ Players log in; the TV never does. The game is free for 2 players. One Hero in t
 - [ ] Payments: Stripe on the website; Google Play / Apple in-app purchase inside the phone apps (their store rules)
       Owner opens the Stripe account; nothing is charged until the owner switches it on
 - [ ] Privacy policy + terms updated for accounts and payments (before charging anyone); add the governing country
-- [ ] Before accounts become required (lawyer check: done 2026-12-20): more than 200 emails a day (ask Cloudflare:
-      Manage account > Settings > Limits; owner: later), (publishing at Google: done 2026-12-20),
-      and the home page must stop saying "no sign-up" (Landing.tsx, both languages)
+- [x] Accounts switched on for everyone (owner, 2026-12-20): ACCOUNTS = 'on' in packages/shared/src/site.ts ('test' + push to go back).
+      Home page no longer says "no sign-up". npm run dev still plays without accounts; npm run dev:accounts with them
+- [ ] Ask Cloudflare for more than 200 emails a day (dash.cloudflare.com/?to=/:account/limits-usage > Request increase)
+- [ ] See one emailed code arrive at an address that is not the owner's (Cloudflare allows any address; only the owner's were used so far)
 
 ## Phase 2 - Owner admin dashboard (owner 2026-12-16)
 A private page at hushparty.app/admin, only for the owner.
