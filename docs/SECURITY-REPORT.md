@@ -62,7 +62,7 @@ During the work, the new page rules stopped Cloudflare's visitor statistics for 
 | What | Why | Severity |
 |---|---|---|
 | Two-step login for the Cloudflare account (owner only); check GitHub and Google too | Whoever gets that password owns the site and all player data | High |
-| Cloudflare's visitor statistics are on, but the privacy page says "no tracking" and doesn't name them | Turn them off, or add a line (then a new lawyer check) | Medium |
+| Lawyer check of two additions to the privacy page: visitor statistics (owner keeps them on) and codes for two-step sign-in | The page said "no tracking" and didn't name the statistics; corrected 2026-12-20 | Medium |
 | Close the second address of the site (workers.dev) and the preview addresses | They bypass the domain's settings | Low |
 | Oldest allowed encryption: TLS 1.0 → 1.2 | Very old devices could no longer open the site | Low |
 | DNSSEC on | Protects the domain name against forged answers | Low |

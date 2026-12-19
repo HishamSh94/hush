@@ -1,8 +1,9 @@
-// The Arabic privacy policy and terms of use. The version with accounts was checked by a lawyer (owner, 2026-12-20).
+// The Arabic privacy policy and terms of use. The version with accounts was checked by a lawyer (owner, 2026-12-20),
+// except what was added later (see Legal.tsx).
 // The older version (no accounts) was not: it keeps its "draft" note, and goes away when accounts are switched on.
 // Change both languages together, and ask the owner to have changes checked.
 import { ACCOUNT_AGE, APP_NAME, PASSWORD_MIN, SITE } from '@hush/shared';
-import { LAST_UPDATED_AR, MIN_AGE, Page, mail, type Version } from './Legal.tsx';
+import { LAST_UPDATED_AR, MIN_AGE, PRIVACY_UPDATED_AR, Page, mail, type Version } from './Legal.tsx';
 
 const site = <span dir="ltr">{SITE.url.replace('https://', '')}</span>;
 const name = <span dir="ltr">{APP_NAME}</span>;
@@ -16,7 +17,7 @@ const draft = (page: string) => (
 
 export function PrivacyPolicyAr({ withAccounts }: Version) {
   return (
-    <Page title="سياسة الخصوصية" date={`آخر تحديث: ${LAST_UPDATED_AR}`} draft={!withAccounts && draft('سياسة الخصوصية')}>
+    <Page title="سياسة الخصوصية" date={`آخر تحديث: ${PRIVACY_UPDATED_AR}`} draft={!withAccounts && draft('سياسة الخصوصية')}>
       <p>
         {name} ({site}) لعبة جماعية تُلعب على شاشة التلفاز باستخدام الهواتف. يديرها فريق {name} («نحن»). توضّح هذه
         الصفحة ما المعلومات التي تستخدمها اللعبة، ولماذا، وإلى متى.
@@ -33,7 +34,8 @@ export function PrivacyPolicyAr({ withAccounts }: Version) {
         ) : (
           <li>لا تحتاج إلى حساب لكي تلعب.</li>
         )}
-        <li>لا إعلانات ولا تتبّع، ولا ملفات تعريف ارتباط (كوكيز) لأي منهما.</li>
+        <li>لا إعلانات، ولا ملفات تعريف ارتباط (كوكيز) للإعلانات أو الإحصاءات. ولا نتتبّعك في مواقع أخرى.</li>
+        <li>نحسب عدد زيارات صفحاتنا دون أن نعرف من أنت.</li>
         <li>نحسب كيف تسير الألعاب (مثل الوقت الذي يستغرقه الانضمام) كأرقام مجردة لا تتضمن هويتك أبدًا.</li>
         <li>إذا تعطلت اللعبة، ترسل إلينا تقرير خطأ لنصلحها. لا يتضمن التقرير اسمك ولا إجاباتك أبدًا.</li>
         <li>لا نبيع معلوماتك ولا نشاركها لأغراض إعلانية أبدًا.</li>
@@ -51,7 +53,7 @@ export function PrivacyPolicyAr({ withAccounts }: Version) {
           <p>يمكنك إنشاء حساب ببريدك الإلكتروني أو عبر Google. نحفظ ما يلي:</p>
           <ul>
             <li>
-              <strong>بريدك الإلكتروني</strong>، لتسجيل دخولك، ولنرسل إليك رمزًا عند إنشاء الحساب أو اختيار كلمة مرور جديدة،
+              <strong>بريدك الإلكتروني</strong>، لتسجيل دخولك، ولنرسل إليك رمزًا عند إنشاء الحساب أو اختيار كلمة مرور جديدة أو الدخول بخطوتين،
               وللرد عليك إذا راسلتنا. لا يراه اللاعبون الآخرون أبدًا، ولا نرسل إعلانات.
             </li>
             <li>
@@ -132,10 +134,18 @@ export function PrivacyPolicyAr({ withAccounts }: Version) {
         IP، ولا شيء يدل عليك أو على هاتفك. تبقى على خادم اللعبة ولا نشاركها مع أحد.
       </p>
 
+      <h3>إحصاءات الزيارات</h3>
+      <p>
+        لنعرف عدد الزوار وسرعة تحميل الصفحات نستخدم خدمة <span dir="ltr">Cloudflare Web Analytics</span>. يخبرها برنامج صغير
+        من <span dir="ltr">Cloudflare</span> بالصفحة التي فُتحت (وقد يتضمن عنوانها رمز الغرفة)، ومدة تحميلها، والموقع الذي
+        جئت منه، ونوع متصفحك وجهازك، وبلدك. لا تستخدم هذه الخدمة ملفات كوكيز ولا تخزّن شيئًا على جهازك، وتقول{' '}
+        <span dir="ltr">Cloudflare</span> إنها لا تحتفظ بعنوان IP الخاص بك. نرى المجاميع فقط، ولا نرى من أنت أبدًا.
+      </p>
+
       <h2>من يساعدنا في تشغيل اللعبة</h2>
       <ul>
         <li>
-          <strong dir="ltr">Cloudflare</strong> تعرض الموقع وتشغّل خادم اللعبة
+          <strong dir="ltr">Cloudflare</strong> تعرض الموقع وتحسب الزيارات وتشغّل خادم اللعبة
           {withAccounts && '، وتخزّن الحسابات (في أوروبا)، وترسل رسائلنا الإلكترونية'}.
         </li>
         {withAccounts && (
@@ -148,7 +158,8 @@ export function PrivacyPolicyAr({ withAccounts }: Version) {
         </li>
       </ul>
       <p>
-        قد يعالج هؤلاء المزوّدون البيانات في دول غير دولتك. لا يحمّل الموقع أي خطوط أو برامج أو صور من أي جهة أخرى، وتُرسل
+        قد يعالج هؤلاء المزوّدون البيانات في دول غير دولتك. باستثناء برنامج الإحصاءات من{' '}
+        <span dir="ltr">Cloudflare</span>، لا يحمّل الموقع أي خطوط أو برامج أو صور من أي جهة أخرى، وتُرسل
         تقارير الأخطاء مباشرة من الصفحة إلى <span dir="ltr">Sentry</span>.
       </p>
 

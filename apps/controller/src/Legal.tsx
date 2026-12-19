@@ -1,9 +1,11 @@
 // The privacy policy (/privacy) and the terms of use (/terms).
-// Plain-language, written for how Hush Party works today: no payments, no ads, no tracking.
+// Plain-language, written for how Hush Party works today: no payments, no ads,
+// only Cloudflare's cookie-free visitor statistics (owner keeps them on, 2026-12-20).
 // Two versions in one: `withAccounts` (accounts, 13+) is what everybody gets once ACCOUNTS is 'on'. Until then only
 // phones opened with ?accounts=on see it, which is also how the owner and the lawyer read it: /privacy?accounts=on.
 // Update both pages (and LAST_UPDATED) BEFORE adding the Hero plan, analytics or anything else that collects data.
-// A lawyer checked the version with accounts in both languages (owner, 2026-12-20). Change both languages together.
+// A lawyer checked the version with accounts in both languages (owner, 2026-12-20), but not yet what was added after
+// that: "Visitor statistics" and codes for two-step sign-in. Change both languages together.
 import { useEffect, useState, type ReactNode } from 'react';
 import { ACCOUNT_AGE, APP_NAME, PASSWORD_MIN, SITE } from '@hush/shared';
 import { LogoFace } from '@hush/theme/logo';
@@ -12,6 +14,9 @@ import { useLanguage } from '@hush/sdk/language';
 import { PrivacyPolicyAr, TermsOfUseAr } from './LegalAr.tsx';
 import { accountsWanted } from './account.ts';
 import { CONTACT_EMAIL } from './site.ts';
+export const PRIVACY_UPDATED = '20 December 2026';
+export const PRIVACY_UPDATED_AR = '20 ديسمبر 2026';
+/** The terms of use. */
 export const LAST_UPDATED = '19 December 2026';
 export const LAST_UPDATED_AR = '19 ديسمبر 2026';
 /** While people can play without an account. With accounts: ACCOUNT_AGE. */
@@ -61,7 +66,7 @@ export interface Version {
 
 function PrivacyPolicyEn({ withAccounts }: Version) {
   return (
-    <Page title="Privacy policy" date={`Last updated: ${LAST_UPDATED}`}>
+    <Page title="Privacy policy" date={`Last updated: ${PRIVACY_UPDATED}`}>
       <p>
         {APP_NAME} ({SITE.url.replace('https://', '')}) is a party game you play on a TV with your phones. It is run by
         the {APP_NAME} team ("we"). This page explains what information the game uses, why, and for how long.
@@ -78,7 +83,8 @@ function PrivacyPolicyEn({ withAccounts }: Version) {
         ) : (
           <li>You don't need an account to play.</li>
         )}
-        <li>No ads, no tracking, and no cookies for any of those.</li>
+        <li>No ads, and no cookies for ads or statistics. We don't follow you to other websites.</li>
+        <li>We count visits to our pages, without knowing who you are.</li>
         <li>We count how games go (for example how long joining takes) as plain numbers that never include who you are.</li>
         <li>If the game breaks, it sends us an error report so we can fix it. It never includes your name or answers.</li>
         <li>We never sell or share your information for advertising.</li>
@@ -96,8 +102,8 @@ function PrivacyPolicyEn({ withAccounts }: Version) {
           <p>You can create an account with your email address or with Google. We keep:</p>
           <ul>
             <li>
-              <strong>Your email address</strong>, to sign you in, to send you a code when you create an account or
-              choose a new password, and to answer you if you write to us. Other players never see it, and we don't send
+              <strong>Your email address</strong>, to sign you in, to send you a code when you create an account,
+              choose a new password or use two-step sign-in, and to answer you if you write to us. Other players never see it, and we don't send
               advertising.
             </li>
             <li>
@@ -187,10 +193,18 @@ function PrivacyPolicyEn({ withAccounts }: Version) {
         that identifies you or your phone. They stay on our game server and are not shared with anyone.
       </p>
 
+      <h3>Visitor statistics</h3>
+      <p>
+        To see how many people visit and how fast the pages load, we use Cloudflare Web Analytics. A small script from
+        Cloudflare tells it which page was opened (the address can include a room code), how long it took to load, the
+        website you came from, your type of browser and device, and your country. It uses no cookies, stores nothing on
+        your device, and Cloudflare says it does not keep your IP address. We only see totals, never who you are.
+      </p>
+
       <h2>Who helps us run the game</h2>
       <ul>
         <li>
-          <strong>Cloudflare</strong> delivers the website and runs the game server
+          <strong>Cloudflare</strong> delivers the website, counts the visits and runs the game server
           {withAccounts && ', stores the accounts (in Europe), and sends our emails'}.
         </li>
         {withAccounts && (
@@ -203,8 +217,8 @@ function PrivacyPolicyEn({ withAccounts }: Version) {
         </li>
       </ul>
       <p>
-        These providers may process data in countries other than yours. The site loads no fonts, scripts or images
-        from anyone else; error reports are sent straight from the page to Sentry.
+        These providers may process data in countries other than yours. Apart from Cloudflare's statistics
+        script, the site loads no fonts, scripts or images from anyone else; error reports are sent straight from the page to Sentry.
       </p>
 
       <h2>Children</h2>

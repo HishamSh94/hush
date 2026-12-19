@@ -7,7 +7,8 @@ Easiest way: one test party with 4+ friends on hushparty.app ticks off most of t
 
 Security review (2026-12-20, done and live; docs/SECURITY-REPORT.md):
 - [ ] Turn on two-step login for your Cloudflare account, and check GitHub and Google (important)
-- [ ] Decide: visitor statistics off, or named on the privacy page
+- [x] Visitor statistics stay on (owner 2026-12-20); named on the privacy page in both languages
+- [ ] Lawyer: check the additions to the privacy page (Visitor statistics; codes for two-step sign-in), both languages
 - [ ] Decide: close the workers.dev address, TLS 1.2, DNSSEC, private statistics page, delete the old Colyseus server
 - [ ] Try the two-step switch in My account with your own account
 
