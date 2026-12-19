@@ -297,7 +297,7 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
       published Act It Out at 01:09 and Cloudflare restarted the room. Players, leader and settings are now saved and
       everyone reconnects to the lobby. Owner: no need to check for players before publishing
 - [x] Move step 4a (2026-12-19): the website no longer uses Render for anything (no standby, ?server=render works only on the PC)
-- [ ] Move step 4b: the Render service is suspended (Render > hush-party-server > Settings > Suspend), then remove the "play" DNS record
+- [x] Move step 4b (2026-12-19): owner suspended the Render service; the "play" DNS record is removed (it was: CNAME play -> hushparty.onrender.com, DNS only)
 - [ ] Move step 4c: remove the Colyseus server code (its room tests first have to move to the Cloudflare rooms)
 - [ ] Low-end device performance check (owner: time how long hushparty.app/tv takes to show the code on the TCL, first and second visit)
 
@@ -335,7 +335,7 @@ Players log in; the TV never does. The game is free for 2 players. One Hero in t
       Owner opens the Stripe account; nothing is charged until the owner switches it on
 - [ ] Privacy policy + terms updated for accounts and payments (before charging anyone); add the governing country
 - [ ] Before accounts become required: lawyer check of the new privacy policy and terms, more than 200 emails a day (ask Cloudflare:
-      Manage account > Settings > Limits; owner: later), publish the app at Google (Audience page; owner: later), the Render server off,
+      Manage account > Settings > Limits; owner: later), publish the app at Google (Audience page; owner: later),
       and the home page must stop saying "no sign-up" (Landing.tsx, both languages)
 
 ## Phase 2 - Owner admin dashboard (owner 2026-12-16)
