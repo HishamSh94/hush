@@ -107,6 +107,7 @@
     no posters, pictures, clips, music or lyrics. No religious titles.
 34. Goal Rush (2026-12-19, owner): the ball takes the colour of the player who hit it last. Two against two is a race:
     the first team to score 5 goals wins, no lives, no goal closes, and "How many lives?" is only asked with 1-2 players.
+    Goals about 16% wider (290 of the 356 long side; were 250).
 
 ## Open questions
 - None right now.

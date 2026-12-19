@@ -13,7 +13,7 @@ export const APOTHEM = 430;
 /** Half a side's length (octagon: apothem x tan 22.5°). */
 export const HALF_SIDE = APOTHEM * Math.tan(Math.PI / 8);
 /** Half the goal mouth's width. */
-export const GOAL_HALF = 125;
+export const GOAL_HALF = 145;
 /** Where the paddles slide: this far from the centre. */
 export const PADDLE_LINE = APOTHEM - 30;
 /** Half a paddle's length, and its thickness (a rounded bar: radius). */
