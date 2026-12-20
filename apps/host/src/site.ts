@@ -11,6 +11,14 @@ export function joinBase(lanHost: string): string {
   return `http://${lanHost}:${PORTS.controller}`;
 }
 
+/**
+ * True inside the Hush Party TV app (apps/tv-android adds "HushPartyTV/<version>" to its user agent),
+ * false in a browser. The TV app is only a host, so it hides "Play on this device instead".
+ */
+export function inTvApp(userAgent: string = typeof navigator === 'undefined' ? '' : navigator.userAgent): boolean {
+  return /\bHushPartyTV\/\d/.test(userAgent);
+}
+
 /** The player (join) page on this same device: for a computer that wants to play rather than host. */
 export function playerPageUrl(): string {
   if (import.meta.env.DEV) return `${location.protocol}//${location.hostname}:${PORTS.controller}/join`;

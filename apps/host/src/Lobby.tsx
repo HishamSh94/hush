@@ -6,7 +6,7 @@ import { useSoundCue } from '@hush/sdk/sound';
 import { Avatar } from '@hush/theme/avatar';
 import { QrCode } from './QrCode.tsx';
 import { GameShow } from './GameShow.tsx';
-import { playerPageUrl } from './site.ts';
+import { inTvApp, playerPageUrl } from './site.ts';
 import { serverChoiceParam } from '@hush/sdk';
 import { texts, useTexts } from '@hush/sdk/language';
 
@@ -109,9 +109,11 @@ export function Lobby({ snapshot, joinBase, presses, soundLocked }: Props) {
             {t.sound}
           </p>
         )}
-        <a className="switch-link" href={playerPageUrl()}>
-          {t.playHere}
-        </a>
+        {!inTvApp() && (
+          <a className="switch-link" href={playerPageUrl()}>
+            {t.playHere}
+          </a>
+        )}
       </section>
 
       <GameShow />
