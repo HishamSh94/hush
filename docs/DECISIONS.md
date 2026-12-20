@@ -136,7 +136,7 @@
 43. HushGames is the company name (2026-12-20, owner); the game stays Hush Party at hushparty.app, the paid plan Hush Pro.
     Later products may be Hush Kids and Hush Sports (ideas, not planned yet). The company does not exist yet: the site and
     the terms name it only once it is registered. Hush Kids would need its own rules for children's data (accounts are 13+).
-    Google Play developer name: Hush-Games, with a hyphen ("Hush Games" was not accepted, owner 2026-12-20). To be registered in Jordan.
+    Google Play developer name: Hush Party, same as the game (owner 2026-12-20; "Hush Games" was not accepted). To be registered in Jordan.
 
 ## Open questions
 - None right now.
