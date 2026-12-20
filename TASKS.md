@@ -17,7 +17,8 @@ Security review (2026-12-20, done and live; docs/SECURITY-REPORT.md):
 - [ ] Before charging money or opening store pages: a lawyer checks the name "Hush Party" (US application 97780613 for HUSH PARTY,
       filed 2023-02-03 for organizing social events; DEAD: abandoned 2024-02-05 after an objection, owner checked 2026-12-20) and "Hush Pro".
       The refusal (2023-11-02): too close to two registered US marks HUSH, 6278403 (HUSHTech, silent discos) and 7095997
-      (Hush Tours, social entertainment events); "party" was treated as descriptive. Ask BEFORE spending on the brand or store pages
+      (Hush Tours, social entertainment events); "party" was treated as descriptive. Ask BEFORE spending on the brand or store pages.
+      Ask about the whole family: HushGames (company), Hush Party, Hush Pro, later Hush Kids and Hush Sports (DECISIONS #43)
 
 Cloudflare server (2026-12-17; since step 3 every party plays on it, no ?server= needed):
 - [x] On the TV open hushparty.app/tv/?server=edge, scan the QR with 1-2 phones, play Stopwatch Challenge
