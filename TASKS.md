@@ -382,8 +382,10 @@ The apps wrap the same website, so every game and fix reaches the apps too.
   - Answer support mail about paid things within 3 business days, within 24 hours when Google calls it urgent (4.7)
   - Only names, songs, film titles and pictures we may use (11.2): ask the lawyer about the titles in Act It Out
 - [ ] Store pages: name, icon, screenshots, description, age rating, privacy details
-- [ ] Owner sets up (I give click-by-click steps): Google Play developer account ($25 one time),
-      Apple Developer account (about $99/year, the same one as Sign in with Apple)
+- [x] Google Play developer account: personal, created and paid by the owner (2026-12-20)
+  - [ ] Google has checked the owner's identity (and phone, if asked)
+  - [ ] 12+ testers with Android phones and Google accounts, 14 days in a row, before the first app can be published
+- [ ] Owner sets up (I give click-by-click steps): Apple Developer account (about $99/year, the same one as Sign in with Apple)
 
 ## Step 6 - Closed beta (weeks 23-26)
 - [ ] 20+ real sessions with feedback
