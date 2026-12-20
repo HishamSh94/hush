@@ -374,6 +374,13 @@ The apps wrap the same website, so every game and fix reaches the apps too.
 - [ ] Phone app for iPhone: Capacitor wrapper; Sign in with Apple; publish on the App Store
       Building iPhone apps needs a Mac (Xcode), or a cloud build service; decide before starting
 - [ ] Hush Pro plan inside the apps: Google Play Billing (Android) and Apple in-app purchase (iPhone), as the stores require
+- [ ] Google Play rules to follow (read 2026-12-20: Console terms, Distribution Agreement of 2025-09-15, payments policy):
+  - Decide what is free BEFORE the Android app is published: what starts free must stay free (3.7), so the 2-player limit
+    must not arrive as a surprise later. Ask the lawyer how Hush Pro should be introduced
+  - If the app sells Hush Pro, it uses Google Play billing and never mentions or links to the Stripe price (email and website may)
+  - A public web page on how to delete an account, with a link that works without the app (needed in the Data safety form)
+  - Answer support mail about paid things within 3 business days, within 24 hours when Google calls it urgent (4.7)
+  - Only names, songs, film titles and pictures we may use (11.2): ask the lawyer about the titles in Act It Out
 - [ ] Store pages: name, icon, screenshots, description, age rating, privacy details
 - [ ] Owner sets up (I give click-by-click steps): Google Play developer account ($25 one time),
       Apple Developer account (about $99/year, the same one as Sign in with Apple)
