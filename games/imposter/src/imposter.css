@@ -47,7 +47,7 @@
 .im-word-box { margin: 0; padding: 2vh 3vh; border-radius: 3vh; background: var(--paper); display: flex; flex-direction: column; gap: 0.6vh; }
 .im-word { font-size: 6vh; font-weight: 800; line-height: 1.1; }
 .im-points { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 1vh 2.4vh; font-size: 3vh; }
-@keyframes im-pop { from { scale: 0.5; opacity: 0; } to { scale: 1; opacity: 1; } }
+@keyframes im-pop { from { transform: scale(0.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .im-reveal-card { animation-duration: 0.01s; } }
 
 /* ---------- Phone ---------- */

@@ -40,15 +40,17 @@
   animation: gr-pop 0.9s ease-out both;
 }
 .gr-banner {
-  position: absolute; left: 50%; top: 50%; translate: -50% -50%; padding: 2vh 5vh; border-radius: 4vh;
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 2vh 5vh; border-radius: 4vh;
   font-size: 9vh; font-weight: 800; white-space: nowrap; max-width: 90vw; overflow: hidden; text-overflow: ellipsis;
   background: var(--yellow); color: var(--on-tone); pointer-events: none;
 }
-.gr-goal { animation: gr-pop 0.5s cubic-bezier(.2, 1.6, .4, 1) both; }
-.gr-win { background: var(--teal); animation: gr-pop 0.6s cubic-bezier(.2, 1.6, .4, 1) both; }
+.gr-goal { animation: gr-banner-pop 0.5s cubic-bezier(.2, 1.6, .4, 1) both; }
+.gr-win { background: var(--teal); animation: gr-banner-pop 0.6s cubic-bezier(.2, 1.6, .4, 1) both; }
 .gr-kick { fill: none; stroke-width: 10; animation: gr-kick 0.35s ease-out forwards; }
 
-@keyframes gr-pop { from { scale: 0.3; opacity: 0; } 60% { opacity: 1; } to { scale: 1; } }
+/* transform, not the newer translate/scale properties: TV web views from before 2022 ignore those (the banner then sat off-centre). */
+@keyframes gr-pop { from { transform: scale(0.3); opacity: 0; } 60% { opacity: 1; } to { transform: scale(1); } }
+@keyframes gr-banner-pop { from { transform: translate(-50%, -50%) scale(0.3); opacity: 0; } 60% { opacity: 1; } to { transform: translate(-50%, -50%) scale(1); } }
 @keyframes gr-kick { from { r: 30; opacity: 1; } to { r: 95; opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
   .gr-count, .gr-goal, .gr-win, .gr-kick, .gr-team-score { animation-duration: 0.01s; }
