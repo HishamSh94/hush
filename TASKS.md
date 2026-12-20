@@ -367,8 +367,10 @@ A private page at hushparty.app/admin, only for the owner.
 
 ## Phase 2 - Apps (required, owner 2026-12-16)
 The apps wrap the same website, so every game and fix reaches the apps too.
-- [ ] Google TV app: Kotlin shell with a full-screen WebView around hushparty.app/tv; TV remote works; app icon and TV banner
-      (the real fix for the remote: TV browsers like BrowseHere turn the arrows into a mouse cursor)
+- [x] Google TV app, first version (apps/tv-android, ID app.hushparty, 2026-12-20): full-screen hushparty.app/tv, opening screen with
+      the logo face and our own sound, remote arrows/OK/Back, screen stays on, icon and banner. Works on the Google TV emulator
+  - [ ] Owner tests it on the TCL TV (install steps: apps/tv-android/README.md) and says what feels wrong
+  - [ ] Then: "no internet" screen, Back asks before leaving a game, signed release build, Google Play upload (internal test)
 - [ ] Google TV app: test on the owner's TCL TV, then publish on Google Play (Android TV / Google TV section)
 - [ ] Phone app for Android: Capacitor wrapper around the player page; Google login; publish on Google Play
 - [ ] Phone app for iPhone: Capacitor wrapper; Sign in with Apple; publish on the App Store

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Hush" parent="android:Theme.Material.NoActionBar.Fullscreen">
+        <item name="android:windowBackground">@color/night</item>
+        <item name="android:colorAccent">@color/coral</item>
+    </style>
+    <color name="night">#1a1238</color>
+    <color name="coral">#ff6b5b</color>
+</resources>

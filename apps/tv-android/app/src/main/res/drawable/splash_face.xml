@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12+ system splash: the icon area is 240dp with a 160dp circle visible, so the face sits inset by a sixth. -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/logo_face"
+    android:inset="16.7%" />
