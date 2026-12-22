@@ -45,6 +45,8 @@ Play on real devices (TV + phones) and send notes:
 - [ ] Quick Quiz, Easy and Hard, both languages (Kids now has 50 Hard questions)
 - [ ] Jakaroo: 1 v Computer, then with friends; the marble picker (2+ marbles out, a 5, a 7 split, a J)
 - [ ] Clue Card (4+ players), Fake Facts, Tap Rush, Stopwatch Challenge
+- [ ] Hush Deals (new 2026-12-22): 2+ phones, a 30-minute game; buy, auction, build a floor, a bank loan, a deal;
+      check the Amman places and the Wasta / Souq card texts in both languages (games/hush-deals/src/board.ts)
 - [ ] Lock a phone mid-game for 30 s, unlock: it should rejoin by itself within a few seconds
 - [ ] Stopwatch solo: the Next round button waits 1.5 s before it can be tapped
 - [ ] Over mobile data (not Wi-Fi), at least once
@@ -260,6 +262,14 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
       guesses (the actor taps who got it, both score). Optional silly rule each turn (slow motion, like a robot…).
       Built 2026-12-19 (games/act-it-out): 140 titles per language, checked by a test. Played in the browser in
       English (teams) and Arabic (teams and everyone guesses)
+- [x] **Hush Deals** (owner 2026-12-22, DECISIONS #44): the property game with the classic rules, our own names
+      and look, set in Amman, play money in JOD. Built 2026-12-22 (games/hush-deals, design: docs/games/hush-deals-design.md):
+      2-6 players, board on the TV, money and buttons on phones (Play / My places / Deal); buy or auction, rent,
+      floors and a tower, bank loans, Wasta and Souq cards (16 each, our own texts), traffic jam, deals between
+      players, time limit 30 / 60 min or none, start money 1,500 or 2,000. Every step has a timer so a sleeping
+      phone never stops the game. Tested with fake phones (3 whole games) and played in the browser in English and Arabic
+- [ ] Hush Deals later: the classic details left out (see the design file), a computer player, moving pieces step by step
+- [ ] Lawyer: Hush Deals uses the classic property-game rules with our own names and look: fine to sell? (before Hush Pro)
 - [ ] Behind the Door, more content (the plan was about 200 per language): inventions, more players, more of each category
 - [ ] Owner plays Who is the Imposter? with 4+ real phones (English and Arabic, both modes): are the word pairs
       fun? Are 30 s per hint and 45 s to vote right? Review the Arabic word list (content/ar/imposter/words.json)

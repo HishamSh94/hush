@@ -14,6 +14,8 @@ import { stopwatchInfo } from '@hush/game-stopwatch/info';
 import { StopwatchArt } from '@hush/game-stopwatch/art';
 import { jakarooInfo } from '@hush/game-jakaroo/info';
 import { JakarooArt } from '@hush/game-jakaroo/art';
+import { hushDealsInfo } from '@hush/game-hush-deals/info';
+import { HushDealsArt } from '@hush/game-hush-deals/art';
 import { goalRushInfo } from '@hush/game-goal-rush/info';
 import { GoalRushArt } from '@hush/game-goal-rush/art';
 import { imposterInfo } from '@hush/game-imposter/info';
@@ -40,6 +42,7 @@ export const TV_GAMES: Record<string, TvGame> = {
   [imposterInfo.id]: { info: imposterInfo, Tv: lazyScreen(() => import('@hush/game-imposter/tv').then((m) => m.ImposterTv)), Art: ImposterArt },
   [stopwatchInfo.id]: { info: stopwatchInfo, Tv: lazyScreen(() => import('@hush/game-stopwatch/tv').then((m) => m.StopwatchTv)), Art: StopwatchArt },
   [jakarooInfo.id]: { info: jakarooInfo, Tv: lazyScreen(() => import('@hush/game-jakaroo/tv').then((m) => m.JakarooTv)), Art: JakarooArt },
+  [hushDealsInfo.id]: { info: hushDealsInfo, Tv: lazyScreen(() => import('@hush/game-hush-deals/tv').then((m) => m.HushDealsTv)), Art: HushDealsArt },
   [goalRushInfo.id]: { info: goalRushInfo, Tv: lazyScreen(() => import('@hush/game-goal-rush/tv').then((m) => m.GoalRushTv)), Art: GoalRushArt },
   [tapRushInfo.id]: { info: tapRushInfo, Tv: lazyScreen(() => import('@hush/game-tap-rush/tv').then((m) => m.TapRushTv)), Art: TapRushArt },
 };

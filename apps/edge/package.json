@@ -14,6 +14,7 @@
     "@hush/game-fake-facts": "*",
     "@hush/game-goal-rush": "*",
     "@hush/game-imposter": "*",
+    "@hush/game-hush-deals": "*",
     "@hush/game-jakaroo": "*",
     "@hush/game-quick-quiz": "*",
     "@hush/game-stopwatch": "*",

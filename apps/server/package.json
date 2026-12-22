@@ -21,6 +21,7 @@
     "@hush/game-tap-rush": "*",
     "@hush/sdk": "*",
     "@hush/shared": "*",
+    "@hush/game-hush-deals": "*",
     "@hush/game-jakaroo": "*",
     "@hush/game-goal-rush": "*",
     "@hush/game-imposter": "*"

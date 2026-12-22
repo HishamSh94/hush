@@ -7,6 +7,7 @@ import { quickQuiz } from '@hush/game-quick-quiz/rules';
 import { tapRush } from '@hush/game-tap-rush/rules';
 import { stopwatch } from '@hush/game-stopwatch/rules';
 import { jakaroo } from '@hush/game-jakaroo/rules';
+import { hushDeals } from '@hush/game-hush-deals/rules';
 import { goalRush } from '@hush/game-goal-rush/rules';
 import { imposter } from '@hush/game-imposter/rules';
 import { actItOut } from '@hush/game-act-it-out/rules';
@@ -21,6 +22,7 @@ export const EDGE_GAMES: ReadonlyMap<string, GameRules> = new Map([
   [imposter.info.id, imposter],
   [stopwatch.info.id, stopwatch],
   [jakaroo.info.id, jakaroo],
+  [hushDeals.info.id, hushDeals],
   [goalRush.info.id, goalRush],
   [tapRush.info.id, tapRush],
 ]);

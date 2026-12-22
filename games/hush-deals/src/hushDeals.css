@@ -1,0 +1,180 @@
+/* Hush Deals screens. Class names start with hd- so they never clash with other games.
+   Colours come from @hush/theme (pop.css) only. The 8 neighbourhoods use the 4 tones twice:
+   plain for groups 1-4, striped with ink for groups 5-8. */
+
+.hd-g1 { background: var(--lavender); }
+.hd-g2 { background: var(--teal); }
+.hd-g3 { background: var(--coral); }
+.hd-g4 { background: var(--yellow); }
+.hd-g5 { background: repeating-linear-gradient(135deg, var(--lavender) 0 0.7vh, var(--ink) 0.7vh 1vh); }
+.hd-g6 { background: repeating-linear-gradient(135deg, var(--teal) 0 0.7vh, var(--ink) 0.7vh 1vh); }
+.hd-g7 { background: repeating-linear-gradient(135deg, var(--coral) 0 0.7vh, var(--ink) 0.7vh 1vh); }
+.hd-g8 { background: repeating-linear-gradient(135deg, var(--yellow) 0 0.7vh, var(--ink) 0.7vh 1vh); }
+
+/* ---------- TV ---------- */
+.hd-tv { height: 100%; display: flex; align-items: center; justify-content: center; gap: 2.5vw; padding: 2vh 2.5vw; overflow: hidden; }
+.hd-board {
+  height: min(96vh, 64vw);
+  aspect-ratio: 1;
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: 1.5fr repeat(9, 1fr) 1.5fr;
+  grid-template-rows: 1.5fr repeat(9, 1fr) 1.5fr;
+  gap: 0.35vh;
+  padding: 0.35vh;
+  background: var(--ink);
+  border-radius: 2vh;
+  box-shadow: var(--lift) var(--lift) 0 var(--ink);
+}
+.hd-cell {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3vh;
+  padding: 0.5vh 0.25vh;
+  text-align: center;
+}
+.hd-cell.corner { background: var(--butter); }
+.hd-cell.bottom { padding-top: 2vh; }
+.hd-cell.top { padding-bottom: 2vh; }
+.hd-cell.left { padding-inline-end: 2vh; }
+.hd-cell.right { padding-inline-start: 2vh; }
+.hd-cell.here { outline: 0.5vh solid var(--coral); outline-offset: -0.5vh; animation: hd-here 0.9s ease-in-out infinite alternate; }
+.hd-cell.loaned .hd-bar { opacity: 0.35; }
+.hd-bar { position: absolute; }
+.hd-cell.bottom .hd-bar { inset: 0 0 auto 0; height: 1.6vh; border-bottom: 0.3vh solid var(--ink); }
+.hd-cell.top .hd-bar { inset: auto 0 0 0; height: 1.6vh; border-top: 0.3vh solid var(--ink); }
+.hd-cell.left .hd-bar { inset-block: 0; inset-inline-end: 0; width: 1.6vh; border-inline-start: 0.3vh solid var(--ink); }
+.hd-cell.right .hd-bar { inset-block: 0; inset-inline-start: 0; width: 1.6vh; border-inline-end: 0.3vh solid var(--ink); }
+.hd-cell-name { font-size: 1.35vh; font-weight: 800; line-height: 1.05; overflow-wrap: anywhere; }
+.hd-cell.corner .hd-cell-name { font-size: 2vh; }
+.hd-cell-price { font-size: 1.3vh; font-weight: 700; color: var(--ink-soft); white-space: nowrap; }
+.hd-cell-icon { width: 2.6vh; height: 2.6vh; color: var(--ink); flex-shrink: 0; }
+.hd-cell.corner .hd-cell-icon { width: 4vh; height: 4vh; }
+[dir="rtl"] .hd-cell.start .hd-cell-icon { transform: scaleX(-1); }
+.hd-cell-deck { font-size: 2.6vh; font-weight: 800; line-height: 1; width: 3.2vh; height: 3.2vh; border-radius: 0.6vh; border: 0.3vh solid var(--ink); display: grid; place-items: center; }
+.hd-cell-deck.wasta { background: var(--lavender); color: var(--on-tone); }
+.hd-cell-deck.souq { background: var(--teal); color: var(--on-tone); }
+.hd-owner { display: flex; align-items: center; gap: 0.3vh; }
+.hd-floor { width: 1vh; height: 1vh; border-radius: 0.2vh; background: var(--teal); border: 0.2vh solid var(--ink); }
+.hd-tower { font-size: 1.8vh; line-height: 1; color: var(--coral); -webkit-text-stroke: 0.15vh var(--ink); }
+.hd-loan { font-size: 1.1vh; font-weight: 800; text-transform: uppercase; color: var(--ink-soft); }
+.hd-pieces { position: absolute; inset-inline: 0; bottom: 0.3vh; display: flex; justify-content: center; flex-wrap: wrap; }
+.hd-piece { margin-inline: -0.3vh; padding: 0.25vh; border-radius: 50%; border: 0.25vh solid var(--ink); display: inline-flex; }
+.hd-piece.turn { animation: hd-bounce 0.6s ease-in-out infinite alternate; }
+/* Seat number in the seat colour (players may share a face, never a seat). */
+.hd-seat { display: inline-grid; place-items: center; width: 2.4vh; height: 2.4vh; border-radius: 50%; border: 0.25vh solid var(--ink); font-size: 1.4vh; font-weight: 800; line-height: 1; color: var(--on-tone); }
+.hd-seat.big { position: absolute; inset-inline-end: -0.6vh; bottom: -0.4vh; width: 2.8vh; height: 2.8vh; font-size: 1.7vh; }
+.hd-player-face { position: relative; display: inline-flex; flex-shrink: 0; }
+
+.hd-middle {
+  grid-row: 2 / 11;
+  grid-column: 2 / 11;
+  background: var(--cream);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.8vh;
+  padding: 3vh;
+  text-align: center;
+  min-height: 0;
+}
+.hd-title { margin: 0; font-size: 5.5vh; line-height: 1; transform: rotate(-3deg); }
+.hd-turn { display: flex; align-items: center; gap: 1.5vh; }
+.hd-turn-name { font-size: 4vh; font-weight: 800; }
+.hd-turn .tag { font-size: 2.4vh; padding: 0.3vh 1.4vh; }
+.hd-prompt { margin: 0; font-size: 2.8vh; font-weight: 700; color: var(--ink-soft); max-width: 52vh; }
+.hd-dice { display: flex; gap: 2vh; }
+.hd-die {
+  width: 8vh;
+  height: 8vh;
+  padding: 1vh;
+  display: grid;
+  grid-template: repeat(3, 1fr) / repeat(3, 1fr);
+  place-items: center;
+  background: var(--paper);
+  border: var(--line) solid var(--ink);
+  border-radius: 1.6vh;
+  box-shadow: 0.5vh 0.5vh 0 var(--ink);
+}
+/* A new roll swaps spin-0 / spin-1, which restarts the animation (two names for the same motion). */
+.hd-dice.spin-0 .hd-die { animation: hd-roll-a 0.5s ease-out both; }
+.hd-dice.spin-1 .hd-die { animation: hd-roll-b 0.5s ease-out both; }
+.hd-die .pip { width: 1.5vh; height: 1.5vh; border-radius: 50%; background: var(--ink); }
+.hd-dice .hd-die:nth-child(2) { animation-delay: 0.08s; }
+.hd-auction, .hd-trade, .hd-card { border-radius: 2.4vh; padding: 2vh 3vh; max-width: 56vh; }
+.hd-auction { display: flex; flex-direction: column; gap: 0.6vh; }
+.hd-auction-place { font-size: 3.4vh; font-weight: 800; }
+.hd-auction-bid { font-size: 3vh; font-weight: 800; color: var(--coral); }
+.hd-trade { display: flex; gap: 4vh; }
+.hd-trade-who { margin: 0; font-size: 2.2vh; font-weight: 800; color: var(--ink-soft); }
+.hd-trade-what { margin: 0.4vh 0 0; font-size: 2.6vh; font-weight: 800; }
+.hd-card { display: flex; flex-direction: column; gap: 0.8vh; }
+.hd-card.flip-0 { animation: hd-flip-a 0.45s ease-out; }
+.hd-card.flip-1 { animation: hd-flip-b 0.45s ease-out; }
+.hd-card.wasta { background: var(--lavender); color: var(--on-tone); }
+.hd-card.souq { background: var(--teal); color: var(--on-tone); }
+.hd-card-deck { font-size: 2.2vh; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; }
+.hd-card-text { font-size: 2.8vh; font-weight: 800; line-height: 1.25; }
+.hd-news { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5vh; font-size: 2.3vh; font-weight: 700; }
+.hd-news li:not(:first-child) { color: var(--ink-soft); font-size: 2vh; }
+.hd-win { margin: 0; padding: 2vh 4vh; border-radius: 3vh; font-size: 6vh; font-weight: 800; background: var(--yellow); color: var(--on-tone); }
+
+.hd-side { flex: 1; max-width: 50vh; min-width: 0; display: flex; flex-direction: column; gap: 1.6vh; }
+.hd-clock { align-self: flex-start; font-size: 2.4vh; padding: 0.4vh 1.6vh; }
+.hd-players { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.4vh; }
+.hd-player { display: flex; align-items: center; gap: 1.4vh; padding: 1.2vh 1.6vh; border-radius: 2.4vh; }
+.hd-player.turn { background: var(--butter); outline: 0.5vh solid var(--ink); outline-offset: 0.3vh; }
+.hd-player.won { background: var(--yellow); color: var(--on-tone); }
+.hd-player.out { background: var(--mist); color: var(--ink-faint); box-shadow: none; }
+.hd-player.away { opacity: 0.7; }
+.hd-player-text { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.1; }
+.hd-player-name { font-size: 3vh; font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hd-player-sub { font-size: 1.9vh; font-weight: 700; color: var(--ink-soft); }
+.hd-player-cash { font-size: 3vh; font-weight: 800; white-space: nowrap; }
+
+@keyframes hd-here { from { outline-color: var(--coral); } to { outline-color: var(--yellow); } }
+@keyframes hd-bounce { from { transform: translateY(0); } to { transform: translateY(-0.6vh); } }
+@keyframes hd-roll-a { from { transform: rotate(-200deg) scale(0.4); opacity: 0; } to { transform: rotate(0) scale(1); opacity: 1; } }
+@keyframes hd-roll-b { from { transform: rotate(-200deg) scale(0.4); opacity: 0; } to { transform: rotate(0) scale(1); opacity: 1; } }
+@keyframes hd-flip-a { from { transform: rotateY(90deg); } to { transform: rotateY(0); } }
+@keyframes hd-flip-b { from { transform: rotateY(90deg); } to { transform: rotateY(0); } }
+
+/* ---------- Phone ---------- */
+.hd-phone { width: 100%; display: flex; flex-direction: column; gap: 14px; text-align: center; }
+.hd-phone h1 { margin: 0; font-size: 26px; }
+.hd-cash { margin: 0; font-size: 36px; font-weight: 800; line-height: 1; }
+.hd-cash-label { margin: 0; font-size: 14px; font-weight: 700; color: var(--ink-soft); }
+.hd-note { margin: 0; font-size: 17px; font-weight: 700; color: var(--ink-soft); }
+.hd-big { font-size: 20px; }
+.hd-deed { border-radius: 16px; overflow: hidden; text-align: start; }
+.hd-deed-bar { height: 16px; border-bottom: var(--line) solid var(--ink); }
+.hd-deed-body { padding: 10px 14px; display: grid; gap: 2px; }
+.hd-deed-name { font-size: 20px; font-weight: 800; }
+.hd-deed-line { font-size: 14px; font-weight: 700; color: var(--ink-soft); }
+.hd-actions { display: grid; gap: 10px; }
+.hd-row { display: flex; gap: 10px; }
+.hd-row > * { flex: 1; }
+.hd-tabs { display: flex; gap: 8px; }
+.hd-tabs > button { flex: 1; font-size: 15px; padding: 10px 6px; }
+.hd-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; text-align: start; }
+.hd-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; }
+.hd-item-dot { width: 14px; align-self: stretch; border-radius: 6px; border: 2px solid var(--ink); flex-shrink: 0; min-height: 28px; }
+.hd-item-text { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.15; }
+.hd-item-name { font-size: 16px; font-weight: 800; }
+.hd-item-sub { font-size: 13px; font-weight: 700; color: var(--ink-soft); }
+.hd-item-buttons { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.hd-item-buttons button { font-size: 13px; padding: 8px 10px; min-height: 40px; }
+.hd-item.picked { background: var(--butter); }
+.hd-bids { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.hd-stepper { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 16px; font-weight: 800; }
+.hd-stepper button { min-width: 52px; }
+.hd-small { font-size: 14px; }
