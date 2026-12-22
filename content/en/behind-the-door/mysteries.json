@@ -3925,6 +3925,411 @@
             "antelope",
             "caribou"
           ]
+        },
+        {
+          "id": "en-bd-406",
+          "answer": "donkey",
+          "clues": [
+            "My ancestors were wild asses from North Africa.",
+            "My big ears help keep me cool in the heat.",
+            "People call me stubborn, but I'm really just careful.",
+            "A mule is half me and half horse.",
+            "I'm the long-eared farm animal that says 'hee-haw'."
+          ],
+          "secrets": [
+            "I'm a farm animal.",
+            "I carry heavy loads.",
+            "I have long ears."
+          ],
+          "hard": [
+            "I bray loudly.",
+            "In the Gospels, Jesus rode one of my kind into Jerusalem.",
+            "A gloomy grey one of me is Winnie the Pooh's friend.",
+            "Shrek's chatty sidekick is one of my kind."
+          ],
+          "decoys": [
+            "mule",
+            "pony",
+            "zebra"
+          ]
+        },
+        {
+          "id": "en-bd-407",
+          "answer": "tortoise",
+          "clues": [
+            "One of my kind, Jonathan, was born around 1832.",
+            "My shell is part of my skeleton.",
+            "My giant kind from the Galápagos can weigh over 250 kg.",
+            "Unlike my sea cousins, I live only on land.",
+            "I'm the slow land reptile with a domed shell."
+          ],
+          "secrets": [
+            "I'm slow.",
+            "I'm a reptile.",
+            "I carry a shell."
+          ],
+          "hard": [
+            "I can live more than 100 years.",
+            "I eat plants.",
+            "In a famous fable, I beat a hare in a race.",
+            "I have no teeth, just a hard beak."
+          ],
+          "decoys": [
+            "terrapin",
+            "box turtle",
+            "armadillo"
+          ]
+        },
+        {
+          "id": "en-bd-408",
+          "answer": "squid",
+          "clues": [
+            "My colossal kind has the biggest eyes of any animal.",
+            "I have three hearts and blue blood.",
+            "I swim by shooting out water like a jet.",
+            "Fried rings of me are called calamari.",
+            "I'm the ten-armed sea creature with a long tube-shaped body."
+          ],
+          "secrets": [
+            "I live in the sea.",
+            "I have tentacles.",
+            "I squirt ink."
+          ],
+          "hard": [
+            "I have a hard beak like a parrot's.",
+            "Two of my arms are extra-long tentacles.",
+            "I can change colour in a flash.",
+            "Sperm whales hunt my giant kind in the deep."
+          ],
+          "decoys": [
+            "octopus",
+            "nautilus",
+            "jellyfish"
+          ]
+        },
+        {
+          "id": "en-bd-409",
+          "answer": "lobster",
+          "clues": [
+            "I taste things with my legs.",
+            "Very rarely, one of my kind is born bright blue.",
+            "One of my claws is for crushing, the other for cutting.",
+            "I turn bright red when I'm cooked.",
+            "I'm the big-clawed sea creature served in fancy restaurants."
+          ],
+          "secrets": [
+            "I live on the sea floor.",
+            "I have a hard shell.",
+            "I have two big claws."
+          ],
+          "hard": [
+            "I flick my tail to shoot backwards.",
+            "I keep growing all my life by shedding my shell.",
+            "Maine in the USA is famous for my kind.",
+            "I have long feelers on my head."
+          ],
+          "decoys": [
+            "crayfish",
+            "prawn",
+            "crab"
+          ]
+        },
+        {
+          "id": "en-bd-410",
+          "answer": "clownfish",
+          "clues": [
+            "All of my kind are born male, and some become female.",
+            "A slimy coat protects me from stings.",
+            "I live among the stinging arms of a sea anemone.",
+            "A lost one of my kind is found by his dad in a Pixar film.",
+            "I'm the little orange-and-white striped reef fish."
+          ],
+          "secrets": [
+            "I'm a fish.",
+            "I live on coral reefs.",
+            "I'm orange with white stripes."
+          ],
+          "hard": [
+            "I'm small.",
+            "I keep my anemone home clean.",
+            "My dad in the film is called Marlin.",
+            "I'm popular in home aquariums."
+          ],
+          "decoys": [
+            "angelfish",
+            "goldfish",
+            "blue tang"
+          ]
+        },
+        {
+          "id": "en-bd-411",
+          "answer": "pufferfish",
+          "clues": [
+            "In Japan, chefs train for years to serve me safely.",
+            "My poison is far stronger than cyanide.",
+            "Males of one of my kinds draw circles in the sand to attract a mate.",
+            "I gulp water to blow up like a ball.",
+            "I'm the fish that puffs up into a ball when scared."
+          ],
+          "secrets": [
+            "I'm a fish.",
+            "I'm poisonous.",
+            "I can make myself much bigger."
+          ],
+          "hard": [
+            "I have a beak-like mouth.",
+            "I swim slowly.",
+            "In Japan I'm called fugu.",
+            "Some of my kind have spines."
+          ],
+          "decoys": [
+            "porcupinefish",
+            "boxfish",
+            "sunfish"
+          ]
+        },
+        {
+          "id": "en-bd-412",
+          "answer": "electric eel",
+          "clues": [
+            "I'm not really an eel; I'm a kind of knifefish.",
+            "I must come up to gulp air every few minutes.",
+            "One of my kinds can give a shock of 860 volts.",
+            "I live in the rivers of the Amazon.",
+            "I'm the long fish that zaps its prey."
+          ],
+          "secrets": [
+            "I live in rivers.",
+            "I'm long.",
+            "I'm a fish."
+          ],
+          "hard": [
+            "Most of my body is made of shocking organs.",
+            "My eyesight is poor.",
+            "I can leap out of the water to shock a threat.",
+            "I live in South America."
+          ],
+          "decoys": [
+            "moray eel",
+            "catfish",
+            "lamprey"
+          ]
+        },
+        {
+          "id": "en-bd-413",
+          "answer": "llama",
+          "clues": [
+            "I hum to talk to others of my kind.",
+            "Farmers use my kind to guard sheep from foxes.",
+            "I spit when I'm annoyed.",
+            "The Inca used my kind to carry loads in the Andes.",
+            "I'm the long-necked woolly animal of South America, cousin of the camel."
+          ],
+          "secrets": [
+            "I live in South America.",
+            "My ears are shaped like bananas.",
+            "I'm related to the camel."
+          ],
+          "hard": [
+            "I have no hump.",
+            "I'm bigger than my cousin the alpaca.",
+            "My wool is used for clothes.",
+            "A Disney emperor is turned into one of my kind."
+          ],
+          "decoys": [
+            "alpaca",
+            "guanaco",
+            "vicuña"
+          ]
+        },
+        {
+          "id": "en-bd-414",
+          "answer": "moose",
+          "clues": [
+            "I can close my nostrils to eat plants underwater.",
+            "A flap of skin called a bell hangs from my throat.",
+            "My antlers can be more than 1.5 metres wide.",
+            "I'm the biggest kind of deer.",
+            "I'm the huge deer of northern forests with flat, wide antlers."
+          ],
+          "secrets": [
+            "I live in cold forests.",
+            "I'm very tall.",
+            "I eat plants."
+          ],
+          "hard": [
+            "In Britain my kind is called an elk.",
+            "I'm a great swimmer.",
+            "Sweden has road signs warning drivers about me.",
+            "My long legs let me walk through deep snow."
+          ],
+          "decoys": [
+            "reindeer",
+            "red deer",
+            "bison"
+          ]
+        },
+        {
+          "id": "en-bd-415",
+          "answer": "porcupine",
+          "clues": [
+            "A baby of my kind is called a porcupette.",
+            "My quills have tiny barbs that hook into skin.",
+            "I can't shoot my quills; they come loose on touch.",
+            "I rattle my quills to warn enemies.",
+            "I'm the big rodent covered in long sharp quills."
+          ],
+          "secrets": [
+            "I'm a rodent.",
+            "I come out at night.",
+            "I'm prickly."
+          ],
+          "hard": [
+            "I have about 30,000 quills.",
+            "I eat bark and roots.",
+            "My crested kind lives in North Africa.",
+            "I'm much bigger than a hedgehog."
+          ],
+          "decoys": [
+            "hedgehog",
+            "echidna",
+            "armadillo"
+          ]
+        },
+        {
+          "id": "en-bd-416",
+          "answer": "anteater",
+          "clues": [
+            "My body temperature is unusually low for a mammal.",
+            "My tongue can flick in and out about 150 times a minute.",
+            "My tongue is about 60 cm long.",
+            "I walk on my knuckles to protect my long claws.",
+            "I'm the long-snouted animal that slurps up ants and termites."
+          ],
+          "secrets": [
+            "I have a long nose.",
+            "I have a big bushy tail.",
+            "I live in Central and South America."
+          ],
+          "hard": [
+            "I have no teeth at all.",
+            "I can eat about 30,000 insects a day.",
+            "I visit each nest only briefly.",
+            "My baby rides on my back."
+          ],
+          "decoys": [
+            "aardvark",
+            "pangolin",
+            "armadillo"
+          ]
+        },
+        {
+          "id": "en-bd-417",
+          "answer": "armadillo",
+          "clues": [
+            "My nine-banded kind always has four identical babies.",
+            "I can hold my breath and walk along the bottom of a stream.",
+            "Only one of my kinds can roll into a full ball.",
+            "My name means 'little armoured one' in Spanish.",
+            "I'm the animal covered in bony armour plates."
+          ],
+          "secrets": [
+            "I live in the Americas.",
+            "I dig burrows.",
+            "I eat insects."
+          ],
+          "hard": [
+            "I jump straight up when startled.",
+            "My eyesight is poor.",
+            "Texas made me its state small mammal.",
+            "A ball-shaped one of me was the 2014 World Cup mascot."
+          ],
+          "decoys": [
+            "pangolin",
+            "anteater",
+            "hedgehog"
+          ]
+        },
+        {
+          "id": "en-bd-418",
+          "answer": "Komodo dragon",
+          "clues": [
+            "Females of my kind can lay eggs without a male.",
+            "My babies live in trees to stay safe from adults.",
+            "My bite has venom.",
+            "I live only on a few Indonesian islands.",
+            "I'm the biggest lizard in the world."
+          ],
+          "secrets": [
+            "I'm a reptile.",
+            "I have a long forked tongue.",
+            "I'm very big."
+          ],
+          "hard": [
+            "I smell with my tongue.",
+            "I can eat most of my own weight in one meal.",
+            "I can grow to 3 metres long.",
+            "I'm named after a mythical fire-breathing beast."
+          ],
+          "decoys": [
+            "monitor lizard",
+            "iguana",
+            "crocodile"
+          ]
+        },
+        {
+          "id": "en-bd-419",
+          "answer": "gecko",
+          "clues": [
+            "I lick my eyes to clean them.",
+            "Tiny hairs on my toes let me walk up glass.",
+            "I can drop my tail to escape.",
+            "I chirp and click at night.",
+            "I'm the little lizard that climbs walls and ceilings."
+          ],
+          "secrets": [
+            "I'm a reptile.",
+            "I come out at night.",
+            "I eat insects."
+          ],
+          "hard": [
+            "Many of my kind have no eyelids.",
+            "I live in houses in hot countries.",
+            "An insurance company's mascot is one of my kind.",
+            "My tail grows back."
+          ],
+          "decoys": [
+            "skink",
+            "chameleon",
+            "iguana"
+          ]
+        },
+        {
+          "id": "en-bd-420",
+          "answer": "mole",
+          "clues": [
+            "I store live worms in a larder after paralysing them.",
+            "My star-nosed kind eats faster than any other mammal.",
+            "My fur lies flat both ways so I can go backwards in tunnels.",
+            "I'm almost blind.",
+            "I'm the velvety little digger that leaves mounds of earth on lawns."
+          ],
+          "secrets": [
+            "I live underground.",
+            "I eat worms.",
+            "I have big paddle-like front paws."
+          ],
+          "hard": [
+            "I can dig about 18 metres of tunnel a day.",
+            "Gardeners don't like me.",
+            "I rarely come above ground.",
+            "I have an extra 'thumb' for digging."
+          ],
+          "decoys": [
+            "vole",
+            "shrew",
+            "jerboa"
+          ]
         }
       ]
     },
