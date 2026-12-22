@@ -84,7 +84,10 @@ export interface DealsView {
   /** Who owes whom: `to` null = the bank. */
   debt: { from: string; to: string | null; amount: number } | null;
   trade: TradeOffer | null;
+  /** The latest things that happened (up to 14). */
   events: DealEvent[];
+  /** Events with a higher id happened in the current turn. */
+  turnFrom: number;
   /** Minutes left in a game with a time limit (null = no limit). */
   minutesLeft: number | null;
   /** The game is over: who won. */

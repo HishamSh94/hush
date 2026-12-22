@@ -268,6 +268,10 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
       floors and a tower, bank loans, Wasta and Souq cards (16 each, our own texts), traffic jam, deals between
       players, time limit 30 / 60 min or none, start money 1,500 or 2,000. Every step has a timer so a sleeping
       phone never stops the game. Tested with fake phones (3 whole games) and played in the browser in English and Arabic
+- [x] Hush Deals, owner changes 2026-12-22: board fills the TV, players and a Log box in the middle, this turn's
+      news stays in big letters until the turn ends, name pins in seat colours that walk space by space, dice that
+      tumble; phone: you + money on top, Your turn banner, big Roll button, the place you land on as a card with
+      Buy / Auction under it, the Wasta/Souq card you drew, places list (tap to build / sell / borrow), deal in 3 steps
 - [ ] Hush Deals later: the classic details left out (see the design file), a computer player, moving pieces step by step
 - [ ] Lawyer: Hush Deals uses the classic property-game rules with our own names and look: fine to sell? (before Hush Pro)
 - [ ] Behind the Door, more content (the plan was about 200 per language): inventions, more players, more of each category

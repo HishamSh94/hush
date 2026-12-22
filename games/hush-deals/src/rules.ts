@@ -93,6 +93,8 @@ export const hushDeals: GameRules = {
     let resume: Step = 'roll';
     const events: DealEvent[] = [];
     let eventId = 0;
+    /** The last event before the current turn began (the TV shows this turn's news until the turn ends). */
+    let turnFrom = 0;
     let endsAt = 0;
     let over = false;
     let winner: string | null = null;
@@ -106,7 +108,7 @@ export const hushDeals: GameRules = {
 
     function log(event: DistributiveOmit<DealEvent, 'id'>) {
       events.push({ ...event, id: ++eventId } as DealEvent);
-      if (events.length > 6) events.shift();
+      if (events.length > 14) events.shift();
     }
 
     function show(ctx: GameContext) {
@@ -125,6 +127,7 @@ export const hushDeals: GameRules = {
         debt: step === 'debt' && debts[0] ? { from: debts[0].from, to: debts[0].to, amount: debts[0].amount } : null,
         trade,
         events: [...events],
+        turnFrom,
         minutesLeft: endsAt ? Math.max(0, Math.ceil((endsAt - ctx.now()) / 60_000)) : null,
         winner,
       } satisfies DealsView);
@@ -152,6 +155,7 @@ export const hushDeals: GameRules = {
       doubles = 0;
       again = false;
       offer = null;
+      turnFrom = eventId;
       setStep(ctx, 'roll');
     }
 

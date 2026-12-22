@@ -51,6 +51,16 @@ describe('Hush Deals', () => {
     expect(view(t).turn).toBe('Sara');
   });
 
+  it('marks which news belongs to the current turn', () => {
+    const t = game(dice([1, 2]));
+    t.input('Ali', { roll: true });
+    t.input('Ali', { buy: true });
+    const ali = view(t).events.filter((e) => e.id > view(t).turnFrom).map((e) => e.kind);
+    expect(ali).toEqual(['roll', 'buy']);
+    t.input('Ali', { end: true });
+    expect(view(t).events.filter((e) => e.id > view(t).turnFrom)).toEqual([]); // Sara's turn: nothing yet
+  });
+
   it('auctions a place nobody buys, to the highest bidder', () => {
     const t = game(dice([1, 2]));
     t.input('Ali', { roll: true });
