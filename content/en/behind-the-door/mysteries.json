@@ -6307,6 +6307,384 @@
             "Kuwait",
             "UAE"
           ]
+        },
+        {
+          "id": "en-bd-479",
+          "answer": "Great Barrier Reef",
+          "clues": [
+            "I'm the biggest structure built by living things.",
+            "When the sea gets too hot, my corals turn white.",
+            "Astronauts can see me from space.",
+            "About 3,000 separate reefs make me up.",
+            "I'm the giant coral reef off the coast of Australia."
+          ],
+          "secrets": [
+            "I'm in the sea.",
+            "I'm in Australia.",
+            "I'm colourful."
+          ],
+          "hard": [
+            "Sea turtles and clownfish live in me.",
+            "I'm more than 2,000 km long.",
+            "I'm a World Heritage Site.",
+            "Divers come from all over the world to see me."
+          ],
+          "decoys": [
+            "Belize Barrier Reef",
+            "Ningaloo Reef",
+            "Coral Triangle"
+          ]
+        },
+        {
+          "id": "en-bd-480",
+          "answer": "Santorini",
+          "clues": [
+            "A huge volcanic eruption about 3,600 years ago shaped me.",
+            "Some say I inspired the legend of Atlantis.",
+            "Some of my beaches have black or red sand.",
+            "My village of Oia is famous for its sunsets.",
+            "I'm the Greek island of white houses and blue domes."
+          ],
+          "secrets": [
+            "I'm an island.",
+            "I'm in Greece.",
+            "I'm in the sea."
+          ],
+          "hard": [
+            "My cliffs curve around a giant flooded crater.",
+            "Donkeys once carried visitors up my steps.",
+            "My houses are painted white to reflect the sun.",
+            "Cruise ships anchor in my bay."
+          ],
+          "decoys": [
+            "Mykonos",
+            "Crete",
+            "Rhodes"
+          ]
+        },
+        {
+          "id": "en-bd-481",
+          "answer": "Hawaii",
+          "clues": [
+            "My native language has only 12 letters.",
+            "I'm the only US state made up entirely of islands.",
+            "Surfing was born on my islands.",
+            "Visitors are greeted with flower garlands called leis.",
+            "I'm the US state of islands in the middle of the Pacific."
+          ],
+          "secrets": [
+            "I'm made of islands.",
+            "I'm in the Pacific.",
+            "I'm part of the USA."
+          ],
+          "hard": [
+            "My Kīlauea volcano erupts often.",
+            "Pearl Harbor is on my island of Oahu.",
+            "My capital is Honolulu.",
+            "Hula dancing comes from me."
+          ],
+          "decoys": [
+            "Fiji",
+            "Tahiti",
+            "Samoa"
+          ]
+        },
+        {
+          "id": "en-bd-482",
+          "answer": "Bali",
+          "clues": [
+            "Once a year my whole island goes silent for a Day of Silence.",
+            "Monkeys rule my Sacred Monkey Forest.",
+            "My rice terraces climb the hillsides like giant stairs.",
+            "Most of my people are Hindu, unlike the rest of my country.",
+            "I'm the Indonesian island famous for beaches and temples."
+          ],
+          "secrets": [
+            "I'm an island.",
+            "I'm in Asia.",
+            "I'm tropical."
+          ],
+          "hard": [
+            "Surfers love my waves.",
+            "Some of my temples sit on rocks in the sea.",
+            "My airport is in Denpasar.",
+            "Ubud is my town of art and rice fields."
+          ],
+          "decoys": [
+            "Lombok",
+            "Java",
+            "Phuket"
+          ]
+        },
+        {
+          "id": "en-bd-483",
+          "answer": "Singapore",
+          "clues": [
+            "Selling chewing gum is banned in me.",
+            "A rooftop pool sits across the tops of three towers in me.",
+            "I'm a city, an island and a country all at once.",
+            "My Gardens by the Bay have giant metal 'supertrees'.",
+            "I'm the small, rich city-state in Southeast Asia."
+          ],
+          "secrets": [
+            "I'm a country.",
+            "I'm in Asia.",
+            "I'm small."
+          ],
+          "hard": [
+            "My symbol is the Merlion, half lion and half fish.",
+            "My name means 'Lion City'.",
+            "My night-time Formula 1 race is famous.",
+            "My Changi Airport has an indoor waterfall."
+          ],
+          "decoys": [
+            "Hong Kong",
+            "Kuala Lumpur",
+            "Brunei"
+          ]
+        },
+        {
+          "id": "en-bd-484",
+          "answer": "Las Vegas",
+          "clues": [
+            "My name means 'the meadows' in Spanish.",
+            "A copy of the Eiffel Tower stands on my main street.",
+            "A giant glowing ball-shaped venue, the Sphere, is in me.",
+            "Elvis look-alikes perform weddings in me.",
+            "I'm the bright desert city of shows and neon in Nevada."
+          ],
+          "secrets": [
+            "I'm a city.",
+            "I'm in America.",
+            "I'm in the desert."
+          ],
+          "hard": [
+            "My main street is called the Strip.",
+            "I glow with neon lights all night.",
+            "The Hoover Dam is not far from me.",
+            "Huge shows and concerts fill my hotels."
+          ],
+          "decoys": [
+            "Reno",
+            "Phoenix",
+            "Macau"
+          ]
+        },
+        {
+          "id": "en-bd-485",
+          "answer": "Hollywood",
+          "clues": [
+            "My giant hillside sign once had four extra letters.",
+            "Stars' names are set in stars along my Walk of Fame.",
+            "The Oscars are held in my Dolby Theatre.",
+            "Big American film studios are based in and around me.",
+            "I'm the Los Angeles district famous for films."
+          ],
+          "secrets": [
+            "I'm in America.",
+            "I'm famous for films.",
+            "I'm sunny."
+          ],
+          "hard": [
+            "Film stars press their handprints into cement outside a theatre in me.",
+            "India's film industry is named after me.",
+            "My sign stands on Mount Lee.",
+            "Tourists take tours past stars' homes near me."
+          ],
+          "decoys": [
+            "Bollywood",
+            "Beverly Hills",
+            "Broadway"
+          ]
+        },
+        {
+          "id": "en-bd-486",
+          "answer": "Amsterdam",
+          "clues": [
+            "My city is built on millions of wooden poles.",
+            "Anne Frank hid in a house in me during World War II.",
+            "I have more bicycles than people.",
+            "My 17th-century canal ring is a World Heritage Site.",
+            "I'm the capital of the Netherlands."
+          ],
+          "secrets": [
+            "I'm a city.",
+            "I'm in Europe.",
+            "I'm flat."
+          ],
+          "hard": [
+            "My houses are tall and narrow.",
+            "Tulips are sold in my floating flower market.",
+            "The Rijksmuseum is in me.",
+            "Ajax is my football club."
+          ],
+          "decoys": [
+            "Rotterdam",
+            "Copenhagen",
+            "Brussels"
+          ]
+        },
+        {
+          "id": "en-bd-487",
+          "answer": "Hagia Sophia",
+          "clues": [
+            "For nearly 1,000 years I was the biggest cathedral in the world.",
+            "My giant dome seems to float on a ring of windows.",
+            "I've been a church, a mosque, a museum, and a mosque again.",
+            "Emperor Justinian built me in 537.",
+            "I'm the great domed building in Istanbul."
+          ],
+          "secrets": [
+            "I'm a building.",
+            "I'm in Istanbul.",
+            "I'm very old."
+          ],
+          "hard": [
+            "Huge round panels with Arabic names hang inside me.",
+            "Sultan Mehmed II made me a mosque in 1453.",
+            "My name means 'Holy Wisdom'.",
+            "The Blue Mosque stands opposite me."
+          ],
+          "decoys": [
+            "Blue Mosque",
+            "Süleymaniye Mosque",
+            "Topkapı Palace"
+          ]
+        },
+        {
+          "id": "en-bd-488",
+          "answer": "Petronas Towers",
+          "clues": [
+            "A sky bridge links my two halves on the 41st and 42nd floors.",
+            "My floor plan is based on an eight-pointed Islamic star.",
+            "From 1998 to 2004 I was the tallest building in the world.",
+            "I'm named after an oil company.",
+            "I'm the famous twin towers of Kuala Lumpur."
+          ],
+          "secrets": [
+            "I'm a building.",
+            "I'm in Asia.",
+            "I'm two towers."
+          ],
+          "hard": [
+            "I'm covered in shining steel.",
+            "A Japanese firm built one of me and a Korean firm the other.",
+            "A big shopping mall sits at my base.",
+            "Catherine Zeta-Jones climbed me in a 1999 film."
+          ],
+          "decoys": [
+            "Taipei 101",
+            "Merdeka 118",
+            "Marina Bay Sands"
+          ]
+        },
+        {
+          "id": "en-bd-489",
+          "answer": "Angkor Wat",
+          "clues": [
+            "My towers are shaped like lotus buds.",
+            "I appear on my country's flag.",
+            "I was built as a Hindu temple and later became Buddhist.",
+            "I'm the biggest religious monument in the world.",
+            "I'm the giant ancient temple in Cambodia."
+          ],
+          "secrets": [
+            "I'm a temple.",
+            "I'm in Asia.",
+            "I'm very old."
+          ],
+          "hard": [
+            "Tree roots wrap around temples near me.",
+            "A wide moat surrounds me.",
+            "Crowds come to watch the sun rise behind me.",
+            "A Tomb Raider film was shot near me."
+          ],
+          "decoys": [
+            "Borobudur",
+            "Bagan",
+            "Ayutthaya"
+          ]
+        },
+        {
+          "id": "en-bd-490",
+          "answer": "Kilimanjaro",
+          "clues": [
+            "My three volcanic cones are Kibo, Mawenzi and Shira.",
+            "The glaciers on my top are melting away.",
+            "You can walk to my top without climbing gear.",
+            "I'm the highest free-standing mountain in the world.",
+            "I'm Africa's highest mountain, in Tanzania."
+          ],
+          "secrets": [
+            "I'm a mountain.",
+            "I'm in Africa.",
+            "I have snow on top."
+          ],
+          "hard": [
+            "I'm about 5,895 metres high.",
+            "My highest point is called Uhuru Peak.",
+            "Hikers pass through five climate zones on me.",
+            "Hemingway wrote a famous story about my snows."
+          ],
+          "decoys": [
+            "Mount Kenya",
+            "Mount Elbrus",
+            "Mount Fuji"
+          ]
+        },
+        {
+          "id": "en-bd-491",
+          "answer": "Louvre",
+          "clues": [
+            "Seeing every artwork in me for 30 seconds would take about 100 days.",
+            "I was a royal palace before I became a museum.",
+            "A glass pyramid stands at my entrance.",
+            "The Mona Lisa hangs in me.",
+            "I'm the most visited museum in the world, in Paris."
+          ],
+          "secrets": [
+            "I'm a museum.",
+            "I'm in Paris.",
+            "I'm huge."
+          ],
+          "hard": [
+            "Thieves stole crown jewels from me in October 2025.",
+            "The Venus de Milo statue is in me.",
+            "I opened as a museum in 1793.",
+            "I have a branch in Abu Dhabi."
+          ],
+          "decoys": [
+            "Musée d'Orsay",
+            "British Museum",
+            "Vatican Museums"
+          ]
+        },
+        {
+          "id": "en-bd-492",
+          "answer": "Pompeii",
+          "clues": [
+            "Plaster casts show the shapes of people caught in me.",
+            "Graffiti on my walls is nearly 2,000 years old.",
+            "I was buried in volcanic ash in the year 79.",
+            "I lay hidden for more than 1,500 years.",
+            "I'm the Roman town buried by Mount Vesuvius."
+          ],
+          "secrets": [
+            "I'm ruins.",
+            "I'm in Italy.",
+            "I'm very old."
+          ],
+          "hard": [
+            "Loaves of bread turned to charcoal were found in my bakeries.",
+            "My streets have stepping stones for crossing.",
+            "I'm near Naples.",
+            "Herculaneum was buried at the same time as me."
+          ],
+          "decoys": [
+            "Herculaneum",
+            "Ostia",
+            "Paestum"
+          ]
         }
       ]
     },
