@@ -7447,6 +7447,411 @@
             "crisps",
             "nachos"
           ]
+        },
+        {
+          "id": "en-bd-506",
+          "answer": "mansaf",
+          "clues": [
+            "Tradition says you eat me standing, using only your right hand.",
+            "My sauce is made from hard dried yoghurt balls.",
+            "I'm served on a big tray with thin bread underneath.",
+            "Lamb and rice are my main parts.",
+            "I'm Jordan's national dish."
+          ],
+          "secrets": [
+            "I'm a main dish.",
+            "I'm made with lamb.",
+            "I'm served at weddings."
+          ],
+          "hard": [
+            "Pine nuts and almonds are scattered on top of me.",
+            "A lamb's head is sometimes placed on top of me.",
+            "I'm cooked for big family gatherings.",
+            "My hot yoghurt sauce is poured over me at the table."
+          ],
+          "decoys": [
+            "kabsa",
+            "zarb",
+            "fatteh"
+          ]
+        },
+        {
+          "id": "en-bd-507",
+          "answer": "kabsa",
+          "clues": [
+            "A dried black lime is often cooked inside me.",
+            "My spices include cardamom, cloves and cinnamon.",
+            "My rice is cooked in the meat's own stock.",
+            "I'm often topped with fried onions and raisins.",
+            "I'm Saudi Arabia's famous spiced rice and meat dish."
+          ],
+          "secrets": [
+            "I'm a main dish.",
+            "I'm made with rice.",
+            "I'm from the Gulf."
+          ],
+          "hard": [
+            "Chicken or lamb sits on top of me.",
+            "Tomato gives my rice an orange colour.",
+            "A spicy tomato sauce called daqqus is served with me.",
+            "Families share me from one big plate."
+          ],
+          "decoys": [
+            "mandi",
+            "biryani",
+            "machboos"
+          ]
+        },
+        {
+          "id": "en-bd-508",
+          "answer": "maqluba",
+          "clues": [
+            "My name describes what happens to me just before serving.",
+            "Aubergine or cauliflower is layered inside me.",
+            "Everyone gathers to watch when I'm flipped onto the tray.",
+            "If I come out of the pot in one piece, the cook cheers.",
+            "I'm the rice dish turned upside down from the pot onto a plate."
+          ],
+          "secrets": [
+            "I'm a main dish.",
+            "I'm made with rice.",
+            "I'm from the Levant."
+          ],
+          "hard": [
+            "Fried nuts go on top of me.",
+            "Chicken or meat is my bottom layer in the pot.",
+            "Yoghurt and salad are often eaten with me.",
+            "I'm loved in Palestine and Jordan."
+          ],
+          "decoys": [
+            "musakhan",
+            "mansaf",
+            "biryani"
+          ]
+        },
+        {
+          "id": "en-bd-509",
+          "answer": "musakhan",
+          "clues": [
+            "My name comes from the Arabic for 'heated up'.",
+            "I'm traditionally made after the olive harvest to taste the fresh oil.",
+            "Sumac turns my onions deep red.",
+            "Roast chicken sits on top of me.",
+            "I'm the Palestinian flatbread with chicken, onions and sumac."
+          ],
+          "secrets": [
+            "I'm made with bread.",
+            "I'm made with chicken.",
+            "I'm full of olive oil."
+          ],
+          "hard": [
+            "My bread is baked in a taboon oven.",
+            "Pine nuts are sprinkled over me.",
+            "I'm usually eaten with your hands.",
+            "Some people make me as small rolls."
+          ],
+          "decoys": [
+            "manakish",
+            "fatteh",
+            "shawarma"
+          ]
+        },
+        {
+          "id": "en-bd-510",
+          "answer": "knafeh",
+          "clues": [
+            "A record-breaking one of me, made in 2009, was over 70 metres long.",
+            "The city of Nablus is especially famous for me.",
+            "My cheese stretches into long strings when you lift me.",
+            "Sweet syrup is poured over me while I'm hot.",
+            "I'm the orange, cheesy Arab dessert."
+          ],
+          "secrets": [
+            "I'm a dessert.",
+            "I'm made with cheese.",
+            "I'm sweet."
+          ],
+          "hard": [
+            "My top is shredded pastry or fine semolina.",
+            "Pistachios are sprinkled on me.",
+            "I'm a Ramadan favourite.",
+            "I'm baked in a big round tray."
+          ],
+          "decoys": [
+            "basbousa",
+            "baklava",
+            "qatayef"
+          ]
+        },
+        {
+          "id": "en-bd-511",
+          "answer": "baklava",
+          "clues": [
+            "Ottoman sultans handed me out to soldiers during Ramadan.",
+            "Gaziantep in Turkey is famous for me.",
+            "I'm made of many paper-thin layers of dough.",
+            "Chopped nuts are packed between my layers.",
+            "I'm the sweet layered pastry soaked in syrup."
+          ],
+          "secrets": [
+            "I'm a dessert.",
+            "I'm sweet.",
+            "I have many layers."
+          ],
+          "hard": [
+            "I'm often cut into diamond shapes.",
+            "Pistachio or walnut fills me.",
+            "Greece and Turkey both claim me.",
+            "I'm crispy and sticky at the same time."
+          ],
+          "decoys": [
+            "börek",
+            "ma'amoul",
+            "basbousa"
+          ]
+        },
+        {
+          "id": "en-bd-512",
+          "answer": "tabbouleh",
+          "clues": [
+            "Lebanon made a giant bowl of me weighing tonnes for a world record.",
+            "My main green is parsley, not lettuce.",
+            "Bulgur wheat is mixed into me.",
+            "Lemon juice and olive oil dress me.",
+            "I'm the Lebanese parsley salad."
+          ],
+          "secrets": [
+            "I'm a salad.",
+            "I'm green.",
+            "I'm sour."
+          ],
+          "hard": [
+            "Tomatoes and mint are chopped into me.",
+            "Some people scoop me up with lettuce leaves.",
+            "I'm chopped very finely.",
+            "I'm served as part of a mezze."
+          ],
+          "decoys": [
+            "fattoush",
+            "kısır",
+            "rocket salad"
+          ]
+        },
+        {
+          "id": "en-bd-513",
+          "answer": "fattoush",
+          "clues": [
+            "My name comes from the Arabic word for breaking bread into bits.",
+            "Sumac gives me a sour red sprinkle.",
+            "Pomegranate molasses is in my dressing.",
+            "Toasted or fried pieces of bread are mixed into me.",
+            "I'm the Levant salad with crunchy bread pieces."
+          ],
+          "secrets": [
+            "I'm a salad.",
+            "I'm crunchy.",
+            "I'm sour."
+          ],
+          "hard": [
+            "Radishes and cucumbers are in me.",
+            "Purslane is a traditional leaf in me.",
+            "I'm a Ramadan favourite.",
+            "I'm served at the start of a meal."
+          ],
+          "decoys": [
+            "tabbouleh",
+            "panzanella",
+            "Shirazi salad"
+          ]
+        },
+        {
+          "id": "en-bd-514",
+          "answer": "kibbeh",
+          "clues": [
+            "A raw kind of me, nayyeh, is served with olive oil.",
+            "In Mosul, a big flat round kind of me is famous.",
+            "I'm made of bulgur and minced meat.",
+            "I can be fried, baked in a tray, or even eaten raw.",
+            "I'm the football-shaped fried shell stuffed with meat."
+          ],
+          "secrets": [
+            "I'm made with meat.",
+            "I'm often fried.",
+            "I'm made with bulgur."
+          ],
+          "hard": [
+            "Pine nuts are in my filling.",
+            "Shaping me well takes skilled fingers.",
+            "I'm served at mezze tables and parties.",
+            "Lebanon and Syria call me a national dish."
+          ],
+          "decoys": [
+            "falafel",
+            "sambousek",
+            "arancini"
+          ]
+        },
+        {
+          "id": "en-bd-515",
+          "answer": "mujaddara",
+          "clues": [
+            "My name means 'pockmarked', for the lentils dotted through me.",
+            "People call me the dish of the poor, yet everyone loves me.",
+            "Crispy dark fried onions go on top of me.",
+            "I'm made of lentils with rice or bulgur.",
+            "I'm the cheap and tasty lentil and rice dish."
+          ],
+          "secrets": [
+            "I'm a main dish.",
+            "I'm made with lentils.",
+            "I'm brown."
+          ],
+          "hard": [
+            "Yoghurt or salad is eaten with me.",
+            "In an old story, a brother sold his birthright for a lentil dish.",
+            "I need no meat.",
+            "I'm common in Lebanon, Syria and Palestine."
+          ],
+          "decoys": [
+            "lentil soup",
+            "koshari",
+            "biryani"
+          ]
+        },
+        {
+          "id": "en-bd-516",
+          "answer": "molokhia",
+          "clues": [
+            "A Fatimid caliph is said to have banned me.",
+            "My leaves are chopped with a two-handled curved blade.",
+            "Egyptian cooks gasp when they add fried garlic to me.",
+            "I'm green and a little slimy.",
+            "I'm the green leafy stew loved in Egypt."
+          ],
+          "secrets": [
+            "I'm green.",
+            "I'm a stew.",
+            "I'm made from leaves."
+          ],
+          "hard": [
+            "I'm served with rice or bread.",
+            "Chicken or rabbit is often cooked with me.",
+            "Coriander and garlic flavour me.",
+            "In Syria my leaves are sometimes cooked whole."
+          ],
+          "decoys": [
+            "spinach stew",
+            "okra stew",
+            "mallow stew"
+          ]
+        },
+        {
+          "id": "en-bd-517",
+          "answer": "koshari",
+          "clues": [
+            "My mix grew out of Indian and Italian dishes in the 1800s.",
+            "Garlic vinegar sauce is splashed over me.",
+            "I'm made of rice, lentils, pasta and chickpeas.",
+            "Spicy tomato sauce and crispy onions go on top of me.",
+            "I'm Egypt's national street food."
+          ],
+          "secrets": [
+            "I'm a main dish.",
+            "I'm filling.",
+            "I'm from Egypt."
+          ],
+          "hard": [
+            "I'm cheap.",
+            "I have no meat.",
+            "Some shops in Cairo sell nothing but me.",
+            "I'm served in a bowl with sauces on the side."
+          ],
+          "decoys": [
+            "mujaddara",
+            "biryani",
+            "macaroni béchamel"
+          ]
+        },
+        {
+          "id": "en-bd-518",
+          "answer": "ful medames",
+          "clues": [
+            "Beans like mine have been found in pharaohs' tombs.",
+            "I'm slow-cooked overnight in a big pot.",
+            "Street carts in Egypt sell me in the morning.",
+            "I'm made of mashed fava beans.",
+            "I'm the Arab breakfast of beans, oil and lemon."
+          ],
+          "secrets": [
+            "I'm a breakfast.",
+            "I'm made with beans.",
+            "I'm warm."
+          ],
+          "hard": [
+            "Cumin and garlic flavour me.",
+            "I'm eaten with bread.",
+            "Olive oil is poured on top of me.",
+            "I'm popular for suhoor in Ramadan."
+          ],
+          "decoys": [
+            "hummus",
+            "msabbaha",
+            "falafel"
+          ]
+        },
+        {
+          "id": "en-bd-519",
+          "answer": "mandi",
+          "clues": [
+            "My name comes from the Arabic word for 'dew'.",
+            "I'm cooked in a pit dug in the ground.",
+            "I come from Hadramaut in Yemen.",
+            "Smoke from the charcoal flavours my meat.",
+            "I'm the Yemeni rice and meat dish cooked underground."
+          ],
+          "secrets": [
+            "I'm a main dish.",
+            "I'm smoky.",
+            "I'm made with rice."
+          ],
+          "hard": [
+            "My meat is very soft.",
+            "My meat hangs above the rice while it cooks.",
+            "Restaurants serving me are all over the Gulf.",
+            "I'm served with spicy tomato sauce."
+          ],
+          "decoys": [
+            "kabsa",
+            "madhbi",
+            "zurbian"
+          ]
+        },
+        {
+          "id": "en-bd-520",
+          "answer": "harees",
+          "clues": [
+            "My recipe was written in a 10th-century Baghdad cookbook.",
+            "I must be beaten and stirred for hours.",
+            "Ramadan and Eid tables in the Gulf aren't complete without me.",
+            "I'm made of wheat and meat cooked down to a paste.",
+            "I'm the creamy wheat and meat dish loved in Ramadan."
+          ],
+          "secrets": [
+            "I'm a main dish.",
+            "I'm made with wheat.",
+            "I'm smooth."
+          ],
+          "hard": [
+            "Ghee is poured over me.",
+            "Cinnamon is sprinkled on me.",
+            "I'm part of the UAE's food heritage.",
+            "Families cook me in big pots to share with neighbours."
+          ],
+          "decoys": [
+            "jareesh",
+            "haleem",
+            "porridge"
+          ]
         }
       ]
     },
