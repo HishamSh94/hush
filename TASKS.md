@@ -277,6 +277,7 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
 - [ ] Hush Deals later: the classic details left out (see the design file), a computer player, moving pieces step by step
 - [ ] Lawyer: Hush Deals uses the classic property-game rules with our own names and look: fine to sell? (before Hush Pro)
 - [ ] Behind the Door, more content (the plan was about 200 per language): inventions, more players, more of each category
+  - 2026-12-22 top-up: animals, places, food 100 each; singers, movies 100; people 45; players 60. Still to do: people to 100, players to 100, Quick Quiz to 100 per category, Fake Facts to 150+. Owner to review the new Arabic.
 - [ ] Owner plays Who is the Imposter? with 4+ real phones (English and Arabic, both modes): are the word pairs
       fun? Are 30 s per hint and 45 s to vote right? Review the Arabic word list (content/ar/imposter/words.json)
 - [ ] Owner plays Goal Rush on the TV + phones (1 v Computer, then 1 v 1 and 2 v 2): is the ball too fast or slow?
