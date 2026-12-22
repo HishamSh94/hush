@@ -7852,6 +7852,411 @@
             "haleem",
             "porridge"
           ]
+        },
+        {
+          "id": "en-bd-521",
+          "answer": "luqaimat",
+          "clues": [
+            "My name means 'little bites'.",
+            "I'm fried until golden and crisp outside, soft inside.",
+            "Date syrup is drizzled over me.",
+            "I'm a Ramadan favourite across the Gulf.",
+            "I'm the small round sweet dough balls of the Gulf."
+          ],
+          "secrets": [
+            "I'm a dessert.",
+            "I'm fried.",
+            "I'm round."
+          ],
+          "hard": [
+            "Saffron and cardamom flavour my dough.",
+            "Sesame seeds are sprinkled on me.",
+            "I'm best eaten hot.",
+            "Greece has a similar sweet called loukoumades."
+          ],
+          "decoys": [
+            "awamat",
+            "zalabia",
+            "doughnut"
+          ]
+        },
+        {
+          "id": "en-bd-522",
+          "answer": "ma'amoul",
+          "clues": [
+            "Carved wooden moulds give me my patterns.",
+            "Each filling gets its own shape: dome, flat or oval.",
+            "Dates, pistachios or walnuts fill me.",
+            "Families bake me together before Eid.",
+            "I'm the stuffed semolina cookie made for Eid."
+          ],
+          "secrets": [
+            "I'm a sweet.",
+            "I'm baked.",
+            "I'm made for Eid."
+          ],
+          "hard": [
+            "Powdered sugar is dusted on me.",
+            "My dough is made of semolina and butter.",
+            "Rose water or orange blossom flavours me.",
+            "Christians bake me for Easter too."
+          ],
+          "decoys": [
+            "ka'ak",
+            "ghraybeh",
+            "barazek"
+          ]
+        },
+        {
+          "id": "en-bd-523",
+          "answer": "qatayef",
+          "clues": [
+            "Street sellers make me during only one month of the year.",
+            "I'm cooked on one side only, so my top is full of bubbles.",
+            "I'm filled with cream, cheese or nuts, then folded.",
+            "Some kinds of me are fried, others eaten fresh.",
+            "I'm the stuffed mini pancake of Ramadan."
+          ],
+          "secrets": [
+            "I'm a dessert.",
+            "I'm made in Ramadan.",
+            "I'm folded."
+          ],
+          "hard": [
+            "Syrup is poured over me.",
+            "I look like a half-moon.",
+            "My cream version is dipped in crushed pistachio.",
+            "The Fatimids are said to have loved me."
+          ],
+          "decoys": [
+            "knafeh",
+            "pancakes",
+            "crêpes"
+          ]
+        },
+        {
+          "id": "en-bd-524",
+          "answer": "baba ghanoush",
+          "clues": [
+            "My name may mean 'pampered daddy'.",
+            "My aubergine is roasted over a flame until the skin blackens.",
+            "Tahini and lemon are mixed into me.",
+            "I'm smoky, creamy and grey.",
+            "I'm the smoky roasted aubergine dip."
+          ],
+          "secrets": [
+            "I'm a dip.",
+            "I'm smoky.",
+            "I'm eaten with bread."
+          ],
+          "hard": [
+            "Pomegranate seeds sometimes decorate me.",
+            "Olive oil is drizzled on top of me.",
+            "I'm part of a mezze spread.",
+            "In some countries I'm called mutabbal."
+          ],
+          "decoys": [
+            "hummus",
+            "muhammara",
+            "tzatziki"
+          ]
+        },
+        {
+          "id": "en-bd-525",
+          "answer": "labneh",
+          "clues": [
+            "Rolled into balls, I can keep in olive oil for months.",
+            "Water drips out of me as I hang in a cloth bag.",
+            "I'm thicker than yoghurt but softer than cheese.",
+            "Za'atar and olive oil go on top of me at breakfast.",
+            "I'm the thick strained yoghurt spread of the Levant."
+          ],
+          "secrets": [
+            "I'm white.",
+            "I'm made from milk.",
+            "I'm eaten at breakfast."
+          ],
+          "hard": [
+            "I'm a little sour.",
+            "Mint is sometimes mixed into me.",
+            "I'm spread on bread.",
+            "Sandwiches of me go into school lunchboxes."
+          ],
+          "decoys": [
+            "cream cheese",
+            "yoghurt",
+            "shanklish"
+          ]
+        },
+        {
+          "id": "en-bd-526",
+          "answer": "za'atar",
+          "clues": [
+            "An old saying claims eating me in the morning sharpens your mind.",
+            "My main herb is a kind of wild thyme.",
+            "Toasted sesame and sour sumac are mixed into me.",
+            "Bread is dipped in olive oil and then in me.",
+            "I'm the green herb and sesame mix of the Levant."
+          ],
+          "secrets": [
+            "I'm green.",
+            "I'm a spice mix.",
+            "I'm eaten at breakfast."
+          ],
+          "hard": [
+            "I'm sprinkled on flatbreads before baking.",
+            "Students eat me before exams.",
+            "I'm dried and crushed.",
+            "Palestine and Jordan are famous for me."
+          ],
+          "decoys": [
+            "dukkah",
+            "sumac",
+            "baharat"
+          ]
+        },
+        {
+          "id": "en-bd-527",
+          "answer": "manakish",
+          "clues": [
+            "My name comes from fingertips pressing dents into the dough.",
+            "Bakers make me early every morning.",
+            "I'm baked on a domed saj or in a hot oven.",
+            "Za'atar and olive oil, or cheese, go on top of me.",
+            "I'm the Levant's flatbread breakfast, like a little pizza."
+          ],
+          "secrets": [
+            "I'm made with bread.",
+            "I'm eaten at breakfast.",
+            "I'm baked."
+          ],
+          "hard": [
+            "I'm often folded with vegetables inside.",
+            "My cheese kind is a bakery favourite.",
+            "I'm sold hot from bakeries.",
+            "I'm Lebanon's favourite breakfast on the go."
+          ],
+          "decoys": [
+            "fatayer",
+            "pide",
+            "pizza"
+          ]
+        },
+        {
+          "id": "en-bd-528",
+          "answer": "couscous",
+          "clues": [
+            "In 2020, UNESCO listed me as the shared heritage of four countries.",
+            "I'm steamed in a pot with holes, above the stew.",
+            "I'm made of tiny rolled grains of semolina.",
+            "Many families eat me every Friday.",
+            "I'm the tiny steamed semolina grains of North Africa."
+          ],
+          "secrets": [
+            "I'm a main dish.",
+            "I'm from North Africa.",
+            "I'm made of tiny grains."
+          ],
+          "hard": [
+            "Vegetables and meat are served on top of me.",
+            "Some eat me sweet with cinnamon and sugar.",
+            "I'm rolled by hand.",
+            "My special steaming pot has two parts."
+          ],
+          "decoys": [
+            "bulgur",
+            "freekeh",
+            "maftoul"
+          ]
+        },
+        {
+          "id": "en-bd-529",
+          "answer": "tagine",
+          "clues": [
+            "My cone-shaped lid sends steam back down onto the food.",
+            "Chicken with preserved lemons and olives is a famous version of me.",
+            "I'm both a clay pot and the stew cooked in it.",
+            "I'm slow-cooked over charcoal.",
+            "I'm the Moroccan stew named after its cone-lidded pot."
+          ],
+          "secrets": [
+            "I'm a stew.",
+            "I'm slow-cooked.",
+            "I'm from North Africa."
+          ],
+          "hard": [
+            "Prunes and almonds sweeten one version of me.",
+            "I'm eaten with bread.",
+            "My pot is made of clay.",
+            "In Tunisia my name means a kind of baked omelette."
+          ],
+          "decoys": [
+            "tanjia",
+            "couscous",
+            "harira"
+          ]
+        },
+        {
+          "id": "en-bd-530",
+          "answer": "shakshuka",
+          "clues": [
+            "My name may mean 'all mixed up'.",
+            "Tunisia and Libya have cooked me for a very long time.",
+            "Eggs are poached right in my sauce.",
+            "I'm cooked and served in the same pan.",
+            "I'm the dish of eggs in spicy tomato sauce."
+          ],
+          "secrets": [
+            "I'm made with eggs.",
+            "I'm red.",
+            "I'm eaten at breakfast."
+          ],
+          "hard": [
+            "Peppers and onions are in my sauce.",
+            "Cumin and paprika spice me.",
+            "Bread is used to scoop me up.",
+            "Some add cheese or sausage to me."
+          ],
+          "decoys": [
+            "menemen",
+            "huevos rancheros",
+            "omelette"
+          ]
+        },
+        {
+          "id": "en-bd-531",
+          "answer": "basbousa",
+          "clues": [
+            "Some Egyptians call me harissa, though I'm sweet.",
+            "An almond is pressed into each of my squares.",
+            "Syrup soaks into me as soon as I leave the oven.",
+            "I'm made of semolina and yoghurt.",
+            "I'm the sweet syrup-soaked semolina cake."
+          ],
+          "secrets": [
+            "I'm a dessert.",
+            "I'm sweet.",
+            "I'm a kind of cake."
+          ],
+          "hard": [
+            "Coconut is sometimes added to me.",
+            "I'm cut into diamonds or squares.",
+            "Some versions of me are filled with cream.",
+            "I'm golden brown."
+          ],
+          "decoys": [
+            "revani",
+            "knafeh",
+            "ma'amoul"
+          ]
+        },
+        {
+          "id": "en-bd-532",
+          "answer": "umm ali",
+          "clues": [
+            "A legend says a sultan's wife had me made to celebrate a victory.",
+            "My name means 'Ali's mother'.",
+            "I'm made of pieces of pastry soaked in hot milk.",
+            "Nuts, raisins and coconut are mixed into me.",
+            "I'm the warm Egyptian bread-and-milk pudding."
+          ],
+          "secrets": [
+            "I'm a dessert.",
+            "I'm warm.",
+            "I'm made with milk."
+          ],
+          "hard": [
+            "I'm baked until my top turns golden.",
+            "Cream is sometimes poured over me.",
+            "I'm served in a clay bowl.",
+            "Hotels in Egypt serve me at their buffets."
+          ],
+          "decoys": [
+            "rice pudding",
+            "muhallabia",
+            "sahlab"
+          ]
+        },
+        {
+          "id": "en-bd-533",
+          "answer": "halloumi",
+          "clues": [
+            "Mint leaves are traditionally tucked into me.",
+            "I squeak against your teeth.",
+            "Cyprus is famous for me.",
+            "I don't melt when you grill or fry me.",
+            "I'm the salty cheese you can grill."
+          ],
+          "secrets": [
+            "I'm a cheese.",
+            "I'm salty.",
+            "I'm white."
+          ],
+          "hard": [
+            "I'm made from goat, sheep or cow's milk.",
+            "I'm kept in salty water.",
+            "I'm eaten with watermelon in summer.",
+            "I'm sliced and fried for breakfast."
+          ],
+          "decoys": [
+            "feta",
+            "akkawi",
+            "mozzarella"
+          ]
+        },
+        {
+          "id": "en-bd-534",
+          "answer": "stuffed vine leaves",
+          "clues": [
+            "Cooks put a plate on top of me so I don't unroll in the pot.",
+            "I'm rolled up tightly, about the size of a finger.",
+            "My wrapping comes from grapevines.",
+            "Rice, and sometimes meat, is rolled up inside me.",
+            "I'm the little rice rolls wrapped in grape leaves."
+          ],
+          "secrets": [
+            "I'm rolled.",
+            "I'm green.",
+            "I'm made with rice."
+          ],
+          "hard": [
+            "Lemon juice is squeezed into my pot.",
+            "In Turkey and Greece I'm called dolma.",
+            "I'm served hot or cold.",
+            "Families roll me together for hours."
+          ],
+          "decoys": [
+            "stuffed cabbage",
+            "stuffed courgettes",
+            "stuffed peppers"
+          ]
+        },
+        {
+          "id": "en-bd-535",
+          "answer": "sambousek",
+          "clues": [
+            "A 13th-century Arab cookbook already had recipes for me.",
+            "My cousin in India is called the samosa.",
+            "My edges are sealed by pinching or with a fork.",
+            "I'm stuffed with meat, cheese or spinach.",
+            "I'm the little fried pastry eaten at Ramadan iftar."
+          ],
+          "secrets": [
+            "I'm fried.",
+            "I'm a snack.",
+            "I'm stuffed."
+          ],
+          "hard": [
+            "I'm shaped like a triangle or a half-moon.",
+            "I'm crunchy.",
+            "Some cooks use spring roll pastry to make me.",
+            "Trays of me are passed around at gatherings."
+          ],
+          "decoys": [
+            "samosa",
+            "spring roll",
+            "fatayer"
+          ]
         }
       ]
     },
