@@ -2575,6 +2575,546 @@
             "dragonfly",
             "bee"
           ]
+        },
+        {
+          "id": "en-bd-356",
+          "answer": "blue whale",
+          "clues": [
+            "My baby gains about 90 kg a day.",
+            "My tongue weighs as much as an elephant.",
+            "My heart is about the size of a small car.",
+            "I eat tiny shrimp-like krill by the tonne.",
+            "I'm the biggest animal that has ever lived."
+          ],
+          "secrets": [
+            "I live in the ocean.",
+            "I'm a mammal, not a fish.",
+            "I breathe air through a blowhole."
+          ],
+          "hard": [
+            "My calls are among the loudest sounds of any animal.",
+            "I have no teeth, just bristles to filter food.",
+            "I'm longer than a basketball court.",
+            "My colour is grey-blue with light spots."
+          ],
+          "decoys": [
+            "sperm whale",
+            "humpback whale",
+            "whale shark"
+          ]
+        },
+        {
+          "id": "en-bd-357",
+          "answer": "seal",
+          "clues": [
+            "My whiskers can feel the trail of a swimming fish.",
+            "My true kind has no outside ears, just holes.",
+            "Some of my babies are born with fluffy white fur.",
+            "I wriggle on my belly on land.",
+            "I'm the sea mammal with flippers that lies on rocks and ice."
+          ],
+          "secrets": [
+            "I live in the sea.",
+            "I'm a mammal.",
+            "I eat fish."
+          ],
+          "hard": [
+            "I can sleep underwater and come up to breathe.",
+            "My thick fat keeps me warm in icy water.",
+            "Polar bears hunt me.",
+            "My cousins can walk on their flippers; I can't."
+          ],
+          "decoys": [
+            "sea lion",
+            "walrus",
+            "sea otter"
+          ]
+        },
+        {
+          "id": "en-bd-358",
+          "answer": "walrus",
+          "clues": [
+            "I suck clams right out of their shells.",
+            "My skin turns pink when I warm up.",
+            "I use my tusks to pull myself out of the water onto ice.",
+            "Both males and females of my kind have long tusks.",
+            "I'm the big Arctic animal with long tusks and a moustache."
+          ],
+          "secrets": [
+            "I live in the Arctic.",
+            "I'm a mammal.",
+            "I'm very heavy."
+          ],
+          "hard": [
+            "I have hundreds of stiff whiskers.",
+            "I lie in huge crowds on the ice.",
+            "My thick fat keeps me warm.",
+            "I find food on the sea floor with my whiskers."
+          ],
+          "decoys": [
+            "seal",
+            "elephant seal",
+            "sea lion"
+          ]
+        },
+        {
+          "id": "en-bd-359",
+          "answer": "starfish",
+          "clues": [
+            "I eat by pushing my stomach out of my body.",
+            "I have an eye at the tip of each arm.",
+            "I have no brain and no blood.",
+            "I can grow back a lost arm.",
+            "I'm the star-shaped sea animal that isn't really a fish."
+          ],
+          "secrets": [
+            "I live in the sea.",
+            "I usually have five arms.",
+            "I move very slowly on tiny tube feet."
+          ],
+          "hard": [
+            "I'm often orange or red.",
+            "I can open a clam with my arms.",
+            "Scientists prefer to call me a sea star.",
+            "I'm related to the sea urchin."
+          ],
+          "decoys": [
+            "sea urchin",
+            "sand dollar",
+            "coral"
+          ]
+        },
+        {
+          "id": "en-bd-360",
+          "answer": "jellyfish",
+          "clues": [
+            "One of my kind can turn itself young again.",
+            "My family is older than the dinosaurs.",
+            "I have no brain, no heart and no bones.",
+            "My body is about 95% water.",
+            "I'm the see-through sea creature that stings with my tentacles."
+          ],
+          "secrets": [
+            "I live in the sea.",
+            "I float with the currents.",
+            "I sting."
+          ],
+          "hard": [
+            "Sea turtles love to eat me.",
+            "My box-shaped kind is very dangerous.",
+            "Some of my kind glow in the dark.",
+            "My body is shaped like a bell or umbrella."
+          ],
+          "decoys": [
+            "sea anemone",
+            "man o' war",
+            "squid"
+          ]
+        },
+        {
+          "id": "en-bd-361",
+          "answer": "seahorse",
+          "clues": [
+            "I can move each of my eyes separately.",
+            "I have no stomach, so I must eat all the time.",
+            "I hold onto seaweed with my curly tail.",
+            "The father carries and gives birth to the babies.",
+            "I'm the little fish with a head like a horse's."
+          ],
+          "secrets": [
+            "I live in the sea.",
+            "I'm a fish.",
+            "I swim standing upright."
+          ],
+          "hard": [
+            "I'm a very slow swimmer.",
+            "I can change colour to hide.",
+            "I suck up food through my long snout.",
+            "Couples of my kind greet each other with a dance."
+          ],
+          "decoys": [
+            "sea dragon",
+            "pipefish",
+            "eel"
+          ]
+        },
+        {
+          "id": "en-bd-362",
+          "answer": "crab",
+          "clues": [
+            "My biggest land kind can crack open coconuts.",
+            "I grow by shedding my whole shell.",
+            "Some of my kind live in empty snail shells.",
+            "I have ten legs, two of them with pincers.",
+            "I'm the sea creature that walks sideways."
+          ],
+          "secrets": [
+            "I live by the sea.",
+            "I have a hard shell.",
+            "I have pincers."
+          ],
+          "hard": [
+            "I hide under rocks on the beach.",
+            "My eyes sit on little stalks.",
+            "I'm a star sign too.",
+            "People eat me with special crackers."
+          ],
+          "decoys": [
+            "lobster",
+            "shrimp",
+            "crayfish"
+          ]
+        },
+        {
+          "id": "en-bd-363",
+          "answer": "sea turtle",
+          "clues": [
+            "The warmth of the sand decides if my babies are boys or girls.",
+            "I can't pull my head into my shell.",
+            "I return to the beach where I was born to lay my eggs.",
+            "I sometimes mistake plastic bags for jellyfish.",
+            "I'm the reptile with a shell that swims in the ocean."
+          ],
+          "secrets": [
+            "I live in the sea.",
+            "I'm a reptile.",
+            "I lay my eggs in the sand."
+          ],
+          "hard": [
+            "My babies race to the sea at night.",
+            "I cry salty tears to get rid of salt.",
+            "My leatherback kind is the biggest of all.",
+            "I can live for more than 50 years."
+          ],
+          "decoys": [
+            "tortoise",
+            "terrapin",
+            "manatee"
+          ]
+        },
+        {
+          "id": "en-bd-364",
+          "answer": "frog",
+          "clues": [
+            "I use my eyeballs to help push food down my throat.",
+            "I drink water through my skin.",
+            "Some of my brightly coloured kinds are very poisonous.",
+            "I start life as a tadpole.",
+            "I'm the green animal that jumps and croaks."
+          ],
+          "secrets": [
+            "I live near ponds.",
+            "I'm an amphibian.",
+            "I catch insects with my long sticky tongue."
+          ],
+          "hard": [
+            "I can jump many times my own length.",
+            "One of my kinds can freeze solid in winter and live.",
+            "My eggs float in a jelly called spawn.",
+            "In fairy tales a kiss turns me into a prince."
+          ],
+          "decoys": [
+            "toad",
+            "newt",
+            "salamander"
+          ]
+        },
+        {
+          "id": "en-bd-365",
+          "answer": "snail",
+          "clues": [
+            "My tongue is covered in thousands of tiny teeth.",
+            "I can seal myself in and sleep through dry weather.",
+            "My eyes are on the ends of long tentacles.",
+            "The French cook me with garlic butter.",
+            "I'm the slow creature that carries my shell on my back."
+          ],
+          "secrets": [
+            "I'm slow.",
+            "I leave a slimy trail.",
+            "I come out after rain."
+          ],
+          "hard": [
+            "I eat leaves in gardens.",
+            "I'm a relative of the octopus.",
+            "My shell grows with me in a spiral.",
+            "I move on one big muscle called a foot."
+          ],
+          "decoys": [
+            "slug",
+            "clam",
+            "earthworm"
+          ]
+        },
+        {
+          "id": "en-bd-366",
+          "answer": "eagle",
+          "clues": [
+            "Kazakh hunters train my golden kind to catch foxes.",
+            "My nest can weigh as much as a small car.",
+            "I can spot a rabbit from about 3 km away.",
+            "I'm on the flag of Egypt.",
+            "I'm the big bird of prey seen on many flags and coats of arms."
+          ],
+          "secrets": [
+            "I'm a bird.",
+            "I hunt other animals.",
+            "I have a hooked beak and sharp talons."
+          ],
+          "hard": [
+            "My bald kind is the national bird of the USA.",
+            "My bald kind isn't bald; its head is white.",
+            "I build my nest high on cliffs or tall trees.",
+            "Pairs of my kind often stay together for life."
+          ],
+          "decoys": [
+            "vulture",
+            "hawk",
+            "falcon"
+          ]
+        },
+        {
+          "id": "en-bd-367",
+          "answer": "pigeon",
+          "clues": [
+            "Mothers and fathers of my kind both feed babies a kind of 'milk'.",
+            "I bob my head to keep what I see steady.",
+            "One of my kind won a medal for carrying a message in a war.",
+            "I can find my way home from hundreds of kilometres away.",
+            "I'm the grey bird that once carried letters."
+          ],
+          "secrets": [
+            "I'm a bird.",
+            "I live in cities.",
+            "I coo."
+          ],
+          "hard": [
+            "People feed me breadcrumbs in squares.",
+            "People race my kind for prizes.",
+            "My wild ancestor is the rock dove.",
+            "My white cousin is a symbol of peace."
+          ],
+          "decoys": [
+            "turtle dove",
+            "quail",
+            "sparrow"
+          ]
+        },
+        {
+          "id": "en-bd-368",
+          "answer": "crow",
+          "clues": [
+            "I can remember a human face for years.",
+            "A group of my kind has a spooky name.",
+            "I use sticks as tools to get food.",
+            "In the Quran, I showed Cain how to bury his brother.",
+            "I'm the clever black bird that caws."
+          ],
+          "secrets": [
+            "I'm a bird.",
+            "I'm black.",
+            "I'm very clever."
+          ],
+          "hard": [
+            "I eat almost anything.",
+            "Farmers put up straw figures to frighten me.",
+            "I drop nuts on roads for cars to crack.",
+            "I gather around when one of us dies."
+          ],
+          "decoys": [
+            "raven",
+            "magpie",
+            "blackbird"
+          ]
+        },
+        {
+          "id": "en-bd-369",
+          "answer": "hedgehog",
+          "clues": [
+            "Some snake venom hardly harms me.",
+            "I have about 5,000 to 7,000 spines.",
+            "I sleep through the winter.",
+            "I roll into a prickly ball when I'm scared.",
+            "I'm the small spiky animal that snuffles in gardens at night."
+          ],
+          "secrets": [
+            "I'm small.",
+            "I come out at night.",
+            "I eat insects and worms."
+          ],
+          "hard": [
+            "I grunt and snort as I look for food.",
+            "My spines are hollow hairs.",
+            "A fast blue video-game hero is one of my kind.",
+            "My babies are born with soft spines."
+          ],
+          "decoys": [
+            "porcupine",
+            "echidna",
+            "armadillo"
+          ]
+        },
+        {
+          "id": "en-bd-370",
+          "answer": "squirrel",
+          "clues": [
+            "Forests grow from the nuts I forget to dig up.",
+            "My front teeth never stop growing.",
+            "One of my kinds glides from tree to tree.",
+            "I bury nuts to eat in winter.",
+            "I'm the bushy-tailed animal that scampers up trees."
+          ],
+          "secrets": [
+            "I live in trees.",
+            "I eat nuts and seeds.",
+            "I'm a rodent."
+          ],
+          "hard": [
+            "My tail helps me balance.",
+            "I can come down a tree head first.",
+            "I pretend to bury nuts to fool thieves.",
+            "A cartoon one of me chases an acorn in 'Ice Age'."
+          ],
+          "decoys": [
+            "chipmunk",
+            "dormouse",
+            "marmot"
+          ]
+        },
+        {
+          "id": "en-bd-371",
+          "answer": "rabbit",
+          "clues": [
+            "I eat some of my own droppings to get more goodness from food.",
+            "I can see almost all the way around without turning my head.",
+            "I do a happy twisting jump called a 'binky'.",
+            "My teeth never stop growing.",
+            "I'm the long-eared animal that hops and loves carrots."
+          ],
+          "secrets": [
+            "I'm a pet.",
+            "I have long ears.",
+            "I have a fluffy round tail."
+          ],
+          "hard": [
+            "I live in burrows.",
+            "I thump my back feet to warn others.",
+            "A cartoon one of me asks 'What's up, Doc?'.",
+            "My bigger wild cousin is the hare."
+          ],
+          "decoys": [
+            "hare",
+            "guinea pig",
+            "hamster"
+          ]
+        },
+        {
+          "id": "en-bd-372",
+          "answer": "dog",
+          "clues": [
+            "My nose print is as unique as a fingerprint.",
+            "I sweat through the pads of my paws.",
+            "One of my kind, Laika, was the first animal in orbit.",
+            "My sense of smell is thousands of times better than yours.",
+            "I'm the animal called man's best friend."
+          ],
+          "secrets": [
+            "I'm a pet.",
+            "I bark.",
+            "I wag my tail when I'm happy."
+          ],
+          "hard": [
+            "The Saluki is one of my oldest breeds.",
+            "I help police find things by smell.",
+            "I help blind people cross the road.",
+            "My ancestors were wolves."
+          ],
+          "decoys": [
+            "wolf",
+            "jackal",
+            "hyena"
+          ]
+        },
+        {
+          "id": "en-bd-373",
+          "answer": "sheep",
+          "clues": [
+            "I can remember the faces of about 50 of my friends for years.",
+            "The first cloned mammal, Dolly, was one of my kind.",
+            "My eyes have rectangle-shaped pupils.",
+            "My coat is cut every year to make wool.",
+            "I'm the woolly farm animal that says 'baa'."
+          ],
+          "secrets": [
+            "I'm a farm animal.",
+            "I live in flocks.",
+            "I eat grass."
+          ],
+          "hard": [
+            "My baby is called a lamb.",
+            "Shepherds and dogs look after me.",
+            "Families sacrifice me at Eid al-Adha.",
+            "People count me to fall asleep."
+          ],
+          "decoys": [
+            "goat",
+            "llama",
+            "alpaca"
+          ]
+        },
+        {
+          "id": "en-bd-374",
+          "answer": "cow",
+          "clues": [
+            "My stomach has four parts.",
+            "I spend about eight hours a day chewing my cud.",
+            "I'm sacred in Hinduism.",
+            "A dairy one of me can give about 30 litres of milk a day.",
+            "I'm the farm animal that says 'moo' and gives milk."
+          ],
+          "secrets": [
+            "I'm a farm animal.",
+            "I eat grass.",
+            "I give milk."
+          ],
+          "hard": [
+            "My baby is called a calf.",
+            "Some of my kind are black and white.",
+            "I have best friends in my herd.",
+            "Leather comes from my skin."
+          ],
+          "decoys": [
+            "buffalo",
+            "yak",
+            "bison"
+          ]
+        },
+        {
+          "id": "en-bd-375",
+          "answer": "goat",
+          "clues": [
+            "A legend says my kind discovered coffee by eating the berries.",
+            "In Morocco I climb argan trees to eat the fruit.",
+            "My eyes have rectangle-shaped pupils.",
+            "I can climb steep cliffs.",
+            "I'm the bearded farm animal that eats almost anything."
+          ],
+          "secrets": [
+            "I'm a farm animal.",
+            "I give milk.",
+            "My babies are called kids."
+          ],
+          "hard": [
+            "I have horns and a little beard.",
+            "My milk makes tasty cheese.",
+            "I'm a star sign.",
+            "I bleat."
+          ],
+          "decoys": [
+            "sheep",
+            "ibex",
+            "gazelle"
+          ]
         }
       ]
     },
