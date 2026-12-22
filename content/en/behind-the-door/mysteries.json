@@ -11530,6 +11530,924 @@
             "Badr Shakir al-Sayyab",
             "Adonis"
           ]
+        },
+        {
+          "id": "en-bd-642",
+          "answer": "Mahmoud Darwish",
+          "clues": [
+            "My village, al-Birwa, was destroyed when I was a child.",
+            "I wrote the Palestinian Declaration of Independence in 1988.",
+            "Marcel Khalife sang many of my poems.",
+            "My poem 'Identity Card' begins 'Write down! I am an Arab'.",
+            "I'm the national poet of Palestine."
+          ],
+          "secrets": [
+            "I'm a poet.",
+            "I'm Palestinian.",
+            "I lived in the 1900s and 2000s."
+          ],
+          "hard": [
+            "I lived in Beirut, Paris and Ramallah.",
+            "I'm buried in Ramallah.",
+            "I wrote 'I long for my mother's bread'.",
+            "I died in 2008."
+          ],
+          "decoys": [
+            "Samih al-Qasim",
+            "Nizar Qabbani",
+            "Tawfiq Zayyad"
+          ]
+        },
+        {
+          "id": "en-bd-643",
+          "answer": "Jules Verne",
+          "clues": [
+            "As a boy I'm said to have tried to run away to sea.",
+            "My submarine captain was called Nemo.",
+            "I wrote about a trip to the Moon decades before it happened.",
+            "I wrote 'Around the World in Eighty Days'.",
+            "I'm the French author called a father of science fiction."
+          ],
+          "secrets": [
+            "I'm a writer.",
+            "I'm French.",
+            "I lived in the 1800s."
+          ],
+          "hard": [
+            "I wrote 'Twenty Thousand Leagues Under the Seas'.",
+            "I wrote 'Journey to the Centre of the Earth'.",
+            "I'm one of the most translated authors ever.",
+            "I lived in Amiens."
+          ],
+          "decoys": [
+            "H.G. Wells",
+            "Alexandre Dumas",
+            "Victor Hugo"
+          ]
+        },
+        {
+          "id": "en-bd-644",
+          "answer": "Leo Tolstoy",
+          "clues": [
+            "I gave up my riches and dressed like a peasant.",
+            "My ideas on peaceful protest inspired Gandhi.",
+            "I died at a small railway station after leaving home.",
+            "I wrote 'Anna Karenina'.",
+            "I'm the Russian author of 'War and Peace'."
+          ],
+          "secrets": [
+            "I'm a writer.",
+            "I'm Russian.",
+            "I lived in the 1800s."
+          ],
+          "hard": [
+            "I had a long white beard.",
+            "I fought as a soldier in Crimea.",
+            "I started a school for peasant children.",
+            "My wife copied out my huge novel by hand many times."
+          ],
+          "decoys": [
+            "Fyodor Dostoevsky",
+            "Anton Chekhov",
+            "Alexander Pushkin"
+          ]
+        },
+        {
+          "id": "en-bd-645",
+          "answer": "Frida Kahlo",
+          "clues": [
+            "I kept a pet deer named Granizo.",
+            "A bus crash left me in pain for the rest of my life.",
+            "I began painting while lying in bed with a mirror above me.",
+            "I'm famous for my joined eyebrows and flower crowns.",
+            "I'm the Mexican painter of colourful self-portraits."
+          ],
+          "secrets": [
+            "I'm an artist.",
+            "I'm Mexican.",
+            "I'm a woman."
+          ],
+          "hard": [
+            "My home, the Blue House, is a museum.",
+            "I married the painter Diego Rivera.",
+            "Monkeys and parrots appear in my paintings.",
+            "I wore traditional Tehuana dresses."
+          ],
+          "decoys": [
+            "Georgia O'Keeffe",
+            "Tamara de Lempicka",
+            "María Izquierdo"
+          ]
+        },
+        {
+          "id": "en-bd-646",
+          "answer": "Hans Christian Andersen",
+          "clues": [
+            "I tried to be an opera singer and a ballet dancer first.",
+            "I stayed with Charles Dickens so long that he got fed up.",
+            "A statue of my mermaid sits in Copenhagen harbour.",
+            "I wrote 'The Ugly Duckling'.",
+            "I'm the Danish writer of famous fairy tales."
+          ],
+          "secrets": [
+            "I'm a writer.",
+            "I'm Danish.",
+            "I lived in the 1800s."
+          ],
+          "hard": [
+            "I wrote 'The Emperor's New Clothes'.",
+            "Disney's 'Frozen' grew from my 'Snow Queen'.",
+            "Children's book prizes carry my name.",
+            "I wrote 'The Princess and the Pea'."
+          ],
+          "decoys": [
+            "Brothers Grimm",
+            "Charles Perrault",
+            "Aesop"
+          ]
+        },
+        {
+          "id": "en-bd-647",
+          "answer": "Ibn Rushd",
+          "clues": [
+            "My books were burned, and I was exiled for a time.",
+            "I was a judge in Seville and Córdoba.",
+            "Europeans called me 'the Commentator' on Aristotle.",
+            "In Europe I'm known as Averroes.",
+            "I'm the great philosopher of al-Andalus, born in Córdoba."
+          ],
+          "secrets": [
+            "I'm a philosopher.",
+            "I'm from al-Andalus.",
+            "I lived in the 1100s."
+          ],
+          "hard": [
+            "I was also a doctor.",
+            "Raphael painted me in 'The School of Athens'.",
+            "Youssef Chahine made a film about my life.",
+            "I died in Marrakesh."
+          ],
+          "decoys": [
+            "Ibn Tufayl",
+            "Ibn Arabi",
+            "Al-Farabi"
+          ]
+        },
+        {
+          "id": "en-bd-648",
+          "answer": "Rumi",
+          "clues": [
+            "My family fled from Balkh when I was a child.",
+            "My friendship with a wandering dervish, Shams, changed my life.",
+            "My followers turn in circles as a kind of prayer.",
+            "I wrote the 'Masnavi', a huge poem.",
+            "I'm the Persian poet whose love poems are loved worldwide."
+          ],
+          "secrets": [
+            "I'm a poet.",
+            "I'm Persian.",
+            "I lived in the 1200s."
+          ],
+          "hard": [
+            "My tomb is in Konya, Turkey.",
+            "The whirling dervishes follow my order.",
+            "My first name is Jalal al-Din.",
+            "My poems are among the best-selling in America."
+          ],
+          "decoys": [
+            "Hafez",
+            "Omar Khayyam",
+            "Saadi"
+          ]
+        },
+        {
+          "id": "en-bd-649",
+          "answer": "Usain Bolt",
+          "clues": [
+            "My favourite food before races was chicken nuggets.",
+            "I'm much taller than most sprinters, at 1.95 m.",
+            "I set the 100 m world record of 9.58 seconds in 2009.",
+            "I won eight Olympic gold medals.",
+            "I'm the Jamaican sprinter, the fastest man ever."
+          ],
+          "secrets": [
+            "I'm a runner.",
+            "I'm Jamaican.",
+            "I'm very fast."
+          ],
+          "hard": [
+            "My victory pose points to the sky like a lightning bolt.",
+            "I won gold in Beijing, London and Rio.",
+            "I tried to play professional football after retiring.",
+            "My nickname is 'Lightning'."
+          ],
+          "decoys": [
+            "Yohan Blake",
+            "Asafa Powell",
+            "Carl Lewis"
+          ]
+        },
+        {
+          "id": "en-bd-650",
+          "answer": "Michael Jordan",
+          "clues": [
+            "I was left off my high school's top team as a teenager.",
+            "I left my sport to play professional baseball for a while.",
+            "I starred in 'Space Jam' with Bugs Bunny.",
+            "I won six NBA titles with the Chicago Bulls.",
+            "I'm the basketball legend who wore number 23."
+          ],
+          "secrets": [
+            "I'm a basketball player.",
+            "I'm American.",
+            "I could jump very high."
+          ],
+          "hard": [
+            "A famous trainer brand is named after me.",
+            "My nickname is 'Air'.",
+            "I won Olympic gold in the 'Dream Team'.",
+            "I stuck my tongue out when I played."
+          ],
+          "decoys": [
+            "LeBron James",
+            "Kobe Bryant",
+            "Magic Johnson"
+          ]
+        },
+        {
+          "id": "en-bd-651",
+          "answer": "Serena Williams",
+          "clues": [
+            "I won a Grand Slam final while expecting a baby.",
+            "My father coached me on public courts in Compton.",
+            "I won 23 Grand Slam singles titles.",
+            "My sister Venus is also a tennis champion.",
+            "I'm the American tennis legend with a powerful serve."
+          ],
+          "secrets": [
+            "I'm a tennis player.",
+            "I'm American.",
+            "I'm a woman."
+          ],
+          "hard": [
+            "I won four Olympic gold medals.",
+            "I played my last match in 2022.",
+            "I won Wimbledon seven times.",
+            "I started a venture capital company."
+          ],
+          "decoys": [
+            "Venus Williams",
+            "Steffi Graf",
+            "Martina Navratilova"
+          ]
+        },
+        {
+          "id": "en-bd-652",
+          "answer": "Roger Federer",
+          "clues": [
+            "I was a ball boy at my hometown tournament in Basel.",
+            "As a junior I had a hot temper and threw rackets.",
+            "Switzerland put my face on a coin while I was still playing.",
+            "I won Wimbledon eight times.",
+            "I'm the elegant Swiss tennis star with 20 Grand Slams."
+          ],
+          "secrets": [
+            "I'm a tennis player.",
+            "I'm Swiss.",
+            "I'm calm on court."
+          ],
+          "hard": [
+            "I retired in 2022 in a doubles match with Rafael Nadal.",
+            "My initials make a famous logo.",
+            "I have two sets of twins.",
+            "My one-handed backhand is famous."
+          ],
+          "decoys": [
+            "Rafael Nadal",
+            "Novak Djokovic",
+            "Pete Sampras"
+          ]
+        },
+        {
+          "id": "en-bd-653",
+          "answer": "Michael Phelps",
+          "clues": [
+            "My long arms and big feet helped me swim fast.",
+            "I won 8 golds at one Olympics, in Beijing 2008.",
+            "I raced a shark for a TV show.",
+            "I won 23 Olympic gold medals.",
+            "I'm the American swimmer with the most Olympic medals ever."
+          ],
+          "secrets": [
+            "I'm a swimmer.",
+            "I'm American.",
+            "I won lots of medals."
+          ],
+          "hard": [
+            "My nickname is 'the Baltimore Bullet'.",
+            "I ate huge meals while training.",
+            "I swam at five Olympics.",
+            "I won 28 Olympic medals in total."
+          ],
+          "decoys": [
+            "Ryan Lochte",
+            "Mark Spitz",
+            "Ian Thorpe"
+          ]
+        },
+        {
+          "id": "en-bd-654",
+          "answer": "Lewis Hamilton",
+          "clues": [
+            "As a boy I told McLaren's boss I wanted to drive for him one day.",
+            "My father worked several jobs to pay for my karting.",
+            "I moved from McLaren to Mercedes, then to Ferrari.",
+            "I won seven Formula 1 world titles.",
+            "I'm the British racing driver with the most F1 race wins."
+          ],
+          "secrets": [
+            "I'm a racing driver.",
+            "I'm British.",
+            "I drive very fast."
+          ],
+          "hard": [
+            "I'm the only Black driver to win the F1 title.",
+            "I was knighted in 2021.",
+            "I'm vegan.",
+            "My car number is 44."
+          ],
+          "decoys": [
+            "Michael Schumacher",
+            "Max Verstappen",
+            "Sebastian Vettel"
+          ]
+        },
+        {
+          "id": "en-bd-655",
+          "answer": "Bruce Lee",
+          "clues": [
+            "I won a cha-cha dance contest in Hong Kong.",
+            "I was born in San Francisco in the Year of the Dragon.",
+            "My 'one-inch punch' could knock people back.",
+            "I said 'Be water, my friend'.",
+            "I'm the martial arts film star of 'Enter the Dragon'."
+          ],
+          "secrets": [
+            "I'm an actor.",
+            "I'm a fighter.",
+            "I lived in the 1900s."
+          ],
+          "hard": [
+            "I wore a yellow jumpsuit in my last film.",
+            "I created my own fighting style.",
+            "I died at 32.",
+            "I grew up in Hong Kong."
+          ],
+          "decoys": [
+            "Jackie Chan",
+            "Jet Li",
+            "Chuck Norris"
+          ]
+        },
+        {
+          "id": "en-bd-656",
+          "answer": "Hicham El Guerrouj",
+          "clues": [
+            "I fell in the 1996 Olympic final and cried on the track.",
+            "Since 1999, nobody has run the mile faster than me.",
+            "I won Olympic gold in both 1,500 m and 5,000 m in 2004.",
+            "I still hold the 1,500 m world record.",
+            "I'm the Moroccan middle-distance running legend."
+          ],
+          "secrets": [
+            "I'm a runner.",
+            "I'm Moroccan.",
+            "I'm very fast."
+          ],
+          "hard": [
+            "I won four world championships in a row.",
+            "My nickname is 'King of the Mile'.",
+            "My 1,500 m record is 3:26.",
+            "I was born in Berkane."
+          ],
+          "decoys": [
+            "Saïd Aouita",
+            "Noureddine Morceli",
+            "Kenenisa Bekele"
+          ]
+        },
+        {
+          "id": "en-bd-657",
+          "answer": "Nadia Comăneci",
+          "clues": [
+            "The scoreboard showed my perfect score as 1.00, as it had no room for 10.",
+            "I was only 14 when I became famous.",
+            "I later moved to the USA and married a gymnast.",
+            "I scored the first perfect 10 in Olympic gymnastics, in 1976.",
+            "I'm the Romanian gymnast famous for the perfect 10."
+          ],
+          "secrets": [
+            "I'm a gymnast.",
+            "I'm Romanian.",
+            "I'm a woman."
+          ],
+          "hard": [
+            "I won three gold medals in Montreal.",
+            "My coach was Béla Károlyi.",
+            "I escaped Romania in 1989.",
+            "I won nine Olympic medals."
+          ],
+          "decoys": [
+            "Olga Korbut",
+            "Simone Biles",
+            "Mary Lou Retton"
+          ]
+        },
+        {
+          "id": "en-bd-658",
+          "answer": "Ons Jabeur",
+          "clues": [
+            "Tunisians call me 'Minister of Happiness'.",
+            "I loved trick shots like drop shots and slices.",
+            "I was the first Arab player to reach a Grand Slam final.",
+            "I reached the Wimbledon final twice.",
+            "I'm the Tunisian tennis star."
+          ],
+          "secrets": [
+            "I'm a tennis player.",
+            "I'm Tunisian.",
+            "I'm a woman."
+          ],
+          "hard": [
+            "I reached world number 2.",
+            "I won in Madrid in 2022.",
+            "I started playing at age 3.",
+            "I took a break in 2024 to look after my health."
+          ],
+          "decoys": [
+            "Sania Mirza",
+            "Mayar Sherif",
+            "Iga Świątek"
+          ]
+        },
+        {
+          "id": "en-bd-659",
+          "answer": "Mutaz Barshim",
+          "clues": [
+            "My father was a race walker.",
+            "I won Qatar's first-ever Olympic gold in athletics.",
+            "I chose to share an Olympic gold medal rather than jump again.",
+            "I shared gold with Italy's Tamberi in Tokyo.",
+            "I'm the Qatari high jump champion."
+          ],
+          "secrets": [
+            "I'm an athlete.",
+            "I'm Qatari.",
+            "I jump very high."
+          ],
+          "hard": [
+            "I've jumped 2.43 metres.",
+            "I won three world championship golds.",
+            "I won medals at four Olympics.",
+            "I won world gold at home in Doha."
+          ],
+          "decoys": [
+            "Gianmarco Tamberi",
+            "Javier Sotomayor",
+            "Bohdan Bondarenko"
+          ]
+        },
+        {
+          "id": "en-bd-660",
+          "answer": "Steve Jobs",
+          "clues": [
+            "I was adopted; my birth father was from Syria.",
+            "I was fired from the company I started, then came back.",
+            "I wore a black turtleneck, jeans and trainers.",
+            "I showed off the first iPhone in 2007.",
+            "I'm the co-founder of Apple."
+          ],
+          "secrets": [
+            "I'm a business leader.",
+            "I'm American.",
+            "I worked with technology."
+          ],
+          "hard": [
+            "I started my company in a garage with Steve Wozniak.",
+            "I ran Pixar for years.",
+            "I said 'Stay hungry, stay foolish'.",
+            "I died in 2011."
+          ],
+          "decoys": [
+            "Bill Gates",
+            "Steve Wozniak",
+            "Tim Cook"
+          ]
+        },
+        {
+          "id": "en-bd-661",
+          "answer": "Bill Gates",
+          "clues": [
+            "As a teenager I wrote a program to schedule my school's classes.",
+            "I dropped out of Harvard.",
+            "I was the world's richest person for many years.",
+            "My foundation fights diseases like polio and malaria.",
+            "I'm the co-founder of Microsoft."
+          ],
+          "secrets": [
+            "I'm a business leader.",
+            "I'm American.",
+            "I worked with computers."
+          ],
+          "hard": [
+            "I started my company with Paul Allen.",
+            "Windows was my company's big product.",
+            "I read about 50 books a year.",
+            "I was born in Seattle."
+          ],
+          "decoys": [
+            "Steve Jobs",
+            "Paul Allen",
+            "Satya Nadella"
+          ]
+        },
+        {
+          "id": "en-bd-662",
+          "answer": "Henry Ford",
+          "clues": [
+            "I worked for Thomas Edison's company as an engineer.",
+            "I paid my workers $5 a day, double the usual wage.",
+            "I said customers could have any colour 'so long as it's black'.",
+            "My moving assembly line made cars cheap.",
+            "I'm the American who made cars for everyone with the Model T."
+          ],
+          "secrets": [
+            "I'm a business leader.",
+            "I'm American.",
+            "I made cars."
+          ],
+          "hard": [
+            "My company still carries my name.",
+            "I was born on a farm in Michigan.",
+            "I built my first car in 1896.",
+            "I started a 5-day work week."
+          ],
+          "decoys": [
+            "Karl Benz",
+            "Henry Royce",
+            "Ransom Olds"
+          ]
+        },
+        {
+          "id": "en-bd-663",
+          "answer": "Coco Chanel",
+          "clues": [
+            "I grew up in an orphanage run by nuns.",
+            "I got my nickname singing in cafés.",
+            "I made women's clothes from jersey, once used for underwear.",
+            "My perfume is named after a number: No. 5.",
+            "I'm the French designer of the little black dress."
+          ],
+          "secrets": [
+            "I'm a fashion designer.",
+            "I'm French.",
+            "I'm a woman."
+          ],
+          "hard": [
+            "My logo is two crossed letter Cs.",
+            "My real first name was Gabrielle.",
+            "I made suntans fashionable.",
+            "I lived in the Ritz hotel in Paris."
+          ],
+          "decoys": [
+            "Christian Dior",
+            "Yves Saint Laurent",
+            "Elsa Schiaparelli"
+          ]
+        },
+        {
+          "id": "en-bd-664",
+          "answer": "Mother Teresa",
+          "clues": [
+            "I was born Anjezë in Skopje.",
+            "I wore a white sari with blue stripes.",
+            "I opened a home for the dying in Kolkata.",
+            "I won the Nobel Peace Prize in 1979.",
+            "I'm the nun who cared for the poorest people in India."
+          ],
+          "secrets": [
+            "I'm a nun.",
+            "I'm a woman.",
+            "I helped the poor."
+          ],
+          "hard": [
+            "My order is the Missionaries of Charity.",
+            "I left home at 18.",
+            "I became an Indian citizen.",
+            "I died in 1997."
+          ],
+          "decoys": [
+            "Florence Nightingale",
+            "Mother Angelica",
+            "Dorothy Day"
+          ]
+        },
+        {
+          "id": "en-bd-665",
+          "answer": "Florence Nightingale",
+          "clues": [
+            "I kept a pet owl in my pocket called Athena.",
+            "I invented a kind of pie chart to show why soldiers died.",
+            "I was named after the Italian city where I was born.",
+            "Soldiers called me 'the Lady with the Lamp'.",
+            "I'm the English nurse who founded modern nursing."
+          ],
+          "secrets": [
+            "I'm a nurse.",
+            "I'm English.",
+            "I'm a woman."
+          ],
+          "hard": [
+            "I worked in the Crimean War.",
+            "I started a nursing school in London.",
+            "Nurses' Day is on my birthday.",
+            "I made hospitals cleaner."
+          ],
+          "decoys": [
+            "Mary Seacole",
+            "Clara Barton",
+            "Edith Cavell"
+          ]
+        },
+        {
+          "id": "en-bd-666",
+          "answer": "Malala Yousafzai",
+          "clues": [
+            "At 11, I wrote a secret blog for the BBC under a fake name.",
+            "My father ran a school in the Swat Valley.",
+            "I was shot on my school bus in 2012 and survived.",
+            "At 17, I became the youngest Nobel Peace Prize winner.",
+            "I'm the Pakistani activist for girls' education."
+          ],
+          "secrets": [
+            "I'm an activist.",
+            "I'm Pakistani.",
+            "I'm a woman."
+          ],
+          "hard": [
+            "I studied at Oxford University.",
+            "The UN named my birthday Malala Day.",
+            "I wrote 'I Am Malala'.",
+            "I live in Britain."
+          ],
+          "decoys": [
+            "Greta Thunberg",
+            "Benazir Bhutto",
+            "Nadia Murad"
+          ]
+        },
+        {
+          "id": "en-bd-667",
+          "answer": "Helen Keller",
+          "clues": [
+            "Mark Twain was my friend.",
+            "My teacher spelled words into my hand.",
+            "I learned 'water' as water ran over my hand.",
+            "I was the first deaf-blind person to earn a college degree.",
+            "I'm the American who became famous despite being deaf and blind."
+          ],
+          "secrets": [
+            "I'm a writer.",
+            "I'm American.",
+            "I'm a woman."
+          ],
+          "hard": [
+            "My teacher was Anne Sullivan.",
+            "I lost my sight and hearing as a baby.",
+            "I travelled the world to help blind people.",
+            "A play about me is 'The Miracle Worker'."
+          ],
+          "decoys": [
+            "Anne Sullivan",
+            "Laura Bridgman",
+            "Louis Braille"
+          ]
+        },
+        {
+          "id": "en-bd-668",
+          "answer": "Zaha Hadid",
+          "clues": [
+            "People called me the 'Queen of the Curve'.",
+            "I studied maths at the American University of Beirut.",
+            "I designed the Al Janoub Stadium in Qatar.",
+            "I was the first woman to win architecture's Pritzker Prize.",
+            "I'm the Iraqi-British architect of flowing, curved buildings."
+          ],
+          "secrets": [
+            "I'm an architect.",
+            "I was born in Baghdad.",
+            "I'm a woman."
+          ],
+          "hard": [
+            "I designed the London Aquatics Centre.",
+            "I designed an opera house in Guangzhou.",
+            "I won the RIBA Gold Medal on my own.",
+            "I died in 2016."
+          ],
+          "decoys": [
+            "Rifat Chadirji",
+            "Frank Gehry",
+            "Norman Foster"
+          ]
+        },
+        {
+          "id": "en-bd-669",
+          "answer": "Ahmed Zewail",
+          "clues": [
+            "I studied in Alexandria before moving to the USA.",
+            "I filmed chemical reactions using super-fast laser flashes.",
+            "A city of science in Egypt carries my name.",
+            "I won the Nobel Prize in Chemistry in 1999.",
+            "I'm the Egyptian scientist called the father of femtochemistry."
+          ],
+          "secrets": [
+            "I'm a scientist.",
+            "I'm Egyptian.",
+            "I worked in chemistry."
+          ],
+          "hard": [
+            "I worked at Caltech in California.",
+            "I measured events lasting a millionth of a billionth of a second.",
+            "I advised US President Obama on science.",
+            "I died in 2016."
+          ],
+          "decoys": [
+            "Farouk El-Baz",
+            "Magdi Yacoub",
+            "Mostafa El-Sayed"
+          ]
+        },
+        {
+          "id": "en-bd-670",
+          "answer": "Magdi Yacoub",
+          "clues": [
+            "A girl I gave a new heart as a baby later became a mother herself.",
+            "I'm called the 'King of Hearts'.",
+            "I opened a free heart hospital in Aswan.",
+            "I've done thousands of heart and lung transplants.",
+            "I'm the Egyptian-British heart surgeon."
+          ],
+          "secrets": [
+            "I'm a doctor.",
+            "I'm Egyptian.",
+            "I worked on hearts."
+          ],
+          "hard": [
+            "I was knighted in Britain.",
+            "I worked at Harefield Hospital in England.",
+            "I retired from surgery and kept teaching.",
+            "My foundation trains young Egyptian doctors."
+          ],
+          "decoys": [
+            "Christiaan Barnard",
+            "Michael DeBakey",
+            "Ahmed Zewail"
+          ]
+        },
+        {
+          "id": "en-bd-671",
+          "answer": "Wright brothers",
+          "clues": [
+            "We tossed a coin to decide who would fly first.",
+            "We ran a bicycle shop in Ohio.",
+            "Our first flight lasted only 12 seconds.",
+            "We flew at Kitty Hawk in 1903.",
+            "We're the American brothers who made the first powered plane flight."
+          ],
+          "secrets": [
+            "We're inventors.",
+            "We're American.",
+            "We're two brothers."
+          ],
+          "hard": [
+            "Our names were Orville and Wilbur.",
+            "Neither of us ever married.",
+            "We tested wings in a homemade wind tunnel.",
+            "A piece of our plane went to the Moon."
+          ],
+          "decoys": [
+            "Montgolfier brothers",
+            "Lumière brothers",
+            "Otto Lilienthal"
+          ]
+        },
+        {
+          "id": "en-bd-672",
+          "answer": "Jabir ibn Hayyan",
+          "clues": [
+            "The English word 'gibberish' may come from my name.",
+            "I lived in Kufa in the 700s.",
+            "I wrote about how to purify substances by distilling.",
+            "Europeans called me Geber.",
+            "I'm the Muslim scholar called the father of chemistry."
+          ],
+          "secrets": [
+            "I'm a scientist.",
+            "I'm from the Islamic Golden Age.",
+            "I lived in the 700s."
+          ],
+          "hard": [
+            "I worked on crystals and acids.",
+            "My books were translated into Latin.",
+            "I worked with the scholar Ja'far al-Sadiq, it is said.",
+            "My lab tools are still used today."
+          ],
+          "decoys": [
+            "Al-Razi",
+            "Al-Kindi",
+            "Al-Biruni"
+          ]
+        },
+        {
+          "id": "en-bd-673",
+          "answer": "Al-Biruni",
+          "clues": [
+            "I measured the size of the Earth from the top of a mountain.",
+            "I learned Sanskrit and wrote a big book about India.",
+            "I argued by letter with Ibn Sina when we were young.",
+            "A Moon crater is named after me.",
+            "I'm the Persian scholar of the Golden Age who studied the Earth and stars."
+          ],
+          "secrets": [
+            "I'm a scientist.",
+            "I'm from the Islamic Golden Age.",
+            "I lived in the 900s and 1000s."
+          ],
+          "hard": [
+            "I was born in Khwarazm.",
+            "I worked at the court of Mahmud of Ghazni.",
+            "I wrote about minerals and gems.",
+            "I said the Earth might turn on its axis."
+          ],
+          "decoys": [
+            "Ibn al-Haytham",
+            "Al-Khwarizmi",
+            "Omar Khayyam"
+          ]
+        },
+        {
+          "id": "en-bd-674",
+          "answer": "Aristotle",
+          "clues": [
+            "I believed eels came from mud.",
+            "I taught while walking, so my students were called 'walkers'.",
+            "I tutored Alexander the Great.",
+            "Arab scholars called me 'the First Teacher'.",
+            "I'm the ancient Greek philosopher who was Plato's student."
+          ],
+          "secrets": [
+            "I'm a philosopher.",
+            "I'm Greek.",
+            "I lived over 2,000 years ago."
+          ],
+          "hard": [
+            "I founded a school called the Lyceum.",
+            "I wrote about logic, plants and animals.",
+            "I said the Earth is round.",
+            "My teacher's teacher was Socrates."
+          ],
+          "decoys": [
+            "Plato",
+            "Socrates",
+            "Pythagoras"
+          ]
+        },
+        {
+          "id": "en-bd-675",
+          "answer": "Socrates",
+          "clues": [
+            "I was famous for being ugly, with a snub nose.",
+            "The Oracle of Delphi said nobody was wiser than me.",
+            "I never wrote anything down; my student Plato did.",
+            "I was sentenced to death by drinking hemlock.",
+            "I'm the ancient Greek philosopher who taught by asking questions."
+          ],
+          "secrets": [
+            "I'm a philosopher.",
+            "I'm Greek.",
+            "I lived over 2,000 years ago."
+          ],
+          "hard": [
+            "I said 'I know that I know nothing'.",
+            "I walked barefoot around Athens.",
+            "I fought as a soldier.",
+            "A way of teaching by questions is named after me."
+          ],
+          "decoys": [
+            "Plato",
+            "Aristotle",
+            "Diogenes"
+          ]
         }
       ]
     },
