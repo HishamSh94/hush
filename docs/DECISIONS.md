@@ -138,5 +138,10 @@
     the terms name it only once it is registered. Hush Kids would need its own rules for children's data (accounts are 13+).
     Google Play developer name: Hush Party, same as the game (owner 2026-12-20; "Hush Games" was not accepted). To be registered in Jordan.
 
+44. **Property-trading board game with the classic rules (owner 2026-12-22)**: an exception to "original game formats".
+    Same rules as the classic buy-and-rent board game (dice, buying, auctions, rent, building, cards, jail, trading,
+    last player with money wins), but our own name (not "-opoly", not Monopoly or Monopolio), board, place names (Amman
+    theme), card texts, words and look. Plus a time-limit option. Design first, not built yet; ask the lawyer before selling.
+
 ## Open questions
 - None right now.
