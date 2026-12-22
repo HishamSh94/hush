@@ -3115,6 +3115,276 @@
             "ibex",
             "gazelle"
           ]
+        },
+        {
+          "id": "en-bd-376",
+          "answer": "chicken",
+          "clues": [
+            "I'm one of the closest living relatives of the T. rex.",
+            "My wild ancestor is the red junglefowl of Asia.",
+            "There are about three of my kind for every human on Earth.",
+            "A hen of my kind can lay about 300 eggs a year.",
+            "I'm the farm bird that lays the eggs you eat for breakfast."
+          ],
+          "secrets": [
+            "I'm a farm animal.",
+            "I'm a bird.",
+            "I cluck."
+          ],
+          "hard": [
+            "I have a red comb on my head.",
+            "My babies are fluffy yellow chicks.",
+            "My male wakes everyone up at dawn.",
+            "I can remember about 100 faces."
+          ],
+          "decoys": [
+            "duck",
+            "quail",
+            "pheasant"
+          ]
+        },
+        {
+          "id": "en-bd-377",
+          "answer": "duck",
+          "clues": [
+            "My feet have no nerves for cold, so ice doesn't hurt them.",
+            "My babies follow the first moving thing they see.",
+            "A gland near my tail makes oil to waterproof my feathers.",
+            "My bill is flat and wide.",
+            "I'm the water bird that quacks."
+          ],
+          "secrets": [
+            "I'm a bird.",
+            "I swim on ponds.",
+            "I have webbed feet."
+          ],
+          "hard": [
+            "My babies walk behind me in a line.",
+            "My green-headed kind is the mallard.",
+            "My soft feathers fill pillows.",
+            "A famous cartoon one of me wears a sailor shirt."
+          ],
+          "decoys": [
+            "goose",
+            "swan",
+            "coot"
+          ]
+        },
+        {
+          "id": "en-bd-378",
+          "answer": "swan",
+          "clues": [
+            "In Britain, many wild ones of my kind belong to the King.",
+            "My black kind comes from Australia.",
+            "Pairs of my kind usually stay together for life.",
+            "A famous ballet is named after a lake full of my kind.",
+            "I'm the elegant white water bird with a long curved neck."
+          ],
+          "secrets": [
+            "I'm a bird.",
+            "I swim on lakes.",
+            "I'm usually white."
+          ],
+          "hard": [
+            "I hiss when I'm angry.",
+            "My babies are called cygnets.",
+            "In a fairy tale, an ugly baby bird grows into me.",
+            "I'm one of the heaviest flying birds."
+          ],
+          "decoys": [
+            "goose",
+            "pelican",
+            "crane"
+          ]
+        },
+        {
+          "id": "en-bd-379",
+          "answer": "woodpecker",
+          "clues": [
+            "My tongue wraps all the way around my skull.",
+            "I can peck about 20 times a second.",
+            "One of my kinds stores thousands of acorns in holes.",
+            "I drum on trees to talk to others.",
+            "I'm the bird that hammers holes in trees with my beak."
+          ],
+          "secrets": [
+            "I'm a bird.",
+            "I live in forests.",
+            "I eat insects from inside bark."
+          ],
+          "hard": [
+            "My head never seems to get hurt.",
+            "My stiff tail holds me against the trunk.",
+            "A cartoon one of me has a famous laugh.",
+            "Some of my kind have red on their heads."
+          ],
+          "decoys": [
+            "hoopoe",
+            "kingfisher",
+            "nuthatch"
+          ]
+        },
+        {
+          "id": "en-bd-380",
+          "answer": "hummingbird",
+          "clues": [
+            "My heart can beat over 1,200 times a minute.",
+            "My smallest kind, from Cuba, is about the size of a bee.",
+            "My wings beat up to 80 times a second.",
+            "I'm the only bird that can fly backwards.",
+            "I'm the tiny bird that hovers to drink from flowers."
+          ],
+          "secrets": [
+            "I'm a bird.",
+            "I'm very small.",
+            "I drink nectar."
+          ],
+          "hard": [
+            "I live in the Americas.",
+            "My wings make a buzzing sound.",
+            "My feathers shine like metal.",
+            "I go into a deep sleep each night to save energy."
+          ],
+          "decoys": [
+            "sunbird",
+            "swift",
+            "kingfisher"
+          ]
+        },
+        {
+          "id": "en-bd-381",
+          "answer": "vulture",
+          "clues": [
+            "My stomach acid can destroy deadly germs.",
+            "My Egyptian kind throws stones to crack ostrich eggs.",
+            "My bald head helps me stay clean while I eat.",
+            "I eat dead animals.",
+            "I'm the bald-headed bird that circles over the dead."
+          ],
+          "secrets": [
+            "I'm a bird.",
+            "I soar for hours without flapping.",
+            "I have a hooked beak."
+          ],
+          "hard": [
+            "I clean up nature.",
+            "I can spot food from very high up.",
+            "My Andean cousin is one of the biggest flying birds.",
+            "A group of my kind eating is called a 'wake'."
+          ],
+          "decoys": [
+            "condor",
+            "buzzard",
+            "kite"
+          ]
+        },
+        {
+          "id": "en-bd-382",
+          "answer": "ant",
+          "clues": [
+            "Some of my kind grow their own fungus gardens.",
+            "My queen can live for decades.",
+            "I can carry about 50 times my own weight.",
+            "A whole chapter of the Quran is named after my kind.",
+            "I'm the tiny insect that lives in huge colonies underground."
+          ],
+          "secrets": [
+            "I'm an insect.",
+            "I'm very small.",
+            "I work very hard."
+          ],
+          "hard": [
+            "I follow scent trails to find food.",
+            "I have no lungs.",
+            "Some of my kind bite with acid.",
+            "In the Quran I warned others before Solomon's army passed."
+          ],
+          "decoys": [
+            "termite",
+            "bee",
+            "wasp"
+          ]
+        },
+        {
+          "id": "en-bd-383",
+          "answer": "mosquito",
+          "clues": [
+            "My wings beat about 500 times a second, making my whine.",
+            "I find you by the carbon dioxide you breathe out.",
+            "Only the females of my kind bite.",
+            "I'm called the deadliest animal because I spread malaria.",
+            "I'm the buzzing insect whose bite makes you itch."
+          ],
+          "secrets": [
+            "I'm an insect.",
+            "I come out at night.",
+            "I'm very annoying."
+          ],
+          "hard": [
+            "I lay my eggs in still water.",
+            "Nets are hung over beds to keep me out.",
+            "Some people get bitten by me more than others.",
+            "My babies wriggle in puddles."
+          ],
+          "decoys": [
+            "housefly",
+            "gnat",
+            "sandfly"
+          ]
+        },
+        {
+          "id": "en-bd-384",
+          "answer": "locust",
+          "clues": [
+            "I change colour and behaviour when crowded together.",
+            "A swarm of my kind can hold billions of us.",
+            "Each of us can eat our own weight in plants every day.",
+            "Some Arab countries eat me fried or roasted.",
+            "I'm the insect that flies in huge swarms and eats farmers' crops."
+          ],
+          "secrets": [
+            "I'm an insect.",
+            "I can jump far.",
+            "I eat plants."
+          ],
+          "hard": [
+            "My swarms can cover whole cities.",
+            "I'm really a grasshopper that goes wild in crowds.",
+            "I'm one of the plagues of Egypt in old stories.",
+            "Winds carry my swarms across seas."
+          ],
+          "decoys": [
+            "grasshopper",
+            "cricket",
+            "cicada"
+          ]
+        },
+        {
+          "id": "en-bd-385",
+          "answer": "ladybird",
+          "clues": [
+            "When scared, I ooze yellow liquid from my knees.",
+            "My bright colours warn birds that I taste bad.",
+            "I can eat about 5,000 aphids in my life.",
+            "Farmers love me because I eat garden pests.",
+            "I'm the little red beetle with black spots."
+          ],
+          "secrets": [
+            "I'm an insect.",
+            "I'm small and round.",
+            "I'm red with black spots."
+          ],
+          "hard": [
+            "I'm a beetle.",
+            "I sleep through winter in big groups.",
+            "Americans call me a ladybug.",
+            "My wings hide under my spotted shell."
+          ],
+          "decoys": [
+            "firefly",
+            "dung beetle",
+            "weevil"
+          ]
         }
       ]
     },
