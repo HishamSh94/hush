@@ -7060,6 +7060,276 @@
             "Day'aa Day'aa",
             "Bab Al-Hara"
           ]
+        },
+        {
+          "id": "en-bd-276",
+          "answer": "Star Wars",
+          "clues": [
+            "My desert planet is named after a town in Tunisia.",
+            "My desert scenes were filmed in Tunisia.",
+            "My villain tells the hero 'I am your father'.",
+            "My heroes fight with lightsabers.",
+            "I'm George Lucas's space saga that began in 1977."
+          ],
+          "secrets": [
+            "I'm a film series.",
+            "I'm science fiction.",
+            "My story happens 'a long time ago in a galaxy far, far away'."
+          ],
+          "hard": [
+            "My small green master speaks in a strange order.",
+            "My heroes say 'May the Force be with you'.",
+            "My villain breathes loudly behind a black mask.",
+            "My first film opens with yellow words flying into space."
+          ],
+          "decoys": [
+            "Star Trek",
+            "Dune",
+            "Guardians of the Galaxy"
+          ]
+        },
+        {
+          "id": "en-bd-277",
+          "answer": "The Lord of the Rings",
+          "clues": [
+            "My last film won all 11 Oscars it was up for.",
+            "I was filmed in New Zealand.",
+            "My creature Gollum calls a ring 'my precious'.",
+            "My hobbit must destroy the One Ring in Mount Doom.",
+            "I'm Peter Jackson's films of Tolkien's epic."
+          ],
+          "secrets": [
+            "I'm a film series.",
+            "I'm fantasy.",
+            "I have three films."
+          ],
+          "hard": [
+            "My wizard is called Gandalf.",
+            "My hero is Frodo Baggins.",
+            "My first film came out in 2001.",
+            "My villain is a giant fiery eye."
+          ],
+          "decoys": [
+            "The Hobbit",
+            "The Witcher",
+            "Eragon"
+          ]
+        },
+        {
+          "id": "en-bd-278",
+          "answer": "Aladdin",
+          "clues": [
+            "Robin Williams made up many of my genie's lines.",
+            "My city is called Agrabah.",
+            "My villain Jafar has a parrot called Iago.",
+            "My hero and princess sing 'A Whole New World'.",
+            "I'm the Disney film about a street boy and a magic lamp."
+          ],
+          "secrets": [
+            "I'm a film.",
+            "My hero has a pet monkey called Abu.",
+            "My hero rides a magic carpet."
+          ],
+          "hard": [
+            "I came out in 1992.",
+            "My genie grants three wishes.",
+            "Will Smith played my genie in 2019.",
+            "My princess is called Jasmine."
+          ],
+          "decoys": [
+            "Sinbad",
+            "Ali Baba",
+            "The Thief of Bagdad"
+          ]
+        },
+        {
+          "id": "en-bd-279",
+          "answer": "Kung Fu Panda",
+          "clues": [
+            "My hero's father is a goose who runs a noodle shop.",
+            "My master is a small red panda called Shifu.",
+            "My hero is chosen as the Dragon Warrior.",
+            "Jack Black voices my hero Po.",
+            "I'm the DreamWorks film about a clumsy panda who learns kung fu."
+          ],
+          "secrets": [
+            "I'm a film.",
+            "I'm a cartoon film.",
+            "My story is set in old China."
+          ],
+          "hard": [
+            "My hero loves dumplings.",
+            "My hero's heroes are called the Furious Five.",
+            "I came out in 2008.",
+            "My wise old master is a tortoise."
+          ],
+          "decoys": [
+            "Rio",
+            "Zootopia",
+            "Over the Hedge"
+          ]
+        },
+        {
+          "id": "en-bd-280",
+          "answer": "Interstellar",
+          "clues": [
+            "A Nobel-winning physicist helped design my black hole.",
+            "One hour on my water planet is seven years back home.",
+            "My heroes travel through a wormhole near Saturn.",
+            "My hero sends messages to his daughter through a bookshelf.",
+            "I'm Christopher Nolan's 2014 space film with Matthew McConaughey."
+          ],
+          "secrets": [
+            "I'm a film.",
+            "I'm science fiction.",
+            "My Earth is dying from dust storms and failing crops."
+          ],
+          "hard": [
+            "My black hole is called Gargantua.",
+            "My robot is shaped like a block.",
+            "My hero's daughter is called Murph.",
+            "My music uses a huge church organ."
+          ],
+          "decoys": [
+            "Gravity",
+            "The Martian",
+            "Inception"
+          ]
+        },
+        {
+          "id": "en-bd-281",
+          "answer": "Oppenheimer",
+          "clues": [
+            "My director refused to use computer effects for my big blast.",
+            "I came out on the same day as 'Barbie'.",
+            "My hero quotes 'Now I am become Death'.",
+            "Cillian Murphy plays my scientist hero.",
+            "I'm Christopher Nolan's 2023 film about the atomic bomb."
+          ],
+          "secrets": [
+            "I'm a film.",
+            "I won the Oscar for Best Picture.",
+            "My story is set at Los Alamos."
+          ],
+          "hard": [
+            "Some of my scenes are in black and white.",
+            "I won seven Oscars.",
+            "My big test is called Trinity.",
+            "I'm three hours long."
+          ],
+          "decoys": [
+            "Dunkirk",
+            "The Imitation Game",
+            "The Theory of Everything"
+          ]
+        },
+        {
+          "id": "en-bd-282",
+          "answer": "The Simpsons",
+          "clues": [
+            "My creator named my family after his own family.",
+            "My creator drew my family while waiting in a lobby.",
+            "I'm the longest-running American scripted prime-time show.",
+            "My dad says 'D'oh!'.",
+            "I'm the yellow cartoon family from Springfield."
+          ],
+          "secrets": [
+            "I'm a cartoon series.",
+            "I'm from America.",
+            "My family is yellow."
+          ],
+          "hard": [
+            "My dad works at a nuclear power plant.",
+            "My son rides a skateboard.",
+            "My dad loves doughnuts.",
+            "My first full episode aired in 1989."
+          ],
+          "decoys": [
+            "Family Guy",
+            "Futurama",
+            "American Dad!"
+          ]
+        },
+        {
+          "id": "en-bd-283",
+          "answer": "Resurrection: Ertuğrul",
+          "clues": [
+            "My hero's son founded a great empire.",
+            "My story is about the Kayı tribe.",
+            "I'm a Turkish series that ran from 2014 to 2019.",
+            "My sequel follows my hero's son Osman.",
+            "I'm the Turkish epic about the father of the Ottoman founder."
+          ],
+          "secrets": [
+            "I'm a TV series.",
+            "I'm from Turkey.",
+            "My story is set in the 13th century."
+          ],
+          "hard": [
+            "My heroes fight on horseback with swords.",
+            "Engin Altan Düzyatan plays my hero.",
+            "My tribe lives in tents and moves with the seasons.",
+            "I have five seasons."
+          ],
+          "decoys": [
+            "Kuruluş: Osman",
+            "Magnificent Century",
+            "Alparslan"
+          ]
+        },
+        {
+          "id": "en-bd-284",
+          "answer": "Noor",
+          "clues": [
+            "My Turkish name is 'Gümüş'.",
+            "I was a flop in Turkey but a giant hit in the Arab world.",
+            "I was dubbed into Syrian Arabic in 2008.",
+            "My hero Muhannad made fans swoon across the region.",
+            "I'm the Turkish soap that started the Arab craze for Turkish series."
+          ],
+          "secrets": [
+            "I'm a TV series.",
+            "I'm from Turkey.",
+            "I'm a love story."
+          ],
+          "hard": [
+            "Tens of millions watched my last episode.",
+            "My heroine is a fashion designer.",
+            "Tourists flocked to my Istanbul villa.",
+            "Kıvanç Tatlıtuğ plays my hero."
+          ],
+          "decoys": [
+            "Sanawat Al-Daya'a",
+            "Al-Ishq Al-Mamnou'",
+            "Lamees"
+          ]
+        },
+        {
+          "id": "en-bd-285",
+          "answer": "Pokémon",
+          "clues": [
+            "My creator loved collecting insects as a boy.",
+            "My first games came out in 1996.",
+            "My phone game made people walk the streets in 2016.",
+            "My hero's yellow partner won't go inside a ball.",
+            "I'm the cartoon about Ash and Pikachu."
+          ],
+          "secrets": [
+            "I'm a cartoon series.",
+            "I'm from Japan.",
+            "My creatures are kept in red and white balls."
+          ],
+          "hard": [
+            "My slogan is 'Gotta catch 'em all'.",
+            "My creatures battle each other.",
+            "There are now over 1,000 of my creatures.",
+            "My hero wants to be the very best trainer."
+          ],
+          "decoys": [
+            "Digimon",
+            "Yu-Gi-Oh!",
+            "Beyblade"
+          ]
         }
       ]
     }
