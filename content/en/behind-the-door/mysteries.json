@@ -7870,6 +7870,546 @@
             "Bluey",
             "Shaun the Sheep"
           ]
+        },
+        {
+          "id": "en-bd-306",
+          "answer": "Mission: Impossible",
+          "clues": [
+            "I started as a TV series in 1966.",
+            "My hero climbed the outside of the Burj Khalifa.",
+            "My messages self-destruct after five seconds.",
+            "Tom Cruise does his own crazy stunts as Ethan Hunt.",
+            "I'm the spy film series about the IMF team."
+          ],
+          "secrets": [
+            "I'm a film series.",
+            "I'm an action film.",
+            "My heroes wear lifelike masks to look like others."
+          ],
+          "hard": [
+            "My hero hung from the side of a flying plane.",
+            "My theme music has a famous fast beat.",
+            "My hero is lowered on wires into a white vault room.",
+            "My first film came out in 1996."
+          ],
+          "decoys": [
+            "Jason Bourne",
+            "Kingsman",
+            "James Bond"
+          ]
+        },
+        {
+          "id": "en-bd-307",
+          "answer": "James Bond",
+          "clues": [
+            "My author Ian Fleming was a real naval intelligence officer.",
+            "My first film was 'Dr. No' in 1962.",
+            "My hero likes his drink 'shaken, not stirred'.",
+            "My hero has a 'licence to kill'.",
+            "I'm the British spy known as 007."
+          ],
+          "secrets": [
+            "I'm a film series.",
+            "I'm a spy.",
+            "Sean Connery and Daniel Craig have played me."
+          ],
+          "hard": [
+            "My gadgets come from a man called Q.",
+            "I often drive an Aston Martin.",
+            "My boss is called M.",
+            "I introduce myself with my surname first."
+          ],
+          "decoys": [
+            "Jason Bourne",
+            "Johnny English",
+            "Mission: Impossible"
+          ]
+        },
+        {
+          "id": "en-bd-308",
+          "answer": "Fast & Furious",
+          "clues": [
+            "My first film was based on a magazine article about street racing.",
+            "One of my stars died in a real car crash in 2013.",
+            "A car in me jumps between the Etihad Towers in Abu Dhabi.",
+            "Vin Diesel's Dom Toretto always talks about 'family'.",
+            "I'm the action film series about street racers and fast cars."
+          ],
+          "secrets": [
+            "I'm a film series.",
+            "I'm an action film.",
+            "My heroes are car lovers."
+          ],
+          "hard": [
+            "My first film came out in 2001.",
+            "My heroes later become secret agents.",
+            "A car in me goes to space.",
+            "Paul Walker starred in me."
+          ],
+          "decoys": [
+            "Need for Speed",
+            "Transformers",
+            "Gone in 60 Seconds"
+          ]
+        },
+        {
+          "id": "en-bd-309",
+          "answer": "The Avengers",
+          "clues": [
+            "My heroes eat shawarma after the credits of my first film.",
+            "My first film's villain is Loki.",
+            "My heroes fight an alien army in New York.",
+            "Iron Man, Thor, Hulk and Captain America team up in me.",
+            "I'm the Marvel film series where superheroes join forces."
+          ],
+          "secrets": [
+            "I'm a film series.",
+            "I'm a superhero film.",
+            "My first film came out in 2012."
+          ],
+          "hard": [
+            "My villain Thanos snaps his fingers.",
+            "My 2019 film 'Endgame' broke box-office records.",
+            "My team works for a group called S.H.I.E.L.D.",
+            "Black Widow and Hawkeye are in my team."
+          ],
+          "decoys": [
+            "Justice League",
+            "Guardians of the Galaxy",
+            "X-Men"
+          ]
+        },
+        {
+          "id": "en-bd-310",
+          "answer": "The Dark Knight",
+          "clues": [
+            "My villain's actor died before I came out, then won an Oscar.",
+            "Parts of me were filmed with IMAX cameras.",
+            "My villain asks 'Why so serious?'.",
+            "Heath Ledger plays the Joker in me.",
+            "I'm Christopher Nolan's 2008 Batman film."
+          ],
+          "secrets": [
+            "I'm a film.",
+            "I'm a superhero film.",
+            "My story is set in Gotham City."
+          ],
+          "hard": [
+            "Christian Bale plays my hero.",
+            "My lawyer becomes the villain Two-Face.",
+            "My villain blows up a hospital.",
+            "I'm the middle film of three."
+          ],
+          "decoys": [
+            "Batman Begins",
+            "Joker",
+            "The Dark Knight Rises"
+          ]
+        },
+        {
+          "id": "en-bd-311",
+          "answer": "Gladiator",
+          "clues": [
+            "Some of my scenes were filmed in Ouarzazate, Morocco.",
+            "My emperor is played by Joaquin Phoenix.",
+            "My hero shouts 'Are you not entertained?'.",
+            "Russell Crowe plays the general Maximus.",
+            "I'm Ridley Scott's film about a Roman general turned fighter."
+          ],
+          "secrets": [
+            "I'm a film.",
+            "I won the Oscar for Best Picture.",
+            "My story is set in ancient Rome."
+          ],
+          "hard": [
+            "My big fights are in the Colosseum.",
+            "My hero touches wheat fields in his dreams.",
+            "I came out in 2000.",
+            "My sequel came out in 2024."
+          ],
+          "decoys": [
+            "Troy",
+            "Ben-Hur",
+            "Spartacus"
+          ]
+        },
+        {
+          "id": "en-bd-312",
+          "answer": "Beauty and the Beast",
+          "clues": [
+            "I was the first cartoon nominated for Best Picture.",
+            "My clock and candlestick were once servants.",
+            "My prince must find love before the last rose petal falls.",
+            "My heroine Belle loves books.",
+            "I'm the Disney tale about a girl and an enchanted monster."
+          ],
+          "secrets": [
+            "I'm a film.",
+            "I'm a cartoon film.",
+            "My story is set in France."
+          ],
+          "hard": [
+            "My teapot is called Mrs. Potts.",
+            "My villain Gaston is very vain.",
+            "Emma Watson starred in my 2017 remake.",
+            "I came out in 1991."
+          ],
+          "decoys": [
+            "Cinderella",
+            "The Little Mermaid",
+            "Tangled"
+          ]
+        },
+        {
+          "id": "en-bd-313",
+          "answer": "Mulan",
+          "clues": [
+            "My song 'Reflection' was Christina Aguilera's first single.",
+            "My villain Shan Yu leads an invading army.",
+            "Eddie Murphy voices my small red dragon.",
+            "My heroine dresses as a man to take her father's place.",
+            "I'm the Disney film about a Chinese girl who becomes a warrior."
+          ],
+          "secrets": [
+            "I'm a film.",
+            "I'm a cartoon film.",
+            "My story is set in ancient China."
+          ],
+          "hard": [
+            "I came out in 1998.",
+            "My heroine has a lucky cricket.",
+            "I'm based on an old Chinese poem.",
+            "My heroine causes an avalanche to win a battle."
+          ],
+          "decoys": [
+            "Pocahontas",
+            "Brave",
+            "Raya and the Last Dragon"
+          ]
+        },
+        {
+          "id": "en-bd-314",
+          "answer": "Ratatouille",
+          "clues": [
+            "My harsh food critic is called Anton Ego.",
+            "My chef's motto is 'Anyone can cook'.",
+            "My hero steers a clumsy cook by pulling his hair.",
+            "My hero is a rat called Remy.",
+            "I'm the Pixar film about a rat who dreams of being a chef in Paris."
+          ],
+          "secrets": [
+            "I'm a film.",
+            "I'm a cartoon film.",
+            "My story is set in Paris."
+          ],
+          "hard": [
+            "I came out in 2007.",
+            "My title is a French vegetable dish.",
+            "My critic remembers his childhood with one bite.",
+            "My hero has a very good sense of smell."
+          ],
+          "decoys": [
+            "Flushed Away",
+            "Stuart Little",
+            "Bolt"
+          ]
+        },
+        {
+          "id": "en-bd-315",
+          "answer": "Inside Out",
+          "clues": [
+            "My sequel added a jittery orange emotion called Anxiety.",
+            "My girl's imaginary friend Bing Bong is part elephant.",
+            "My heroine moves with her family to San Francisco.",
+            "Joy, Sadness, Anger, Fear and Disgust live in a girl's head.",
+            "I'm the Pixar film about the feelings of a girl called Riley."
+          ],
+          "secrets": [
+            "I'm a film.",
+            "I'm a cartoon film.",
+            "I came out in 2015."
+          ],
+          "hard": [
+            "My memories are kept in glowing balls.",
+            "My heroine loves ice hockey.",
+            "My lesson is that sadness matters too.",
+            "My sequel was a huge hit in 2024."
+          ],
+          "decoys": [
+            "Soul",
+            "Elemental",
+            "Turning Red"
+          ]
+        },
+        {
+          "id": "en-bd-316",
+          "answer": "Cinderella",
+          "clues": [
+            "My fairy godmother sings 'Bibbidi-Bobbidi-Boo'.",
+            "My Disney film came out in 1950.",
+            "Two mice called Jaq and Gus help my heroine.",
+            "My heroine loses a glass slipper at midnight.",
+            "I'm the girl whose pumpkin turns into a coach."
+          ],
+          "secrets": [
+            "I'm a fairy tale.",
+            "My stepmother is cruel to me.",
+            "My two stepsisters are jealous of me."
+          ],
+          "hard": [
+            "Charles Perrault wrote down my tale in 1697.",
+            "My spell ends when the clock strikes twelve.",
+            "A prince searches the kingdom for the foot that fits.",
+            "My name comes from the ashes by the fire."
+          ],
+          "decoys": [
+            "Sleeping Beauty",
+            "Ella Enchanted",
+            "Enchanted"
+          ]
+        },
+        {
+          "id": "en-bd-317",
+          "answer": "Snow White",
+          "clues": [
+            "My 1937 film was Disney's first full-length cartoon.",
+            "People called my film 'Disney's Folly' before it came out.",
+            "My stepmother asks a magic mirror who is fairest.",
+            "My seven friends sing 'Heigh-Ho' on their way to work.",
+            "I'm the princess who bites a poisoned apple."
+          ],
+          "secrets": [
+            "I'm a fairy tale.",
+            "The Brothers Grimm wrote down my tale.",
+            "My friends are seven small miners."
+          ],
+          "hard": [
+            "My skin is as white as snow.",
+            "A huntsman is sent to kill me but lets me go.",
+            "One of my friends is called Dopey.",
+            "I wake up with a kiss."
+          ],
+          "decoys": [
+            "Sleeping Beauty",
+            "Rapunzel",
+            "Cinderella"
+          ]
+        },
+        {
+          "id": "en-bd-318",
+          "answer": "Moana",
+          "clues": [
+            "My heroine must return the heart of Te Fiti.",
+            "My silly rooster is called Heihei.",
+            "Dwayne Johnson voices my demigod Maui.",
+            "The ocean itself chooses my heroine.",
+            "I'm the Disney film about a girl who sails from her Pacific island."
+          ],
+          "secrets": [
+            "I'm a film.",
+            "I'm a cartoon film.",
+            "My story is set in Polynesia."
+          ],
+          "hard": [
+            "I came out in 2016.",
+            "My heroine sings 'How Far I'll Go'.",
+            "My demigod has moving tattoos.",
+            "My sequel came out in 2024."
+          ],
+          "decoys": [
+            "Lilo & Stitch",
+            "Brave",
+            "Luca"
+          ]
+        },
+        {
+          "id": "en-bd-319",
+          "answer": "Ice Age",
+          "clues": [
+            "My squirrel was supposed to appear only once.",
+            "My heroes return a human baby to his tribe.",
+            "My sabre-toothed tiger is called Diego.",
+            "My squirrel Scrat chases an acorn forever.",
+            "I'm the film about a mammoth, a sloth and a sabre-toothed tiger."
+          ],
+          "secrets": [
+            "I'm a film.",
+            "I'm a cartoon film.",
+            "I came out in 2002."
+          ],
+          "hard": [
+            "My story is set when the world was frozen.",
+            "My mammoth is called Manny.",
+            "My sloth is called Sid.",
+            "I've had five films."
+          ],
+          "decoys": [
+            "Madagascar",
+            "The Croods",
+            "Over the Hedge"
+          ]
+        },
+        {
+          "id": "en-bd-320",
+          "answer": "WALL-E",
+          "clues": [
+            "My hero barely speaks a word for the first 40 minutes.",
+            "My hero's only friend is a cockroach.",
+            "My humans live on a giant spaceship called the Axiom.",
+            "My hero falls in love with a sleek white robot called EVE.",
+            "I'm the Pixar film about a lonely robot cleaning up Earth."
+          ],
+          "secrets": [
+            "I'm a film.",
+            "I'm a cartoon film.",
+            "I came out in 2008."
+          ],
+          "hard": [
+            "My hero squashes rubbish into cubes.",
+            "My hero finds a tiny plant growing in a boot.",
+            "My hero has been alone for 700 years.",
+            "My hero loves an old musical film."
+          ],
+          "decoys": [
+            "Robots",
+            "Big Hero 6",
+            "The Iron Giant"
+          ]
+        },
+        {
+          "id": "en-bd-321",
+          "answer": "Joker",
+          "clues": [
+            "I won the Golden Lion at the Venice Film Festival.",
+            "My hero's real name is Arthur Fleck.",
+            "My hero dances down a long flight of steps in the Bronx.",
+            "Joaquin Phoenix won an Oscar for playing my hero.",
+            "I'm the 2019 film about how Batman's famous enemy began."
+          ],
+          "secrets": [
+            "I'm a film.",
+            "My story is set in Gotham City.",
+            "My hero works as a party clown."
+          ],
+          "hard": [
+            "My hero has a laugh he can't control.",
+            "My hero wants to be a stand-up comedian.",
+            "My sequel was a musical.",
+            "My cello music won an Oscar."
+          ],
+          "decoys": [
+            "Taxi Driver",
+            "The King of Comedy",
+            "The Dark Knight"
+          ]
+        },
+        {
+          "id": "en-bd-322",
+          "answer": "Jumanji",
+          "clues": [
+            "My hero was trapped inside a game for 26 years.",
+            "My drums sound when I'm nearby.",
+            "Robin Williams starred in my 1995 film.",
+            "Each roll of the dice lets jungle animals loose.",
+            "I'm the film about a dangerous magic board game."
+          ],
+          "secrets": [
+            "I'm a film.",
+            "I'm an adventure film.",
+            "My game must be finished to undo the chaos."
+          ],
+          "hard": [
+            "My game turns into a video game in my 2017 film.",
+            "Dwayne Johnson starred in my later films.",
+            "I'm based on a picture book by Chris Van Allsburg.",
+            "A stampede runs through a house in me."
+          ],
+          "decoys": [
+            "Zathura",
+            "Night at the Museum",
+            "Free Guy"
+          ]
+        },
+        {
+          "id": "en-bd-323",
+          "answer": "Sherlock",
+          "clues": [
+            "My creators are Steven Moffat and Mark Gatiss.",
+            "Each of my seasons has only three long episodes.",
+            "My hero stores memories in a 'mind palace'.",
+            "Benedict Cumberbatch and Martin Freeman star in me.",
+            "I'm the BBC series about a modern detective at 221B Baker Street."
+          ],
+          "secrets": [
+            "I'm a TV series.",
+            "I'm from Britain.",
+            "My story is set in modern London."
+          ],
+          "hard": [
+            "My detective's friend is a doctor back from war.",
+            "My villain is called Moriarty.",
+            "My detective texts instead of sending telegrams.",
+            "I first aired in 2010."
+          ],
+          "decoys": [
+            "Elementary",
+            "Lupin",
+            "Poirot"
+          ]
+        },
+        {
+          "id": "en-bd-324",
+          "answer": "Prison Break",
+          "clues": [
+            "My hero is an engineer who helped design the prison.",
+            "My villain is nicknamed T-Bag.",
+            "My prison is called Fox River.",
+            "My hero tattoos the prison's map on his body.",
+            "I'm the series about a man who gets himself jailed to free his brother."
+          ],
+          "secrets": [
+            "I'm a TV series.",
+            "I'm from America.",
+            "My hero's brother was wrongly sentenced to death."
+          ],
+          "hard": [
+            "Wentworth Miller plays my hero Michael Scofield.",
+            "I first aired in 2005.",
+            "My escapees go on the run in later seasons.",
+            "I came back for a new season in 2017."
+          ],
+          "decoys": [
+            "Escape Plan",
+            "The Shawshank Redemption",
+            "Escape from Alcatraz"
+          ]
+        },
+        {
+          "id": "en-bd-325",
+          "answer": "Wednesday",
+          "clues": [
+            "My heroine's dance went viral on TikTok.",
+            "Tim Burton directed my first episodes.",
+            "A crawling hand called Thing helps my heroine.",
+            "My heroine is sent to Nevermore Academy.",
+            "I'm the Netflix series about the Addams family's gloomy daughter."
+          ],
+          "secrets": [
+            "I'm a TV series.",
+            "My heroine always wears black.",
+            "My heroine never smiles."
+          ],
+          "hard": [
+            "Jenna Ortega plays my heroine.",
+            "My heroine has two long black braids.",
+            "My heroine plays the cello.",
+            "My first season came out in 2022."
+          ],
+          "decoys": [
+            "The Addams Family",
+            "Sabrina",
+            "Stranger Things"
+          ]
         }
       ]
     }
