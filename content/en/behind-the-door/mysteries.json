@@ -8257,6 +8257,411 @@
             "spring roll",
             "fatayer"
           ]
+        },
+        {
+          "id": "en-bd-536",
+          "answer": "burger",
+          "clues": [
+            "The German city of Hamburg gave me my name.",
+            "One famous chain has sold billions of me.",
+            "My bun is often topped with sesame seeds.",
+            "A minced-beef patty sits in my soft bun.",
+            "I'm the fast-food sandwich with a meat patty."
+          ],
+          "secrets": [
+            "I'm fast food.",
+            "I'm made with meat.",
+            "I'm in a bun."
+          ],
+          "hard": [
+            "Cheese, lettuce and pickles go in me.",
+            "I'm often eaten with fries.",
+            "My 'smash' kind is pressed flat on the grill.",
+            "A double one of me has two patties."
+          ],
+          "decoys": [
+            "hot dog",
+            "club sandwich",
+            "tortilla wrap"
+          ]
+        },
+        {
+          "id": "en-bd-537",
+          "answer": "hot dog",
+          "clues": [
+            "Baseball fans eat millions of me every season.",
+            "A yearly contest in New York sees who can eat the most of me.",
+            "My sausage is called a frankfurter or wiener.",
+            "Mustard and ketchup are squeezed along me.",
+            "I'm the sausage in a long bun."
+          ],
+          "secrets": [
+            "I'm fast food.",
+            "I'm long.",
+            "I'm in a bun."
+          ],
+          "hard": [
+            "Street carts in New York sell me.",
+            "Onions or relish go on top of me.",
+            "I'm grilled or boiled.",
+            "My name has an animal in it."
+          ],
+          "decoys": [
+            "burger",
+            "corn dog",
+            "sausage roll"
+          ]
+        },
+        {
+          "id": "en-bd-538",
+          "answer": "spaghetti",
+          "clues": [
+            "A famous 1957 TV joke showed me growing on trees.",
+            "My name means 'little strings' in Italian.",
+            "Bolognese sauce is my famous partner.",
+            "Some people twirl me around a fork against a spoon.",
+            "I'm the long, thin Italian pasta."
+          ],
+          "secrets": [
+            "I'm pasta.",
+            "I'm long.",
+            "I'm from Italy."
+          ],
+          "hard": [
+            "I'm boiled in salty water.",
+            "Meatballs are often served with me.",
+            "Two cartoon dogs shared me in a famous film scene.",
+            "I'm made from durum wheat."
+          ],
+          "decoys": [
+            "linguine",
+            "fettuccine",
+            "vermicelli"
+          ]
+        },
+        {
+          "id": "en-bd-539",
+          "answer": "lasagne",
+          "clues": [
+            "The ancient Romans ate an early version of me.",
+            "A lazy orange cartoon cat loves me more than anything.",
+            "Béchamel and meat sauce are layered inside me.",
+            "I'm made of flat pasta sheets stacked in layers.",
+            "I'm the baked layered pasta dish."
+          ],
+          "secrets": [
+            "I'm pasta.",
+            "I'm baked.",
+            "I'm cheesy."
+          ],
+          "hard": [
+            "I'm baked in a deep tray.",
+            "I'm cut into squares.",
+            "Cheese melts on my top.",
+            "Spinach goes into one kind of me."
+          ],
+          "decoys": [
+            "moussaka",
+            "macaroni béchamel",
+            "cannelloni"
+          ]
+        },
+        {
+          "id": "en-bd-540",
+          "answer": "croissant",
+          "clues": [
+            "My shape copies a crescent moon.",
+            "An Austrian pastry called the kipferl is my ancestor.",
+            "My dough is folded with butter again and again.",
+            "I'm flaky and leave crumbs everywhere.",
+            "I'm the crescent-shaped French breakfast pastry."
+          ],
+          "secrets": [
+            "I'm a pastry.",
+            "I'm buttery.",
+            "I'm eaten at breakfast."
+          ],
+          "hard": [
+            "Chocolate or almond paste can fill me.",
+            "Paris bakeries sell me warm.",
+            "I'm curved.",
+            "Coffee and I go together."
+          ],
+          "decoys": [
+            "pain au chocolat",
+            "brioche",
+            "Danish pastry"
+          ]
+        },
+        {
+          "id": "en-bd-541",
+          "answer": "pancakes",
+          "clues": [
+            "Britain has a special day for me with races and flipping.",
+            "Bubbles on my top tell you it's time to flip me.",
+            "Maple syrup is poured over my stack.",
+            "I'm made from a batter of flour, eggs and milk.",
+            "I'm the flat round breakfast cakes cooked in a pan."
+          ],
+          "secrets": [
+            "I'm eaten at breakfast.",
+            "I'm round and flat.",
+            "I'm cooked in a pan."
+          ],
+          "hard": [
+            "I come in tall stacks.",
+            "Blueberries are sometimes added to me.",
+            "I'm flipped in the air.",
+            "Butter melts on top of me."
+          ],
+          "decoys": [
+            "waffles",
+            "crêpes",
+            "French toast"
+          ]
+        },
+        {
+          "id": "en-bd-542",
+          "answer": "doughnut",
+          "clues": [
+            "A sailor is said to have punched the first hole in me.",
+            "Police officers in films are often shown eating me.",
+            "Homer Simpson loves me.",
+            "I'm fried and often covered in glaze or sprinkles.",
+            "I'm the sweet fried ring with a hole in the middle."
+          ],
+          "secrets": [
+            "I'm sweet.",
+            "I'm fried.",
+            "I'm round."
+          ],
+          "hard": [
+            "Some kinds of me are filled with jam.",
+            "I'm sold by the dozen.",
+            "Chocolate icing covers me.",
+            "My missing middles are sold as 'holes'."
+          ],
+          "decoys": [
+            "bagel",
+            "churros",
+            "muffin"
+          ]
+        },
+        {
+          "id": "en-bd-543",
+          "answer": "taco",
+          "clues": [
+            "The Aztecs and Maya ate corn tortillas long before me.",
+            "My 'al pastor' kind came from shawarma brought by Lebanese migrants.",
+            "I can be soft or crunchy.",
+            "A folded tortilla holds my filling.",
+            "I'm the folded Mexican tortilla with a filling."
+          ],
+          "secrets": [
+            "I'm from Mexico.",
+            "I'm folded.",
+            "I'm eaten with your hands."
+          ],
+          "hard": [
+            "Salsa and lime go on me.",
+            "Some people eat me every Tuesday.",
+            "Beef, chicken or fish fills me.",
+            "Guacamole goes well with me."
+          ],
+          "decoys": [
+            "burrito",
+            "quesadilla",
+            "enchilada"
+          ]
+        },
+        {
+          "id": "en-bd-544",
+          "answer": "curry",
+          "clues": [
+            "My name may come from a Tamil word for sauce.",
+            "My spices include turmeric, cumin and coriander.",
+            "Japan has its own thick, sweet kind of me.",
+            "I'm usually eaten with rice or naan.",
+            "I'm the spicy sauce dish famous in India."
+          ],
+          "secrets": [
+            "I'm spicy.",
+            "I'm a dish with sauce.",
+            "I'm from Asia."
+          ],
+          "hard": [
+            "One kind of me, tikka masala, is a British favourite.",
+            "Coconut milk is in some kinds of me.",
+            "Thai cooks make green and red kinds of me.",
+            "Chicken, lamb or vegetables are cooked in me."
+          ],
+          "decoys": [
+            "biryani",
+            "dal",
+            "tandoori chicken"
+          ]
+        },
+        {
+          "id": "en-bd-545",
+          "answer": "ramen",
+          "clues": [
+            "A whole museum about me stands in Yokohama.",
+            "My instant kind was invented in Japan in 1958.",
+            "Slurping me loudly is polite in Japan.",
+            "My noodles swim in a rich hot broth.",
+            "I'm the Japanese noodle soup."
+          ],
+          "secrets": [
+            "I'm made with noodles.",
+            "I'm a soup.",
+            "I'm from Japan."
+          ],
+          "hard": [
+            "A soft-boiled egg often sits in me.",
+            "I'm eaten with chopsticks.",
+            "Students live on my instant kind.",
+            "My broth can be pork, chicken, miso or soy."
+          ],
+          "decoys": [
+            "udon",
+            "pho",
+            "soba"
+          ]
+        },
+        {
+          "id": "en-bd-546",
+          "answer": "paella",
+          "clues": [
+            "My name comes from the pan I'm cooked in.",
+            "The crispy rice stuck to my bottom is a treat called socarrat.",
+            "Saffron turns me yellow.",
+            "Valencia is my home.",
+            "I'm the Spanish rice dish cooked in a wide pan."
+          ],
+          "secrets": [
+            "I'm made with rice.",
+            "I'm from Spain.",
+            "I'm yellow."
+          ],
+          "hard": [
+            "Seafood, or chicken and rabbit, go in me.",
+            "I'm cooked over an open fire.",
+            "I'm served straight from the pan.",
+            "I'm shared by big groups."
+          ],
+          "decoys": [
+            "risotto",
+            "jambalaya",
+            "biryani"
+          ]
+        },
+        {
+          "id": "en-bd-547",
+          "answer": "fish and chips",
+          "clues": [
+            "During World War II, I was never rationed in Britain.",
+            "I was traditionally wrapped in paper.",
+            "Salt and vinegar are shaken over me.",
+            "Cod or haddock is fried in batter for me.",
+            "I'm Britain's famous fried fish with potato sticks."
+          ],
+          "secrets": [
+            "I'm fried.",
+            "I'm from Britain.",
+            "I'm made with fish."
+          ],
+          "hard": [
+            "Mushy peas are served with me.",
+            "Seaside towns are famous for me.",
+            "My shops are nicknamed 'chippies'.",
+            "Tartar sauce goes with me."
+          ],
+          "decoys": [
+            "fish fingers",
+            "calamari",
+            "fish tacos"
+          ]
+        },
+        {
+          "id": "en-bd-548",
+          "answer": "French fries",
+          "clues": [
+            "Belgium says it invented me, not France.",
+            "I'm often fried twice to make me crispy.",
+            "Ketchup and mayonnaise are my best friends.",
+            "I'm long strips of potato.",
+            "I'm the fried potato sticks served with burgers."
+          ],
+          "secrets": [
+            "I'm fried.",
+            "I'm salty.",
+            "I'm made from potatoes."
+          ],
+          "hard": [
+            "I'm golden.",
+            "Thick or thin, everyone loves me.",
+            "In Britain I'm called chips.",
+            "Cheese and sauce can be poured over me."
+          ],
+          "decoys": [
+            "hash browns",
+            "potato wedges",
+            "crisps"
+          ]
+        },
+        {
+          "id": "en-bd-549",
+          "answer": "waffle",
+          "clues": [
+            "My name comes from an old Dutch word for honeycomb.",
+            "A special iron presses me between two hot plates.",
+            "Belgium is famous for me.",
+            "My little squares hold pools of syrup.",
+            "I'm the grid-patterned breakfast treat."
+          ],
+          "secrets": [
+            "I'm sweet.",
+            "I'm eaten at breakfast.",
+            "I'm crispy."
+          ],
+          "hard": [
+            "Ice cream and fruit go on top of me.",
+            "Street stalls sell me hot.",
+            "I'm golden.",
+            "I'm made from batter."
+          ],
+          "decoys": [
+            "pancakes",
+            "crêpes",
+            "churros"
+          ]
+        },
+        {
+          "id": "en-bd-550",
+          "answer": "dumplings",
+          "clues": [
+            "Families in northern China make me together at New Year.",
+            "Some of my kind are shaped like ancient gold ingots.",
+            "One kind of me hides hot soup inside.",
+            "I'm a little pocket of dough stuffed with a filling.",
+            "I'm the stuffed dough parcels that are steamed, boiled or fried."
+          ],
+          "secrets": [
+            "I'm stuffed.",
+            "I'm made with dough.",
+            "I'm from Asia."
+          ],
+          "hard": [
+            "I'm dipped in soy sauce.",
+            "I'm pleated by hand.",
+            "My Japanese kind is called gyoza.",
+            "My tiny Turkish cousin is called manti."
+          ],
+          "decoys": [
+            "spring roll",
+            "samosa",
+            "ravioli"
+          ]
         }
       ]
     },
