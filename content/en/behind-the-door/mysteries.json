@@ -3270,6 +3270,822 @@
           ]
         }
       ]
+    },
+    {
+      "id": "singers",
+      "name": "Who is the singer?",
+      "mysteries": [
+        {
+          "id": "en-bd-136",
+          "answer": "Fairuz",
+          "clues": [
+            "My real first name is Nouhad.",
+            "A teacher found my voice in a school choir.",
+            "I married a composer who wrote songs with his brother.",
+            "Arab radios play my songs every morning.",
+            "I'm Lebanon's most famous female singer."
+          ],
+          "secrets": [
+            "My son Ziad is a famous musician too.",
+            "I sang 'Zahrat al-Mada'en' for Jerusalem.",
+            "I almost never give interviews."
+          ],
+          "hard": [
+            "My nickname means 'neighbour of the moon'.",
+            "I starred in musical films in the 1960s.",
+            "I first sang in a radio choir in the 1940s.",
+            "My songs are a symbol of mornings and coffee."
+          ],
+          "decoys": [
+            "Majida El Roumi",
+            "Sabah",
+            "Julia Boutros"
+          ]
+        },
+        {
+          "id": "en-bd-137",
+          "answer": "Abdel Halim Hafez",
+          "clues": [
+            "My family name was really Shabana.",
+            "I lost both my parents when I was a baby.",
+            "An illness I caught as a boy stayed with me all my life.",
+            "I sang 'Qariat al-Finjan', a poem by Nizar Qabbani.",
+            "Egyptians call me the Dark Nightingale."
+          ],
+          "secrets": [
+            "I died in a London hospital in 1977.",
+            "I starred in films with Faten Hamama and Shadia.",
+            "I sang many songs for Egypt after 1952."
+          ],
+          "hard": [
+            "I played the oboe at music school.",
+            "A radio man named Hafez gave me my stage name.",
+            "I was born in a village in the Nile Delta.",
+            "My funeral filled the streets of Cairo."
+          ],
+          "decoys": [
+            "Farid al-Atrash",
+            "Mohammed Abdel Wahab",
+            "Hani Shaker"
+          ]
+        },
+        {
+          "id": "en-bd-138",
+          "answer": "Amr Diab",
+          "clues": [
+            "My father worked for the Suez Canal Authority.",
+            "I studied Arabic music at the Cairo Academy of Arts.",
+            "I starred in the 1992 film 'Ice Cream in Gleem'.",
+            "My song 'Tamally Maak' is played at countless weddings.",
+            "My 1996 hit 'Nour El Ein' was heard all over the world."
+          ],
+          "secrets": [
+            "I was born in Port Said in 1961.",
+            "I've won many World Music Awards.",
+            "Fans call me 'El Hadaba'."
+          ],
+          "hard": [
+            "My first album came out in 1983.",
+            "I released the album 'Wayah' in 2009.",
+            "I first sang on the radio as a small boy.",
+            "I still bring out a new album almost every summer."
+          ],
+          "decoys": [
+            "Mohamed Hamaki",
+            "Tamer Hosny",
+            "Mohamed Mounir"
+          ]
+        },
+        {
+          "id": "en-bd-139",
+          "answer": "Nancy Ajram",
+          "clues": [
+            "I married a dentist.",
+            "I won a TV talent show as a young girl.",
+            "I sang in the Arabic version of 'Wavin' Flag'.",
+            "I made whole albums of songs for children.",
+            "My 2003 hit 'Akhasmak Ah' made me a pop queen."
+          ],
+          "secrets": [
+            "I was born in Lebanon in 1983.",
+            "I starred in Coca-Cola adverts.",
+            "I was a judge on Arab Idol."
+          ],
+          "hard": [
+            "I was on 'Noujoum Al-Moustakbal' at about 12.",
+            "UNICEF made me a goodwill ambassador in 2009.",
+            "My album 'Ah W Noss' came out in 2004.",
+            "My song 'Ya Tabtab' was a 2006 hit."
+          ],
+          "decoys": [
+            "Haifa Wehbe",
+            "Elissa",
+            "Myriam Fares"
+          ]
+        },
+        {
+          "id": "en-bd-140",
+          "answer": "Kadim Al Sahir",
+          "clues": [
+            "I was born in Mosul in 1957.",
+            "I studied at the Institute of Music in Baghdad.",
+            "I set many poems by Nizar Qabbani to music.",
+            "I was a coach on The Voice in Arabic.",
+            "I'm called the Caesar of Arabic song."
+          ],
+          "secrets": [
+            "My song 'Zidini Ishqan' is a love poem.",
+            "I'm the best-known singer from Iraq.",
+            "I compose the music for most of my songs."
+          ],
+          "hard": [
+            "My song 'Ana Wa Laila' changed my career.",
+            "I became a UNICEF goodwill ambassador.",
+            "I left my country in the 1990s and lived abroad.",
+            "I usually sing in classical Arabic, not dialect."
+          ],
+          "decoys": [
+            "Majid Al Mohandis",
+            "Ilham Al Madfai",
+            "Hussain Al Jassmi"
+          ]
+        },
+        {
+          "id": "en-bd-141",
+          "answer": "Elissa",
+          "clues": [
+            "My full first name is Elissar.",
+            "I studied political science.",
+            "I began on the TV show Studio El Fan in 1992.",
+            "I shared my fight with breast cancer in a music video.",
+            "I'm a Lebanese pop star known for 'Ayshalak'."
+          ],
+          "secrets": [
+            "I come from Deir al-Ahmar in the Bekaa.",
+            "My song 'Bastanak' was a big hit.",
+            "Rotana released most of my albums."
+          ],
+          "hard": [
+            "My first album, 'Baddi Doub', came out in 1998.",
+            "I was born in 1972.",
+            "I've won a World Music Award as the top Middle East artist.",
+            "I speak openly about Lebanon on social media."
+          ],
+          "decoys": [
+            "Nancy Ajram",
+            "Nawal Al Zoghbi",
+            "Carole Samaha"
+          ]
+        },
+        {
+          "id": "en-bd-142",
+          "answer": "Majida El Roumi",
+          "clues": [
+            "My family name means 'the Roman'.",
+            "My father Halim was a composer.",
+            "I studied Arabic literature at university.",
+            "I was discovered on Studio El Fan in 1974.",
+            "I'm a Lebanese soprano who sang 'Kalimat'."
+          ],
+          "secrets": [
+            "A UN food agency made me a goodwill ambassador.",
+            "I sing many songs about Beirut.",
+            "My voice is famous for its very high notes."
+          ],
+          "hard": [
+            "My first name means 'glorious'.",
+            "'Kalimat' was written by Nizar Qabbani.",
+            "I often sing with a full classical orchestra.",
+            "I won Studio El Fan when I was about 18."
+          ],
+          "decoys": [
+            "Fairuz",
+            "Julia Boutros",
+            "Hiba Tawaji"
+          ]
+        },
+        {
+          "id": "en-bd-143",
+          "answer": "Wadih El Safi",
+          "clues": [
+            "My real first name was Wadih Francis.",
+            "I sang until I was over 90.",
+            "I won a radio singing contest in 1938.",
+            "My voice was famous for long mountain 'mawwal'.",
+            "I'm called the Voice of Lebanon."
+          ],
+          "secrets": [
+            "I sang 'Lebnan Ya Qetaa Sama'.",
+            "I sang the village songs of the Lebanese mountains.",
+            "I played the oud."
+          ],
+          "hard": [
+            "I was born in 1921.",
+            "I sang duets with Sabah.",
+            "I lived for a while in Brazil.",
+            "I died in 2013."
+          ],
+          "decoys": [
+            "Nasri Shamseddine",
+            "Melhem Barakat",
+            "Sabah Fakhri"
+          ]
+        },
+        {
+          "id": "en-bd-144",
+          "answer": "Mohammed Abdu",
+          "clues": [
+            "As a boy I studied to work on ships.",
+            "I grew up in a care home in Jeddah.",
+            "I was born in a small town in 1949.",
+            "I sang 'Al-Amaken', one of the Gulf's best-loved songs.",
+            "Saudis call me the Artist of the Arabs."
+          ],
+          "secrets": [
+            "I play the oud.",
+            "Prince Badr bin Abdulmohsen wrote many of my songs.",
+            "I'm the most famous singer from Saudi Arabia."
+          ],
+          "hard": [
+            "I studied at a technical school.",
+            "I sang in big operettas at the Janadriyah festival.",
+            "I lost my father when I was very young.",
+            "My career has lasted more than 50 years."
+          ],
+          "decoys": [
+            "Talal Maddah",
+            "Abdul Majeed Abdullah",
+            "Rashed Al-Majed"
+          ]
+        },
+        {
+          "id": "en-bd-145",
+          "answer": "Warda Al-Jazairia",
+          "clues": [
+            "I was born in Paris to an Algerian father.",
+            "My mother was Lebanese.",
+            "I stopped singing for about ten years after I married.",
+            "Baligh Hamdi composed many of my songs.",
+            "My first name means 'rose'."
+          ],
+          "secrets": [
+            "I sang 'Batwanes Beek'.",
+            "I lived most of my life in Cairo.",
+            "I sang songs for Algeria's independence."
+          ],
+          "hard": [
+            "I began singing in my father's café in Paris.",
+            "President Boumediene asked me to sing again in 1972.",
+            "I died in Cairo in 2012.",
+            "I acted in Egyptian films too."
+          ],
+          "decoys": [
+            "Asmahan",
+            "Mayada El Hennawy",
+            "Latifa"
+          ]
+        },
+        {
+          "id": "en-bd-146",
+          "answer": "Michael Jackson",
+          "clues": [
+            "I had a pet chimpanzee called Bubbles.",
+            "I sang with my brothers in a band named after our family.",
+            "I lived on a ranch called Neverland.",
+            "My album 'Thriller' is the best-selling album ever.",
+            "I'm the King of Pop, famous for the moonwalk."
+          ],
+          "secrets": [
+            "I often wore one sparkly white glove.",
+            "I sang 'Billie Jean' and 'Beat It'.",
+            "I was born in Gary, Indiana, in 1958."
+          ],
+          "hard": [
+            "I bought the rights to many Beatles songs.",
+            "My hair caught fire while filming a Pepsi advert.",
+            "I helped write 'We Are the World'.",
+            "I died in 2009 while rehearsing a comeback tour."
+          ],
+          "decoys": [
+            "Prince",
+            "Lionel Richie",
+            "Stevie Wonder"
+          ]
+        },
+        {
+          "id": "en-bd-147",
+          "answer": "Elvis Presley",
+          "clues": [
+            "My twin brother died at birth.",
+            "I served in the US Army in Germany.",
+            "My home in Memphis is called Graceland.",
+            "My dancing hips shocked parents in the 1950s.",
+            "I'm called the King of Rock and Roll."
+          ],
+          "secrets": [
+            "I sang 'Love Me Tender'.",
+            "I starred in more than 30 films.",
+            "I bought my mother a pink Cadillac."
+          ],
+          "hard": [
+            "My first record was a present for my mother.",
+            "My manager was Colonel Tom Parker.",
+            "I was born in Tupelo, Mississippi.",
+            "I died in 1977 at the age of 42."
+          ],
+          "decoys": [
+            "Johnny Cash",
+            "Chuck Berry",
+            "Little Richard"
+          ]
+        },
+        {
+          "id": "en-bd-148",
+          "answer": "Freddie Mercury",
+          "clues": [
+            "I was born Farrokh Bulsara.",
+            "I was born on the island of Zanzibar.",
+            "I designed my band's logo myself.",
+            "My band stole the show at Live Aid in 1985.",
+            "I was Queen's singer and sang 'Bohemian Rhapsody'."
+          ],
+          "secrets": [
+            "I went to boarding school in India.",
+            "I had a famous moustache.",
+            "I loved my many cats."
+          ],
+          "hard": [
+            "I studied graphic art in London.",
+            "I sang an opera album with Montserrat Caballé.",
+            "My parents were Parsis.",
+            "I died in 1991."
+          ],
+          "decoys": [
+            "David Bowie",
+            "Elton John",
+            "Mick Jagger"
+          ]
+        },
+        {
+          "id": "en-bd-149",
+          "answer": "Madonna",
+          "clues": [
+            "My family name is Ciccone.",
+            "I moved to New York with about 35 dollars.",
+            "I wore a cone-shaped top on tour.",
+            "I played Eva Perón in the film 'Evita'.",
+            "I'm the Queen of Pop who sang 'Material Girl'."
+          ],
+          "secrets": [
+            "I was born in Michigan in 1958.",
+            "I sang 'Vogue'.",
+            "I've changed my look again and again."
+          ],
+          "hard": [
+            "I won a dance scholarship to university.",
+            "I wrote children's books.",
+            "I did the Super Bowl half-time show in 2012.",
+            "My first single was 'Everybody' in 1982."
+          ],
+          "decoys": [
+            "Cyndi Lauper",
+            "Kylie Minogue",
+            "Janet Jackson"
+          ]
+        },
+        {
+          "id": "en-bd-150",
+          "answer": "Whitney Houston",
+          "clues": [
+            "Singer Dionne Warwick is my cousin.",
+            "My mother Cissy was a gospel singer.",
+            "I sang the US anthem at the 1991 Super Bowl.",
+            "I starred in the film 'The Bodyguard'.",
+            "I sang 'I Will Always Love You'."
+          ],
+          "secrets": [
+            "I worked as a model before I was famous.",
+            "I was born in New Jersey in 1963.",
+            "I'm one of the best-selling female singers ever."
+          ],
+          "hard": [
+            "Clive Davis signed me to his record label.",
+            "I had seven US number ones in a row.",
+            "I married singer Bobby Brown.",
+            "I died in 2012."
+          ],
+          "decoys": [
+            "Mariah Carey",
+            "Toni Braxton",
+            "Janet Jackson"
+          ]
+        },
+        {
+          "id": "en-bd-151",
+          "answer": "Celine Dion",
+          "clues": [
+            "I'm the youngest of 14 children.",
+            "My mother wrote my very first song.",
+            "I won Eurovision for Switzerland in 1988.",
+            "I sang in Las Vegas for many years.",
+            "I sang 'My Heart Will Go On' from 'Titanic'."
+          ],
+          "secrets": [
+            "I'm from Quebec in Canada.",
+            "I sing in French and in English.",
+            "My manager became my husband."
+          ],
+          "hard": [
+            "I made my first record at 12.",
+            "I sang from the Eiffel Tower at the 2024 Olympics.",
+            "I told the world in 2022 about a rare illness.",
+            "My song 'The Power of Love' was a 1994 US hit."
+          ],
+          "decoys": [
+            "Lara Fabian",
+            "Shania Twain",
+            "Mariah Carey"
+          ]
+        },
+        {
+          "id": "en-bd-152",
+          "answer": "Adele",
+          "clues": [
+            "My middle names are Laurie Blue.",
+            "I went to the BRIT School in London.",
+            "My albums are named after my age, like '21'.",
+            "I sang the James Bond song 'Skyfall'.",
+            "I'm the British singer of 'Hello'."
+          ],
+          "secrets": [
+            "I was born in Tottenham, London, in 1988.",
+            "I won an Oscar for a film song.",
+            "A friend put my songs on MySpace."
+          ],
+          "hard": [
+            "My album '21' won six Grammys in one night.",
+            "I had throat surgery in 2011.",
+            "I sang for months in a Las Vegas residency.",
+            "My album '30' came out in 2021."
+          ],
+          "decoys": [
+            "Amy Winehouse",
+            "Duffy",
+            "Sam Smith"
+          ]
+        },
+        {
+          "id": "en-bd-153",
+          "answer": "Beyoncé",
+          "clues": [
+            "My family name is Knowles.",
+            "My father managed my girl group.",
+            "I married rapper Jay-Z.",
+            "My stage alter ego was called Sasha Fierce.",
+            "I'm the singer of 'Single Ladies' and 'Halo'."
+          ],
+          "secrets": [
+            "I'm from Houston, Texas.",
+            "I've won more Grammys than any other artist.",
+            "My younger sister Solange sings too."
+          ],
+          "hard": [
+            "As a girl I was on the TV show 'Star Search'.",
+            "My album 'Lemonade' came with a film.",
+            "I played singer Etta James in a film.",
+            "My 2024 album 'Cowboy Carter' was country music."
+          ],
+          "decoys": [
+            "Rihanna",
+            "Alicia Keys",
+            "Kelly Rowland"
+          ]
+        },
+        {
+          "id": "en-bd-154",
+          "answer": "Taylor Swift",
+          "clues": [
+            "I was named after singer James Taylor.",
+            "I grew up on a Christmas tree farm.",
+            "I re-recorded my old albums to own them.",
+            "My Eras Tour earned more than any tour before it.",
+            "I'm the American star whose fans are Swifties."
+          ],
+          "secrets": [
+            "I started out singing country music.",
+            "I was born in 1989.",
+            "I write songs about my own life."
+          ],
+          "hard": [
+            "I moved to Nashville at 14 for my career.",
+            "Kanye West interrupted my award speech in 2009.",
+            "I've won the Grammy for Album of the Year four times.",
+            "Time made me Person of the Year in 2023."
+          ],
+          "decoys": [
+            "Selena Gomez",
+            "Katy Perry",
+            "Olivia Rodrigo"
+          ]
+        },
+        {
+          "id": "en-bd-155",
+          "answer": "Ed Sheeran",
+          "clues": [
+            "I once slept on Jamie Foxx's sofa.",
+            "I appeared in an episode of 'Game of Thrones'.",
+            "I play live alone with a loop pedal.",
+            "My albums are named after maths symbols.",
+            "I'm the red-haired British singer of 'Shape of You'."
+          ],
+          "secrets": [
+            "I grew up in Suffolk, England.",
+            "I wrote songs for One Direction.",
+            "I play the guitar on stage."
+          ],
+          "hard": [
+            "I was born in Halifax, England, in 1991.",
+            "I sang in the streets of London for money.",
+            "My 'Divide' tour broke records for ticket sales.",
+            "I won a 2023 court case over 'Thinking Out Loud'."
+          ],
+          "decoys": [
+            "Lewis Capaldi",
+            "James Bay",
+            "Shawn Mendes"
+          ]
+        },
+        {
+          "id": "en-bd-156",
+          "answer": "Farid al-Atrash",
+          "clues": [
+            "My family were princes in the Jabal al-Druze.",
+            "I came to Egypt as a boy with my mother.",
+            "My sister was the singer Asmahan.",
+            "I starred in about 30 musical films.",
+            "I'm called the King of the Oud."
+          ],
+          "secrets": [
+            "My song 'Al-Rabi'' celebrates spring.",
+            "I was born in Syria.",
+            "I never married."
+          ],
+          "hard": [
+            "My mother Alia sang too.",
+            "I began playing at Badia Masabni's club in Cairo.",
+            "I composed nearly all my own songs.",
+            "I died in Beirut in 1974."
+          ],
+          "decoys": [
+            "Mohammed Abdel Wahab",
+            "Mohammed Fawzi",
+            "Abdel Halim Hafez"
+          ]
+        },
+        {
+          "id": "en-bd-157",
+          "answer": "Mohammed Abdel Wahab",
+          "clues": [
+            "The poet Ahmed Shawqi looked after me when I was young.",
+            "I composed the music of the UAE national anthem.",
+            "I composed 'Inta Omri' for Umm Kulthum.",
+            "I starred in some of Egypt's first musical films.",
+            "I'm called the Musician of Generations."
+          ],
+          "secrets": [
+            "I grew up in Cairo's Bab El Shaaria.",
+            "I sang 'El Gondol', a song about Venice.",
+            "I composed songs for Abdel Halim Hafez too."
+          ],
+          "hard": [
+            "I composed Libya's first national anthem.",
+            "I was famous for my fear of germs.",
+            "I was born in the first years of the 1900s.",
+            "I died in 1991."
+          ],
+          "decoys": [
+            "Riad Al Sunbati",
+            "Sayed Darwish",
+            "Farid al-Atrash"
+          ]
+        },
+        {
+          "id": "en-bd-158",
+          "answer": "Sabah",
+          "clues": [
+            "My real name was Jeanette Feghali.",
+            "My nickname comes from my home valley.",
+            "I made more than 80 films in Egypt and Lebanon.",
+            "I kept singing and laughing into my eighties.",
+            "I'm the Lebanese diva nicknamed Al-Shahroura."
+          ],
+          "secrets": [
+            "I was born in 1927.",
+            "I married many times.",
+            "I asked for dancing, not tears, at my funeral."
+          ],
+          "hard": [
+            "My first film came out in Egypt in 1945.",
+            "I sang duets with Wadih El Safi.",
+            "I sang the mountain songs of Lebanon.",
+            "I died in 2014."
+          ],
+          "decoys": [
+            "Shadia",
+            "Samira Tawfik",
+            "Taroub"
+          ]
+        },
+        {
+          "id": "en-bd-159",
+          "answer": "Talal Maddah",
+          "clues": [
+            "I grew up in the city of Taif.",
+            "I was born in 1940.",
+            "My song 'Maqadir' is a Gulf classic.",
+            "I died on stage while singing in 2000.",
+            "I'm the Saudi singer called the Voice of the Earth."
+          ],
+          "secrets": [
+            "I played the oud.",
+            "I was a pioneer of modern Saudi song.",
+            "Mohammed Abdu became famous after me."
+          ],
+          "hard": [
+            "I died in the Al-Muftaha theatre in Abha.",
+            "I composed the music of many of my songs.",
+            "My songs were on Saudi radio from its early days.",
+            "Fans still argue whether I was the greatest of all."
+          ],
+          "decoys": [
+            "Abu Bakr Salem",
+            "Abadi Al Johar",
+            "Mohammed Abdu"
+          ]
+        },
+        {
+          "id": "en-bd-160",
+          "answer": "Sherine",
+          "clues": [
+            "My family name is the same as a great composer's.",
+            "I shared an album with Tamer Hosny in 2002.",
+            "I grew up in Cairo's Qalaa district.",
+            "I was a coach on The Voice in Arabic.",
+            "I'm the Egyptian singer of 'Ah Ya Leil'."
+          ],
+          "secrets": [
+            "I was born in 1980.",
+            "My songs are full of strong emotion.",
+            "I sang 'Mashrebtesh Men Nilha' about the Nile."
+          ],
+          "hard": [
+            "I'm known for joking freely on stage.",
+            "My song 'Garh Tany' was a big hit.",
+            "I've judged Arab talent shows.",
+            "I sang in a duet album before going solo."
+          ],
+          "decoys": [
+            "Angham",
+            "Assala Nasri",
+            "Latifa"
+          ]
+        },
+        {
+          "id": "en-bd-161",
+          "answer": "Haifa Wehbe",
+          "clues": [
+            "I lost a beauty crown because I was already married.",
+            "My mother is Egyptian.",
+            "I starred in the film 'Dokkan Shehata'.",
+            "Children love my song 'Bus Ya Wawa'.",
+            "I'm the Lebanese star of the album 'Ana Haifa'."
+          ],
+          "secrets": [
+            "I was a model before I sang.",
+            "I'm from the south of Lebanon.",
+            "I've acted in Egyptian TV series."
+          ],
+          "hard": [
+            "I was once Miss South Lebanon.",
+            "My first album came out in 2002.",
+            "I have one daughter.",
+            "I'm one of the most followed Arab stars online."
+          ],
+          "decoys": [
+            "Nancy Ajram",
+            "Myriam Fares",
+            "Ruby"
+          ]
+        },
+        {
+          "id": "en-bd-162",
+          "answer": "Cheb Khaled",
+          "clues": [
+            "I recorded my first song at 14.",
+            "I was born in Oran in 1960.",
+            "A French star wrote my song 'Aïcha'.",
+            "My 1992 hit 'Didi' was huge from India to Morocco.",
+            "I'm the Algerian King of Raï."
+          ],
+          "secrets": [
+            "My hit 'C'est la vie' came out in 2012.",
+            "I sing in Arabic and French.",
+            "I play the accordion."
+          ],
+          "hard": [
+            "For a while I dropped the word 'young' from my name.",
+            "I sang '1, 2, 3 Soleils' with Rachid Taha and Faudel.",
+            "I moved to France in the 1980s.",
+            "My first song was 'Trig Lycée'."
+          ],
+          "decoys": [
+            "Cheb Mami",
+            "Faudel",
+            "Rachid Taha"
+          ]
+        },
+        {
+          "id": "en-bd-163",
+          "answer": "Mohamed Mounir",
+          "clues": [
+            "I studied photography at the Faculty of Applied Arts.",
+            "I come from Nubia, near Aswan.",
+            "I mix Nubian music with jazz and reggae.",
+            "I sang 'Ali Sotak' in Youssef Chahine's 'Destiny'.",
+            "Egyptian fans call me 'the King'."
+          ],
+          "secrets": [
+            "I was born in 1954.",
+            "My long curly hair is part of my look.",
+            "I sing about Egypt, love and freedom."
+          ],
+          "hard": [
+            "My first album came out in 1977.",
+            "Poet Abdel Rahim Mansour wrote my early songs.",
+            "I acted in films by Youssef Chahine.",
+            "My band mixes Egyptian drums with electric guitars."
+          ],
+          "decoys": [
+            "Ahmed Mounib",
+            "Ali El Haggar",
+            "Hamza Namira"
+          ]
+        },
+        {
+          "id": "en-bd-164",
+          "answer": "Mohammed Assaf",
+          "clues": [
+            "I was born in Libya in 1989.",
+            "I grew up in Khan Younis.",
+            "I climbed a hotel wall to reach an audition.",
+            "A film called 'The Idol' tells my story.",
+            "I'm the Palestinian who won Arab Idol in 2013."
+          ],
+          "secrets": [
+            "I sang 'Ali el-Kuffiyeh'.",
+            "UNRWA made me a youth ambassador.",
+            "I had to leave Gaza to compete."
+          ],
+          "hard": [
+            "Hany Abu-Assad directed the film about me.",
+            "My audition was in Cairo.",
+            "I sang at weddings in Gaza as a boy.",
+            "My win made crowds dance in the streets of Gaza."
+          ],
+          "decoys": [
+            "Ammar Hassan",
+            "Haitham Khalailah",
+            "Yacoub Shaheen"
+          ]
+        },
+        {
+          "id": "en-bd-165",
+          "answer": "Maher Zain",
+          "clues": [
+            "I studied aeronautical engineering.",
+            "I worked as a producer with RedOne.",
+            "I moved from Lebanon to Sweden when I was eight.",
+            "My first album was 'Thank You Allah'.",
+            "I'm the Swedish-Lebanese singer of 'Insha Allah'."
+          ],
+          "secrets": [
+            "I sing in English, Arabic and other languages.",
+            "I was born in Tripoli, Lebanon.",
+            "My songs are about faith and hope."
+          ],
+          "hard": [
+            "My record label is Awakening Records.",
+            "I was born in 1981.",
+            "I sang 'Mawlaya'.",
+            "I'm hugely popular in Malaysia and Indonesia."
+          ],
+          "decoys": [
+            "Sami Yusuf",
+            "Hamza Namira",
+            "Harris J"
+          ]
+        }
+      ]
     }
   ]
 }
