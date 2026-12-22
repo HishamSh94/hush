@@ -10558,6 +10558,411 @@
             "Marie Curie",
             "Mary Somerville"
           ]
+        },
+        {
+          "id": "en-bd-606",
+          "answer": "Julius Caesar",
+          "clues": [
+            "Pirates once kidnapped me; I promised to come back and punish them, and I did.",
+            "The month of July is named after me.",
+            "I crossed the Rubicon river and started a civil war.",
+            "I was stabbed in the Senate on the Ides of March.",
+            "I'm the famous Roman general and dictator."
+          ],
+          "secrets": [
+            "I'm a ruler.",
+            "I'm Roman.",
+            "I lived over 2,000 years ago."
+          ],
+          "hard": [
+            "I fell in love with Cleopatra.",
+            "I said 'I came, I saw, I conquered'.",
+            "My friend Brutus helped kill me.",
+            "A famous salad shares my name."
+          ],
+          "decoys": [
+            "Augustus",
+            "Mark Antony",
+            "Nero"
+          ]
+        },
+        {
+          "id": "en-bd-607",
+          "answer": "Alexander the Great",
+          "clues": [
+            "A city was named after my horse, Bucephalus.",
+            "Aristotle was my teacher.",
+            "I never lost a battle.",
+            "I built an empire from Greece to India before I turned 30.",
+            "I'm the young Macedonian king who conquered the Persian Empire."
+          ],
+          "secrets": [
+            "I'm a king.",
+            "I'm Macedonian.",
+            "I lived over 2,000 years ago."
+          ],
+          "hard": [
+            "I died in Babylon at 32.",
+            "I cut the Gordian knot with my sword.",
+            "Many cities were named after me.",
+            "My father was Philip II."
+          ],
+          "decoys": [
+            "Darius III",
+            "Philip II",
+            "Cyrus the Great"
+          ]
+        },
+        {
+          "id": "en-bd-608",
+          "answer": "Genghis Khan",
+          "clues": [
+            "Nobody knows for sure where I'm buried.",
+            "My birth name was Temüjin.",
+            "My riders carried messages across a huge relay system.",
+            "My empire grew into the biggest land empire in history.",
+            "I'm the founder of the Mongol Empire."
+          ],
+          "secrets": [
+            "I'm a ruler.",
+            "I'm Mongolian.",
+            "I lived in the 1100s and 1200s."
+          ],
+          "hard": [
+            "My grandson Kublai ruled China.",
+            "My armies were fast horse archers.",
+            "My portrait is on Mongolia's money.",
+            "Millions of people today may be my descendants."
+          ],
+          "decoys": [
+            "Kublai Khan",
+            "Timur",
+            "Attila the Hun"
+          ]
+        },
+        {
+          "id": "en-bd-609",
+          "answer": "Queen Elizabeth II",
+          "clues": [
+            "I trained as a mechanic and driver in World War II.",
+            "I owned more than 30 corgis during my life.",
+            "I reigned for 70 years.",
+            "I became queen in 1952.",
+            "I'm the longest-reigning British monarch."
+          ],
+          "secrets": [
+            "I'm a royal.",
+            "I'm British.",
+            "I'm a woman."
+          ],
+          "hard": [
+            "My son became King Charles III.",
+            "I 'jumped' from a helicopter with James Bond at the 2012 Olympics.",
+            "I died in 2022.",
+            "I had two birthdays every year."
+          ],
+          "decoys": [
+            "Queen Victoria",
+            "Princess Diana",
+            "Queen Mary"
+          ]
+        },
+        {
+          "id": "en-bd-610",
+          "answer": "Nelson Mandela",
+          "clues": [
+            "My clan name was Madiba.",
+            "I boxed as a hobby when I was young.",
+            "I spent 27 years in prison.",
+            "I won the Nobel Peace Prize in 1993.",
+            "I'm South Africa's first Black president."
+          ],
+          "secrets": [
+            "I'm a leader.",
+            "I'm South African.",
+            "I fought injustice."
+          ],
+          "hard": [
+            "My birthday, 18 July, is an international day.",
+            "I was held on Robben Island.",
+            "I loved colourful patterned shirts.",
+            "I handed the 1995 Rugby World Cup to my country's captain."
+          ],
+          "decoys": [
+            "Desmond Tutu",
+            "Kofi Annan",
+            "Steve Biko"
+          ]
+        },
+        {
+          "id": "en-bd-611",
+          "answer": "Mahatma Gandhi",
+          "clues": [
+            "I studied law in London.",
+            "I walked about 390 km to the sea to make salt in protest.",
+            "I spun my own cloth on a spinning wheel.",
+            "I led India to freedom through peaceful protest.",
+            "I'm the Indian leader whose title means 'Great Soul'."
+          ],
+          "secrets": [
+            "I'm a leader.",
+            "I'm Indian.",
+            "I believed in peace."
+          ],
+          "hard": [
+            "My birthday is the International Day of Non-Violence.",
+            "I lived in South Africa for 21 years.",
+            "I wore simple round glasses.",
+            "I was killed in 1948."
+          ],
+          "decoys": [
+            "Jawaharlal Nehru",
+            "Muhammad Ali Jinnah",
+            "Indira Gandhi"
+          ]
+        },
+        {
+          "id": "en-bd-612",
+          "answer": "Martin Luther King Jr.",
+          "clues": [
+            "My first name at birth was Michael.",
+            "I wrote a famous letter from a jail cell in Birmingham.",
+            "I led a bus boycott in Montgomery.",
+            "I gave the 'I Have a Dream' speech.",
+            "I'm the American leader of the civil rights movement."
+          ],
+          "secrets": [
+            "I'm a leader.",
+            "I'm American.",
+            "I fought for equal rights."
+          ],
+          "hard": [
+            "I won the Nobel Peace Prize at 35.",
+            "A US holiday in January honours me.",
+            "I was a Baptist minister.",
+            "I was killed in 1968."
+          ],
+          "decoys": [
+            "Malcolm X",
+            "Rosa Parks",
+            "Barack Obama"
+          ]
+        },
+        {
+          "id": "en-bd-613",
+          "answer": "Abraham Lincoln",
+          "clues": [
+            "I'm in the US wrestling Hall of Fame.",
+            "I kept papers inside my tall hat.",
+            "I gave the short but famous Gettysburg Address.",
+            "I ended slavery in the USA.",
+            "I'm the 16th US president, on the $5 bill and the penny."
+          ],
+          "secrets": [
+            "I'm a president.",
+            "I'm American.",
+            "I was very tall."
+          ],
+          "hard": [
+            "I was born in a log cabin.",
+            "I led the USA through its Civil War.",
+            "I was shot at a theatre in 1865.",
+            "My face is carved on Mount Rushmore."
+          ],
+          "decoys": [
+            "George Washington",
+            "Thomas Jefferson",
+            "Ulysses S. Grant"
+          ]
+        },
+        {
+          "id": "en-bd-614",
+          "answer": "Winston Churchill",
+          "clues": [
+            "I won the Nobel Prize in Literature.",
+            "I was born in a palace.",
+            "I was famous for a two-finger 'V for Victory' sign.",
+            "I led Britain through World War II.",
+            "I'm the cigar-smoking British prime minister."
+          ],
+          "secrets": [
+            "I'm a leader.",
+            "I'm British.",
+            "I lived in the 1900s."
+          ],
+          "hard": [
+            "I said 'We shall fight on the beaches'.",
+            "I painted pictures as a hobby.",
+            "I was prime minister twice.",
+            "My face was on the £5 note."
+          ],
+          "decoys": [
+            "Neville Chamberlain",
+            "Clement Attlee",
+            "Margaret Thatcher"
+          ]
+        },
+        {
+          "id": "en-bd-615",
+          "answer": "Harun al-Rashid",
+          "clues": [
+            "I sent an elephant and a water clock to Charlemagne as gifts.",
+            "My wife Zubaida built a pilgrim road with wells to Mecca.",
+            "I was the fifth Abbasid caliph.",
+            "Stories say I walked Baghdad's streets in disguise at night.",
+            "I'm the famous caliph of Baghdad in the 'Thousand and One Nights'."
+          ],
+          "secrets": [
+            "I'm a ruler.",
+            "I'm Arab.",
+            "I lived in the 700s and 800s."
+          ],
+          "hard": [
+            "My son al-Ma'mun built up the House of Wisdom.",
+            "My vizier Ja'far appears in many tales.",
+            "I went on Hajj many times.",
+            "I died in 809."
+          ],
+          "decoys": [
+            "al-Ma'mun",
+            "al-Mansur",
+            "Abd al-Malik"
+          ]
+        },
+        {
+          "id": "en-bd-616",
+          "answer": "Suleiman the Magnificent",
+          "clues": [
+            "I wrote poetry under the pen name Muhibbi.",
+            "My wife Hürrem became very powerful.",
+            "I besieged Vienna in 1529.",
+            "My people called me 'the Lawgiver'.",
+            "I'm the Ottoman sultan at the height of the empire's power."
+          ],
+          "secrets": [
+            "I'm a ruler.",
+            "I'm Ottoman.",
+            "I lived in the 1500s."
+          ],
+          "hard": [
+            "My architect Sinan built a great mosque named after me.",
+            "I rebuilt Jerusalem's walls.",
+            "I ruled for 46 years.",
+            "A TV series about my palace was hugely popular."
+          ],
+          "decoys": [
+            "Mehmed the Conqueror",
+            "Selim I",
+            "Abdul Hamid II"
+          ]
+        },
+        {
+          "id": "en-bd-617",
+          "answer": "Tariq ibn Ziyad",
+          "clues": [
+            "Legend says I burned my ships so my men couldn't retreat.",
+            "I'm said to have told my men: 'The sea is behind you, the enemy before you'.",
+            "I crossed from North Africa to Spain in 711.",
+            "The Rock of Gibraltar is named after me.",
+            "I'm the commander who began the Muslim conquest of al-Andalus."
+          ],
+          "secrets": [
+            "I'm a commander.",
+            "I'm from North Africa.",
+            "I lived in the 700s."
+          ],
+          "hard": [
+            "I was a Berber.",
+            "I served under Musa ibn Nusayr.",
+            "I won the Battle of Guadalete.",
+            "I captured Toledo."
+          ],
+          "decoys": [
+            "Musa ibn Nusayr",
+            "Abd al-Rahman I",
+            "Uqba ibn Nafi"
+          ]
+        },
+        {
+          "id": "en-bd-618",
+          "answer": "Hannibal",
+          "clues": [
+            "As a boy I swore I'd always be Rome's enemy.",
+            "I won the Battle of Cannae with a famous trap.",
+            "I came from Carthage, in today's Tunisia.",
+            "I crossed the Alps with war elephants.",
+            "I'm the great Carthaginian general who invaded Italy."
+          ],
+          "secrets": [
+            "I'm a general.",
+            "I'm from North Africa.",
+            "I lived over 2,000 years ago."
+          ],
+          "hard": [
+            "Scipio finally beat me at Zama.",
+            "My father was Hamilcar.",
+            "Roman parents scared children with my name.",
+            "Many places in Tunisia are named after me."
+          ],
+          "decoys": [
+            "Scipio Africanus",
+            "Hamilcar Barca",
+            "Pyrrhus"
+          ]
+        },
+        {
+          "id": "en-bd-619",
+          "answer": "Ramses II",
+          "clues": [
+            "My mummy was given a passport to fly to Paris in 1976.",
+            "I had more than 100 children.",
+            "I signed one of the first known peace treaties, with the Hittites.",
+            "Abu Simbel's giant statues show me.",
+            "I'm the great pharaoh who ruled Egypt for 66 years."
+          ],
+          "secrets": [
+            "I'm a pharaoh.",
+            "I'm Egyptian.",
+            "I lived over 3,000 years ago."
+          ],
+          "hard": [
+            "My giant statue was moved to the Grand Egyptian Museum.",
+            "I fought the Battle of Kadesh.",
+            "I built many temples.",
+            "My mummy is in Cairo."
+          ],
+          "decoys": [
+            "Tutankhamun",
+            "Khufu",
+            "Seti I"
+          ]
+        },
+        {
+          "id": "en-bd-620",
+          "answer": "Nefertiti",
+          "clues": [
+            "On my famous bust, only one eye is inlaid.",
+            "My name means 'the beautiful one has come'.",
+            "My husband made Egypt worship one sun god.",
+            "My painted bust is in a Berlin museum.",
+            "I'm the beautiful ancient Egyptian queen."
+          ],
+          "secrets": [
+            "I'm a queen.",
+            "I'm Egyptian.",
+            "I lived over 3,000 years ago."
+          ],
+          "hard": [
+            "My husband was Akhenaten.",
+            "I wore a tall flat-topped crown.",
+            "My tomb has never been found for sure.",
+            "Tutankhamun may have been my stepson."
+          ],
+          "decoys": [
+            "Cleopatra",
+            "Hatshepsut",
+            "Nefertari"
+          ]
         }
       ]
     },
