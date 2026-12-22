@@ -2035,6 +2035,276 @@
             "penguin",
             "seal"
           ]
+        },
+        {
+          "id": "en-bd-336",
+          "answer": "lion",
+          "clues": [
+            "The only wild members of my family in Asia live in one Indian forest.",
+            "I can sleep up to 20 hours a day.",
+            "My roar can be heard 8 km away.",
+            "The females in my group do most of the hunting.",
+            "I'm the big cat called the king of the jungle."
+          ],
+          "secrets": [
+            "I live in groups called prides.",
+            "I'm a big cat.",
+            "The males in my family have a big mane."
+          ],
+          "hard": [
+            "My mane gets darker as I get older.",
+            "I'm the only cat that lives in big family groups.",
+            "I actually live on the savanna, not in the jungle.",
+            "My cubs are born with spots."
+          ],
+          "decoys": [
+            "tiger",
+            "leopard",
+            "puma"
+          ]
+        },
+        {
+          "id": "en-bd-337",
+          "answer": "tiger",
+          "clues": [
+            "My stripes are on my skin as well as my fur.",
+            "No two of us have the same stripes.",
+            "Unlike most cats, I love to swim.",
+            "I'm the national animal of India.",
+            "I'm the biggest cat, orange with black stripes."
+          ],
+          "secrets": [
+            "I'm a big cat.",
+            "I live in Asia.",
+            "I hunt alone, mostly at night."
+          ],
+          "hard": [
+            "Some of us are white with dark stripes.",
+            "My largest kind lives in snowy Siberia.",
+            "I can eat over 30 kg of meat in one meal.",
+            "My eyes have round pupils, not slits."
+          ],
+          "decoys": [
+            "lion",
+            "jaguar",
+            "leopard"
+          ]
+        },
+        {
+          "id": "en-bd-338",
+          "answer": "cheetah",
+          "clues": [
+            "I can't roar, but I chirp like a bird.",
+            "My claws don't pull all the way in, like running spikes.",
+            "I overheat if I sprint for too long.",
+            "I have black 'tear' lines running down my face.",
+            "I'm the fastest animal on land."
+          ],
+          "secrets": [
+            "I'm a big cat.",
+            "I'm covered in black spots.",
+            "I live in Africa."
+          ],
+          "hard": [
+            "I can go from 0 to 100 km/h in about 3 seconds.",
+            "I hunt in the daytime.",
+            "My long tail helps me steer when I turn fast.",
+            "Ancient kings kept me as a hunting partner."
+          ],
+          "decoys": [
+            "leopard",
+            "jaguar",
+            "serval"
+          ]
+        },
+        {
+          "id": "en-bd-339",
+          "answer": "fox",
+          "clues": [
+            "Some say I use Earth's magnetic field to aim my pounce.",
+            "The desert kind of me has the biggest ears for its size.",
+            "My Arctic cousin turns white in winter.",
+            "A female of my kind is called a vixen.",
+            "I'm the bushy-tailed animal known as sly and clever in stories."
+          ],
+          "secrets": [
+            "I'm a wild animal.",
+            "I'm a relative of the dog.",
+            "My fur is usually orange-red."
+          ],
+          "hard": [
+            "My tail is called a brush.",
+            "Some of my kind can climb trees.",
+            "I often live in cities and raid rubbish bins.",
+            "My desert cousin, the fennec, lives in the Sahara."
+          ],
+          "decoys": [
+            "wolf",
+            "jackal",
+            "coyote"
+          ]
+        },
+        {
+          "id": "en-bd-340",
+          "answer": "horse",
+          "clues": [
+            "My teeth take up more room in my head than my brain.",
+            "I can't vomit.",
+            "My height is measured in 'hands'.",
+            "My young can stand up within an hour of being born.",
+            "I'm the animal people ride, famous for the Arabian breed."
+          ],
+          "secrets": [
+            "I'm a farm animal.",
+            "I eat grass and hay.",
+            "I can sleep standing up."
+          ],
+          "hard": [
+            "My eyes see almost all the way around me.",
+            "My baby is called a foal.",
+            "People put metal shoes on my hooves.",
+            "My Arabian breed often has fewer ribs than others."
+          ],
+          "decoys": [
+            "donkey",
+            "mule",
+            "zebra"
+          ]
+        },
+        {
+          "id": "en-bd-341",
+          "answer": "gorilla",
+          "clues": [
+            "One of my kind, Koko, learned to use sign language.",
+            "I build a new nest to sleep in every night.",
+            "Our leaders are called silverbacks.",
+            "I share about 98% of my DNA with humans.",
+            "I'm the biggest ape, who beats my chest."
+          ],
+          "secrets": [
+            "I'm a primate.",
+            "I live in the forests of Africa.",
+            "I eat mostly leaves and fruit."
+          ],
+          "hard": [
+            "I walk on my knuckles.",
+            "I'm very strong but usually gentle.",
+            "Our leader's back turns grey with age.",
+            "A famous film shows a giant one of me on a skyscraper."
+          ],
+          "decoys": [
+            "chimpanzee",
+            "orangutan",
+            "baboon"
+          ]
+        },
+        {
+          "id": "en-bd-342",
+          "answer": "panda",
+          "clues": [
+            "A wrist bone works like an extra thumb for me.",
+            "My newborn baby is about 900 times lighter than its mother.",
+            "My country lends me to zoos as a sign of friendship.",
+            "I spend more than 12 hours a day eating bamboo.",
+            "I'm the black-and-white bear from China."
+          ],
+          "secrets": [
+            "I'm a bear.",
+            "I live in mountain forests.",
+            "I'm black and white."
+          ],
+          "hard": [
+            "I'm the symbol of a famous wildlife charity.",
+            "I have black patches around my eyes.",
+            "My stomach is made for meat but I eat plants.",
+            "A cartoon one of me learned kung fu."
+          ],
+          "decoys": [
+            "red panda",
+            "sun bear",
+            "koala"
+          ]
+        },
+        {
+          "id": "en-bd-343",
+          "answer": "koala",
+          "clues": [
+            "My fingerprints look almost exactly like a human's.",
+            "My food is so poor I sleep up to 22 hours a day.",
+            "I'm not a bear at all, though people call me one.",
+            "I eat almost only eucalyptus leaves.",
+            "I'm the sleepy grey animal that hugs trees in Australia."
+          ],
+          "secrets": [
+            "I live in trees.",
+            "I live in Australia.",
+            "I have round fluffy ears."
+          ],
+          "hard": [
+            "My baby lives in my pouch.",
+            "My baby is called a joey.",
+            "I rarely drink water.",
+            "I have a big black nose."
+          ],
+          "decoys": [
+            "wombat",
+            "sloth",
+            "possum"
+          ]
+        },
+        {
+          "id": "en-bd-344",
+          "answer": "zebra",
+          "clues": [
+            "My skin is black under my white fur.",
+            "Scientists think my stripes help keep biting flies away.",
+            "A group of us is sometimes called a 'dazzle'.",
+            "No two of us have the same stripes.",
+            "I'm the striped horse of Africa."
+          ],
+          "secrets": [
+            "I live in Africa.",
+            "I eat grass.",
+            "I live in herds."
+          ],
+          "hard": [
+            "I'm a relative of the horse.",
+            "Unlike horses, I've never really been tamed.",
+            "My stripes may confuse lions when we run together.",
+            "A road crossing is named after me."
+          ],
+          "decoys": [
+            "okapi",
+            "donkey",
+            "quagga"
+          ]
+        },
+        {
+          "id": "en-bd-345",
+          "answer": "hippopotamus",
+          "clues": [
+            "My closest living relatives are whales.",
+            "My skin makes a red liquid that works like sunscreen.",
+            "I can't really swim; I walk along the river bottom.",
+            "My name means 'river horse' in Greek.",
+            "I'm the huge African animal that spends the day in water."
+          ],
+          "secrets": [
+            "I live in Africa.",
+            "I'm very heavy.",
+            "I eat grass at night."
+          ],
+          "hard": [
+            "I can open my mouth very wide.",
+            "I'm one of the most dangerous animals in Africa.",
+            "I can stay underwater for about five minutes.",
+            "My eyes and nose sit on top of my head."
+          ],
+          "decoys": [
+            "rhinoceros",
+            "manatee",
+            "walrus"
+          ]
         }
       ]
     },
