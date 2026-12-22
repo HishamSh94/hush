@@ -142,6 +142,9 @@
     Same rules as the classic buy-and-rent board game (dice, buying, auctions, rent, building, cards, jail, trading,
     last player with money wins), but our own name (not "-opoly", not Monopoly or Monopolio), board, place names (Amman
     theme), card texts, words and look. Plus a time-limit option. Design first, not built yet; ask the lawyer before selling.
+    Name: **Hush Deals**, the same Latin name in Arabic too (not translated; owner 2026-12-22). Money: JOD (دينار),
+    play money only. Places, groups and card names: the draft from 2026-12-22 for now (Amman neighbourhoods, Downtown,
+    Traffic jam, Speed camera, Coffee break, Wasta and Souq cards, Trips, Floors and a Tower); the owner may rename them later.
 
 ## Open questions
 - None right now.
