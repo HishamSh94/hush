@@ -11,7 +11,7 @@ Security review (2026-12-20, done and live; docs/SECURITY-REPORT.md):
 - [x] Visitor statistics stay on (owner 2026-12-20); named on the privacy page in both languages
 - [x] (Owner 2026-12-20: done) Lawyer: check the additions to the privacy page (Visitor statistics; codes for two-step sign-in), both languages
 - [x] workers.dev and preview addresses closed, TLS 1.2 or newer required (owner 2026-12-20; checked live)
-- [ ] DNSSEC: switched on 2026-12-20; Claude checks that it went from "pending" to "active"
+- [x] DNSSEC: switched on 2026-12-20, active and checked 2026-12-22 (Cloudflare and Google DNS both confirm signed answers)
 - [ ] Decide: private statistics page, delete the old Colyseus server
 - [ ] Try the two-step switch in My account with your own account
 - [ ] Before charging money or opening store pages: a lawyer checks the name "Hush Party" (US application 97780613 for HUSH PARTY,
