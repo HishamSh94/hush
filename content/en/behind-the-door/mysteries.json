@@ -6685,6 +6685,357 @@
             "Ostia",
             "Paestum"
           ]
+        },
+        {
+          "id": "en-bd-493",
+          "answer": "Madrid",
+          "clues": [
+            "I'm the highest capital city in the European Union.",
+            "My Prado museum holds works by Velázquez and Goya.",
+            "My symbol is a bear eating from a strawberry tree.",
+            "My two big clubs play a fierce derby every season.",
+            "I'm the capital of Spain."
+          ],
+          "secrets": [
+            "I'm a city.",
+            "I'm in Spain.",
+            "I'm in Europe."
+          ],
+          "hard": [
+            "My Royal Palace is one of the biggest in Europe.",
+            "Real and Atlético are my football clubs.",
+            "My main square is the Plaza Mayor.",
+            "My big park is called El Retiro."
+          ],
+          "decoys": [
+            "Seville",
+            "Valencia",
+            "Lisbon"
+          ]
+        },
+        {
+          "id": "en-bd-494",
+          "answer": "Berlin",
+          "clues": [
+            "My TV tower is the tallest structure in Germany.",
+            "My Brandenburg Gate stands where my two halves met.",
+            "A wall split me in two from 1961 to 1989.",
+            "Many say the doner kebab sandwich was born in me.",
+            "I'm the capital of Germany."
+          ],
+          "secrets": [
+            "I'm a city.",
+            "I'm in Germany.",
+            "I'm in Europe."
+          ],
+          "hard": [
+            "My Museum Island has five museums.",
+            "I hosted the 1936 Olympics.",
+            "Checkpoint Charlie was a famous crossing in me.",
+            "My zoo is the oldest in Germany."
+          ],
+          "decoys": [
+            "Munich",
+            "Hamburg",
+            "Vienna"
+          ]
+        },
+        {
+          "id": "en-bd-495",
+          "answer": "Seoul",
+          "clues": [
+            "About half my country's people live in and around me.",
+            "My name simply means 'capital' in Korean.",
+            "I hosted the 1988 Summer Olympics.",
+            "Many K-pop bands and TV dramas come from me.",
+            "I'm the capital of South Korea."
+          ],
+          "secrets": [
+            "I'm a city.",
+            "I'm in Asia.",
+            "I'm busy."
+          ],
+          "hard": [
+            "My Gangnam district became famous through a song.",
+            "Gyeongbokgung is my royal palace.",
+            "The Han River runs through me.",
+            "My tower on Namsan mountain is covered in love locks."
+          ],
+          "decoys": [
+            "Busan",
+            "Tokyo",
+            "Pyongyang"
+          ]
+        },
+        {
+          "id": "en-bd-496",
+          "answer": "Rio de Janeiro",
+          "clues": [
+            "Portugal's royal family once ruled their empire from me.",
+            "My name means 'River of January', though I have no big river.",
+            "My Maracanã stadium hosted two World Cup finals.",
+            "Christ the Redeemer stands above me.",
+            "I'm the Brazilian city famous for Carnival and Copacabana."
+          ],
+          "secrets": [
+            "I'm a city.",
+            "I'm in Brazil.",
+            "I'm by the sea."
+          ],
+          "hard": [
+            "Sugarloaf Mountain rises from my bay.",
+            "I hosted the 2016 Olympics.",
+            "My Ipanema beach inspired a famous song.",
+            "I was Brazil's capital until 1960."
+          ],
+          "decoys": [
+            "São Paulo",
+            "Salvador",
+            "Buenos Aires"
+          ]
+        },
+        {
+          "id": "en-bd-497",
+          "answer": "Hong Kong",
+          "clues": [
+            "I have more skyscrapers than any other city.",
+            "My name means 'fragrant harbour'.",
+            "Britain handed me back to China in 1997.",
+            "Bruce Lee grew up in me.",
+            "I'm the crowded harbour city of skyscrapers in southern China."
+          ],
+          "secrets": [
+            "I'm a city.",
+            "I'm in Asia.",
+            "I'm by the sea."
+          ],
+          "hard": [
+            "My Star Ferry crosses Victoria Harbour.",
+            "My trams are double-deckers.",
+            "Dim sum is my famous food.",
+            "A tram climbs up to my Victoria Peak."
+          ],
+          "decoys": [
+            "Macau",
+            "Shanghai",
+            "Singapore"
+          ]
+        },
+        {
+          "id": "en-bd-498",
+          "answer": "Golden Gate Bridge",
+          "clues": [
+            "My colour is called 'International Orange'.",
+            "Fog often hides my towers.",
+            "When I opened in 1937, I was the longest suspension bridge.",
+            "I join San Francisco to the land to the north.",
+            "I'm the famous red-orange bridge in San Francisco."
+          ],
+          "secrets": [
+            "I'm a bridge.",
+            "I'm in America.",
+            "I'm red."
+          ],
+          "hard": [
+            "Painters work on me all year round.",
+            "Ships pass under me into the bay.",
+            "I'm about 2.7 km long.",
+            "Monsters and aliens wreck me in many films."
+          ],
+          "decoys": [
+            "Brooklyn Bridge",
+            "Tower Bridge",
+            "Bay Bridge"
+          ]
+        },
+        {
+          "id": "en-bd-499",
+          "answer": "Times Square",
+          "clues": [
+            "I'm named after a newspaper.",
+            "My New Year's Eve ball drop began in 1907.",
+            "My giant screens make me almost as bright at night as by day.",
+            "A big crystal ball drops in me at New Year.",
+            "I'm the bright square of giant screens in New York."
+          ],
+          "secrets": [
+            "I'm in New York.",
+            "I'm very bright.",
+            "I'm crowded."
+          ],
+          "hard": [
+            "Broadway theatres surround me.",
+            "I'm called 'the Crossroads of the World'.",
+            "Costumed characters pose for photos in me.",
+            "My red glass steps are a famous place to sit."
+          ],
+          "decoys": [
+            "Piccadilly Circus",
+            "Shibuya Crossing",
+            "Union Square"
+          ]
+        },
+        {
+          "id": "en-bd-500",
+          "answer": "North Pole",
+          "clues": [
+            "Every direction from me is south.",
+            "The sun stays up for six months here, then down for six.",
+            "There's no land under me, just floating sea ice.",
+            "Robert Peary claimed to reach me in 1909.",
+            "I'm the very top of the Earth."
+          ],
+          "secrets": [
+            "I'm very cold.",
+            "I'm covered in ice.",
+            "I'm in the far north."
+          ],
+          "hard": [
+            "Santa is said to live at me.",
+            "Submarines have surfaced through the ice at me.",
+            "Polar bears roam the ice around me.",
+            "All the lines of longitude meet at me."
+          ],
+          "decoys": [
+            "South Pole",
+            "Greenland",
+            "Svalbard"
+          ]
+        },
+        {
+          "id": "en-bd-501",
+          "answer": "Mediterranean Sea",
+          "clues": [
+            "About 6 million years ago, I nearly dried up.",
+            "My name means 'in the middle of the land'.",
+            "Three continents touch me.",
+            "The Strait of Gibraltar joins me to the Atlantic.",
+            "I'm the sea between Europe and North Africa."
+          ],
+          "secrets": [
+            "I'm a sea.",
+            "I'm warm.",
+            "I'm blue."
+          ],
+          "hard": [
+            "Beirut, Alexandria and Barcelona are on my shores.",
+            "The Romans called me 'Our Sea'.",
+            "Sicily is my biggest island.",
+            "Malta and Cyprus are islands in me."
+          ],
+          "decoys": [
+            "Aegean Sea",
+            "Black Sea",
+            "Adriatic Sea"
+          ]
+        },
+        {
+          "id": "en-bd-502",
+          "answer": "Victoria Falls",
+          "clues": [
+            "In the dry season you can swim in a pool right at my edge.",
+            "My local name means 'the smoke that thunders'.",
+            "Moonbows, rainbows at night, appear in my spray.",
+            "I'm on the border of Zambia and Zimbabwe.",
+            "I'm the giant African waterfall on the Zambezi River."
+          ],
+          "secrets": [
+            "I'm a waterfall.",
+            "I'm in Africa.",
+            "I'm very loud."
+          ],
+          "hard": [
+            "David Livingstone named me after a queen.",
+            "My spray can be seen from far away.",
+            "Bungee jumpers leap from a bridge near me.",
+            "I'm the biggest single curtain of falling water in the world."
+          ],
+          "decoys": [
+            "Niagara Falls",
+            "Iguazu Falls",
+            "Angel Falls"
+          ]
+        },
+        {
+          "id": "en-bd-503",
+          "answer": "Chichén Itzá",
+          "clues": [
+            "Clap near my pyramid and the echo sounds like a bird's chirp.",
+            "At the equinox, a shadow snake slides down my steps.",
+            "My pyramid has 365 steps, one for each day of the year.",
+            "I was a great city of the Maya.",
+            "I'm the Maya pyramid city in Mexico."
+          ],
+          "secrets": [
+            "I'm ruins.",
+            "I'm in Mexico.",
+            "I'm very old."
+          ],
+          "hard": [
+            "My main pyramid is called El Castillo.",
+            "I'm one of the New Seven Wonders.",
+            "My ball court is the biggest in the ancient Americas.",
+            "I'm on the Yucatán Peninsula."
+          ],
+          "decoys": [
+            "Teotihuacan",
+            "Tikal",
+            "Machu Picchu"
+          ]
+        },
+        {
+          "id": "en-bd-504",
+          "answer": "China",
+          "clues": [
+            "I use just one time zone, even though I'm huge.",
+            "Paper, gunpowder and the compass were invented in me.",
+            "Giant pandas live in the wild only in me.",
+            "The Great Wall is in me.",
+            "I'm the huge Asian country with Beijing as its capital."
+          ],
+          "secrets": [
+            "I'm a country.",
+            "I'm in Asia.",
+            "I'm huge."
+          ],
+          "hard": [
+            "My flag is red with yellow stars.",
+            "My New Year is celebrated with dragons and lanterns.",
+            "Tea drinking began in me.",
+            "Mandarin is my main language."
+          ],
+          "decoys": [
+            "Japan",
+            "Mongolia",
+            "Vietnam"
+          ]
+        },
+        {
+          "id": "en-bd-505",
+          "answer": "Palmyra",
+          "clues": [
+            "My queen Zenobia rebelled against Rome.",
+            "My caravans carried goods between Rome and Persia.",
+            "My Temple of Bel was blown up in 2015.",
+            "My long main street is lined with columns.",
+            "I'm the ancient desert oasis city in Syria."
+          ],
+          "secrets": [
+            "I'm ruins.",
+            "I'm in Syria.",
+            "I'm in the desert."
+          ],
+          "hard": [
+            "My name means 'city of palms'.",
+            "My tower tombs held many burials.",
+            "I have a Roman theatre.",
+            "I'm a World Heritage Site."
+          ],
+          "decoys": [
+            "Petra",
+            "Baalbek",
+            "Apamea"
+          ]
         }
       ]
     },
