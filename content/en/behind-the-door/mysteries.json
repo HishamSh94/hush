@@ -3385,6 +3385,546 @@
             "dung beetle",
             "weevil"
           ]
+        },
+        {
+          "id": "en-bd-386",
+          "answer": "hoopoe",
+          "clues": [
+            "My female sprays a stinky liquid to protect the nest.",
+            "My name copies the sound of my call.",
+            "I probe the ground for bugs with my long curved beak.",
+            "In the Quran I brought Solomon news of the Queen of Sheba.",
+            "I'm the orange bird with a fan-shaped crown of feathers."
+          ],
+          "secrets": [
+            "I'm a bird.",
+            "I have black and white stripes on my wings.",
+            "I eat insects."
+          ],
+          "hard": [
+            "My crest opens like a fan when I'm excited.",
+            "I like to bathe in dust and sand.",
+            "In stories I'm a wise messenger bird.",
+            "I live across Africa, Asia and Europe."
+          ],
+          "decoys": [
+            "woodpecker",
+            "kingfisher",
+            "bee-eater"
+          ]
+        },
+        {
+          "id": "en-bd-387",
+          "answer": "Arabian oryx",
+          "clues": [
+            "A mascot of the 2006 Asian Games in Doha was one of my kind.",
+            "Some say legends of the unicorn began with me.",
+            "I died out in the wild in 1972, then was brought back.",
+            "I'm the national animal of Qatar.",
+            "I'm the white desert antelope with long straight horns."
+          ],
+          "secrets": [
+            "I live in the desert.",
+            "I eat grass and desert plants.",
+            "I'm white with dark legs."
+          ],
+          "hard": [
+            "I can smell rain far away.",
+            "Oman released my kind back into the wild in 1982.",
+            "I can go for weeks without drinking.",
+            "Arabic poets praise my beautiful eyes."
+          ],
+          "decoys": [
+            "gazelle",
+            "ibex",
+            "deer"
+          ]
+        },
+        {
+          "id": "en-bd-388",
+          "answer": "gazelle",
+          "clues": [
+            "I jump straight up with stiff legs to show I'm too fit to catch.",
+            "I can get most of my water from the plants I eat.",
+            "I can run at about 80 km/h.",
+            "Arabic poets compare beautiful eyes to mine.",
+            "I'm the slender, graceful antelope of the desert and savanna."
+          ],
+          "secrets": [
+            "I'm fast.",
+            "I eat grass and leaves.",
+            "I have thin curved horns."
+          ],
+          "hard": [
+            "Cheetahs love to hunt me.",
+            "I live in herds.",
+            "My dorcas kind lives in North Africa and Arabia.",
+            "My name in Arabic is also a girl's name."
+          ],
+          "decoys": [
+            "impala",
+            "deer",
+            "ibex"
+          ]
+        },
+        {
+          "id": "en-bd-389",
+          "answer": "hyena",
+          "clues": [
+            "In my spotted kind, the females are bigger and in charge.",
+            "My jaws can crush bones.",
+            "I hunt most of my own food, not just leftovers.",
+            "My call sounds like a laugh.",
+            "I'm the spotted African animal known for its giggling cry."
+          ],
+          "secrets": [
+            "I live in Africa.",
+            "I live in groups called clans.",
+            "My back slopes down from my shoulders."
+          ],
+          "hard": [
+            "I fight with lions over food.",
+            "I'm closer to cats than to dogs.",
+            "Three of my kind are villains in 'The Lion King'.",
+            "My striped kind lives in Arabia."
+          ],
+          "decoys": [
+            "jackal",
+            "wild dog",
+            "wolf"
+          ]
+        },
+        {
+          "id": "en-bd-390",
+          "answer": "brown bear",
+          "clues": [
+            "A soldier bear called Wojtek, of my Syrian kind, joined an army in WWII.",
+            "My grizzly kind lives in North America.",
+            "I catch salmon as they leap up waterfalls.",
+            "I sleep through the winter in a den.",
+            "I'm the big furry bear of forests and mountains."
+          ],
+          "secrets": [
+            "I'm a bear.",
+            "I eat almost anything, including berries and fish.",
+            "I have a big hump on my shoulders."
+          ],
+          "hard": [
+            "I can run faster than a person.",
+            "My cubs are born in winter while I sleep.",
+            "I can smell food from kilometres away.",
+            "My kind once lived in the mountains of the Middle East."
+          ],
+          "decoys": [
+            "black bear",
+            "sun bear",
+            "sloth bear"
+          ]
+        },
+        {
+          "id": "en-bd-391",
+          "answer": "beaver",
+          "clues": [
+            "My front teeth are orange because they contain iron.",
+            "I slap my tail on the water to warn of danger.",
+            "I'm the national animal of Canada.",
+            "I build dams across rivers with logs and mud.",
+            "I'm the busy rodent with a flat tail that cuts down trees."
+          ],
+          "secrets": [
+            "I live by rivers.",
+            "I'm a rodent.",
+            "I'm a great swimmer."
+          ],
+          "hard": [
+            "My home is a lodge in the water.",
+            "My teeth never stop growing.",
+            "I can stay underwater for about 15 minutes.",
+            "People say someone hard-working is 'busy as' me."
+          ],
+          "decoys": [
+            "otter",
+            "muskrat",
+            "capybara"
+          ]
+        },
+        {
+          "id": "en-bd-392",
+          "answer": "sloth",
+          "clues": [
+            "Green algae grow in my fur.",
+            "I climb down from my tree only about once a week.",
+            "I can hold my breath for about 40 minutes.",
+            "I spend almost my whole life hanging upside down.",
+            "I'm the slowest mammal, living in rainforest trees."
+          ],
+          "secrets": [
+            "I live in trees.",
+            "I'm very slow.",
+            "I live in South America."
+          ],
+          "hard": [
+            "I eat leaves.",
+            "I have long curved claws.",
+            "I'm a surprisingly good swimmer.",
+            "My name is another word for laziness."
+          ],
+          "decoys": [
+            "koala",
+            "lemur",
+            "anteater"
+          ]
+        },
+        {
+          "id": "en-bd-393",
+          "answer": "platypus",
+          "clues": [
+            "I glow blue-green under ultraviolet light.",
+            "I find food by sensing electricity in the water.",
+            "The males of my kind have venomous spurs on their back legs.",
+            "I'm a mammal that lays eggs.",
+            "I'm the strange Australian animal with a duck's bill and a beaver's tail."
+          ],
+          "secrets": [
+            "I live in Australia.",
+            "I live in rivers.",
+            "I have webbed feet."
+          ],
+          "hard": [
+            "I have no stomach.",
+            "Scientists first thought I was a fake made of parts.",
+            "I close my eyes and ears when I dive.",
+            "My babies drink milk that seeps from my skin."
+          ],
+          "decoys": [
+            "echidna",
+            "otter",
+            "mole"
+          ]
+        },
+        {
+          "id": "en-bd-394",
+          "answer": "chimpanzee",
+          "clues": [
+            "Jane Goodall spent decades studying my kind.",
+            "I fish termites out of mounds with sticks.",
+            "I share about 98.8% of my DNA with humans.",
+            "I'm one of the closest living relatives of humans.",
+            "I'm the clever African ape that uses tools."
+          ],
+          "secrets": [
+            "I'm a primate.",
+            "I live in Africa.",
+            "I'm very clever."
+          ],
+          "hard": [
+            "I live in big groups.",
+            "I can learn some sign language.",
+            "One of my kind flew into space in 1961.",
+            "My cousin the bonobo is very peaceful."
+          ],
+          "decoys": [
+            "bonobo",
+            "orangutan",
+            "baboon"
+          ]
+        },
+        {
+          "id": "en-bd-395",
+          "answer": "meerkat",
+          "clues": [
+            "Some snake and scorpion venom barely affects me.",
+            "A group of my kind is called a 'mob'.",
+            "One of us always stands guard on our back legs.",
+            "I live in the Kalahari desert.",
+            "I'm the little African animal that stands up tall to keep watch."
+          ],
+          "secrets": [
+            "I live in the desert.",
+            "I live in burrows.",
+            "I live in groups."
+          ],
+          "hard": [
+            "I'm a kind of mongoose.",
+            "I eat scorpions.",
+            "Dark patches around my eyes help me see in bright sun.",
+            "A famous cartoon one of me sings 'Hakuna Matata'."
+          ],
+          "decoys": [
+            "mongoose",
+            "prairie dog",
+            "ferret"
+          ]
+        },
+        {
+          "id": "en-bd-396",
+          "answer": "orangutan",
+          "clues": [
+            "A mother of my kind has a baby only about every eight years.",
+            "I make umbrellas out of big leaves when it rains.",
+            "My name means 'person of the forest' in Malay.",
+            "I live only on the islands of Borneo and Sumatra.",
+            "I'm the orange-haired ape that swings through Asian rainforests."
+          ],
+          "secrets": [
+            "I'm a primate.",
+            "I live in trees.",
+            "I have very long arms."
+          ],
+          "hard": [
+            "I mostly live alone.",
+            "My arm span can be over 2 metres.",
+            "Older males of my kind have big cheek pads.",
+            "I eat lots of fruit, especially durian."
+          ],
+          "decoys": [
+            "gorilla",
+            "chimpanzee",
+            "gibbon"
+          ]
+        },
+        {
+          "id": "en-bd-397",
+          "answer": "leopard",
+          "clues": [
+            "My Arabian kind survives only in a few mountains of Oman and Yemen.",
+            "A 'black panther' is often just one of my kind with dark fur.",
+            "My spots are rosette-shaped.",
+            "I drag my prey up into trees to keep it safe.",
+            "I'm the spotted big cat that's the best climber of all."
+          ],
+          "secrets": [
+            "I'm a big cat.",
+            "I live in Africa and Asia.",
+            "I hunt at night."
+          ],
+          "hard": [
+            "I'm very strong for my size.",
+            "I hunt alone.",
+            "My snowy cousin lives in the Himalayas.",
+            "I'm one of the 'big five' animals of African safaris."
+          ],
+          "decoys": [
+            "jaguar",
+            "cheetah",
+            "snow leopard"
+          ]
+        },
+        {
+          "id": "en-bd-398",
+          "answer": "jaguar",
+          "clues": [
+            "My name may come from a word meaning 'one who kills in one leap'.",
+            "My bite can crack a turtle's shell.",
+            "I'm the biggest cat in the Americas.",
+            "Unlike most cats, I love to swim and hunt in rivers.",
+            "I'm the spotted big cat of the Amazon rainforest."
+          ],
+          "secrets": [
+            "I'm a big cat.",
+            "I live in South America.",
+            "I have spots."
+          ],
+          "hard": [
+            "My spots have little dots inside them.",
+            "The Maya and Aztecs saw me as a god.",
+            "A British car brand is named after me.",
+            "I have the strongest bite for my size of any big cat."
+          ],
+          "decoys": [
+            "leopard",
+            "puma",
+            "ocelot"
+          ]
+        },
+        {
+          "id": "en-bd-399",
+          "answer": "mouse",
+          "clues": [
+            "I can squeeze through a hole the width of a pencil.",
+            "I don't actually love cheese as much as stories say.",
+            "A mother of my kind can have babies every three weeks.",
+            "Scientists use my kind in laboratories.",
+            "I'm the tiny squeaking rodent with a long tail."
+          ],
+          "secrets": [
+            "I'm a rodent.",
+            "I'm very small.",
+            "I squeak."
+          ],
+          "hard": [
+            "Cats chase me.",
+            "My whiskers help me feel my way in the dark.",
+            "A computer tool is named after me.",
+            "Disney's most famous character is one of my kind."
+          ],
+          "decoys": [
+            "rat",
+            "hamster",
+            "gerbil"
+          ]
+        },
+        {
+          "id": "en-bd-400",
+          "answer": "otter",
+          "clues": [
+            "I keep a favourite rock in a pocket of skin under my arm.",
+            "My sea kind has the thickest fur of any animal.",
+            "I float on my back and crack shellfish on my tummy.",
+            "My sea kind holds hands while sleeping so we don't drift apart.",
+            "I'm the playful furry swimmer that floats on my back."
+          ],
+          "secrets": [
+            "I live in water.",
+            "I'm a great swimmer.",
+            "I eat fish and shellfish."
+          ],
+          "hard": [
+            "I'm very playful.",
+            "I slide down muddy banks for fun.",
+            "I'm related to the weasel.",
+            "I close my ears and nose underwater."
+          ],
+          "decoys": [
+            "beaver",
+            "mink",
+            "seal"
+          ]
+        },
+        {
+          "id": "en-bd-401",
+          "answer": "raccoon",
+          "clues": [
+            "My front paws are so sensitive I 'see' with them in water.",
+            "People nickname me the 'trash panda'.",
+            "I seem to wash my food before I eat it.",
+            "I have a black mask across my eyes.",
+            "I'm the masked North American animal with a ringed tail."
+          ],
+          "secrets": [
+            "I come out at night.",
+            "I eat almost anything.",
+            "I raid rubbish bins."
+          ],
+          "hard": [
+            "My tail has dark rings.",
+            "I can open jars and simple locks.",
+            "I'm very clever.",
+            "A gun-toting one of me fights in a superhero team film."
+          ],
+          "decoys": [
+            "red panda",
+            "badger",
+            "coati"
+          ]
+        },
+        {
+          "id": "en-bd-402",
+          "answer": "skunk",
+          "clues": [
+            "My spotted kind does a handstand before spraying.",
+            "I can spray my target from about 3 metres away.",
+            "I eat bees and dig up wasp nests.",
+            "My smell can be noticed more than a kilometre away.",
+            "I'm the black-and-white animal that sprays a terrible smell."
+          ],
+          "secrets": [
+            "I come out at night.",
+            "I'm black and white.",
+            "I have a bushy tail."
+          ],
+          "hard": [
+            "I stamp my feet to warn you first.",
+            "Few animals dare to attack me.",
+            "A cartoon French one of me is always in love.",
+            "My white stripe runs down my back."
+          ],
+          "decoys": [
+            "badger",
+            "polecat",
+            "raccoon"
+          ]
+        },
+        {
+          "id": "en-bd-403",
+          "answer": "mongoose",
+          "clues": [
+            "People brought my kind to islands to kill rats, and I ate the birds.",
+            "Some snake venom barely hurts me.",
+            "Rudyard Kipling wrote a story about a brave one of me.",
+            "I'm famous for fighting cobras.",
+            "I'm the small, quick animal that dares to fight snakes."
+          ],
+          "secrets": [
+            "I'm small and quick.",
+            "I live in Africa and Asia.",
+            "I eat insects, eggs and snakes."
+          ],
+          "hard": [
+            "My tail is long and bushy.",
+            "My fur stands up to make me look bigger.",
+            "The meerkat is one of my kind.",
+            "I live in Arabia and Egypt too."
+          ],
+          "decoys": [
+            "weasel",
+            "ferret",
+            "meerkat"
+          ]
+        },
+        {
+          "id": "en-bd-404",
+          "answer": "jerboa",
+          "clues": [
+            "One of my kinds has ears almost half as long as its body.",
+            "I may never drink water in my whole life.",
+            "I hop on my long back legs like a tiny kangaroo.",
+            "My long tail has a tuft at the end for balance.",
+            "I'm the little desert rodent that hops on two legs."
+          ],
+          "secrets": [
+            "I live in the desert.",
+            "I'm a rodent.",
+            "I come out at night."
+          ],
+          "hard": [
+            "I hide in a burrow during the hot day.",
+            "I can leap several times my own length.",
+            "I live in the deserts of Arabia and North Africa.",
+            "I close my burrow to keep the heat out."
+          ],
+          "decoys": [
+            "gerbil",
+            "kangaroo rat",
+            "hamster"
+          ]
+        },
+        {
+          "id": "en-bd-405",
+          "answer": "deer",
+          "clues": [
+            "My antlers are among the fastest-growing body parts of any animal.",
+            "My males grow new antlers every year and drop the old ones.",
+            "My baby is born with white spots on its back.",
+            "My snowy cousins pull Santa's sleigh in stories.",
+            "I'm the forest animal whose males have branching antlers."
+          ],
+          "secrets": [
+            "I live in forests.",
+            "I eat grass and leaves.",
+            "I'm shy and quick."
+          ],
+          "hard": [
+            "My baby is called a fawn.",
+            "A famous Disney fawn is called Bambi.",
+            "My white tail flashes when I run away.",
+            "My antlers are covered in velvet as they grow."
+          ],
+          "decoys": [
+            "moose",
+            "antelope",
+            "caribou"
+          ]
         }
       ]
     },
