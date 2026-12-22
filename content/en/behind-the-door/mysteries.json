@@ -7330,6 +7330,546 @@
             "Yu-Gi-Oh!",
             "Beyblade"
           ]
+        },
+        {
+          "id": "en-bd-286",
+          "answer": "Lawrence of Arabia",
+          "clues": [
+            "Omar Sharif rides out of a desert mirage in me.",
+            "Much of me was filmed in Jordan's Wadi Rum.",
+            "My hero leads an attack on Aqaba from the desert.",
+            "Peter O'Toole plays a British officer in Arab robes.",
+            "I'm David Lean's 1962 epic about the Arab Revolt."
+          ],
+          "secrets": [
+            "I'm a film.",
+            "I won the Oscar for Best Picture.",
+            "My story is set during the First World War."
+          ],
+          "hard": [
+            "I'm almost four hours long.",
+            "My desert scenes are famous for their beauty.",
+            "My hero blew up railway lines.",
+            "I won seven Oscars."
+          ],
+          "decoys": [
+            "Doctor Zhivago",
+            "Khartoum",
+            "The English Patient"
+          ]
+        },
+        {
+          "id": "en-bd-287",
+          "answer": "Barbie",
+          "clues": [
+            "My doll was first sold in 1959.",
+            "Greta Gerwig directed me.",
+            "Ryan Gosling sings 'I'm Just Ken' in me.",
+            "My heroine leaves her pink world for the real one.",
+            "I'm the 2023 film starring Margot Robbie as a famous doll."
+          ],
+          "secrets": [
+            "I'm a film.",
+            "I'm a comedy.",
+            "I'm very pink."
+          ],
+          "hard": [
+            "I was the top-earning film of 2023.",
+            "My heroine starts worrying about death and flat feet.",
+            "My heroine lives in a dream house with no walls.",
+            "I came out on the same day as a film about the atom bomb."
+          ],
+          "decoys": [
+            "Wonka",
+            "Enchanted",
+            "Wicked"
+          ]
+        },
+        {
+          "id": "en-bd-288",
+          "answer": "Back to the Future",
+          "clues": [
+            "My time machine needs 1.21 gigawatts.",
+            "My time machine must reach 88 miles per hour.",
+            "My hero's mother falls for him in the past.",
+            "My time machine is a DeLorean car.",
+            "I'm the 1985 film where Marty McFly travels back in time."
+          ],
+          "secrets": [
+            "I'm a film.",
+            "I'm science fiction and comedy.",
+            "My scientist is called Doc Brown."
+          ],
+          "hard": [
+            "Michael J. Fox plays my hero.",
+            "Lightning hits a clock tower in my ending.",
+            "My second film shows a flying skateboard.",
+            "My hero must get his parents together."
+          ],
+          "decoys": [
+            "The Terminator",
+            "Ghostbusters",
+            "Bill & Ted"
+          ]
+        },
+        {
+          "id": "en-bd-289",
+          "answer": "The Godfather",
+          "clues": [
+            "Nino Rota wrote my famous waltz.",
+            "I'm based on a novel by Mario Puzo.",
+            "My boss makes 'an offer he can't refuse'.",
+            "Marlon Brando plays Don Vito Corleone.",
+            "I'm Coppola's 1972 film about a crime family in New York."
+          ],
+          "secrets": [
+            "I'm a film.",
+            "I won the Oscar for Best Picture.",
+            "My family comes from Sicily."
+          ],
+          "hard": [
+            "Al Pacino plays the youngest son.",
+            "A horse's head ends up in a bed in me.",
+            "My boss holds a cat in my opening scene.",
+            "My sequel also won Best Picture."
+          ],
+          "decoys": [
+            "Goodfellas",
+            "Scarface",
+            "The Irishman"
+          ]
+        },
+        {
+          "id": "en-bd-290",
+          "answer": "Pirates of the Caribbean",
+          "clues": [
+            "I'm based on a ride at Disneyland.",
+            "My cursed pirates turn into skeletons in moonlight.",
+            "My ship with black sails is the Black Pearl.",
+            "Johnny Depp plays Captain Jack Sparrow.",
+            "I'm the Disney pirate film series that began in 2003."
+          ],
+          "secrets": [
+            "I'm a film series.",
+            "My story happens at sea.",
+            "My heroes hunt for cursed gold."
+          ],
+          "hard": [
+            "Orlando Bloom and Keira Knightley star in me.",
+            "My villain Davy Jones has an octopus face.",
+            "My captain walks as if he's always a little dizzy.",
+            "I've had five films."
+          ],
+          "decoys": [
+            "Hook",
+            "Treasure Planet",
+            "Master and Commander"
+          ]
+        },
+        {
+          "id": "en-bd-291",
+          "answer": "Despicable Me",
+          "clues": [
+            "My little yellow helpers speak a made-up language.",
+            "My villain plans to shrink and steal the Moon.",
+            "My villain adopts three girls to help a plan.",
+            "Steve Carell voices my bald villain Gru.",
+            "I'm the film that introduced the Minions."
+          ],
+          "secrets": [
+            "I'm a film.",
+            "I'm a cartoon film.",
+            "I came out in 2010."
+          ],
+          "hard": [
+            "My helpers love bananas.",
+            "My youngest girl loves fluffy unicorns.",
+            "My villain slowly becomes a loving dad.",
+            "My helpers got their own film in 2015."
+          ],
+          "decoys": [
+            "Megamind",
+            "Sing",
+            "The Secret Life of Pets"
+          ]
+        },
+        {
+          "id": "en-bd-292",
+          "answer": "Coco",
+          "clues": [
+            "My skeleton world is linked to ours by a bridge of marigold petals.",
+            "My hero's family has banned music for generations.",
+            "My song 'Remember Me' won an Oscar.",
+            "My hero enters the Land of the Dead on the Day of the Dead.",
+            "I'm the Pixar film about Miguel, a boy who wants to play guitar."
+          ],
+          "secrets": [
+            "I'm a film.",
+            "I'm a cartoon film.",
+            "My story is set in Mexico."
+          ],
+          "hard": [
+            "I came out in 2017.",
+            "My hero's dog is called Dante.",
+            "My title is the name of a great-grandmother.",
+            "My family makes shoes."
+          ],
+          "decoys": [
+            "The Book of Life",
+            "Encanto",
+            "Soul"
+          ]
+        },
+        {
+          "id": "en-bd-293",
+          "answer": "Inception",
+          "clues": [
+            "My hero checks reality with a little spinning top.",
+            "A city in me folds up over itself.",
+            "My fight scene happens in a spinning hallway.",
+            "My heroes plant an idea inside someone's dream.",
+            "I'm Christopher Nolan's 2010 film about dreams within dreams."
+          ],
+          "secrets": [
+            "I'm a film.",
+            "I'm science fiction.",
+            "Leonardo DiCaprio stars in me."
+          ],
+          "hard": [
+            "Time runs slower the deeper my dreams go.",
+            "My ending leaves people arguing.",
+            "My music has a huge, deep horn sound.",
+            "My team uses a song to wake up."
+          ],
+          "decoys": [
+            "Tenet",
+            "Shutter Island",
+            "Interstellar"
+          ]
+        },
+        {
+          "id": "en-bd-294",
+          "answer": "Jaws",
+          "clues": [
+            "My crew nicknamed my mechanical star Bruce.",
+            "My star broke down so often it is rarely seen.",
+            "Two simple notes of my music mean danger.",
+            "A police chief says 'You're gonna need a bigger boat'.",
+            "I'm Spielberg's 1975 film about a great white shark."
+          ],
+          "secrets": [
+            "I'm a film.",
+            "My story happens on a beach town island.",
+            "I'm called the first summer blockbuster."
+          ],
+          "hard": [
+            "My mayor won't close the beaches.",
+            "My heroes go to sea on a boat called the Orca.",
+            "I made many people scared to swim in the sea.",
+            "John Williams wrote my music."
+          ],
+          "decoys": [
+            "The Meg",
+            "Deep Blue Sea",
+            "Orca"
+          ]
+        },
+        {
+          "id": "en-bd-295",
+          "answer": "E.T.",
+          "clues": [
+            "My hero lures my visitor with a trail of sweets.",
+            "My visitor's finger glows when it heals.",
+            "My visitor wants to 'phone home'.",
+            "A boy flies his bike across the Moon in me.",
+            "I'm Spielberg's 1982 film about a boy and a lost alien."
+          ],
+          "secrets": [
+            "I'm a film.",
+            "I'm science fiction.",
+            "My boy hero is called Elliott."
+          ],
+          "hard": [
+            "My visitor hides among stuffed toys in a closet.",
+            "My visitor drinks and gets wobbly.",
+            "Drew Barrymore is in me as a little girl.",
+            "Men in masks come to take my visitor."
+          ],
+          "decoys": [
+            "Close Encounters",
+            "Super 8",
+            "Lilo & Stitch"
+          ]
+        },
+        {
+          "id": "en-bd-296",
+          "answer": "Freej",
+          "clues": [
+            "My creator named my eldest lady after his own grandmother.",
+            "One of my ladies has been widowed three times.",
+            "I first aired in Ramadan 2006.",
+            "My four heroines are Um Saeed, Um Saloom, Um Allawi and Um Khammas.",
+            "I'm the Emirati cartoon about four old ladies in Dubai."
+          ],
+          "secrets": [
+            "I'm a cartoon series.",
+            "I'm from the UAE.",
+            "My heroines are grandmothers."
+          ],
+          "hard": [
+            "My ladies wear the traditional burqa mask.",
+            "My creator is Mohammed Saeed Harib.",
+            "My name means 'neighbourhood'.",
+            "My ladies talk about how fast their city is changing."
+          ],
+          "decoys": [
+            "Shaabiat Al Cartoon",
+            "Masameer",
+            "Mansour"
+          ]
+        },
+        {
+          "id": "en-bd-297",
+          "answer": "Masameer",
+          "clues": [
+            "My studio is called Myrkott.",
+            "Malik Nejer is one of my creators.",
+            "I started as short cartoons on YouTube.",
+            "My 2020 film was the first fully Saudi animated feature.",
+            "I'm the Saudi cartoon full of sharp jokes about daily life."
+          ],
+          "secrets": [
+            "I'm a cartoon.",
+            "I'm from Saudi Arabia.",
+            "I'm a comedy."
+          ],
+          "hard": [
+            "My film went to Netflix after cinemas.",
+            "My spin-off series is called 'County'.",
+            "My name means 'nails'.",
+            "My jokes are all about Saudi society."
+          ],
+          "decoys": [
+            "Freej",
+            "Shaabiat Al Cartoon",
+            "Mansour"
+          ]
+        },
+        {
+          "id": "en-bd-298",
+          "answer": "AlRawabi School for Girls",
+          "clues": [
+            "I was first planned as a mini-series.",
+            "My creator Tima Shomali also directed me.",
+            "My second season came out in 2024.",
+            "My bullied girls plot revenge on their bullies.",
+            "I'm the Jordanian Netflix series set in a private girls' school."
+          ],
+          "secrets": [
+            "I'm a TV series.",
+            "I'm from Jordan.",
+            "My story happens at a school."
+          ],
+          "hard": [
+            "My first season came out in 2021.",
+            "My hero Mariam becomes a bully herself.",
+            "My whole cast is almost all young women.",
+            "My story is about bullying."
+          ],
+          "decoys": [
+            "Jinn",
+            "Elite",
+            "Paranormal"
+          ]
+        },
+        {
+          "id": "en-bd-299",
+          "answer": "Al-Hayba",
+          "clues": [
+            "Samer Barqawi directed me.",
+            "My first season aired in 2017.",
+            "My village sits on the Lebanese-Syrian border.",
+            "Taim Hasan plays the tough clan leader Jabal.",
+            "I'm the Lebanese-Syrian series named after a border village."
+          ],
+          "secrets": [
+            "I'm a TV series.",
+            "My story is about a powerful family.",
+            "My hero is a strong, quiet man."
+          ],
+          "hard": [
+            "I've had several seasons and a film.",
+            "Nadine Nassib Njeim starred in my first season.",
+            "My name means 'prestige' or 'awe'.",
+            "My hero's mother is the true power in the family."
+          ],
+          "decoys": [
+            "Al-Kateb",
+            "Nos Youm",
+            "Lil Mawt"
+          ]
+        },
+        {
+          "id": "en-bd-300",
+          "answer": "Saladin the Victorious",
+          "clues": [
+            "Naguib Mahfouz helped write my story.",
+            "My hero's rival is Richard the Lionheart.",
+            "My hero wins back Jerusalem in 1187.",
+            "Ahmed Mazhar plays my hero.",
+            "I'm Youssef Chahine's 1963 epic about Saladin."
+          ],
+          "secrets": [
+            "I'm a film.",
+            "I'm from Egypt.",
+            "My story is about the Crusades."
+          ],
+          "hard": [
+            "My battles were filmed with huge crowds of extras.",
+            "I'm in colour, which was rare for Egypt then.",
+            "My hero treats the enemy king kindly when he is ill.",
+            "I came out in 1963."
+          ],
+          "decoys": [
+            "The Message",
+            "Lion of the Desert",
+            "Kingdom of Heaven"
+          ]
+        },
+        {
+          "id": "en-bd-301",
+          "answer": "Sally",
+          "clues": [
+            "My English title is 'A Little Princess Sara'.",
+            "I'm based on a novel by Frances Hodgson Burnett.",
+            "My heroine's father dies far away in India.",
+            "My cruel headmistress is Miss Minchin.",
+            "I'm the sad cartoon about a rich girl who becomes a servant."
+          ],
+          "secrets": [
+            "I'm a cartoon series.",
+            "I'm from Japan.",
+            "My story is set in London."
+          ],
+          "hard": [
+            "My heroine lives in a cold attic.",
+            "My heroine tells wonderful stories to her classmates.",
+            "My heroine never stops being kind.",
+            "I came out in 1985."
+          ],
+          "decoys": [
+            "Anne of Green Gables",
+            "Heidi",
+            "Sandy Bell"
+          ]
+        },
+        {
+          "id": "en-bd-302",
+          "answer": "Heidi",
+          "clues": [
+            "Isao Takahata directed my famous 1974 cartoon.",
+            "I'm based on a novel by Johanna Spyri.",
+            "My friend in a wheelchair learns to walk again.",
+            "My heroine is taken to live in Frankfurt and misses home.",
+            "I'm the story of a girl living with her grandfather in the Swiss Alps."
+          ],
+          "secrets": [
+            "I'm a cartoon series.",
+            "My story is set in Switzerland.",
+            "My heroine loves goats."
+          ],
+          "hard": [
+            "My grandfather is grumpy at first.",
+            "My heroine sleeps in a hayloft.",
+            "My goat boy is called Peter.",
+            "My heroine's friend is called Clara."
+          ],
+          "decoys": [
+            "Sally",
+            "Anne of Green Gables",
+            "Marco"
+          ]
+        },
+        {
+          "id": "en-bd-303",
+          "answer": "Dragon Ball",
+          "clues": [
+            "I'm loosely based on the Chinese tale 'Journey to the West'.",
+            "My creator Akira Toriyama died in 2024.",
+            "My hero had a monkey tail as a child.",
+            "Collecting seven magic balls summons a wish-granting dragon.",
+            "I'm the Japanese cartoon about Goku and his Kamehameha."
+          ],
+          "secrets": [
+            "I'm a cartoon series.",
+            "I'm from Japan.",
+            "My hero loves to fight and to eat."
+          ],
+          "hard": [
+            "My hero's hair turns golden when he powers up.",
+            "My hero is a Saiyan from another planet.",
+            "My fights can last many episodes.",
+            "My manga began in 1984."
+          ],
+          "decoys": [
+            "Naruto",
+            "One Piece",
+            "Yu Yu Hakusho"
+          ]
+        },
+        {
+          "id": "en-bd-304",
+          "answer": "One Piece",
+          "clues": [
+            "I'm one of the best-selling comics of all time.",
+            "My creator is Eiichiro Oda.",
+            "My hero's body stretched like rubber after eating a strange fruit.",
+            "My hero always wears a straw hat.",
+            "I'm the Japanese cartoon about Luffy and his pirate crew."
+          ],
+          "secrets": [
+            "I'm a cartoon series.",
+            "I'm from Japan.",
+            "My heroes are pirates."
+          ],
+          "hard": [
+            "My hero wants to be King of the Pirates.",
+            "My manga began in 1997 and is still going.",
+            "Netflix made a live-action version of me in 2023.",
+            "My treasure is the greatest in the world."
+          ],
+          "decoys": [
+            "Naruto",
+            "Bleach",
+            "Dragon Ball"
+          ]
+        },
+        {
+          "id": "en-bd-305",
+          "answer": "Masha and the Bear",
+          "clues": [
+            "My bear is a retired circus performer.",
+            "One of my episodes has over four billion YouTube views.",
+            "My first episode came out in 2009.",
+            "My little girl keeps visiting a patient bear in the forest.",
+            "I'm the Russian cartoon about a naughty girl and a big bear."
+          ],
+          "secrets": [
+            "I'm a cartoon series.",
+            "I'm from Russia.",
+            "My heroine is a little girl."
+          ],
+          "hard": [
+            "My heroine wears a headscarf.",
+            "My bear loves peace and quiet.",
+            "My girl's episodes are usually about seven minutes long.",
+            "My bear lives in a house in the woods."
+          ],
+          "decoys": [
+            "Peppa Pig",
+            "Bluey",
+            "Shaun the Sheep"
+          ]
         }
       ]
     }
