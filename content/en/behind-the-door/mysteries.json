@@ -8662,6 +8662,546 @@
             "samosa",
             "ravioli"
           ]
+        },
+        {
+          "id": "en-bd-551",
+          "answer": "apple",
+          "clues": [
+            "My seeds contain a chemical that can turn into cyanide.",
+            "A falling one of my kind is said to have inspired Newton.",
+            "I float in water because I'm about a quarter air.",
+            "One of me a day is said to keep the doctor away.",
+            "I'm the crunchy red or green fruit that grows on trees."
+          ],
+          "secrets": [
+            "I'm a fruit.",
+            "I'm crunchy.",
+            "I grow on trees."
+          ],
+          "hard": [
+            "New York's nickname includes my name.",
+            "A famous tech company uses me as its logo.",
+            "Snow White bit a poisoned one of me.",
+            "I'm pressed to make juice and cider."
+          ],
+          "decoys": [
+            "pear",
+            "quince",
+            "plum"
+          ]
+        },
+        {
+          "id": "en-bd-552",
+          "answer": "orange",
+          "clues": [
+            "A colour was named after me, not the other way round.",
+            "Brazil grows more of me than any other country.",
+            "Seville in Spain is full of bitter trees of my kind.",
+            "My juice is a breakfast favourite.",
+            "I'm the round citrus fruit you peel into segments."
+          ],
+          "secrets": [
+            "I'm a fruit.",
+            "I'm juicy.",
+            "I'm full of vitamin C."
+          ],
+          "hard": [
+            "Water from my blossom flavours Arab sweets.",
+            "Valencia is a famous kind of me.",
+            "My peel smells strong when you squeeze it.",
+            "I'm round."
+          ],
+          "decoys": [
+            "tangerine",
+            "grapefruit",
+            "clementine"
+          ]
+        },
+        {
+          "id": "en-bd-553",
+          "answer": "mango",
+          "clues": [
+            "My tree is a relative of the cashew.",
+            "In India, a basket of me is a sign of friendship.",
+            "India grows about half of the world's supply of me.",
+            "I have one big flat stone inside.",
+            "I'm the sweet orange-fleshed tropical fruit."
+          ],
+          "secrets": [
+            "I'm a fruit.",
+            "I'm tropical.",
+            "I'm sweet."
+          ],
+          "hard": [
+            "Egypt's Ismailia is famous for me.",
+            "I'm India's national fruit.",
+            "My juice is thick.",
+            "My skin can be green, yellow or red."
+          ],
+          "decoys": [
+            "papaya",
+            "peach",
+            "apricot"
+          ]
+        },
+        {
+          "id": "en-bd-554",
+          "answer": "strawberry",
+          "clues": [
+            "I'm one of very few fruits with seeds on the outside.",
+            "I'm a member of the rose family.",
+            "About 200 seeds dot my skin.",
+            "I'm often dipped in chocolate.",
+            "I'm the red heart-shaped berry with seeds on the outside."
+          ],
+          "secrets": [
+            "I'm a fruit.",
+            "I'm red.",
+            "I'm small."
+          ],
+          "hard": [
+            "I grow close to the ground.",
+            "Wimbledon fans eat me with cream.",
+            "My milkshake is pink.",
+            "My leaves form a little green cap."
+          ],
+          "decoys": [
+            "raspberry",
+            "cherry",
+            "mulberry"
+          ]
+        },
+        {
+          "id": "en-bd-555",
+          "answer": "pineapple",
+          "clues": [
+            "Each of me takes up to two years to grow.",
+            "I'm really many berries fused together.",
+            "Rich Europeans once rented me to show off at parties.",
+            "A cartoon sponge lives in one of me under the sea.",
+            "I'm the spiky tropical fruit with a leafy crown."
+          ],
+          "secrets": [
+            "I'm a fruit.",
+            "I'm tropical.",
+            "I'm spiky outside."
+          ],
+          "hard": [
+            "My juice can soften meat.",
+            "Hawaii is famous for me.",
+            "Some people put me on pizza.",
+            "My inside is yellow."
+          ],
+          "decoys": [
+            "jackfruit",
+            "papaya",
+            "durian"
+          ]
+        },
+        {
+          "id": "en-bd-556",
+          "answer": "coconut",
+          "clues": [
+            "I can float across oceans and sprout on a new beach.",
+            "Botanists say I'm not a true nut.",
+            "Sweet, clear water sloshes inside me.",
+            "I have three 'eyes' on my shell.",
+            "I'm the hairy brown fruit of a tropical palm."
+          ],
+          "secrets": [
+            "I'm hard outside.",
+            "I'm tropical.",
+            "I'm white inside."
+          ],
+          "hard": [
+            "My milk is used in curries.",
+            "My shell can be made into a cup.",
+            "Falling ones of me can hurt people.",
+            "I'm grated into sweets."
+          ],
+          "decoys": [
+            "walnut",
+            "macadamia",
+            "durian"
+          ]
+        },
+        {
+          "id": "en-bd-557",
+          "answer": "avocado",
+          "clues": [
+            "I only start to ripen after I'm picked.",
+            "My name comes from an Aztec word.",
+            "I'm a fruit, but I'm not sweet.",
+            "I'm the main part of guacamole.",
+            "I'm the green, creamy fruit with a big stone."
+          ],
+          "secrets": [
+            "I'm green.",
+            "I'm creamy.",
+            "I'm a fruit."
+          ],
+          "hard": [
+            "I'm mashed and spread on toast.",
+            "My skin is bumpy and dark.",
+            "I turn brown when I'm cut open.",
+            "Mexico grows the most of me."
+          ],
+          "decoys": [
+            "kiwi",
+            "guava",
+            "lime"
+          ]
+        },
+        {
+          "id": "en-bd-558",
+          "answer": "tomato",
+          "clues": [
+            "Many Europeans once thought I was poisonous.",
+            "A Spanish town holds a festival where people throw me at each other.",
+            "Scientists call me a fruit, but cooks call me a vegetable.",
+            "Ketchup is made from me.",
+            "I'm the round red fruit used in salads and sauces."
+          ],
+          "secrets": [
+            "I'm red.",
+            "I'm juicy.",
+            "I'm in salads."
+          ],
+          "hard": [
+            "I first came from South America.",
+            "I'm the base of pizza sauce.",
+            "My cherry kind is small.",
+            "Shakshuka eggs are cooked in me."
+          ],
+          "decoys": [
+            "red pepper",
+            "radish",
+            "beetroot"
+          ]
+        },
+        {
+          "id": "en-bd-559",
+          "answer": "potato",
+          "clues": [
+            "I was the first vegetable grown in space.",
+            "A disease of mine caused a great famine in Ireland.",
+            "I first came from the Andes in South America.",
+            "I grow underground and have 'eyes'.",
+            "I'm the vegetable that becomes chips and mash."
+          ],
+          "secrets": [
+            "I grow underground.",
+            "I'm a vegetable.",
+            "I'm starchy."
+          ],
+          "hard": [
+            "I can be boiled, baked, fried or mashed.",
+            "A toy head shaped like me has stick-on parts.",
+            "I'm brown outside and white inside.",
+            "Crisps are thin slices of me."
+          ],
+          "decoys": [
+            "sweet potato",
+            "yam",
+            "taro"
+          ]
+        },
+        {
+          "id": "en-bd-560",
+          "answer": "carrot",
+          "clues": [
+            "My kind used to be purple, not orange.",
+            "Eating lots of me can turn your skin slightly orange.",
+            "A wartime story claimed I helped pilots see at night.",
+            "Snowmen get one of me for a nose.",
+            "I'm the long orange vegetable that rabbits love."
+          ],
+          "secrets": [
+            "I'm orange.",
+            "I grow underground.",
+            "I'm crunchy."
+          ],
+          "hard": [
+            "I'm full of vitamin A.",
+            "I'm a root.",
+            "My juice is sweet.",
+            "A spiced cake is made with me."
+          ],
+          "decoys": [
+            "parsnip",
+            "radish",
+            "sweet potato"
+          ]
+        },
+        {
+          "id": "en-bd-561",
+          "answer": "onion",
+          "clues": [
+            "Ancient Egyptians buried me with pharaohs.",
+            "Chilling me before cutting means fewer tears.",
+            "An ogre in a film says he has layers like me.",
+            "Cutting me makes you cry.",
+            "I'm the layered vegetable that makes your eyes water."
+          ],
+          "secrets": [
+            "I'm a vegetable.",
+            "I have layers.",
+            "I smell strong."
+          ],
+          "hard": [
+            "I come in red, white and yellow.",
+            "I'm fried until golden for many dishes.",
+            "My spring kind is long and green.",
+            "My rings are fried in batter."
+          ],
+          "decoys": [
+            "garlic",
+            "leek",
+            "shallot"
+          ]
+        },
+        {
+          "id": "en-bd-562",
+          "answer": "garlic",
+          "clues": [
+            "Workers building the pyramids were given me for strength.",
+            "China grows most of the world's supply of me.",
+            "In stories, I scare away vampires.",
+            "I grow as a bulb made of cloves.",
+            "I'm the strong-smelling white bulb used in many sauces."
+          ],
+          "secrets": [
+            "I smell strong.",
+            "I'm a vegetable.",
+            "I'm white."
+          ],
+          "hard": [
+            "I make your breath smell.",
+            "I'm crushed into sauces.",
+            "I turn sweet when roasted.",
+            "Lebanese toum sauce is made from me."
+          ],
+          "decoys": [
+            "onion",
+            "ginger",
+            "shallot"
+          ]
+        },
+        {
+          "id": "en-bd-563",
+          "answer": "lemon",
+          "clues": [
+            "My juice can power a tiny light bulb.",
+            "Sailors ate my kind to avoid scurvy.",
+            "My tree can fruit all year round.",
+            "My juice is squeezed over salads and fish.",
+            "I'm the sour yellow citrus fruit."
+          ],
+          "secrets": [
+            "I'm sour.",
+            "I'm yellow.",
+            "I'm a fruit."
+          ],
+          "hard": [
+            "A cold mint drink is made with me.",
+            "My grated peel is called zest.",
+            "I clean and freshen things.",
+            "Tea with me is a cold remedy."
+          ],
+          "decoys": [
+            "lime",
+            "citron",
+            "grapefruit"
+          ]
+        },
+        {
+          "id": "en-bd-564",
+          "answer": "olive",
+          "clues": [
+            "Some of my trees are thought to be over 2,000 years old.",
+            "I'm too bitter to eat straight from the tree.",
+            "Spain grows more of me than any other country.",
+            "A branch of my tree is a symbol of peace.",
+            "I'm the small green or black fruit pressed for oil."
+          ],
+          "secrets": [
+            "I'm a fruit.",
+            "I'm salty when pickled.",
+            "I'm green or black."
+          ],
+          "hard": [
+            "Palestinian families pick me every autumn.",
+            "I'm eaten at breakfast.",
+            "My oil is golden.",
+            "The Quran swears by me and the fig."
+          ],
+          "decoys": [
+            "caper",
+            "grape",
+            "date"
+          ]
+        },
+        {
+          "id": "en-bd-565",
+          "answer": "pomegranate",
+          "clues": [
+            "One of me can hold more than 600 seeds.",
+            "The Spanish city of Granada shares my name.",
+            "My juice stains clothes deep red.",
+            "My seeds look like little red jewels.",
+            "I'm the round red fruit full of juicy seeds."
+          ],
+          "secrets": [
+            "I'm a fruit.",
+            "I'm red.",
+            "I'm full of seeds."
+          ],
+          "hard": [
+            "My molasses adds sourness to dishes.",
+            "I have a little crown on top.",
+            "I'm mentioned in the Quran.",
+            "Tap my back with a spoon and my seeds fall out."
+          ],
+          "decoys": [
+            "red currant",
+            "lychee",
+            "guava"
+          ]
+        },
+        {
+          "id": "en-bd-566",
+          "answer": "fig",
+          "clues": [
+            "Tiny wasps help pollinate the flowers inside me.",
+            "My flowers are hidden inside me.",
+            "In old stories, Adam and Eve covered themselves with my leaves.",
+            "A chapter of the Quran is named after me.",
+            "I'm the soft, sweet fruit full of tiny seeds, often dried."
+          ],
+          "secrets": [
+            "I'm a fruit.",
+            "I'm sweet.",
+            "I'm full of tiny seeds."
+          ],
+          "hard": [
+            "My skin is purple or green.",
+            "I'm made into jam.",
+            "I'm eaten dried in winter.",
+            "My tree has big hand-shaped leaves."
+          ],
+          "decoys": [
+            "date",
+            "prune",
+            "persimmon"
+          ]
+        },
+        {
+          "id": "en-bd-567",
+          "answer": "grapes",
+          "clues": [
+            "My vines can live for more than 100 years.",
+            "Raisins are what I become when dried.",
+            "I grow in bunches.",
+            "I come in green, red or black.",
+            "I'm the small round fruit that grows in bunches on vines."
+          ],
+          "secrets": [
+            "I'm a fruit.",
+            "I'm small.",
+            "I grow on vines."
+          ],
+          "hard": [
+            "My leaves are stuffed with rice.",
+            "Hebron is famous for me.",
+            "My thick syrup is called dibs.",
+            "I'm sweet and juicy."
+          ],
+          "decoys": [
+            "gooseberries",
+            "blueberries",
+            "currants"
+          ]
+        },
+        {
+          "id": "en-bd-568",
+          "answer": "cherry",
+          "clues": [
+            "Japan celebrates my tree's blossoms every spring.",
+            "My stone shouldn't be swallowed.",
+            "I often grow in pairs on long stems.",
+            "I'm put on top of ice cream sundaes.",
+            "I'm the small dark red fruit with a stone."
+          ],
+          "secrets": [
+            "I'm a fruit.",
+            "I'm red.",
+            "I'm small."
+          ],
+          "hard": [
+            "Some people can tie my stalk in a knot with their tongue.",
+            "Black Forest cake has me in it.",
+            "My jam is dark red.",
+            "My season is short, in early summer."
+          ],
+          "decoys": [
+            "plum",
+            "cranberry",
+            "lychee"
+          ]
+        },
+        {
+          "id": "en-bd-569",
+          "answer": "aubergine",
+          "clues": [
+            "Americans call me eggplant, after white egg-shaped kinds of me.",
+            "Botanists say I'm a berry, related to the tomato.",
+            "I soak up oil like a sponge when fried.",
+            "Baba ghanoush and maqluba are made with me.",
+            "I'm the shiny purple vegetable."
+          ],
+          "secrets": [
+            "I'm purple.",
+            "I'm a vegetable.",
+            "I'm soft when cooked."
+          ],
+          "hard": [
+            "Small ones of me are stuffed and pickled in oil as makdous.",
+            "Moussaka is layered with me.",
+            "I'm roasted over flames.",
+            "My skin is glossy."
+          ],
+          "decoys": [
+            "courgette",
+            "red cabbage",
+            "beetroot"
+          ]
+        },
+        {
+          "id": "en-bd-570",
+          "answer": "cucumber",
+          "clues": [
+            "I'm about 95% water.",
+            "Spa guests put slices of me over their eyes.",
+            "Pickles are often made from me.",
+            "I'm long, green and cool.",
+            "I'm the cool green salad vegetable."
+          ],
+          "secrets": [
+            "I'm green.",
+            "I'm crunchy.",
+            "I'm long."
+          ],
+          "hard": [
+            "I'm grated into tzatziki.",
+            "I'm a cousin of the melon.",
+            "My small kind is used for pickling.",
+            "People say 'as cool as' me."
+          ],
+          "decoys": [
+            "courgette",
+            "green pepper",
+            "celery"
+          ]
         }
       ]
     },
