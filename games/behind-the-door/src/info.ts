@@ -24,6 +24,7 @@ export const behindTheDoorInfo: GameInfo = {
       choices: [
         { id: 'players', label: 'Who is the player?', hint: 'Football stars', byLanguage: { ar: { label: 'من هو اللاعب؟', hint: 'نجوم كرة القدم' } } },
         { id: 'singers', label: 'Who is the singer?', hint: 'Arab and world stars', byLanguage: { ar: { label: 'من هو المطرب؟', hint: 'نجوم عرب وعالميون' } } },
+        { id: 'movies', label: 'Movies & series', hint: 'Films, series and cartoons', byLanguage: { ar: { label: 'أفلام ومسلسلات', hint: 'أفلام ومسلسلات وكرتون' } } },
         { id: 'animals', label: 'Animals', byLanguage: { ar: { label: 'حيوانات' } } },
         { id: 'places', label: 'Places', hint: 'Cities, countries, landmarks', byLanguage: { ar: { label: 'أماكن', hint: 'مدن ودول ومعالم' } } },
         { id: 'food', label: 'Food & drink', byLanguage: { ar: { label: 'أكل وشرب' } } },

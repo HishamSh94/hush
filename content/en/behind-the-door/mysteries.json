@@ -5976,6 +5976,552 @@
           ]
         }
       ]
+    },
+    {
+      "id": "movies",
+      "name": "Movies & series",
+      "mysteries": [
+        {
+          "id": "en-bd-236",
+          "answer": "The Message",
+          "clues": [
+            "I was filmed twice at once, with two different casts.",
+            "My sets were built in Morocco and Libya.",
+            "Anthony Quinn played Hamza in my English version.",
+            "Moustapha Akkad directed me in 1976.",
+            "I'm the classic film about the birth of Islam."
+          ],
+          "secrets": [
+            "I'm a film.",
+            "My main character is never shown on screen.",
+            "Abdullah Gaith starred in my Arabic version."
+          ],
+          "hard": [
+            "My two versions used the same sets and costumes.",
+            "Maurice Jarre wrote my music.",
+            "My director was born in Aleppo.",
+            "I'm almost three hours long."
+          ],
+          "decoys": [
+            "Lion of the Desert",
+            "Saladin the Victorious",
+            "Fajr al-Islam"
+          ]
+        },
+        {
+          "id": "en-bd-237",
+          "answer": "Lion of the Desert",
+          "clues": [
+            "Italy banned me for years.",
+            "Oliver Reed played an Italian general in me.",
+            "I tell of a teacher who led a revolt in his seventies.",
+            "Anthony Quinn plays the hero in me.",
+            "I'm the 1981 film about Omar Mukhtar."
+          ],
+          "secrets": [
+            "I'm a film.",
+            "My story is set in Libya.",
+            "Moustapha Akkad directed me."
+          ],
+          "hard": [
+            "My hero was hanged in 1931.",
+            "My Arabic title is simply my hero's name.",
+            "My battles were filmed in the Libyan desert.",
+            "My hero wore round glasses."
+          ],
+          "decoys": [
+            "The Message",
+            "Saladin the Victorious",
+            "Al-Qadisiyya"
+          ]
+        },
+        {
+          "id": "en-bd-238",
+          "answer": "Bab Al-Hara",
+          "clues": [
+            "My first season aired in 2006.",
+            "I'm set in Damascus under French rule.",
+            "Abu Issam is the barber and healer in me.",
+            "Families gathered to watch me every Ramadan.",
+            "I'm the Syrian series about an old Damascus neighbourhood."
+          ],
+          "secrets": [
+            "I'm a TV series.",
+            "My men wear the traditional sherwal and moustaches.",
+            "My characters guard the gate of their quarter at night."
+          ],
+          "hard": [
+            "I've had more than ten seasons.",
+            "Abbas Al-Nouri played a famous role in me.",
+            "My name means 'the gate of the quarter'.",
+            "My actors speak the old Damascus dialect."
+          ],
+          "decoys": [
+            "Ayam Shamiya",
+            "Al-Khawali",
+            "Layali Al-Salhiya"
+          ]
+        },
+        {
+          "id": "en-bd-239",
+          "answer": "Tash Ma Tash",
+          "clues": [
+            "My first season aired in 1993.",
+            "Each of my episodes tells a different story.",
+            "My two stars are Nasser Al Qasabi and Abdullah Al-Sadhan.",
+            "My jokes about daily life sometimes caused big debates.",
+            "I'm the famous Saudi Ramadan comedy series."
+          ],
+          "secrets": [
+            "I'm a TV series.",
+            "I'm a comedy.",
+            "My stars played many different characters."
+          ],
+          "hard": [
+            "My name is a Saudi expression.",
+            "My episodes made fun of everyday problems.",
+            "I ran for almost 20 years.",
+            "My two stars later split and made their own shows."
+          ],
+          "decoys": [
+            "Selfie",
+            "Shabab Al-Bomb",
+            "Darb Al-Zalaq"
+          ]
+        },
+        {
+          "id": "en-bd-240",
+          "answer": "Titanic",
+          "clues": [
+            "My director dived to the real wreck before filming.",
+            "My story begins with a treasure hunter and a lost diamond.",
+            "I won 11 Oscars.",
+            "Kate Winslet and Leonardo DiCaprio star in me.",
+            "I'm the 1997 film about the 'unsinkable' ship."
+          ],
+          "secrets": [
+            "I'm a film.",
+            "My song is 'My Heart Will Go On'.",
+            "James Cameron directed me."
+          ],
+          "hard": [
+            "A famous scene has two lovers at the front of a ship.",
+            "My story is set in 1912.",
+            "I was the highest-earning film ever for 12 years.",
+            "An old woman tells my story as a memory."
+          ],
+          "decoys": [
+            "Pearl Harbor",
+            "Poseidon",
+            "Avatar"
+          ]
+        },
+        {
+          "id": "en-bd-241",
+          "answer": "The Lion King",
+          "clues": [
+            "Some say my story is like Hamlet.",
+            "Elton John wrote my songs.",
+            "A wild boar and a meerkat raise my hero.",
+            "My villain is the hero's uncle Scar.",
+            "I'm the Disney film about Simba."
+          ],
+          "secrets": [
+            "I'm a film.",
+            "My story is set in the African savanna.",
+            "My characters sing 'Hakuna Matata'."
+          ],
+          "hard": [
+            "I came out in 1994.",
+            "A baboon holds up a cub on a rock in my opening.",
+            "I was remade with realistic animals in 2019.",
+            "My hero's father is Mufasa."
+          ],
+          "decoys": [
+            "The Jungle Book",
+            "Madagascar",
+            "Tarzan"
+          ]
+        },
+        {
+          "id": "en-bd-242",
+          "answer": "Harry Potter",
+          "clues": [
+            "My author wrote my first idea on a delayed train.",
+            "Twelve publishers turned down my first book.",
+            "I'm eight films about one boy growing up.",
+            "My hero has a lightning-shaped scar.",
+            "I'm the story of the boy wizard at Hogwarts."
+          ],
+          "secrets": [
+            "I'm a film series.",
+            "My hero takes a train from platform nine and three-quarters.",
+            "Daniel Radcliffe plays my hero."
+          ],
+          "hard": [
+            "My villain is Lord Voldemort.",
+            "My hero's best friends are Ron and Hermione.",
+            "My characters play a sport on flying broomsticks.",
+            "My last film came out in 2011."
+          ],
+          "decoys": [
+            "The Chronicles of Narnia",
+            "Percy Jackson",
+            "Fantastic Beasts"
+          ]
+        },
+        {
+          "id": "en-bd-243",
+          "answer": "Friends",
+          "clues": [
+            "My stars each earned a million dollars per episode at the end.",
+            "My theme song is 'I'll Be There for You'.",
+            "One of my characters is a dinosaur expert.",
+            "My characters hang out in a café called Central Perk.",
+            "I'm the sitcom about Ross, Rachel and four pals."
+          ],
+          "secrets": [
+            "I'm a TV series.",
+            "My story is set in New York.",
+            "I ran from 1994 to 2004."
+          ],
+          "hard": [
+            "One of my lines is 'How you doin'?'.",
+            "My couple argued for years about being 'on a break'.",
+            "Jennifer Aniston's haircut in me became a craze.",
+            "I had a reunion special in 2021."
+          ],
+          "decoys": [
+            "How I Met Your Mother",
+            "Seinfeld",
+            "The Big Bang Theory"
+          ]
+        },
+        {
+          "id": "en-bd-244",
+          "answer": "Squid Game",
+          "clues": [
+            "My writer waited about ten years for someone to make me.",
+            "My players wear green tracksuits with numbers.",
+            "My guards wear pink suits with shape masks.",
+            "A giant doll watches players in 'Red Light, Green Light'.",
+            "I'm the Korean Netflix series of deadly children's games."
+          ],
+          "secrets": [
+            "I'm a TV series.",
+            "I'm from South Korea.",
+            "I came out in 2021."
+          ],
+          "hard": [
+            "My players must cut shapes out of honeycomb candy.",
+            "My show starts with 456 players.",
+            "My lead actor won an Emmy.",
+            "My big prize hangs in a giant piggy bank."
+          ],
+          "decoys": [
+            "Alice in Borderland",
+            "The Hunger Games",
+            "Money Heist"
+          ]
+        },
+        {
+          "id": "en-bd-245",
+          "answer": "Grendizer",
+          "clues": [
+            "Go Nagai created me in 1975.",
+            "My hero is a prince from the planet Fleed.",
+            "Singer Sami Clark sang my Arabic theme song.",
+            "My Arabic dub made me a legend in the 1980s.",
+            "I'm the giant robot that fought the Vega invaders."
+          ],
+          "secrets": [
+            "I'm a cartoon series.",
+            "I'm from Japan.",
+            "I'm a giant robot."
+          ],
+          "hard": [
+            "My robot rides inside a flying saucer.",
+            "My hero hides on Earth working on a ranch.",
+            "A new series of me came out in 2024, made with a Saudi studio.",
+            "My Arabic dub was made in Lebanon."
+          ],
+          "decoys": [
+            "Mazinger Z",
+            "Voltron",
+            "Gundam"
+          ]
+        },
+        {
+          "id": "en-bd-246",
+          "answer": "Captain Tsubasa",
+          "clues": [
+            "My creator was inspired by the 1978 World Cup.",
+            "My hero later moves to Brazil to play.",
+            "My pitch seems to go on forever when someone runs.",
+            "Many real football stars say I made them love the game.",
+            "I'm the Japanese cartoon about a boy football genius."
+          ],
+          "secrets": [
+            "I'm a cartoon series.",
+            "I'm from Japan.",
+            "I'm about football."
+          ],
+          "hard": [
+            "My manga began in 1981.",
+            "My hero dreams of winning the World Cup for Japan.",
+            "My Arabic name is 'Captain Majed'.",
+            "One match in me can last several episodes."
+          ],
+          "decoys": [
+            "Blue Lock",
+            "Inazuma Eleven",
+            "Slam Dunk"
+          ]
+        },
+        {
+          "id": "en-bd-247",
+          "answer": "Detective Conan",
+          "clues": [
+            "My hero's name honours the writer of Sherlock Holmes.",
+            "My creator is Gosho Aoyama.",
+            "A poison from a secret gang shrank my hero into a child.",
+            "My hero speaks through a bow-tie voice changer.",
+            "I'm the cartoon about a boy detective who is really a teenager."
+          ],
+          "secrets": [
+            "I'm a cartoon series.",
+            "I'm from Japan.",
+            "My hero solves a crime in almost every episode."
+          ],
+          "hard": [
+            "My manga began in 1994.",
+            "My hero lives with a girl and her detective father.",
+            "My hero's real name is Shinichi Kudo.",
+            "My villains all wear black."
+          ],
+          "decoys": [
+            "Kindaichi Case Files",
+            "Magic Kaito",
+            "Moriarty the Patriot"
+          ]
+        },
+        {
+          "id": "en-bd-248",
+          "answer": "Future Boy Conan",
+          "clues": [
+            "I was Hayao Miyazaki's first TV series as director.",
+            "I came out in Japan in 1978.",
+            "My story starts after a terrible war sank most of the land.",
+            "My hero can grip things with his strong toes.",
+            "I'm the cartoon known in Arabic as 'Adnan wa Lina'."
+          ],
+          "secrets": [
+            "I'm a cartoon series.",
+            "I'm from Japan.",
+            "My hero grew up on a small island with his grandfather."
+          ],
+          "hard": [
+            "My villains live in a city called Industria.",
+            "My hero sets out to save a girl with special powers.",
+            "My hero can hold his breath for a very long time.",
+            "My story has 26 episodes."
+          ],
+          "decoys": [
+            "Nausicaä",
+            "Castle in the Sky",
+            "Treasure Island"
+          ]
+        },
+        {
+          "id": "en-bd-249",
+          "answer": "Iftah Ya Simsim",
+          "clues": [
+            "A Gulf states' production body bought my rights in 1977.",
+            "My puppets wore traditional Arab clothes.",
+            "I stopped when the Gulf War began, and came back in 2015.",
+            "Noman the camel is one of my puppets.",
+            "I'm the Arabic version of 'Sesame Street'."
+          ],
+          "secrets": [
+            "I'm a TV series.",
+            "I'm for children.",
+            "I teach letters and numbers."
+          ],
+          "hard": [
+            "I was made in Kuwait.",
+            "I first aired in 1979.",
+            "My name is the magic words from Ali Baba.",
+            "My puppet Gargur is a cousin of Grover."
+          ],
+          "decoys": [
+            "Al-Manahil",
+            "Salamtak",
+            "Adnan wa Lina"
+          ]
+        },
+        {
+          "id": "en-bd-250",
+          "answer": "Tom and Jerry",
+          "clues": [
+            "In my first short the cat was called Jasper.",
+            "Hanna and Barbera created me in 1940.",
+            "I won seven Oscars.",
+            "A bulldog called Spike often joins the fight.",
+            "I'm the cartoon about a cat always chasing a mouse."
+          ],
+          "secrets": [
+            "I'm a cartoon.",
+            "I'm from America.",
+            "My characters almost never speak."
+          ],
+          "hard": [
+            "My cat is grey and blue.",
+            "My mouse is small and brown.",
+            "I was made by the MGM studio.",
+            "My fights are full of frying pans and mousetraps."
+          ],
+          "decoys": [
+            "Sylvester and Tweety",
+            "The Pink Panther",
+            "Road Runner"
+          ]
+        },
+        {
+          "id": "en-bd-251",
+          "answer": "SpongeBob SquarePants",
+          "clues": [
+            "My creator was a marine biologist.",
+            "I first aired in 1999.",
+            "My hero works as a fry cook at the Krusty Krab.",
+            "My hero lives in a pineapple under the sea.",
+            "I'm the cartoon about a yellow sponge in Bikini Bottom."
+          ],
+          "secrets": [
+            "I'm a cartoon series.",
+            "My story happens under the sea.",
+            "My hero's best friend is a pink starfish."
+          ],
+          "hard": [
+            "My grumpy neighbour plays the clarinet.",
+            "My boss is a crab who loves money.",
+            "My villain is a tiny plankton.",
+            "My hero has a pet snail called Gary."
+          ],
+          "decoys": [
+            "The Fairly OddParents",
+            "Rugrats",
+            "Adventure Time"
+          ]
+        },
+        {
+          "id": "en-bd-252",
+          "answer": "Mr. Bean",
+          "clues": [
+            "My hero appeared at the London 2012 Olympics opening.",
+            "Only 15 episodes of my first series were made.",
+            "My hero drives a little green Mini.",
+            "My hero's best friend is a teddy bear.",
+            "I'm the comedy about a strange man who hardly speaks."
+          ],
+          "secrets": [
+            "I'm a TV series.",
+            "I'm from Britain.",
+            "Rowan Atkinson stars in me."
+          ],
+          "hard": [
+            "I first aired in 1990.",
+            "My hero wears a brown jacket and a thin tie.",
+            "My hero later got two films and a cartoon.",
+            "My hero falls from the sky at the start of each show."
+          ],
+          "decoys": [
+            "Johnny English",
+            "Blackadder",
+            "Shaun the Sheep"
+          ]
+        },
+        {
+          "id": "en-bd-253",
+          "answer": "Money Heist",
+          "clues": [
+            "My first channel was about to cancel me before Netflix took me.",
+            "My robbers sing the Italian song 'Bella Ciao'.",
+            "My robbers are named after cities like Tokyo and Berlin.",
+            "My gang wears red overalls and Dalí masks.",
+            "I'm the Spanish series about the Professor's big robbery."
+          ],
+          "secrets": [
+            "I'm a TV series.",
+            "I'm from Spain.",
+            "My first robbery is at Spain's Royal Mint."
+          ],
+          "hard": [
+            "My story is told by a robber called Tokyo.",
+            "My second big robbery is at the Bank of Spain.",
+            "My Spanish name means 'the house of paper'.",
+            "One of my robbers got his own spin-off series."
+          ],
+          "decoys": [
+            "Berlin",
+            "Squid Game",
+            "Elite"
+          ]
+        },
+        {
+          "id": "en-bd-254",
+          "answer": "Game of Thrones",
+          "clues": [
+            "Much of my filming was in Northern Ireland and Croatia.",
+            "I'm based on books called 'A Song of Ice and Fire'.",
+            "My houses fight for a chair made of swords.",
+            "My famous saying is 'Winter is coming'.",
+            "I'm the HBO fantasy series about dragons and the Iron Throne."
+          ],
+          "secrets": [
+            "I'm a TV series.",
+            "My story happens in a land called Westeros.",
+            "I ran from 2011 to 2019."
+          ],
+          "hard": [
+            "My queen has three dragons.",
+            "A huge wall of ice guards my north.",
+            "My prequel is about House Targaryen.",
+            "My final season made many fans angry."
+          ],
+          "decoys": [
+            "House of the Dragon",
+            "The Witcher",
+            "Vikings"
+          ]
+        },
+        {
+          "id": "en-bd-255",
+          "answer": "Stranger Things",
+          "clues": [
+            "My creators are twin brothers.",
+            "I made an old Kate Bush song a hit again in 2022.",
+            "My monster from another world is called the Demogorgon.",
+            "A girl called Eleven has strange powers in me.",
+            "I'm the Netflix series about kids and the Upside Down."
+          ],
+          "secrets": [
+            "I'm a TV series.",
+            "My story is set in the 1980s.",
+            "My kids ride bikes around their small town."
+          ],
+          "hard": [
+            "My town is Hawkins, Indiana.",
+            "My hero girl loves frozen waffles.",
+            "A Christmas-lights wall speaks to a mother in me.",
+            "I first came out in 2016."
+          ],
+          "decoys": [
+            "Dark",
+            "The Umbrella Academy",
+            "Wednesday"
+          ]
+        }
+      ]
     }
   ]
 }
