@@ -5551,6 +5551,384 @@
             "Kilimanjaro",
             "Vesuvius"
           ]
+        },
+        {
+          "id": "en-bd-451",
+          "answer": "Sahara",
+          "clues": [
+            "About 6,000 years ago, parts of me were green with lakes.",
+            "Snow has fallen on me a few times.",
+            "My dust blows across the ocean and feeds the Amazon.",
+            "I'm about the size of the USA.",
+            "I'm the biggest hot desert in the world, in North Africa."
+          ],
+          "secrets": [
+            "I'm a desert.",
+            "I'm in Africa.",
+            "I'm very hot."
+          ],
+          "hard": [
+            "Tuareg people travel across me.",
+            "My name comes from the Arabic word for desert.",
+            "I stretch across more than ten countries.",
+            "Only about a quarter of me is sand dunes."
+          ],
+          "decoys": [
+            "Kalahari",
+            "Gobi Desert",
+            "Arabian Desert"
+          ]
+        },
+        {
+          "id": "en-bd-452",
+          "answer": "Nile",
+          "clues": [
+            "Scientists still argue whether I or the Amazon am longer.",
+            "My two main branches meet in Khartoum.",
+            "My yearly flood made Egypt's farmland rich.",
+            "Lake Victoria is one of my sources.",
+            "I'm the long river that flows through Egypt."
+          ],
+          "secrets": [
+            "I'm a river.",
+            "I'm in Africa.",
+            "I'm very long."
+          ],
+          "hard": [
+            "I flow north into the Mediterranean.",
+            "The Aswan High Dam holds me back.",
+            "My Blue branch starts in Ethiopia.",
+            "Feluccas sail on me."
+          ],
+          "decoys": [
+            "Congo River",
+            "Niger River",
+            "Euphrates"
+          ]
+        },
+        {
+          "id": "en-bd-453",
+          "answer": "Amazon rainforest",
+          "clues": [
+            "About one in ten known species lives in me.",
+            "Pink dolphins swim in my rivers.",
+            "People call me the lungs of the planet.",
+            "Most of me is in Brazil.",
+            "I'm the biggest rainforest in the world, in South America."
+          ],
+          "secrets": [
+            "I'm a forest.",
+            "I'm in South America.",
+            "I'm very green."
+          ],
+          "hard": [
+            "Jaguars and sloths live in me.",
+            "Hundreds of native peoples live in me.",
+            "Fires and logging threaten me.",
+            "I spread across nine countries."
+          ],
+          "decoys": [
+            "Congo rainforest",
+            "Borneo rainforest",
+            "Daintree rainforest"
+          ]
+        },
+        {
+          "id": "en-bd-454",
+          "answer": "Antarctica",
+          "clues": [
+            "I have no time zone of my own.",
+            "Some of my valleys haven't seen rain for about two million years.",
+            "About 90% of the world's ice is on me.",
+            "No country owns me; a treaty protects me.",
+            "I'm the frozen continent at the South Pole."
+          ],
+          "secrets": [
+            "I'm a continent.",
+            "I'm very cold.",
+            "I'm covered in ice."
+          ],
+          "hard": [
+            "Penguins live on me.",
+            "Scientists live in research stations on me.",
+            "The coldest temperature on Earth was recorded on me.",
+            "I'm technically the biggest desert in the world."
+          ],
+          "decoys": [
+            "Arctic",
+            "Greenland",
+            "Siberia"
+          ]
+        },
+        {
+          "id": "en-bd-455",
+          "answer": "Maldives",
+          "clues": [
+            "My government once held a cabinet meeting underwater.",
+            "My highest natural point is only about 2.4 metres above the sea.",
+            "I'm made of about 1,200 coral islands.",
+            "Many of my hotels are huts built over the water.",
+            "I'm the island country in the Indian Ocean famous for honeymoons."
+          ],
+          "secrets": [
+            "I'm a country.",
+            "I'm in Asia.",
+            "I'm made of islands."
+          ],
+          "hard": [
+            "My capital is Malé.",
+            "I'm the lowest-lying country in the world.",
+            "Rising seas threaten me.",
+            "Most of my people are Muslim."
+          ],
+          "decoys": [
+            "Seychelles",
+            "Mauritius",
+            "Bali"
+          ]
+        },
+        {
+          "id": "en-bd-456",
+          "answer": "Iceland",
+          "clues": [
+            "I have no army.",
+            "Nearly all my electricity comes from water and underground heat.",
+            "No mosquitoes live in me.",
+            "Volcanoes and glaciers sit side by side on me.",
+            "I'm the North Atlantic island country of fire and ice."
+          ],
+          "secrets": [
+            "I'm a country.",
+            "I'm in Europe.",
+            "I'm an island."
+          ],
+          "hard": [
+            "My capital is Reykjavík.",
+            "My football fans do a famous 'thunder clap'.",
+            "The Northern Lights dance over me.",
+            "My Blue Lagoon is a famous hot pool."
+          ],
+          "decoys": [
+            "Greenland",
+            "Norway",
+            "Faroe Islands"
+          ]
+        },
+        {
+          "id": "en-bd-457",
+          "answer": "Switzerland",
+          "clues": [
+            "I have four official languages.",
+            "My flag is one of only two square national flags.",
+            "I stayed neutral in both World Wars.",
+            "The Red Cross was founded in me.",
+            "I'm the European country famous for the Alps, chocolate and watches."
+          ],
+          "secrets": [
+            "I'm a country.",
+            "I'm in Europe.",
+            "I'm mountainous."
+          ],
+          "hard": [
+            "My capital is Bern.",
+            "FIFA's headquarters is in me.",
+            "My flag is a white cross on red.",
+            "Geneva and Zurich are my cities."
+          ],
+          "decoys": [
+            "Austria",
+            "Liechtenstein",
+            "Luxembourg"
+          ]
+        },
+        {
+          "id": "en-bd-458",
+          "answer": "Egypt",
+          "clues": [
+            "I have more people than any other Arab country.",
+            "My canal joins the Mediterranean and the Red Sea.",
+            "About 95% of my people live close to one river.",
+            "My people call me 'the mother of the world'.",
+            "I'm the country of the pyramids and the pharaohs."
+          ],
+          "secrets": [
+            "I'm a country.",
+            "I'm in Africa.",
+            "I'm very old."
+          ],
+          "hard": [
+            "My capital is Cairo.",
+            "My national team is called the Pharaohs.",
+            "Mohamed Salah is from me.",
+            "Most of me is desert."
+          ],
+          "decoys": [
+            "Sudan",
+            "Libya",
+            "Tunisia"
+          ]
+        },
+        {
+          "id": "en-bd-459",
+          "answer": "Morocco",
+          "clues": [
+            "The oldest university still running is in my city of Fez.",
+            "I was the first country to recognise the USA.",
+            "At my closest point I'm only about 14 km from Europe.",
+            "In 2022 my team became the first African side in a World Cup semi-final.",
+            "I'm the North African kingdom of Marrakesh and the Atlas Mountains."
+          ],
+          "secrets": [
+            "I'm a country.",
+            "I'm in Africa.",
+            "I'm by the sea."
+          ],
+          "hard": [
+            "My capital is Rabat.",
+            "Couscous is my famous Friday dish.",
+            "My team is called the Atlas Lions.",
+            "I'll co-host the 2030 World Cup."
+          ],
+          "decoys": [
+            "Algeria",
+            "Tunisia",
+            "Mauritania"
+          ]
+        },
+        {
+          "id": "en-bd-460",
+          "answer": "India",
+          "clues": [
+            "Chess and the number zero have roots in me.",
+            "I have more people than any other country.",
+            "My film industry makes the most films every year.",
+            "The Taj Mahal is in me.",
+            "I'm the huge South Asian country of curry and cricket."
+          ],
+          "secrets": [
+            "I'm a country.",
+            "I'm in Asia.",
+            "I'm huge."
+          ],
+          "hard": [
+            "My capital is New Delhi.",
+            "Cows wander freely in my streets.",
+            "I have 22 official languages.",
+            "Bollywood is in me."
+          ],
+          "decoys": [
+            "Pakistan",
+            "Bangladesh",
+            "Sri Lanka"
+          ]
+        },
+        {
+          "id": "en-bd-461",
+          "answer": "Australia",
+          "clues": [
+            "I have more than 10,000 beaches.",
+            "My capital was built because two big cities couldn't agree.",
+            "I'm both a country and a continent.",
+            "Kangaroos and koalas live wild only in me.",
+            "I'm the giant island country 'down under'."
+          ],
+          "secrets": [
+            "I'm a country.",
+            "I'm an island.",
+            "I'm in the south of the world."
+          ],
+          "hard": [
+            "My capital is Canberra.",
+            "The Great Barrier Reef is off my coast.",
+            "Uluru, a giant red rock, sits in my middle.",
+            "Sydney is my biggest city."
+          ],
+          "decoys": [
+            "New Zealand",
+            "Papua New Guinea",
+            "Indonesia"
+          ]
+        },
+        {
+          "id": "en-bd-462",
+          "answer": "Mexico",
+          "clues": [
+            "My capital is slowly sinking into an old lake bed.",
+            "Chocolate, chillies and corn were first grown in me.",
+            "I'm the first country to host three men's World Cups.",
+            "Day of the Dead is my famous festival.",
+            "I'm the country of tacos, sombreros and mariachi."
+          ],
+          "secrets": [
+            "I'm a country.",
+            "I'm in North America.",
+            "I'm hot."
+          ],
+          "hard": [
+            "The pyramid of Chichén Itzá is in me.",
+            "My capital has the same name as me.",
+            "The Aztecs built their capital in me.",
+            "I'm just south of the USA."
+          ],
+          "decoys": [
+            "Guatemala",
+            "Colombia",
+            "Peru"
+          ]
+        },
+        {
+          "id": "en-bd-463",
+          "answer": "Greece",
+          "clues": [
+            "I have about 6,000 islands.",
+            "The marathon race is named after one of my towns.",
+            "The first modern Olympics were held in me in 1896.",
+            "Zeus and the old gods lived on my Mount Olympus.",
+            "I'm the country of the Parthenon and ancient myths."
+          ],
+          "secrets": [
+            "I'm a country.",
+            "I'm in Europe.",
+            "I'm by the sea."
+          ],
+          "hard": [
+            "My capital is Athens.",
+            "Democracy was born in me.",
+            "My Santorini has white houses with blue domes.",
+            "Feta cheese comes from me."
+          ],
+          "decoys": [
+            "Cyprus",
+            "Italy",
+            "Malta"
+          ]
+        },
+        {
+          "id": "en-bd-464",
+          "answer": "Canada",
+          "clues": [
+            "I have more lakes than the rest of the world combined.",
+            "I have the longest coastline of any country.",
+            "Basketball was invented by a man born in me.",
+            "A maple leaf is on my flag.",
+            "I'm the huge cold country north of the USA."
+          ],
+          "secrets": [
+            "I'm a country.",
+            "I'm in North America.",
+            "I'm cold."
+          ],
+          "hard": [
+            "My capital is Ottawa.",
+            "I'm the second-biggest country by area.",
+            "Ice hockey is my favourite sport.",
+            "I co-hosted the 2026 World Cup."
+          ],
+          "decoys": [
+            "United States",
+            "Alaska",
+            "Greenland"
+          ]
         }
       ]
     },
