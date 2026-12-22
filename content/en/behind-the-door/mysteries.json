@@ -6520,6 +6520,546 @@
             "The Umbrella Academy",
             "Wednesday"
           ]
+        },
+        {
+          "id": "en-bd-256",
+          "answer": "Avatar",
+          "clues": [
+            "My director waited years for the technology to make me.",
+            "My language was invented by a language professor.",
+            "My hero is a soldier who can't walk, until he gets a new body.",
+            "My tall blue people are called the Na'vi.",
+            "I'm James Cameron's film set on the moon Pandora."
+          ],
+          "secrets": [
+            "I'm a film.",
+            "I'm best watched in 3D.",
+            "I came out in 2009."
+          ],
+          "hard": [
+            "I'm the highest-earning film of all time.",
+            "My people ride flying creatures.",
+            "My humans want a rare metal from the forest.",
+            "My sequel 'The Way of Water' came out in 2022."
+          ],
+          "decoys": [
+            "Dune",
+            "Interstellar",
+            "Prometheus"
+          ]
+        },
+        {
+          "id": "en-bd-257",
+          "answer": "Frozen",
+          "clues": [
+            "I'm loosely based on 'The Snow Queen' by Hans Christian Andersen.",
+            "My kingdom is called Arendelle.",
+            "My snowman loves the idea of summer.",
+            "My song 'Let It Go' was sung everywhere in 2014.",
+            "I'm the Disney film about Elsa and Anna."
+          ],
+          "secrets": [
+            "I'm a film.",
+            "I'm a cartoon film.",
+            "I came out in 2013."
+          ],
+          "hard": [
+            "My queen can make ice and snow with her hands.",
+            "My sisters are princesses.",
+            "My snowman is called Olaf.",
+            "My sequel took the sisters into an enchanted forest."
+          ],
+          "decoys": [
+            "Tangled",
+            "Moana",
+            "Encanto"
+          ]
+        },
+        {
+          "id": "en-bd-258",
+          "answer": "Toy Story",
+          "clues": [
+            "I was the first feature film made fully by computer.",
+            "My studio was once owned by Steve Jobs.",
+            "My cowboy gets jealous of a new space ranger.",
+            "Tom Hanks voices my cowboy Woody.",
+            "I'm the Pixar film about toys that come alive."
+          ],
+          "secrets": [
+            "I'm a film.",
+            "I'm a cartoon film.",
+            "I came out in 1995."
+          ],
+          "hard": [
+            "My toys belong to a boy called Andy.",
+            "My space ranger says 'To infinity and beyond!'.",
+            "My song is 'You've Got a Friend in Me'.",
+            "I've had four films so far."
+          ],
+          "decoys": [
+            "Cars",
+            "Monsters, Inc.",
+            "The Incredibles"
+          ]
+        },
+        {
+          "id": "en-bd-259",
+          "answer": "Finding Nemo",
+          "clues": [
+            "My makers studied real fish at aquariums and on dives.",
+            "My shark group promises that 'fish are friends, not food'.",
+            "My lost hero ends up in a dentist's fish tank in Sydney.",
+            "My forgetful blue fish says 'Just keep swimming'.",
+            "I'm the Pixar film about a clownfish looking for his son."
+          ],
+          "secrets": [
+            "I'm a film.",
+            "I'm a cartoon film.",
+            "I came out in 2003."
+          ],
+          "hard": [
+            "My story happens in the ocean.",
+            "My surfer-style turtles ride an ocean current.",
+            "My little hero has one small fin.",
+            "My forgetful fish got her own film in 2016."
+          ],
+          "decoys": [
+            "Finding Dory",
+            "Shark Tale",
+            "The Little Mermaid"
+          ]
+        },
+        {
+          "id": "en-bd-260",
+          "answer": "Jurassic Park",
+          "clues": [
+            "My scientists found blood in a mosquito trapped in amber.",
+            "I'm based on a novel by Michael Crichton.",
+            "My park is on the island of Isla Nublar.",
+            "A glass of water ripples as a giant comes closer.",
+            "I'm Steven Spielberg's 1993 dinosaur film."
+          ],
+          "secrets": [
+            "I'm a film.",
+            "I'm about dinosaurs.",
+            "My park's power goes off during a storm."
+          ],
+          "hard": [
+            "My T. rex roars at the end.",
+            "My clever raptors can open doors.",
+            "I've had many sequels, called 'World'.",
+            "My park's owner says he 'spared no expense'."
+          ],
+          "decoys": [
+            "Jurassic World",
+            "King Kong",
+            "Godzilla"
+          ]
+        },
+        {
+          "id": "en-bd-261",
+          "answer": "Home Alone",
+          "clues": [
+            "My hero's family flies to Paris without him.",
+            "My burglars call themselves the 'Wet Bandits'.",
+            "My boy hero sets traps all over his house.",
+            "My hero screams with his hands on his cheeks.",
+            "I'm the Christmas film about Kevin, left behind at home."
+          ],
+          "secrets": [
+            "I'm a film.",
+            "I'm a comedy.",
+            "I came out in 1990."
+          ],
+          "hard": [
+            "My story happens at Christmas.",
+            "Macaulay Culkin stars in me.",
+            "My house is near Chicago.",
+            "My hero gets lost in New York in my sequel."
+          ],
+          "decoys": [
+            "Dennis the Menace",
+            "Baby's Day Out",
+            "Elf"
+          ]
+        },
+        {
+          "id": "en-bd-262",
+          "answer": "Spider-Man",
+          "clues": [
+            "Stan Lee and Steve Ditko created me in 1962.",
+            "My uncle taught me that great power brings great responsibility.",
+            "I'm a teenager from Queens, New York.",
+            "A radioactive spider bite gave me my powers.",
+            "I'm Peter Parker, the hero who swings between buildings."
+          ],
+          "secrets": [
+            "I'm a superhero.",
+            "I wear a red and blue suit.",
+            "I shoot webs from my wrists."
+          ],
+          "hard": [
+            "My Aunt May raised me.",
+            "Tobey Maguire, Andrew Garfield and Tom Holland have played me.",
+            "My enemies include Doctor Octopus and the Green Goblin.",
+            "I take photos for a newspaper."
+          ],
+          "decoys": [
+            "Batman",
+            "Iron Man",
+            "Ant-Man"
+          ]
+        },
+        {
+          "id": "en-bd-263",
+          "answer": "Forrest Gump",
+          "clues": [
+            "My hero becomes a shrimp boat captain.",
+            "My hero meets presidents and plays ping-pong in China.",
+            "My hero runs across America for over three years.",
+            "My hero says life is like a box of chocolates.",
+            "I'm the 1994 film with Tom Hanks waiting at a bus stop."
+          ],
+          "secrets": [
+            "I'm a film.",
+            "I won the Oscar for Best Picture.",
+            "My hero's childhood love is called Jenny."
+          ],
+          "hard": [
+            "My hero wore leg braces as a boy.",
+            "My hero tells his life story to strangers.",
+            "My hero fights in Vietnam.",
+            "I'm based on a 1986 novel."
+          ],
+          "decoys": [
+            "Cast Away",
+            "The Green Mile",
+            "Big"
+          ]
+        },
+        {
+          "id": "en-bd-264",
+          "answer": "The Matrix",
+          "clues": [
+            "My green falling code was made from sushi recipes.",
+            "My directors are the Wachowski sisters.",
+            "My hero must choose between a red pill and a blue pill.",
+            "I made 'bullet time' slow motion famous.",
+            "I'm the 1999 film where Keanu Reeves plays Neo."
+          ],
+          "secrets": [
+            "I'm a film.",
+            "I'm science fiction.",
+            "My world is a computer simulation."
+          ],
+          "hard": [
+            "My hero learns kung fu in seconds.",
+            "My mentor is called Morpheus.",
+            "My agents wear black suits and sunglasses.",
+            "My fourth film came out in 2021."
+          ],
+          "decoys": [
+            "Inception",
+            "John Wick",
+            "Tron"
+          ]
+        },
+        {
+          "id": "en-bd-265",
+          "answer": "Shrek",
+          "clues": [
+            "I won the first ever Oscar for Best Animated Feature.",
+            "My lord is very short and lives in a huge castle.",
+            "Eddie Murphy voices my talking donkey.",
+            "My princess turns into an ogre at night.",
+            "I'm the DreamWorks film about a green ogre in a swamp."
+          ],
+          "secrets": [
+            "I'm a film.",
+            "I'm a cartoon film.",
+            "I came out in 2001."
+          ],
+          "hard": [
+            "My hero wants fairy-tale creatures out of his swamp.",
+            "My hero says ogres are like onions.",
+            "A cat in boots joins my second film.",
+            "Mike Myers voices my hero."
+          ],
+          "decoys": [
+            "Puss in Boots",
+            "Ice Age",
+            "Madagascar"
+          ]
+        },
+        {
+          "id": "en-bd-266",
+          "answer": "Al-Kabeer Awi",
+          "clues": [
+            "My hero's twin brother grew up in America.",
+            "My story is set in a village called Al-Mazareeta.",
+            "My first season aired in Ramadan 2010.",
+            "One actor plays both twin brothers in me.",
+            "I'm the Egyptian comedy series starring Ahmed Mekky."
+          ],
+          "secrets": [
+            "I'm a TV series.",
+            "I'm a comedy.",
+            "I'm set in Upper Egypt."
+          ],
+          "hard": [
+            "My hero is the village mayor.",
+            "My name means 'very big'.",
+            "My twin speaks Arabic with a funny American accent.",
+            "I've had many seasons over more than ten years."
+          ],
+          "decoys": [
+            "Lahfa",
+            "Nelly & Sherihan",
+            "Afareet Adly Allam"
+          ]
+        },
+        {
+          "id": "en-bd-267",
+          "answer": "Raafat Al-Haggan",
+          "clues": [
+            "My hero lived abroad as David Charles Samhon.",
+            "Ammar El Sherei wrote my famous music.",
+            "My first part aired in 1988.",
+            "I'm based on a real Egyptian spy.",
+            "I'm the Egyptian spy series starring Mahmoud Abdel Aziz."
+          ],
+          "secrets": [
+            "I'm a TV series.",
+            "I'm from Egypt.",
+            "My hero works for Egyptian intelligence."
+          ],
+          "hard": [
+            "I have three parts.",
+            "My hero hides his real name for years.",
+            "Streets went quiet when I was on TV.",
+            "My hero's real name was Refaat Al-Gammal."
+          ],
+          "decoys": [
+            "Dumou' fi 'Uyun Waqiha",
+            "Al-Ikhtiyar",
+            "Al-Sou'oud ila Al-Hawiya"
+          ]
+        },
+        {
+          "id": "en-bd-268",
+          "answer": "Layali Al-Helmeya",
+          "clues": [
+            "My writer was Osama Anwar Okasha.",
+            "My story runs from King Farouk's days to the 1990s.",
+            "Mohamed El Helw sang my theme song.",
+            "Salim Al-Baddry and Suleiman Ghanem are rivals in me.",
+            "I'm the Egyptian series named after an old Cairo district."
+          ],
+          "secrets": [
+            "I'm a TV series.",
+            "I'm from Egypt.",
+            "My first part aired in 1987."
+          ],
+          "hard": [
+            "I have five parts.",
+            "Yehia El-Fakharany stars in me.",
+            "My families' story covers many decades.",
+            "My name means 'nights of Helmeya'."
+          ],
+          "decoys": [
+            "Al-Shahd wal-Dumou'",
+            "Arabesque",
+            "Al-Raya Al-Bayda"
+          ]
+        },
+        {
+          "id": "en-bd-269",
+          "answer": "Al-Zeer Salem",
+          "clues": [
+            "My writer was the poet Mamdouh Adwan.",
+            "Hatem Ali directed me in 2000.",
+            "My story is the 40-year War of Basus.",
+            "My hero takes revenge after his brother Kulaib is killed.",
+            "I'm the Syrian epic series starring Salloum Haddad."
+          ],
+          "secrets": [
+            "I'm a TV series.",
+            "My story is set before Islam.",
+            "My hero is a poet and a warrior."
+          ],
+          "hard": [
+            "My story is about Arab tribes.",
+            "My hero's real name was Adi bin Rabi'a.",
+            "My hero demands his brother back alive.",
+            "My war started over a camel."
+          ],
+          "decoys": [
+            "Rabi' Qurtuba",
+            "Saqr Quraysh",
+            "Al-Taghreba Al-Falastiniya"
+          ]
+        },
+        {
+          "id": "en-bd-270",
+          "answer": "Darb Al-Zalaq",
+          "clues": [
+            "I first aired in 1977.",
+            "My brothers try one get-rich plan after another.",
+            "Abdulhussain Abdulredha stars in me.",
+            "Hussein bin Aqool is my famous hero.",
+            "I'm the classic Kuwaiti comedy series."
+          ],
+          "secrets": [
+            "I'm a TV series.",
+            "I'm a comedy.",
+            "I'm from Kuwait."
+          ],
+          "hard": [
+            "Saad Al-Faraj plays my hero's brother.",
+            "Every business my heroes start goes wrong.",
+            "People still quote my lines today.",
+            "My name means 'the slippery path'."
+          ],
+          "decoys": [
+            "Khalti Qamasha",
+            "Selfie",
+            "Tash Ma Tash"
+          ]
+        },
+        {
+          "id": "en-bd-271",
+          "answer": "Wadjda",
+          "clues": [
+            "My director gave orders from inside a van while filming.",
+            "I was the first feature film shot entirely in Saudi Arabia.",
+            "My director was Saudi Arabia's first female feature director.",
+            "My hero enters a Quran contest to win prize money.",
+            "I'm the Saudi film about a girl who wants a green bicycle."
+          ],
+          "secrets": [
+            "I'm a film.",
+            "I'm from Saudi Arabia.",
+            "My hero is a ten-year-old girl."
+          ],
+          "hard": [
+            "My story is set in Riyadh.",
+            "I came out in 2012.",
+            "My director is Haifaa al-Mansour.",
+            "My hero wants to race a boy in her street."
+          ],
+          "decoys": [
+            "Barakah Meets Barakah",
+            "The Perfect Candidate",
+            "Hajjan"
+          ]
+        },
+        {
+          "id": "en-bd-272",
+          "answer": "Theeb",
+          "clues": [
+            "My actors were Bedouins who had never acted before.",
+            "My story is set in the Hijaz in 1916.",
+            "I was nominated for an Oscar.",
+            "I was filmed in Wadi Rum.",
+            "I'm the Jordanian film about a Bedouin boy in the desert."
+          ],
+          "secrets": [
+            "I'm a film.",
+            "I'm from Jordan.",
+            "My hero is a young boy."
+          ],
+          "hard": [
+            "My name means 'wolf'.",
+            "My hero guides a British officer with his brother.",
+            "My director is Naji Abu Nowar.",
+            "I came out in 2014."
+          ],
+          "decoys": [
+            "Captain Abu Raed",
+            "Inshallah a Boy",
+            "Farha"
+          ]
+        },
+        {
+          "id": "en-bd-273",
+          "answer": "Capernaum",
+          "clues": [
+            "My young star was a real Syrian refugee boy.",
+            "I won the Jury Prize at Cannes in 2018.",
+            "I was nominated for an Oscar.",
+            "My boy hero sues his parents for giving him life.",
+            "I'm Nadine Labaki's film about a boy in the streets of Beirut."
+          ],
+          "secrets": [
+            "I'm a film.",
+            "I'm from Lebanon.",
+            "My hero is about 12 years old."
+          ],
+          "hard": [
+            "My hero looks after a baby on his own.",
+            "My name comes from a word for chaos.",
+            "Most of my actors played people like themselves.",
+            "My boy hero is called Zain."
+          ],
+          "decoys": [
+            "Caramel",
+            "Where Do We Go Now?",
+            "The Insult"
+          ]
+        },
+        {
+          "id": "en-bd-274",
+          "answer": "The Yacoubian Building",
+          "clues": [
+            "I was the most expensive Egyptian film when I came out.",
+            "I'm based on a novel by Alaa Al Aswany.",
+            "My story happens in one old building in downtown Cairo.",
+            "Adel Imam plays an ageing aristocrat in me.",
+            "I'm the 2006 Egyptian film named after an apartment block."
+          ],
+          "secrets": [
+            "I'm a film.",
+            "I'm from Egypt.",
+            "Many stars appear in me."
+          ],
+          "hard": [
+            "My building is a real one on a Cairo street.",
+            "Some of my characters live in rooms on the roof.",
+            "My novel was a best-seller across the Arab world.",
+            "Nour El-Sherif and Yousra also star in me."
+          ],
+          "decoys": [
+            "Al-Irhab wal-Kabab",
+            "The Blue Elephant",
+            "Hassan wa Morcos"
+          ]
+        },
+        {
+          "id": "en-bd-275",
+          "answer": "Sah El Nom",
+          "clues": [
+            "My hotel is the main setting of my story.",
+            "Husni Al-Borazan and Ghawar are rivals in me.",
+            "Nihad Qalai wrote me and also acted in me.",
+            "Duraid Lahham plays the trickster Ghawar al-Toshe.",
+            "I'm the classic Syrian comedy named after a 'good morning' phrase."
+          ],
+          "secrets": [
+            "I'm a TV series.",
+            "I'm a comedy.",
+            "I'm from Syria."
+          ],
+          "hard": [
+            "I was filmed in black and white.",
+            "My heroes compete for the love of Fatoum.",
+            "My trickster hero clatters around in wooden clogs.",
+            "I first aired in the early 1970s."
+          ],
+          "decoys": [
+            "Maraya",
+            "Day'aa Day'aa",
+            "Bab Al-Hara"
+          ]
         }
       ]
     }
