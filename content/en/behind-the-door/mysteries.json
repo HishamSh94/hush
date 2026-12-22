@@ -1624,6 +1624,519 @@
             "Blaise Matuidi",
             "Paul Pogba"
           ]
+        },
+        {
+          "id": "en-bd-676",
+          "answer": "Ferenc Puskás",
+          "clues": [
+            "I played for two national teams: Hungary and Spain.",
+            "I scored four goals in the 1960 European Cup final.",
+            "People called me 'the Galloping Major'.",
+            "FIFA's award for the best goal of the year is named after me.",
+            "I'm the Hungarian legend who starred for Real Madrid."
+          ],
+          "secrets": [
+            "I'm a forward.",
+            "I'm Hungarian.",
+            "I played in the 1950s and 1960s."
+          ],
+          "hard": [
+            "Hungary's national stadium is named after me.",
+            "I had a magic left foot.",
+            "We lost the 1954 World Cup final to West Germany.",
+            "I scored more than 80 goals for my country."
+          ],
+          "decoys": [
+            "Sándor Kocsis",
+            "Alfredo Di Stéfano",
+            "Eusébio"
+          ]
+        },
+        {
+          "id": "en-bd-677",
+          "answer": "Alfredo Di Stéfano",
+          "clues": [
+            "I played for Argentina, Colombia and Spain, but never at a World Cup.",
+            "Kidnappers in Venezuela once took me and let me go after two days.",
+            "They called me 'the Blond Arrow'.",
+            "I scored in five European Cup finals in a row.",
+            "I'm the Argentine-born legend of Real Madrid in the 1950s."
+          ],
+          "secrets": [
+            "I'm a forward.",
+            "I was born in Argentina.",
+            "I played in the 1950s and 1960s."
+          ],
+          "hard": [
+            "Real Madrid's training stadium is named after me.",
+            "I won five European Cups with Real Madrid.",
+            "I won the Ballon d'Or twice.",
+            "I later coached Real Madrid and Valencia."
+          ],
+          "decoys": [
+            "Ferenc Puskás",
+            "Raymond Kopa",
+            "Francisco Gento"
+          ]
+        },
+        {
+          "id": "en-bd-678",
+          "answer": "Eusébio",
+          "clues": [
+            "I scored four goals against North Korea after we were 3-0 down.",
+            "I was born in Mozambique.",
+            "I was top scorer at the 1966 World Cup with nine goals.",
+            "People called me 'the Black Panther'.",
+            "I'm the Portuguese legend of Benfica."
+          ],
+          "secrets": [
+            "I'm a forward.",
+            "I played for Portugal.",
+            "I played in the 1960s."
+          ],
+          "hard": [
+            "A statue of me stands at Benfica's stadium.",
+            "I won the Ballon d'Or in 1965.",
+            "I won the European Cup in 1962.",
+            "I scored over 600 goals for Benfica."
+          ],
+          "decoys": [
+            "Mário Coluna",
+            "Paulo Futre",
+            "José Torres"
+          ]
+        },
+        {
+          "id": "en-bd-679",
+          "answer": "Garrincha",
+          "clues": [
+            "My nickname is the name of a small brown bird.",
+            "My legs were bent, and one was shorter than the other.",
+            "Brazil never lost a match when I played alongside Pelé.",
+            "I led Brazil to the 1962 World Cup when Pelé was injured.",
+            "I'm the Brazilian winger known as 'the Joy of the People'."
+          ],
+          "secrets": [
+            "I'm a winger.",
+            "I'm Brazilian.",
+            "I played in the 1950s and 1960s."
+          ],
+          "hard": [
+            "I won the World Cup twice.",
+            "I played most of my career for Botafogo.",
+            "I loved to dribble past the same defender again and again.",
+            "A stadium in Brasília is named after me."
+          ],
+          "decoys": [
+            "Didi",
+            "Jairzinho",
+            "Zagallo"
+          ]
+        },
+        {
+          "id": "en-bd-680",
+          "answer": "Lev Yashin",
+          "clues": [
+            "I also played ice hockey in goal for my club.",
+            "I'm said to have saved about 150 penalties.",
+            "I always dressed all in black, so they called me 'the Black Spider'.",
+            "I'm the only goalkeeper to win the Ballon d'Or.",
+            "I'm the legendary Soviet goalkeeper."
+          ],
+          "secrets": [
+            "I'm a goalkeeper.",
+            "I'm Russian.",
+            "I played in the 1950s and 1960s."
+          ],
+          "hard": [
+            "I played my whole career for Dynamo Moscow.",
+            "The Ballon d'Or prize for the best goalkeeper carries my name.",
+            "I won the first European Championship in 1960.",
+            "I won the Ballon d'Or in 1963."
+          ],
+          "decoys": [
+            "Gordon Banks",
+            "Dino Zoff",
+            "Rinat Dasayev"
+          ]
+        },
+        {
+          "id": "en-bd-681",
+          "answer": "George Best",
+          "clues": [
+            "Belfast's airport is named after me.",
+            "Fans called me 'the fifth Beatle' for my long hair.",
+            "I never played at a World Cup.",
+            "I won the European Cup and the Ballon d'Or in 1968.",
+            "I'm the Northern Irish winger who starred for Manchester United."
+          ],
+          "secrets": [
+            "I'm a winger.",
+            "I'm from Northern Ireland.",
+            "I played in the 1960s and 1970s."
+          ],
+          "hard": [
+            "I once scored six goals in one FA Cup match.",
+            "I later played in the USA.",
+            "I wore the number 7 shirt.",
+            "I was a star of 'Swinging London' style."
+          ],
+          "decoys": [
+            "Bobby Charlton",
+            "Denis Law",
+            "Ryan Giggs"
+          ]
+        },
+        {
+          "id": "en-bd-682",
+          "answer": "Bobby Charlton",
+          "clues": [
+            "I survived the Munich air crash in 1958.",
+            "My brother Jack also played in England's 1966 final.",
+            "I was famous for my thundering long shots.",
+            "I won the World Cup with England in 1966.",
+            "I'm the Manchester United and England legend of the 1960s."
+          ],
+          "secrets": [
+            "I'm a midfielder.",
+            "I'm English.",
+            "I played in the 1950s, 60s and 70s."
+          ],
+          "hard": [
+            "I won the Ballon d'Or in 1966.",
+            "I won the European Cup in 1968.",
+            "I was knighted.",
+            "A stand at Old Trafford is named after me."
+          ],
+          "decoys": [
+            "Bobby Moore",
+            "Geoff Hurst",
+            "Duncan Edwards"
+          ]
+        },
+        {
+          "id": "en-bd-683",
+          "answer": "Michel Platini",
+          "clues": [
+            "I scored nine goals at a single European Championship, in 1984.",
+            "I was famous for curling free kicks.",
+            "I later became president of UEFA.",
+            "I won three Ballons d'Or in a row, 1983 to 1985.",
+            "I'm the French playmaker who starred for Juventus."
+          ],
+          "secrets": [
+            "I'm a midfielder.",
+            "I'm French.",
+            "I played in the 1970s and 1980s."
+          ],
+          "hard": [
+            "I captained France to the Euro 1984 title.",
+            "My father was of Italian origin.",
+            "I won the European Cup with Juventus in 1985.",
+            "I wore the number 10."
+          ],
+          "decoys": [
+            "Zinedine Zidane",
+            "Jean Tigana",
+            "Alain Giresse"
+          ]
+        },
+        {
+          "id": "en-bd-684",
+          "answer": "Roberto Baggio",
+          "clues": [
+            "Fans rioted in Florence when I was sold to Juventus.",
+            "I'm a Buddhist.",
+            "My hairstyle gave me the nickname 'the Divine Ponytail'.",
+            "I missed the last penalty in the 1994 World Cup final.",
+            "I'm the Italian number 10 who won the Ballon d'Or in 1993."
+          ],
+          "secrets": [
+            "I'm a forward.",
+            "I'm Italian.",
+            "I played in the 1980s and 1990s."
+          ],
+          "hard": [
+            "I played for Juventus, Milan and Inter.",
+            "I scored in three World Cups.",
+            "I finished my career at Brescia.",
+            "I'm famous for my calm, clever passes."
+          ],
+          "decoys": [
+            "Alessandro Del Piero",
+            "Paolo Rossi",
+            "Gianfranco Zola"
+          ]
+        },
+        {
+          "id": "en-bd-685",
+          "answer": "Gerd Müller",
+          "clues": [
+            "My record of 85 goals in a calendar year stood for 40 years.",
+            "My record of 40 goals in one Bundesliga season stood until 2021.",
+            "I scored the winning goal in the 1974 World Cup final.",
+            "People called me 'Der Bomber'.",
+            "I'm the short, powerful German striker of Bayern Munich in the 1970s."
+          ],
+          "secrets": [
+            "I'm a striker.",
+            "I'm German.",
+            "I played in the 1960s and 1970s."
+          ],
+          "hard": [
+            "I scored 68 goals in 62 games for West Germany.",
+            "I won the Ballon d'Or in 1970.",
+            "I won three European Cups with Bayern.",
+            "Messi broke my calendar-year record in 2012."
+          ],
+          "decoys": [
+            "Karl-Heinz Rummenigge",
+            "Miroslav Klose",
+            "Uwe Seeler"
+          ]
+        },
+        {
+          "id": "en-bd-686",
+          "answer": "Lothar Matthäus",
+          "clues": [
+            "I was the first winner of FIFA's World Player of the Year award, in 1991.",
+            "I played in five World Cups.",
+            "I played 25 World Cup matches, a record for years.",
+            "I captained West Germany to the 1990 World Cup title.",
+            "I'm the German midfielder who won the Ballon d'Or in 1990."
+          ],
+          "secrets": [
+            "I'm a midfielder.",
+            "I'm German.",
+            "I played in the 1980s and 1990s."
+          ],
+          "hard": [
+            "I played for Bayern Munich and Inter Milan.",
+            "I moved back to defence late in my career.",
+            "I played 150 games for my country.",
+            "I'm now a TV football pundit."
+          ],
+          "decoys": [
+            "Jürgen Klinsmann",
+            "Andreas Brehme",
+            "Rudi Völler"
+          ]
+        },
+        {
+          "id": "en-bd-687",
+          "answer": "Dennis Bergkamp",
+          "clues": [
+            "My parents named me after Scottish striker Denis Law.",
+            "Fear of flying meant I travelled to away games by car or train.",
+            "They called me 'the Non-Flying Dutchman'.",
+            "My last-minute goal beat Argentina at the 1998 World Cup.",
+            "I'm the Dutch striker who starred for Arsenal."
+          ],
+          "secrets": [
+            "I'm a forward.",
+            "I'm Dutch.",
+            "I played in the 1990s and 2000s."
+          ],
+          "hard": [
+            "I started at Ajax.",
+            "A statue of me stands outside Arsenal's stadium.",
+            "I was part of Arsenal's unbeaten 'Invincibles'.",
+            "I had a magical first touch."
+          ],
+          "decoys": [
+            "Marc Overmars",
+            "Patrick Kluivert",
+            "Robin van Persie"
+          ]
+        },
+        {
+          "id": "en-bd-688",
+          "answer": "Ruud Gullit",
+          "clues": [
+            "I dedicated my 1987 Ballon d'Or to Nelson Mandela.",
+            "As Chelsea's player-manager, I won the 1997 FA Cup.",
+            "I scored a header in the Euro 1988 final.",
+            "I was famous for my long dreadlocks.",
+            "I'm the Dutch star who won European Cups with AC Milan."
+          ],
+          "secrets": [
+            "I'm a midfielder.",
+            "I'm Dutch.",
+            "I played in the 1980s and 1990s."
+          ],
+          "hard": [
+            "I captained the Netherlands to the Euro 1988 title.",
+            "I played with Van Basten and Rijkaard at Milan.",
+            "I could play almost any position.",
+            "I was born in Amsterdam."
+          ],
+          "decoys": [
+            "Frank Rijkaard",
+            "Clarence Seedorf",
+            "Edgar Davids"
+          ]
+        },
+        {
+          "id": "en-bd-689",
+          "answer": "Andriy Shevchenko",
+          "clues": [
+            "I scored the winning penalty in the 2003 Champions League final.",
+            "I took my Champions League medal to the grave of my first coach.",
+            "I later coached my country's national team.",
+            "I won the Ballon d'Or in 2004.",
+            "I'm the Ukrainian striker who starred for AC Milan."
+          ],
+          "secrets": [
+            "I'm a striker.",
+            "I'm Ukrainian.",
+            "I played in the 1990s and 2000s."
+          ],
+          "hard": [
+            "I started at Dynamo Kyiv.",
+            "I moved to Chelsea in 2006.",
+            "I'm Ukraine's all-time top scorer.",
+            "I scored twice against Sweden at Euro 2012."
+          ],
+          "decoys": [
+            "Sergei Rebrov",
+            "Hristo Stoichkov",
+            "Filippo Inzaghi"
+          ]
+        },
+        {
+          "id": "en-bd-690",
+          "answer": "Eric Cantona",
+          "clues": [
+            "After football, I became a film actor and singer.",
+            "I was banned for months for a kung-fu kick at a fan.",
+            "I always played with my collar turned up.",
+            "Manchester United fans called me 'King Eric'.",
+            "I'm the French striker who led Manchester United in the 1990s."
+          ],
+          "secrets": [
+            "I'm a forward.",
+            "I'm French.",
+            "I played in the 1980s and 1990s."
+          ],
+          "hard": [
+            "I wore the number 7 at United.",
+            "I won the league with Leeds before joining United.",
+            "I retired suddenly at 30.",
+            "I later played beach football for France."
+          ],
+          "decoys": [
+            "David Ginola",
+            "Jean-Pierre Papin",
+            "Thierry Henry"
+          ]
+        },
+        {
+          "id": "en-bd-691",
+          "answer": "Frank Lampard",
+          "clues": [
+            "My father played for West Ham, and so did I at first.",
+            "My 'ghost goal' against Germany in 2010 crossed the line but didn't count.",
+            "I later managed Chelsea twice.",
+            "I'm Chelsea's all-time top scorer, with 211 goals.",
+            "I'm the English midfielder who scored goals for Chelsea."
+          ],
+          "secrets": [
+            "I'm a midfielder.",
+            "I'm English.",
+            "I played in the 1990s, 2000s and 2010s."
+          ],
+          "hard": [
+            "I won the Champions League in 2012.",
+            "I wore the number 8.",
+            "I finished my career at New York City FC.",
+            "I won three Premier League titles."
+          ],
+          "decoys": [
+            "Steven Gerrard",
+            "Paul Scholes",
+            "Michael Ballack"
+          ]
+        },
+        {
+          "id": "en-bd-692",
+          "answer": "Gareth Bale",
+          "clues": [
+            "I started as a left-back at Southampton.",
+            "I celebrated goals by making a heart shape with my hands.",
+            "My overhead kick won the 2018 Champions League final.",
+            "I became the world's most expensive player in 2013.",
+            "I'm the Welsh winger who won five Champions Leagues with Real Madrid."
+          ],
+          "secrets": [
+            "I'm a winger.",
+            "I'm Welsh.",
+            "I played in the 2000s and 2010s."
+          ],
+          "hard": [
+            "I starred for Tottenham.",
+            "I'm Wales's all-time top scorer.",
+            "I led Wales to the Euro 2016 semi-finals.",
+            "I love playing golf."
+          ],
+          "decoys": [
+            "Ryan Giggs",
+            "Aaron Ramsey",
+            "Ian Rush"
+          ]
+        },
+        {
+          "id": "en-bd-693",
+          "answer": "Raúl",
+          "clues": [
+            "I came through Atlético Madrid's youth team before switching sides.",
+            "I celebrated goals by kissing my wedding ring.",
+            "I later played for Schalke and Al Sadd.",
+            "I wore the number 7 and captained Real Madrid.",
+            "I'm the Spanish striker who was Real Madrid's top scorer for years."
+          ],
+          "secrets": [
+            "I'm a striker.",
+            "I'm Spanish.",
+            "I played in the 1990s and 2000s."
+          ],
+          "hard": [
+            "I won three Champions Leagues.",
+            "I was Spain's top scorer until David Villa passed me.",
+            "I scored over 320 goals for Real Madrid.",
+            "I later coached Real Madrid's youth team."
+          ],
+          "decoys": [
+            "Fernando Morientes",
+            "Fernando Hierro",
+            "Guti"
+          ]
+        },
+        {
+          "id": "en-bd-694",
+          "answer": "Carles Puyol",
+          "clues": [
+            "I started as a goalkeeper in my village team.",
+            "I once handed the captain's armband to a teammate so he could lift a trophy.",
+            "My header beat Germany in the 2010 World Cup semi-final.",
+            "I was famous for my long curly hair.",
+            "I'm the tough Barcelona captain and defender."
+          ],
+          "secrets": [
+            "I'm a defender.",
+            "I'm Spanish.",
+            "I played in the 2000s."
+          ],
+          "hard": [
+            "I played my whole career for Barcelona.",
+            "I won the World Cup and Euro 2008.",
+            "I won three Champions Leagues.",
+            "I wore the number 5."
+          ],
+          "decoys": [
+            "Gerard Piqué",
+            "Rafael Márquez",
+            "Carlos Marchena"
+          ]
         }
       ]
     },
