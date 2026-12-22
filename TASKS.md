@@ -369,7 +369,7 @@ Players log in; the TV never does. The game is free for 2 players. One Pro playe
 - [ ] Privacy policy + terms updated for accounts and payments (before charging anyone); add the governing country
 - [x] Accounts switched on for everyone (owner, 2026-12-20): ACCOUNTS = 'on' in packages/shared/src/site.ts ('test' + push to go back).
       Home page no longer says "no sign-up". npm run dev still plays without accounts; npm run dev:accounts with them
-- [ ] Ask Cloudflare for more than 200 emails a day (dash.cloudflare.com/?to=/:account/limits-usage > Request increase)
+- [x] Cloudflare raised the email limit from 200 to 1,000 a day (owner, 2026-12-22); our own daily cap (codesPerDay) is also 1,000
 - [ ] See one emailed code arrive at an address that is not the owner's (Cloudflare allows any address; only the owner's were used so far)
 
 ## Phase 2 - Owner admin dashboard (owner 2026-12-16)
