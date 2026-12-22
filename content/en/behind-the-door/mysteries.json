@@ -9202,6 +9202,546 @@
             "green pepper",
             "celery"
           ]
+        },
+        {
+          "id": "en-bd-571",
+          "answer": "peanut",
+          "clues": [
+            "I'm not really a nut; I'm a legume like peas.",
+            "My flowers push down into the soil, so I grow underground.",
+            "George Washington Carver found hundreds of uses for me.",
+            "I'm ground up to make a famous spread.",
+            "I'm the cheap shelled snack you crack open at matches."
+          ],
+          "secrets": [
+            "I'm a snack.",
+            "I'm salty when roasted.",
+            "I grow in a shell."
+          ],
+          "hard": [
+            "Some people are dangerously allergic to me.",
+            "Cartoon elephants love me.",
+            "My butter goes with jelly in American sandwiches.",
+            "I'm roasted on street carts."
+          ],
+          "decoys": [
+            "cashew",
+            "almond",
+            "hazelnut"
+          ]
+        },
+        {
+          "id": "en-bd-572",
+          "answer": "pistachio",
+          "clues": [
+            "My shell splits open by itself when I'm ripe.",
+            "Piled up in huge amounts, I can heat up and catch fire on my own.",
+            "Iran and the USA grow most of me.",
+            "I'm green inside a beige shell.",
+            "I'm the green nut sprinkled on Arab sweets."
+          ],
+          "secrets": [
+            "I'm a nut.",
+            "I'm green.",
+            "I come in a shell."
+          ],
+          "hard": [
+            "Aleppo is famous for me.",
+            "My ice cream is green.",
+            "I'm sprinkled on knafeh.",
+            "Viral 'Dubai chocolate' is filled with my cream."
+          ],
+          "decoys": [
+            "almond",
+            "cashew",
+            "hazelnut"
+          ]
+        },
+        {
+          "id": "en-bd-573",
+          "answer": "almond",
+          "clues": [
+            "Wild bitter kinds of me contain poison.",
+            "My tree's blossoms are among the first each spring.",
+            "California grows most of the world's supply of me.",
+            "I can be made into a kind of 'milk'.",
+            "I'm the oval nut that marzipan is made from."
+          ],
+          "secrets": [
+            "I'm a nut.",
+            "I'm oval.",
+            "I'm brown."
+          ],
+          "hard": [
+            "Sugar-coated ones of me are given out at weddings.",
+            "In spring I'm eaten green and sour in the Levant.",
+            "I'm a cousin of the peach.",
+            "Thin slices of me go on top of cakes."
+          ],
+          "decoys": [
+            "hazelnut",
+            "cashew",
+            "apricot kernel"
+          ]
+        },
+        {
+          "id": "en-bd-574",
+          "answer": "corn",
+          "clues": [
+            "Each of my cobs has an even number of rows.",
+            "People in Mexico first grew me thousands of years ago.",
+            "Each of my silky hairs leads to one kernel.",
+            "The right kind of me pops when heated.",
+            "I'm the yellow cob eaten grilled or boiled."
+          ],
+          "secrets": [
+            "I'm yellow.",
+            "I grow on a cob.",
+            "I'm a grain."
+          ],
+          "hard": [
+            "Street sellers grill me in Egypt.",
+            "I'm ground to make tortillas.",
+            "My oil is used for frying.",
+            "Cows eat me too."
+          ],
+          "decoys": [
+            "wheat",
+            "barley",
+            "millet"
+          ]
+        },
+        {
+          "id": "en-bd-575",
+          "answer": "mushroom",
+          "clues": [
+            "I'm more closely related to animals than to plants.",
+            "The biggest living thing on Earth is a giant underground one of my family.",
+            "I grow from spores, not seeds.",
+            "Some of my wild kinds are deadly poisonous.",
+            "I'm the fungus with a cap and stem that goes on pizza."
+          ],
+          "secrets": [
+            "I'm a fungus.",
+            "I grow in damp, dark places.",
+            "I have a cap."
+          ],
+          "hard": [
+            "A plumber in a video game eats me to grow big.",
+            "Truffles are my expensive cousins.",
+            "I pop up in forests after rain.",
+            "I'm white or brown."
+          ],
+          "decoys": [
+            "truffle",
+            "yeast",
+            "seaweed"
+          ]
+        },
+        {
+          "id": "en-bd-576",
+          "answer": "chilli pepper",
+          "clues": [
+            "Birds can eat me without feeling the heat.",
+            "My heat is measured in Scoville units.",
+            "Milk calms my burn better than water.",
+            "Most of my heat is in my seeds and white ribs.",
+            "I'm the small hot pepper that burns your mouth."
+          ],
+          "secrets": [
+            "I'm hot.",
+            "I'm red or green.",
+            "I'm a vegetable."
+          ],
+          "hard": [
+            "Hot sauces are made from me.",
+            "Mexico and India love me.",
+            "Some of my kinds are called ghost or reaper.",
+            "Rubbing your eyes after touching me hurts."
+          ],
+          "decoys": [
+            "bell pepper",
+            "black pepper",
+            "paprika"
+          ]
+        },
+        {
+          "id": "en-bd-577",
+          "answer": "cinnamon",
+          "clues": [
+            "I was once worth more than silver.",
+            "I come from the inner bark of a tree.",
+            "Sri Lanka is famous for my finest kind.",
+            "I curl up into sticks as I dry.",
+            "I'm the sweet brown spice in rolls and rice pudding."
+          ],
+          "secrets": [
+            "I'm a spice.",
+            "I'm brown.",
+            "I smell sweet."
+          ],
+          "hard": [
+            "I'm sprinkled on sahlab.",
+            "Tea with me is warming.",
+            "Apple pie is spiced with me.",
+            "A viral challenge dared people to swallow a spoonful of me."
+          ],
+          "decoys": [
+            "nutmeg",
+            "cloves",
+            "cardamom"
+          ]
+        },
+        {
+          "id": "en-bd-578",
+          "answer": "vanilla",
+          "clues": [
+            "I'm the second most expensive spice after saffron.",
+            "On farms, each of my flowers must be pollinated by hand.",
+            "I come from a kind of orchid.",
+            "Madagascar grows most of me.",
+            "I'm the sweet flavour from dark pods, used in ice cream."
+          ],
+          "secrets": [
+            "I'm a flavour.",
+            "I smell sweet.",
+            "I come from a pod."
+          ],
+          "hard": [
+            "I'm one of the most popular ice cream flavours.",
+            "My extract is dark brown.",
+            "A 12-year-old enslaved boy found how to pollinate me by hand.",
+            "I'm used in cakes and custard."
+          ],
+          "decoys": [
+            "cardamom",
+            "caramel",
+            "cocoa"
+          ]
+        },
+        {
+          "id": "en-bd-579",
+          "answer": "salt",
+          "clues": [
+            "The word 'salary' may come from me.",
+            "Gandhi led a famous march against a tax on me.",
+            "The Dead Sea is full of me.",
+            "I'm made by drying seawater.",
+            "I'm the white seasoning in the shaker next to pepper."
+          ],
+          "secrets": [
+            "I'm white.",
+            "I'm in every kitchen.",
+            "I'm made of crystals."
+          ],
+          "hard": [
+            "Roads are covered with me in icy winters.",
+            "Too much of me raises blood pressure.",
+            "Pink kinds of me come from the Himalayas.",
+            "Arabs say sharing bread and me builds loyalty."
+          ],
+          "decoys": [
+            "sugar",
+            "baking soda",
+            "flour"
+          ]
+        },
+        {
+          "id": "en-bd-580",
+          "answer": "sugar",
+          "clues": [
+            "Brazil and India grow the most of my main plant.",
+            "I was once so rare that people called me 'white gold'.",
+            "I can come from canes or from beets.",
+            "Too much of me is bad for your teeth.",
+            "I'm the sweet white crystals stirred into tea."
+          ],
+          "secrets": [
+            "I'm sweet.",
+            "I'm white or brown.",
+            "I'm made of crystals."
+          ],
+          "hard": [
+            "Candy floss is spun from me.",
+            "I melt into caramel.",
+            "Cubes of me go into coffee.",
+            "Syrup is made by boiling me with water."
+          ],
+          "decoys": [
+            "salt",
+            "honey",
+            "stevia"
+          ]
+        },
+        {
+          "id": "en-bd-581",
+          "answer": "milk",
+          "clues": [
+            "Yaks, camels and even reindeer give people their own kind of me.",
+            "Grown-up cats shouldn't drink much of the cow kind of me.",
+            "Babies drink only me at first.",
+            "I'm full of calcium for strong bones.",
+            "I'm the white drink that cows give."
+          ],
+          "secrets": [
+            "I'm white.",
+            "I'm a drink.",
+            "I come from animals."
+          ],
+          "hard": [
+            "Cereal is poured into me.",
+            "I'm made into cheese and yoghurt.",
+            "My chocolate kind is brown.",
+            "I go sour if I'm left out."
+          ],
+          "decoys": [
+            "buttermilk",
+            "cream",
+            "ayran"
+          ]
+        },
+        {
+          "id": "en-bd-582",
+          "answer": "yoghurt",
+          "clues": [
+            "A scientist believed my Bulgarian kind helped people live longer.",
+            "Friendly bacteria turn milk into me.",
+            "I'm mixed with cucumber and garlic in a cool salad.",
+            "I'm thick, white and a little sour.",
+            "I'm the creamy soured milk you eat with a spoon."
+          ],
+          "secrets": [
+            "I'm white.",
+            "I'm sour.",
+            "I'm made from milk."
+          ],
+          "hard": [
+            "Fruit is stirred into me.",
+            "Strain me and I become labneh.",
+            "Dried hard, I become the base of mansaf's sauce.",
+            "I'm eaten with rice and stuffed vegetables."
+          ],
+          "decoys": [
+            "labneh",
+            "sour cream",
+            "kefir"
+          ]
+        },
+        {
+          "id": "en-bd-583",
+          "answer": "bread",
+          "clues": [
+            "In the Arab world, people kiss me if they drop me on the floor.",
+            "Yeast makes me rise.",
+            "In Egypt my name means 'life'.",
+            "I'm made of flour and water, then baked.",
+            "I'm the everyday baked food used for sandwiches."
+          ],
+          "secrets": [
+            "I'm baked.",
+            "I'm made from flour.",
+            "I'm eaten every day."
+          ],
+          "hard": [
+            "I can be flat or a loaf.",
+            "My crust is crunchy.",
+            "Toast is me heated up.",
+            "Bakeries sell me fresh every morning."
+          ],
+          "decoys": [
+            "biscuit",
+            "cracker",
+            "pastry"
+          ]
+        },
+        {
+          "id": "en-bd-584",
+          "answer": "rice",
+          "clues": [
+            "About half the people on Earth eat me every day.",
+            "I grow in flooded fields called paddies.",
+            "Some people throw me at newlyweds for luck.",
+            "My grains can be long, short, white or brown.",
+            "I'm the white grain served with most Arab main dishes."
+          ],
+          "secrets": [
+            "I'm a grain.",
+            "I'm white.",
+            "I'm boiled."
+          ],
+          "hard": [
+            "Basmati is a famous kind of me.",
+            "Sushi is made with me.",
+            "Chopsticks pick me up.",
+            "Kabsa and mandi are made with me."
+          ],
+          "decoys": [
+            "bulgur",
+            "couscous",
+            "quinoa"
+          ]
+        },
+        {
+          "id": "en-bd-585",
+          "answer": "egg",
+          "clues": [
+            "A fresh one of me sinks in water; an old one floats.",
+            "The colour of my shell depends on the hen.",
+            "Spin me and you can tell if I'm boiled or raw.",
+            "I'm fried, boiled or scrambled.",
+            "I'm the breakfast food laid by a hen."
+          ],
+          "secrets": [
+            "I have a shell.",
+            "I'm eaten at breakfast.",
+            "I'm yellow inside."
+          ],
+          "hard": [
+            "Children paint and hunt me at Easter.",
+            "Which came first: me or the chicken?",
+            "My yellow part is called the yolk.",
+            "Cakes need me to hold together."
+          ],
+          "decoys": [
+            "omelette",
+            "boiled potato",
+            "mozzarella ball"
+          ]
+        },
+        {
+          "id": "en-bd-586",
+          "answer": "birthday cake",
+          "clues": [
+            "The ancient Greeks put candles on round cakes for the moon goddess.",
+            "A famous song is sung to me before I'm cut.",
+            "You blow out my candles and make a wish.",
+            "I have one candle for each year.",
+            "I'm the sweet treat at every birthday party."
+          ],
+          "secrets": [
+            "I'm sweet.",
+            "I have candles.",
+            "I'm for parties."
+          ],
+          "hard": [
+            "Icing writes a name on me.",
+            "I'm cut into slices for the guests.",
+            "I'm often made in layers.",
+            "Sprinkles decorate me."
+          ],
+          "decoys": [
+            "wedding cake",
+            "cupcake",
+            "cheesecake"
+          ]
+        },
+        {
+          "id": "en-bd-587",
+          "answer": "kebab",
+          "clues": [
+            "Soldiers are said to have grilled meat on their swords long ago.",
+            "The Turkish cities of Adana and Urfa have kinds named after them.",
+            "My minced meat is pressed onto long flat skewers.",
+            "I'm grilled over hot charcoal.",
+            "I'm the grilled minced meat on skewers."
+          ],
+          "secrets": [
+            "I'm grilled.",
+            "I'm made with meat.",
+            "I'm on a skewer."
+          ],
+          "hard": [
+            "Parsley and onion are mixed into me.",
+            "I'm served with grilled tomatoes.",
+            "I'm a barbecue favourite.",
+            "I'm eaten with flatbread."
+          ],
+          "decoys": [
+            "shish tawook",
+            "kofta",
+            "shawarma"
+          ]
+        },
+        {
+          "id": "en-bd-588",
+          "answer": "karak tea",
+          "clues": [
+            "Workers from South Asia brought my recipe to the Gulf.",
+            "I'm boiled with milk, sugar and cardamom.",
+            "My tea leaves are boiled for a long time to make me strong.",
+            "Roadside cafés in the UAE sell me in small paper cups.",
+            "I'm the sweet, milky spiced tea of the Gulf."
+          ],
+          "secrets": [
+            "I'm a drink.",
+            "I'm hot.",
+            "I'm milky."
+          ],
+          "hard": [
+            "Saffron is added to some of me.",
+            "I'm a cousin of Indian chai.",
+            "Drivers buy me without leaving their cars.",
+            "I'm cheap and everywhere in Qatar."
+          ],
+          "decoys": [
+            "masala chai",
+            "sahlab",
+            "Turkish tea"
+          ]
+        },
+        {
+          "id": "en-bd-589",
+          "answer": "jallab",
+          "clues": [
+            "My name comes from Persian words for 'rose water'.",
+            "Grape molasses and dates give me my dark colour.",
+            "Pine nuts and raisins float on top of me.",
+            "Crushed ice fills my glass.",
+            "I'm the dark, sweet Levant drink of Ramadan."
+          ],
+          "secrets": [
+            "I'm a drink.",
+            "I'm sweet.",
+            "I'm dark."
+          ],
+          "hard": [
+            "Rose water perfumes me.",
+            "My syrup is sometimes smoked with incense.",
+            "Street sellers pour me in Damascus.",
+            "I'm served cold."
+          ],
+          "decoys": [
+            "tamarind drink",
+            "qamar al-din",
+            "licorice drink"
+          ]
+        },
+        {
+          "id": "en-bd-590",
+          "answer": "lentil soup",
+          "clues": [
+            "People have eaten me since ancient times.",
+            "Cumin flavours me.",
+            "A squeeze of lemon goes into me just before eating.",
+            "Many families break their Ramadan fast with me first.",
+            "I'm the warm orange soup made of red lentils."
+          ],
+          "secrets": [
+            "I'm a soup.",
+            "I'm warm.",
+            "I'm orange."
+          ],
+          "hard": [
+            "Crispy bread croutons go on top of me.",
+            "I'm cheap and filling.",
+            "I'm blended smooth.",
+            "Cold winter nights call for me."
+          ],
+          "decoys": [
+            "harira",
+            "chicken soup",
+            "freekeh soup"
+          ]
         }
       ]
     },
