@@ -46,6 +46,20 @@ describe('Behind the Door content', () => {
         }
       });
 
+      it('3 close wrong answers each: different from the answer and from each other, in this language', () => {
+        for (const m of all) {
+          expect(m.decoys.length, m.id).toBe(3);
+          const keys = [m.answer, ...m.decoys].map(answerKey);
+          expect(new Set(keys).size, `${m.id}: ${m.decoys.join(', ')}`).toBe(4);
+          for (const d of m.decoys) {
+            expect(d.trim(), m.id).toBe(d);
+            expect([...d].length, d).toBeLessThanOrEqual(ANSWER_MAX);
+            expect(hasArabic(d), `${m.id}: ${d}`).toBe(language === 'ar');
+            expect(isOffensive(d), `${m.id}: ${d}`).toBe(false);
+          }
+        }
+      });
+
       it('no clue says the answer', () => {
         for (const m of all) {
           const answer = ` ${answerKey(m.answer)} `;

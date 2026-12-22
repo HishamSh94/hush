@@ -275,13 +275,13 @@ export const behindTheDoor: GameRules = {
     function buzz(ctx: GameContext, playerId: string) {
       const key = keyOf(playerId);
       if (stage !== 'clue' || ctx.phase().name !== 'clue' || tries.has(key)) return;
-      const others = shuffle(ctx, category.mysteries.filter((m) => m.id !== mystery.id)).slice(0, 3);
       tries.set(key, {
         by: playerId,
         name: ctx.players().find((p) => p.id === playerId)?.name ?? '',
         clue: shown,
         at: ctx.now(),
-        choices: shuffle(ctx, [mystery.answer, ...others.map((m) => m.answer)]),
+        // The 3 wrong answers are hand-picked look-alikes (see Mystery.decoys).
+        choices: shuffle(ctx, [mystery.answer, ...mystery.decoys]),
         done: false,
         guess: null,
       });

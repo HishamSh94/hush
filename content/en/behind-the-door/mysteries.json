@@ -25,6 +25,11 @@
             "I won Olympic gold in Beijing.",
             "I scored 91 goals in one calendar year.",
             "A Brazilian friend set up my first league goal."
+          ],
+          "decoys": [
+            "Sergio Agüero",
+            "Ángel Di María",
+            "Paulo Dybala"
           ]
         },
         {
@@ -47,6 +52,11 @@
             "I lost a EURO final at home when I was 19.",
             "A friendly match against a big club changed my life.",
             "I scored three against Spain at a World Cup."
+          ],
+          "decoys": [
+            "Luís Figo",
+            "Nani",
+            "Ricardo Quaresma"
           ]
         },
         {
@@ -69,6 +79,11 @@
             "I acted in a film with Sylvester Stallone.",
             "My government named me a national treasure.",
             "I didn't like my nickname at first."
+          ],
+          "decoys": [
+            "Garrincha",
+            "Zico",
+            "Jairzinho"
           ]
         },
         {
@@ -91,6 +106,11 @@
             "I broke the world transfer record twice.",
             "I coached a club in Dubai.",
             "I played one season for Sevilla."
+          ],
+          "decoys": [
+            "Gabriel Batistuta",
+            "Mario Kempes",
+            "Juan Román Riquelme"
           ]
         },
         {
@@ -113,6 +133,11 @@
             "I was sent off against Saudi Arabia at a World Cup.",
             "I played for Bordeaux.",
             "All four of my sons became footballers."
+          ],
+          "decoys": [
+            "Michel Platini",
+            "Youri Djorkaeff",
+            "Patrick Vieira"
           ]
         },
         {
@@ -135,6 +160,11 @@
             "I won the Copa Libertadores after I left Europe.",
             "I began at Grêmio.",
             "I played one season in Mexico."
+          ],
+          "decoys": [
+            "Rivaldo",
+            "Robinho",
+            "Denílson"
           ]
         },
         {
@@ -157,6 +187,11 @@
             "I won the Ballon d'Or at 21.",
             "I once bought a club in Valladolid.",
             "I started at Cruzeiro."
+          ],
+          "decoys": [
+            "Romário",
+            "Adriano",
+            "Bebeto"
           ]
         },
         {
@@ -179,6 +214,11 @@
             "I named my daughter after a holy city.",
             "A late penalty of mine ended a 28-year wait.",
             "I began at a club owned by a building company."
+          ],
+          "decoys": [
+            "Mohamed Aboutrika",
+            "Omar Marmoush",
+            "Mohamed Elneny"
           ]
         },
         {
@@ -201,6 +241,11 @@
             "I won league titles in four countries.",
             "I gave my salary in Paris to charity.",
             "I chose number 23 because of a basketball star."
+          ],
+          "decoys": [
+            "Paul Scholes",
+            "Ryan Giggs",
+            "Frank Lampard"
           ]
         },
         {
@@ -223,6 +268,11 @@
             "I was an assistant coach for Belgium.",
             "I coached a team in Montreal.",
             "I grew up in Les Ulis, near Paris."
+          ],
+          "decoys": [
+            "Nicolas Anelka",
+            "David Trezeguet",
+            "Robert Pirès"
           ]
         },
         {
@@ -245,6 +295,11 @@
             "I played a monk in a famous Spanish TV series.",
             "I won the Copa Libertadores at 19.",
             "I won the 2015 Champions League final with a late goal."
+          ],
+          "decoys": [
+            "Philippe Coutinho",
+            "Gabriel Jesus",
+            "Robinho"
           ]
         },
         {
@@ -267,6 +322,11 @@
             "I broke a Monaco record held by Thierry Henry.",
             "My father's family is from Cameroon.",
             "I visited Real Madrid as a boy."
+          ],
+          "decoys": [
+            "Ousmane Dembélé",
+            "Kingsley Coman",
+            "Marcus Thuram"
           ]
         },
         {
@@ -289,6 +349,11 @@
             "I bought part of a club in Stockholm.",
             "I scored from far out on my debut in Los Angeles.",
             "My father was born in Bosnia."
+          ],
+          "decoys": [
+            "Henrik Larsson",
+            "Edinson Cavani",
+            "Fredrik Ljungberg"
           ]
         },
         {
@@ -311,6 +376,11 @@
             "I was sent on loan to a tough league in Bosnia.",
             "Spanish fans once voted me the worst signing of the year.",
             "I won the Champions League six times."
+          ],
+          "decoys": [
+            "Ivan Rakitić",
+            "Mateo Kovačić",
+            "Davor Šuker"
           ]
         },
         {
@@ -333,6 +403,11 @@
             "I finished my career at a club in the Emirates.",
             "I played in Kobe.",
             "I gave money to save my first club, Albacete."
+          ],
+          "decoys": [
+            "Cesc Fàbregas",
+            "David Silva",
+            "Sergio Busquets"
           ]
         },
         {
@@ -355,6 +430,11 @@
             "My first match for my country was in the snow in Moscow.",
             "I finished where I began, in Parma.",
             "I made my league debut at 17 against Milan."
+          ],
+          "decoys": [
+            "Dino Zoff",
+            "Walter Zenga",
+            "Gianluigi Donnarumma"
           ]
         },
         {
@@ -377,6 +457,11 @@
             "I stayed at home instead of playing the 1978 World Cup.",
             "I won the league with my old club's biggest rival.",
             "I gave my son a Catalan name."
+          ],
+          "decoys": [
+            "Johan Neeskens",
+            "Ruud Gullit",
+            "Dennis Bergkamp"
           ]
         },
         {
@@ -399,6 +484,11 @@
             "I scored at three World Cups, 12 years apart.",
             "I scored a penalty against Morocco in 1994.",
             "I scored against Tunisia in 2006, just after coming on."
+          ],
+          "decoys": [
+            "Majed Abdullah",
+            "Yasser Al-Qahtani",
+            "Saeed Al-Owairan"
           ]
         },
         {
@@ -421,6 +511,11 @@
             "I scored a last-minute free kick against Nigeria in a semi-final.",
             "I grew up in Sarcelles.",
             "I played for Quimper and Le Havre."
+          ],
+          "decoys": [
+            "Islam Slimani",
+            "Yacine Brahimi",
+            "Sofiane Feghouli"
           ]
         },
         {
@@ -443,6 +538,11 @@
             "I missed a penalty in the 2012 Africa Cup final.",
             "I played for Guingamp.",
             "I played in Turkey and in Canada."
+          ],
+          "decoys": [
+            "Yaya Touré",
+            "Emmanuel Adebayor",
+            "Salomon Kalou"
           ]
         },
         {
@@ -465,6 +565,11 @@
             "I was an ambassador for the UN World Food Programme.",
             "I won the Italian league in my first season there.",
             "I went back to my old Italian club in 2013."
+          ],
+          "decoys": [
+            "Robinho",
+            "Alexandre Pato",
+            "Diego Ribas"
           ]
         },
         {
@@ -487,6 +592,11 @@
             "I played in Dagestan, in Russia.",
             "I became champion of Brazil with Palmeiras.",
             "I was second in FIFA's player of the year award in 1997."
+          ],
+          "decoys": [
+            "Marcelo",
+            "Dani Alves",
+            "Maicon"
           ]
         },
         {
@@ -509,6 +619,11 @@
             "I wrote my neighbourhood's name on my shirt at a final.",
             "I won a European cup with Zaragoza.",
             "I came on early in the 1994 final, for an injured teammate."
+          ],
+          "decoys": [
+            "Dani Alves",
+            "Maicon",
+            "Lúcio"
           ]
         },
         {
@@ -531,6 +646,11 @@
             "I played in Angola.",
             "My son and I both scored in the same match.",
             "Deportivo La Coruña brought me to Spain."
+          ],
+          "decoys": [
+            "Juninho Pernambucano",
+            "Denílson",
+            "Edmundo"
           ]
         },
         {
@@ -553,6 +673,11 @@
             "I played a few matches in Adelaide.",
             "I registered as a player again at 58.",
             "Cruyff gave me extra days off for scoring twice."
+          ],
+          "decoys": [
+            "Bebeto",
+            "Adriano",
+            "Careca"
           ]
         },
         {
@@ -575,6 +700,11 @@
             "My foundation helps schools in Brazil.",
             "I scored three against Barcelona in a Super Cup final.",
             "I was FIFA's best men's player of 2024."
+          ],
+          "decoys": [
+            "Rodrygo",
+            "Raphinha",
+            "Gabriel Martinelli"
           ]
         },
         {
@@ -597,6 +727,11 @@
             "I won the Under-20 World Cup in 2011.",
             "I scored a late winner against Switzerland in Qatar.",
             "I scored in the 2023 League Cup final at Wembley."
+          ],
+          "decoys": [
+            "Fernandinho",
+            "Fabinho",
+            "Bruno Guimarães"
           ]
         },
         {
@@ -619,6 +754,11 @@
             "I sat on the bench behind a Polish player for a season.",
             "I set up a Salah goal against Manchester United.",
             "I was born in Novo Hamburgo."
+          ],
+          "decoys": [
+            "Ederson",
+            "Júlio César",
+            "Dida"
           ]
         },
         {
@@ -641,6 +781,11 @@
             "I made a rap video with two friends.",
             "Solskjær was my coach at Molde.",
             "My mother was a champion in the heptathlon."
+          ],
+          "decoys": [
+            "Martin Ødegaard",
+            "Alexander Sørloth",
+            "Ole Gunnar Solskjær"
           ]
         },
         {
@@ -663,6 +808,11 @@
             "I became champion of Belgium with Genk.",
             "I spent a season on loan at Werder Bremen.",
             "I used data, not an agent, to get a new contract."
+          ],
+          "decoys": [
+            "Romelu Lukaku",
+            "Axel Witsel",
+            "Youri Tielemans"
           ]
         },
         {
@@ -685,6 +835,11 @@
             "My father chose my first name to be easy abroad.",
             "Legia Warsaw let me go as a teenager.",
             "I wrote my university work about my own career."
+          ],
+          "decoys": [
+            "Arkadiusz Milik",
+            "Jakub Błaszczykowski",
+            "Piotr Zieliński"
           ]
         },
         {
@@ -707,6 +862,11 @@
             "I paid for the shirts of Leyton Orient.",
             "I went to the same school as David Beckham.",
             "I'd love to kick in American football one day."
+          ],
+          "decoys": [
+            "Jamie Vardy",
+            "Marcus Rashford",
+            "Raheem Sterling"
           ]
         },
         {
@@ -729,6 +889,11 @@
             "I was the coach of Derby County.",
             "I once scored from my own half against West Ham.",
             "I had to explain the words \"Once a Blue, always a Blue\"."
+          ],
+          "decoys": [
+            "Michael Owen",
+            "Alan Shearer",
+            "Jermain Defoe"
           ]
         },
         {
@@ -751,6 +916,11 @@
             "I scored for the wrong team in a 2005 final.",
             "I was sent off 38 seconds after coming on.",
             "I scored in the finals of four different cups."
+          ],
+          "decoys": [
+            "Frank Lampard",
+            "Jamie Carragher",
+            "Jordan Henderson"
           ]
         },
         {
@@ -773,6 +943,11 @@
             "I won silver at the Sydney Olympics.",
             "I set up four goals in a 6–2 win in Madrid.",
             "I was third in the Ballon d'Or three years in a row."
+          ],
+          "decoys": [
+            "Sergio Busquets",
+            "Cesc Fàbregas",
+            "Xabi Alonso"
           ]
         },
         {
@@ -795,6 +970,11 @@
             "I came off the bench and was the hero of the 2002 final.",
             "I saved two penalties against Ireland at a World Cup.",
             "I was born in Madrid and grew up in Móstoles."
+          ],
+          "decoys": [
+            "Víctor Valdés",
+            "David de Gea",
+            "Pepe Reina"
           ]
         },
         {
@@ -817,6 +997,11 @@
             "I chipped a penalty against Portugal at EURO 2012.",
             "I recorded a World Cup song.",
             "I played in Monterrey, Mexico."
+          ],
+          "decoys": [
+            "Carles Puyol",
+            "Gerard Piqué",
+            "Fernando Hierro"
           ]
         },
         {
@@ -839,6 +1024,11 @@
             "I coached a club in Istanbul.",
             "I played video games on the day of a World Cup final.",
             "I started at Brescia."
+          ],
+          "decoys": [
+            "Daniele De Rossi",
+            "Gennaro Gattuso",
+            "Marco Verratti"
           ]
         },
         {
@@ -861,6 +1051,11 @@
             "I played a professional tennis match at 49.",
             "My son has played for the same club as me.",
             "I'm right-footed, but I was famous on the left."
+          ],
+          "decoys": [
+            "Franco Baresi",
+            "Alessandro Nesta",
+            "Fabio Cannavaro"
           ]
         },
         {
@@ -883,6 +1078,11 @@
             "I made a book of jokes about myself.",
             "I won the European Golden Shoe in 2007.",
             "At 39 I came on and scored twice against Torino."
+          ],
+          "decoys": [
+            "Alessandro Del Piero",
+            "Roberto Baggio",
+            "Daniele De Rossi"
           ]
         },
         {
@@ -905,6 +1105,11 @@
             "I won half a million for charity on a quiz show.",
             "Some fans of my new club didn't want me in 2011.",
             "I was a ball boy at the 2004 Champions League final."
+          ],
+          "decoys": [
+            "Oliver Kahn",
+            "Marc-André ter Stegen",
+            "Jens Lehmann"
           ]
         },
         {
@@ -927,6 +1132,11 @@
             "My brother was a professional too.",
             "I spent time on loan at Leverkusen.",
             "I was the best player at the 2007 Under-17 World Cup."
+          ],
+          "decoys": [
+            "Bastian Schweinsteiger",
+            "Michael Ballack",
+            "Mesut Özil"
           ]
         },
         {
@@ -949,6 +1159,11 @@
             "I won the German league 13 times.",
             "I began at a village club called Pähl.",
             "I headed a late goal in the 2012 final in Munich."
+          ],
+          "decoys": [
+            "Miroslav Klose",
+            "Mario Götze",
+            "Lukas Podolski"
           ]
         },
         {
@@ -971,6 +1186,11 @@
             "I was champion with PSV.",
             "I said sorry for a dive at a World Cup.",
             "I missed a penalty in the 2012 final."
+          ],
+          "decoys": [
+            "Robin van Persie",
+            "Wesley Sneijder",
+            "Ryan Babel"
           ]
         },
         {
@@ -993,6 +1213,11 @@
             "I wanted to be president of FIFA.",
             "I signed for two Italian clubs at once.",
             "I won the Italian league four times."
+          ],
+          "decoys": [
+            "Rui Costa",
+            "Deco",
+            "Nani"
           ]
         },
         {
@@ -1015,6 +1240,11 @@
             "I told the world my decision in a TV film.",
             "I scored twice in the 2018 Europa League final.",
             "My mother's family is from Portugal."
+          ],
+          "decoys": [
+            "Olivier Giroud",
+            "Ousmane Dembélé",
+            "Kingsley Coman"
           ]
         },
         {
@@ -1037,6 +1267,11 @@
             "A goalkeeper threw the ball onto my foot in a final.",
             "I scored 21 seconds into a Clásico.",
             "I was a ball boy at my first club."
+          ],
+          "decoys": [
+            "Olivier Giroud",
+            "Hatem Ben Arfa",
+            "Samir Nasri"
           ]
         },
         {
@@ -1059,6 +1294,11 @@
             "My number 22 came from adding 4, 8 and 10.",
             "I scored my first World Cup goal against Iran.",
             "I was born in Stourbridge."
+          ],
+          "decoys": [
+            "Phil Foden",
+            "Bukayo Saka",
+            "Declan Rice"
           ]
         },
         {
@@ -1081,6 +1321,11 @@
             "My mother is from Equatorial Guinea.",
             "I played my first league match at 15.",
             "I won the Kopa Trophy for young players twice."
+          ],
+          "decoys": [
+            "Pedri",
+            "Gavi",
+            "Nico Williams"
           ]
         },
         {
@@ -1103,6 +1348,11 @@
             "My mother is from Suriname.",
             "I use only my first name on my shirt.",
             "I headed the winner of the 2024 League Cup final."
+          ],
+          "decoys": [
+            "Matthijs de Ligt",
+            "Stefan de Vrij",
+            "Nathan Aké"
           ]
         },
         {
@@ -1125,6 +1375,11 @@
             "A slap from a rival changed which club I joined.",
             "I recorded a pop song in the 1960s.",
             "I also played for Hamburg."
+          ],
+          "decoys": [
+            "Gerd Müller",
+            "Karl-Heinz Rummenigge",
+            "Lothar Matthäus"
           ]
         },
         {
@@ -1147,6 +1402,11 @@
             "I worked for FIFA on new rules.",
             "I scored 37 league goals in one season in 1986.",
             "I scored four against Gothenburg in a European match."
+          ],
+          "decoys": [
+            "Ruud Gullit",
+            "Frank Rijkaard",
+            "Dennis Bergkamp"
           ]
         },
         {
@@ -1169,6 +1429,11 @@
             "I was seen eating a burger after being taken off.",
             "I retired at 32.",
             "My goal against Tottenham made Leicester champions."
+          ],
+          "decoys": [
+            "Dries Mertens",
+            "Yannick Carrasco",
+            "Thorgan Hazard"
           ]
         },
         {
@@ -1191,6 +1456,11 @@
             "I play the drums.",
             "I lost a EURO semi-final to a silver goal.",
             "I was a striker when I was small."
+          ],
+          "decoys": [
+            "Thibaut Courtois",
+            "Edwin van der Sar",
+            "Tomáš Rosický"
           ]
         },
         {
@@ -1213,6 +1483,11 @@
             "I bought an old Opel Corsa as my first car.",
             "I went 74 matches without losing with my club.",
             "You won't find me on social media."
+          ],
+          "decoys": [
+            "Sergio Busquets",
+            "Koke",
+            "Martín Zubimendi"
           ]
         },
         {
@@ -1235,6 +1510,11 @@
             "An Asian Games gold changed my army service.",
             "I scored into an empty goal against Germany in 2018.",
             "My first big club trophy came in 2025."
+          ],
+          "decoys": [
+            "Park Ji-sung",
+            "Kim Min-jae",
+            "Hwang Hee-chan"
           ]
         },
         {
@@ -1257,6 +1537,11 @@
             "My first club in Europe was Groningen.",
             "I played in Porto Alegre in 2023.",
             "I kiss my wrist and fingers after scoring."
+          ],
+          "decoys": [
+            "Edinson Cavani",
+            "Diego Forlán",
+            "Darwin Núñez"
           ]
         },
         {
@@ -1279,6 +1564,11 @@
             "I was filmed cleaning a mosque in Liverpool.",
             "I come from a village called Bambali.",
             "I was champion of Austria."
+          ],
+          "decoys": [
+            "Kalidou Koulibaly",
+            "El Hadji Diouf",
+            "Ismaïla Sarr"
           ]
         },
         {
@@ -1301,6 +1591,11 @@
             "A club in Dagestan paid me a fortune.",
             "I arrived in cold Madrid in short trousers.",
             "I played in Qatar."
+          ],
+          "decoys": [
+            "Roger Milla",
+            "Vincent Aboubakar",
+            "Rigobert Song"
           ]
         },
         {
@@ -1323,6 +1618,11 @@
             "My parents came from Mali.",
             "I played for Boulogne in the third league.",
             "I missed a train and had dinner at a fan's house."
+          ],
+          "decoys": [
+            "Claude Makélélé",
+            "Blaise Matuidi",
+            "Paul Pogba"
           ]
         }
       ]
@@ -1351,6 +1651,11 @@
             "My red blood cells are oval.",
             "Many of my family run wild in Australia.",
             "I was tamed in Arabia about 3,000 years ago."
+          ],
+          "decoys": [
+            "llama",
+            "horse",
+            "donkey"
           ]
         },
         {
@@ -1373,6 +1678,11 @@
             "A mother of my kind dies soon after her eggs hatch.",
             "I have a hard beak.",
             "I can taste with what I touch."
+          ],
+          "decoys": [
+            "squid",
+            "cuttlefish",
+            "jellyfish"
           ]
         },
         {
@@ -1395,6 +1705,11 @@
             "My blood pressure is about twice yours.",
             "I'm born with horns, lying flat.",
             "Males of my kind fight by swinging their heads."
+          ],
+          "decoys": [
+            "okapi",
+            "zebra",
+            "antelope"
           ]
         },
         {
@@ -1417,6 +1732,11 @@
             "I replace all my feathers at once, and can't fish while I do.",
             "I have knees, but you can't see them.",
             "Some of my kind live in Africa."
+          ],
+          "decoys": [
+            "puffin",
+            "seal",
+            "albatross"
           ]
         },
         {
@@ -1439,6 +1759,11 @@
             "I go through six sets of teeth in my life.",
             "I can't jump.",
             "I can send messages through the ground."
+          ],
+          "decoys": [
+            "rhinoceros",
+            "hippopotamus",
+            "mammoth"
           ]
         },
         {
@@ -1461,6 +1786,11 @@
             "I'm more closely related to parrots than to eagles.",
             "The female of my kind is bigger than the male.",
             "I don't build my own nest."
+          ],
+          "decoys": [
+            "eagle",
+            "hawk",
+            "vulture"
           ]
         },
         {
@@ -1483,6 +1813,11 @@
             "I can see ultraviolet light, but not red.",
             "Scientists say I can count to four.",
             "My body builds up a little electricity."
+          ],
+          "decoys": [
+            "wasp",
+            "ant",
+            "butterfly"
           ]
         },
         {
@@ -1505,6 +1840,11 @@
             "I have almost no sense of smell.",
             "Some of my kind wear sponges to protect their noses.",
             "I have to remember to breathe."
+          ],
+          "decoys": [
+            "whale",
+            "seal",
+            "porpoise"
           ]
         },
         {
@@ -1527,6 +1867,11 @@
             "Tiny crystals in my skin do the trick.",
             "I change to show my mood more than to hide.",
             "One of my family may be the smallest reptile in the world."
+          ],
+          "decoys": [
+            "gecko",
+            "iguana",
+            "frog"
           ]
         },
         {
@@ -1549,6 +1894,11 @@
             "I can put a pregnancy on pause.",
             "I lick my arms to cool down.",
             "My group is called a mob."
+          ],
+          "decoys": [
+            "koala",
+            "wallaby",
+            "rabbit"
           ]
         },
         {
@@ -1571,6 +1921,11 @@
             "My collarbone isn't joined to any other bone.",
             "I can't see what is right under my nose.",
             "Farmers of the Middle East were my first human friends."
+          ],
+          "decoys": [
+            "dog",
+            "lynx",
+            "rabbit"
           ]
         },
         {
@@ -1593,6 +1948,11 @@
             "A big oily liver helps me float.",
             "Some of my kind lay eggs, and others don't.",
             "My gut is shaped like a spiral."
+          ],
+          "decoys": [
+            "dolphin",
+            "barracuda",
+            "stingray"
           ]
         },
         {
@@ -1615,6 +1975,11 @@
             "I have 14 neck bones, twice as many as you.",
             "My eyes are shaped like tubes.",
             "I cough up little balls of bones."
+          ],
+          "decoys": [
+            "bat",
+            "eagle",
+            "crow"
           ]
         },
         {
@@ -1637,6 +2002,11 @@
             "I can't stick out my tongue.",
             "I'm more closely related to birds than to lizards.",
             "Some of my kind can gallop."
+          ],
+          "decoys": [
+            "alligator",
+            "Komodo dragon",
+            "hippopotamus"
           ]
         },
         {
@@ -1659,6 +2029,11 @@
             "I'm counted as a sea mammal.",
             "My paws have small bumps to stop me slipping.",
             "My closest cousin is brown."
+          ],
+          "decoys": [
+            "walrus",
+            "penguin",
+            "seal"
           ]
         }
       ]
@@ -1687,6 +2062,11 @@
             "Oil was found here in 1966.",
             "I used to pay with Indian rupees.",
             "My first airport had a runway of sand."
+          ],
+          "decoys": [
+            "Abu Dhabi",
+            "Doha",
+            "Riyadh"
           ]
         },
         {
@@ -1709,6 +2089,11 @@
             "I was founded in 969.",
             "I had the first metro in Africa.",
             "One of my old gates is called Bab Zuweila."
+          ],
+          "decoys": [
+            "Alexandria",
+            "Baghdad",
+            "Damascus"
           ]
         },
         {
@@ -1731,6 +2116,11 @@
             "My builders called me Raqmu.",
             "I have a theatre cut from the mountain.",
             "I was in an Indiana Jones film."
+          ],
+          "decoys": [
+            "Wadi Rum",
+            "Jerash",
+            "Hegra"
           ]
         },
         {
@@ -1753,6 +2143,11 @@
             "My 20 districts curl round like a snail.",
             "My oldest bridge is called the New Bridge.",
             "My great cathedral stands on an island."
+          ],
+          "decoys": [
+            "Rome",
+            "Madrid",
+            "Vienna"
           ]
         },
         {
@@ -1775,6 +2170,11 @@
             "Two Medusa heads hold up columns in my old water store.",
             "A giant chain used to close my harbour.",
             "My little underground line opened in 1875."
+          ],
+          "decoys": [
+            "Athens",
+            "Rome",
+            "Tehran"
           ]
         },
         {
@@ -1797,6 +2197,11 @@
             "For over 200 years I was almost closed to foreigners.",
             "One of my small islands is full of rabbits.",
             "My royal family is the oldest in the world."
+          ],
+          "decoys": [
+            "China",
+            "South Korea",
+            "Thailand"
           ]
         },
         {
@@ -1819,6 +2224,11 @@
             "I point almost perfectly north.",
             "A wooden ship was buried next to me.",
             "Robbers emptied me long ago."
+          ],
+          "decoys": [
+            "Sphinx",
+            "Abu Simbel",
+            "Karnak Temple"
           ]
         },
         {
@@ -1841,6 +2251,11 @@
             "I stand on millions of wooden posts.",
             "My glassmakers were moved to another island in 1291.",
             "My ruler was called the Doge."
+          ],
+          "decoys": [
+            "Amsterdam",
+            "Florence",
+            "Bruges"
           ]
         },
         {
@@ -1863,6 +2278,11 @@
             "I was named after a tree with red wood.",
             "Many people with Japanese roots live here.",
             "I have white sand dunes with lakes between them."
+          ],
+          "decoys": [
+            "Argentina",
+            "Mexico",
+            "Colombia"
           ]
         },
         {
@@ -1885,6 +2305,11 @@
             "In Tibet, my name is Chomolungma.",
             "Two men climbed me without extra oxygen in 1978.",
             "Part of me is made of limestone."
+          ],
+          "decoys": [
+            "K2",
+            "Mount Kilimanjaro",
+            "Mont Blanc"
           ]
         },
         {
@@ -1907,6 +2332,11 @@
             "I have thousands of ancient burial mounds.",
             "The Portuguese held a fort here.",
             "I opened a school for girls in 1928."
+          ],
+          "decoys": [
+            "Qatar",
+            "Kuwait",
+            "Oman"
           ]
         },
         {
@@ -1929,6 +2359,11 @@
             "A fire that began in a bakery burned much of me.",
             "My taxi drivers must learn thousands of streets by heart.",
             "You can still see parts of my Roman wall."
+          ],
+          "decoys": [
+            "Paris",
+            "Dublin",
+            "Edinburgh"
           ]
         },
         {
@@ -1951,6 +2386,11 @@
             "Very old scrolls were found in caves near me in 1947.",
             "The air around me has more oxygen than at the beach.",
             "Salt crystals grow on my shores."
+          ],
+          "decoys": [
+            "Red Sea",
+            "Sea of Galilee",
+            "Great Salt Lake"
           ]
         },
         {
@@ -1973,6 +2413,11 @@
             "Some of my bricks carry their maker's name.",
             "One of my ends is called the Old Dragon's Head.",
             "Wheelbarrows helped to build me."
+          ],
+          "decoys": [
+            "Taj Mahal",
+            "Forbidden City",
+            "Hadrian's Wall"
           ]
         },
         {
@@ -1995,6 +2440,11 @@
             "The Dutch had a trading town here.",
             "Tonnes of gold are stored deep under one of my streets.",
             "My underground has more than 400 stations."
+          ],
+          "decoys": [
+            "Los Angeles",
+            "Chicago",
+            "Toronto"
           ]
         }
       ]
@@ -2023,6 +2473,11 @@
             "My cooking water can replace egg whites.",
             "A record plate of me weighed more than 10 tonnes.",
             "I'm served both cold and warm."
+          ],
+          "decoys": [
+            "mutabal",
+            "tahini",
+            "foul"
           ]
         },
         {
@@ -2045,6 +2500,11 @@
             "My stone can be roasted to make a hot drink.",
             "My syrup is called dibs.",
             "I'm about two thirds sugar."
+          ],
+          "decoys": [
+            "figs",
+            "raisins",
+            "prunes"
           ]
         },
         {
@@ -2067,6 +2527,11 @@
             "A king of Sweden tried to prove that I was poison.",
             "Sufis in Yemen used me to stay awake at night.",
             "My fruit is called a cherry."
+          ],
+          "decoys": [
+            "tea",
+            "cocoa",
+            "cardamom"
           ]
         },
         {
@@ -2089,6 +2554,11 @@
             "The art of making me is on a UNESCO list.",
             "In the right oven, I need only about 90 seconds.",
             "My first shop in America opened in 1905."
+          ],
+          "decoys": [
+            "lasagne",
+            "pasta",
+            "focaccia"
           ]
         },
         {
@@ -2111,6 +2581,11 @@
             "The US army once asked for me to taste not too good.",
             "My beans are left to ferment first.",
             "Most of my beans come from West Africa."
+          ],
+          "decoys": [
+            "coffee",
+            "vanilla",
+            "caramel"
           ]
         },
         {
@@ -2133,6 +2608,11 @@
             "The type your grandparents ate was nearly wiped out.",
             "I float in water.",
             "People in New Guinea grew me thousands of years ago."
+          ],
+          "decoys": [
+            "plantain",
+            "mango",
+            "pineapple"
           ]
         },
         {
@@ -2155,6 +2635,11 @@
             "One of my popular types was invented in North America.",
             "It's fine to eat me with your fingers.",
             "In Tokyo I was once sold as fast food on the street."
+          ],
+          "decoys": [
+            "ramen",
+            "tempura",
+            "dim sum"
           ]
         },
         {
@@ -2177,6 +2662,11 @@
             "Lebanese families took me to Mexico, where I became a taco.",
             "A lump of fat often sits on top of me.",
             "I bathe in spices the night before."
+          ],
+          "decoys": [
+            "kebab",
+            "gyro",
+            "shish tawook"
           ]
         },
         {
@@ -2199,6 +2689,11 @@
             "Wings are used to dry me.",
             "One rare type of me can make you dizzy.",
             "The pollen in me shows where I come from."
+          ],
+          "decoys": [
+            "maple syrup",
+            "date syrup",
+            "molasses"
           ]
         },
         {
@@ -2221,6 +2716,11 @@
             "I was once the reason for a small war in Europe.",
             "People were once put to death for faking me.",
             "It takes about 150 flowers to make one gram of me."
+          ],
+          "decoys": [
+            "turmeric",
+            "cardamom",
+            "vanilla"
           ]
         },
         {
@@ -2243,6 +2743,11 @@
             "A fair in St. Louis in 1904 made me easier to carry.",
             "The pain I cause has a very long medical name.",
             "I was a luxury for kings."
+          ],
+          "decoys": [
+            "frozen yoghurt",
+            "sorbet",
+            "milkshake"
           ]
         },
         {
@@ -2265,6 +2770,11 @@
             "Fast sailing ships raced each other to bring me home.",
             "My plant is a kind of camellia.",
             "Left alone, my bush grows into a tree."
+          ],
+          "decoys": [
+            "coffee",
+            "cocoa",
+            "mate"
           ]
         },
         {
@@ -2287,6 +2797,11 @@
             "A global burger chain once sold me in Egypt.",
             "My beans are soaked but not cooked first.",
             "I'm shaped with a small metal tool."
+          ],
+          "decoys": [
+            "kibbeh",
+            "samosa",
+            "hummus"
           ]
         },
         {
@@ -2309,6 +2824,11 @@
             "I'm a cousin of the cucumber and the pumpkin.",
             "You can eat every part of me.",
             "My first ancestors tasted bitter."
+          ],
+          "decoys": [
+            "melon",
+            "cucumber",
+            "pumpkin"
           ]
         },
         {
@@ -2331,6 +2851,11 @@
             "I became a hit when sugar was short in a world war.",
             "The place that sells me most once banned me.",
             "Very old pieces of me were found in caves."
+          ],
+          "decoys": [
+            "corn flakes",
+            "crisps",
+            "nachos"
           ]
         }
       ]
@@ -2359,6 +2884,11 @@
             "I travelled about 117,000 km.",
             "I lost gifts meant for China in a storm.",
             "I visited the empire of Mali."
+          ],
+          "decoys": [
+            "Marco Polo",
+            "Ibn Khaldun",
+            "Al-Idrisi"
           ]
         },
         {
@@ -2381,6 +2911,11 @@
             "I was married to two of my brothers, as was the custom.",
             "My daughter became a queen in North Africa.",
             "Plutarch wrote that I rarely needed an interpreter."
+          ],
+          "decoys": [
+            "Nefertiti",
+            "Hatshepsut",
+            "Zenobia"
           ]
         },
         {
@@ -2403,6 +2938,11 @@
             "My brain was taken away after I died.",
             "I failed my first entrance exam in Zurich.",
             "I never learned to drive."
+          ],
+          "decoys": [
+            "Isaac Newton",
+            "Nikola Tesla",
+            "Stephen Hawking"
           ]
         },
         {
@@ -2425,6 +2965,11 @@
             "I died with almost no money.",
             "Dante wrote kindly about me.",
             "My family was Kurdish."
+          ],
+          "decoys": [
+            "Nur ad-Din Zengi",
+            "Baibars",
+            "Qutuz"
           ]
         },
         {
@@ -2447,6 +2992,11 @@
             "Bill Gates bought one of my notebooks.",
             "I designed a mechanical knight.",
             "I planned a giant bronze horse but never finished it."
+          ],
+          "decoys": [
+            "Michelangelo",
+            "Raphael",
+            "Galileo Galilei"
           ]
         },
         {
@@ -2469,6 +3019,11 @@
             "I'm buried in Hamadan.",
             "I asked people to imagine a man floating in the air.",
             "I wrote part of my work in prison."
+          ],
+          "decoys": [
+            "Al-Razi",
+            "Ibn al-Nafis",
+            "Al-Farabi"
           ]
         },
         {
@@ -2491,6 +3046,11 @@
             "My coffin is lined with lead.",
             "Element number 96 honours me.",
             "My husband was killed by a horse cart."
+          ],
+          "decoys": [
+            "Florence Nightingale",
+            "Rosalind Franklin",
+            "Ada Lovelace"
           ]
         },
         {
@@ -2513,6 +3073,11 @@
             "My family came from south of the Aral Sea.",
             "I wrote about the Jewish calendar.",
             "I wrote about the astrolabe and sundials."
+          ],
+          "decoys": [
+            "Al-Biruni",
+            "Ibn al-Haytham",
+            "Jabir ibn Hayyan"
           ]
         },
         {
@@ -2535,6 +3100,11 @@
             "I had a son called Hamnet.",
             "My father made gloves.",
             "Plague closed the places where I worked."
+          ],
+          "decoys": [
+            "Charles Dickens",
+            "Christopher Marlowe",
+            "Geoffrey Chaucer"
           ]
         },
         {
@@ -2557,6 +3127,11 @@
             "Millions of people came to my funeral in 1975.",
             "I sang many poems by Ahmed Rami.",
             "I sang in Paris in 1967."
+          ],
+          "decoys": [
+            "Fairuz",
+            "Asmahan",
+            "Warda"
           ]
         },
         {
@@ -2579,6 +3154,11 @@
             "I made a record album in 1963.",
             "My star in Hollywood is on a wall, not on the ground.",
             "I lost three years of my career."
+          ],
+          "decoys": [
+            "Mike Tyson",
+            "Joe Frazier",
+            "George Foreman"
           ]
         },
         {
@@ -2601,6 +3181,11 @@
             "My trumpets were played on the radio in 1939.",
             "Board games were buried with me.",
             "My tomb was very small for someone like me."
+          ],
+          "decoys": [
+            "Ramesses II",
+            "Khufu",
+            "Akhenaten"
           ]
         },
         {
@@ -2623,6 +3208,11 @@
             "I carried a piece of the Wright brothers' plane.",
             "I later taught at a university.",
             "I spent three weeks in quarantine."
+          ],
+          "decoys": [
+            "Yuri Gagarin",
+            "Buzz Aldrin",
+            "John Glenn"
           ]
         },
         {
@@ -2645,6 +3235,11 @@
             "I wrote down a secret piece of music from memory.",
             "I died before finishing my Requiem.",
             "My father took me on tour around Europe."
+          ],
+          "decoys": [
+            "Beethoven",
+            "Bach",
+            "Chopin"
           ]
         },
         {
@@ -2667,6 +3262,11 @@
             "I sold a huge piece of America.",
             "My soldiers found the Rosetta Stone.",
             "My law book shaped many countries."
+          ],
+          "decoys": [
+            "Julius Caesar",
+            "Alexander the Great",
+            "Louis XIV"
           ]
         }
       ]

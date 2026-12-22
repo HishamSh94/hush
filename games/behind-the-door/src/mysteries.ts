@@ -12,6 +12,8 @@ export interface Mystery {
   secrets: string[];
   /** 4 clues only the Hard level uses. */
   hard: string[];
+  /** 3 wrong answers close to the real one (same kind, same country, same time…), so the answer list gives nothing away. */
+  decoys: string[];
 }
 
 /** The TV clues and the secret clues for a level. Hard never shows clues 3 to 5, nor the normal secret clues. */
