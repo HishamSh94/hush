@@ -5929,6 +5929,384 @@
             "Alaska",
             "Greenland"
           ]
+        },
+        {
+          "id": "en-bd-465",
+          "answer": "Jeddah",
+          "clues": [
+            "My old district has coral-stone houses with wooden balconies.",
+            "My King Fahd Fountain shoots water higher than any other fountain.",
+            "Legend links my name to the tomb of Eve.",
+            "Pilgrims to Mecca arrive through my airport and seaport.",
+            "I'm Saudi Arabia's big city on the Red Sea."
+          ],
+          "secrets": [
+            "I'm a city.",
+            "I'm by the sea.",
+            "I'm in Arabia."
+          ],
+          "hard": [
+            "A Formula 1 race runs along my Corniche.",
+            "Al-Ittihad and Al-Ahli play in me.",
+            "A tower meant to be the world's tallest is being built in me.",
+            "I'm the second-biggest city in Saudi Arabia."
+          ],
+          "decoys": [
+            "Yanbu",
+            "Dammam",
+            "Taif"
+          ]
+        },
+        {
+          "id": "en-bd-466",
+          "answer": "Abu Dhabi",
+          "clues": [
+            "I'm built mostly on an island.",
+            "My name means 'father of the gazelle'.",
+            "A branch of the Louvre opened in me in 2017.",
+            "My Sheikh Zayed Grand Mosque has 82 white domes.",
+            "I'm the capital of the UAE."
+          ],
+          "secrets": [
+            "I'm a city.",
+            "I'm by the sea.",
+            "I'm in the Gulf."
+          ],
+          "hard": [
+            "Ferrari World theme park is in me.",
+            "My Yas Marina often hosts the last Formula 1 race of the year.",
+            "I'm the biggest of the seven emirates.",
+            "Oil made me rich."
+          ],
+          "decoys": [
+            "Dubai",
+            "Sharjah",
+            "Al Ain"
+          ]
+        },
+        {
+          "id": "en-bd-467",
+          "answer": "Kuwait",
+          "clues": [
+            "Some of my famous towers have giant balls that hold water.",
+            "Iraq invaded me in 1990.",
+            "My dinar is the most valuable currency unit in the world.",
+            "My capital city has the same name as me.",
+            "I'm the small, oil-rich country at the top of the Gulf."
+          ],
+          "secrets": [
+            "I'm a country.",
+            "I'm in the Gulf.",
+            "I'm small."
+          ],
+          "hard": [
+            "My people were famous for pearl diving.",
+            "Failaka is my island.",
+            "My parliament is one of the oldest in the Gulf.",
+            "My team played at the 1982 World Cup."
+          ],
+          "decoys": [
+            "Qatar",
+            "Bahrain",
+            "Oman"
+          ]
+        },
+        {
+          "id": "en-bd-468",
+          "answer": "Oman",
+          "clues": [
+            "My sailors traded as far as China more than a thousand years ago.",
+            "Frankincense trees grow in my south.",
+            "Monsoon rains turn my Salalah green every summer.",
+            "Many of my men wear a curved dagger called the khanjar.",
+            "I'm the sultanate on the south-east tip of Arabia."
+          ],
+          "secrets": [
+            "I'm a country.",
+            "I'm in Arabia.",
+            "I'm by the sea."
+          ],
+          "hard": [
+            "My capital is Muscat.",
+            "Sultan Qaboos ruled me for nearly 50 years.",
+            "My Jebel Shams is called the Mountain of the Sun.",
+            "Sinbad's tales are linked to my port of Sohar."
+          ],
+          "decoys": [
+            "Yemen",
+            "UAE",
+            "Bahrain"
+          ]
+        },
+        {
+          "id": "en-bd-469",
+          "answer": "Lebanon",
+          "clues": [
+            "My name comes from an old word for 'white', for my snowy mountains.",
+            "The ancient Phoenicians, who spread the alphabet, came from me.",
+            "You can ski in the morning and swim in the sea the same afternoon.",
+            "A cedar tree is on my flag.",
+            "I'm the small Mediterranean country with Beirut as its capital."
+          ],
+          "secrets": [
+            "I'm a country.",
+            "I'm by the sea.",
+            "I'm in the Middle East."
+          ],
+          "hard": [
+            "My Jeita Grotto is a huge cave.",
+            "Fairuz is from me.",
+            "Tabbouleh comes from me.",
+            "The Roman temples of Baalbek are in me."
+          ],
+          "decoys": [
+            "Syria",
+            "Cyprus",
+            "Jordan"
+          ]
+        },
+        {
+          "id": "en-bd-470",
+          "answer": "Tunisia",
+          "clues": [
+            "The ancient city of Carthage is in me.",
+            "Star Wars scenes were filmed in my desert.",
+            "The Arab Spring began in me in 2010.",
+            "My village of Sidi Bou Said is all white and blue.",
+            "I'm the smallest country in North Africa."
+          ],
+          "secrets": [
+            "I'm a country.",
+            "I'm in Africa.",
+            "I'm by the sea."
+          ],
+          "hard": [
+            "My capital has the same name as me.",
+            "My national team is called the Eagles of Carthage.",
+            "Harissa chilli paste comes from me.",
+            "Hannibal came from my land."
+          ],
+          "decoys": [
+            "Algeria",
+            "Libya",
+            "Morocco"
+          ]
+        },
+        {
+          "id": "en-bd-471",
+          "answer": "AlUla",
+          "clues": [
+            "My Elephant Rock was shaped by wind and water.",
+            "A concert hall covered in mirrors stands in my desert.",
+            "The Nabataeans carved over 100 tombs at my Hegra.",
+            "I'm like a sister of Petra, with tombs carved in rock.",
+            "I'm the ancient desert oasis in north-west Saudi Arabia."
+          ],
+          "secrets": [
+            "I'm in the desert.",
+            "I'm in Arabia.",
+            "I'm very old."
+          ],
+          "hard": [
+            "Hot-air balloons float over me in winter.",
+            "I'm in the Medina region.",
+            "My old town is made of mud-brick.",
+            "My winter festival is called Winter at Tantora."
+          ],
+          "decoys": [
+            "Tabuk",
+            "Petra",
+            "Diriyah"
+          ]
+        },
+        {
+          "id": "en-bd-472",
+          "answer": "Socotra",
+          "clues": [
+            "About a third of my plants grow nowhere else on Earth.",
+            "Some of my trees look like umbrellas turned inside out.",
+            "My dragon's blood trees ooze red sap.",
+            "People call me the most alien-looking place on Earth.",
+            "I'm the Yemeni island in the Arabian Sea."
+          ],
+          "secrets": [
+            "I'm an island.",
+            "I'm in the Arabian Sea.",
+            "I look strange."
+          ],
+          "hard": [
+            "My bottle trees have fat swollen trunks.",
+            "I'm a World Heritage Site.",
+            "Few tourists can reach me.",
+            "My sand dunes meet white beaches."
+          ],
+          "decoys": [
+            "Zanzibar",
+            "Masirah",
+            "Farasan Islands"
+          ]
+        },
+        {
+          "id": "en-bd-473",
+          "answer": "Aqaba",
+          "clues": [
+            "The Arab Revolt captured me in 1917.",
+            "From my beach you can see three other countries.",
+            "My coral reefs are close enough to snorkel from the shore.",
+            "I'm Jordan's only seaport.",
+            "I'm the Jordanian city on the Red Sea."
+          ],
+          "secrets": [
+            "I'm a city.",
+            "I'm by the sea.",
+            "I'm in Jordan."
+          ],
+          "hard": [
+            "My giant flagpole is one of the tallest in the world.",
+            "A sunken tank and plane are dive sites off my coast.",
+            "I'm close to Wadi Rum.",
+            "My gulf shares my name."
+          ],
+          "decoys": [
+            "Sharm El Sheikh",
+            "Hurghada",
+            "Dahab"
+          ]
+        },
+        {
+          "id": "en-bd-474",
+          "answer": "Jerash",
+          "clues": [
+            "My oval plaza is ringed by columns.",
+            "An arch was built for the Roman emperor Hadrian's visit to me.",
+            "An earthquake in 749 buried much of me.",
+            "A big summer festival of music is held in my ruins.",
+            "I'm the Roman city ruins north of Amman."
+          ],
+          "secrets": [
+            "I'm ruins.",
+            "I'm in Jordan.",
+            "I'm very old."
+          ],
+          "hard": [
+            "Actors put on Roman soldier shows and chariot races for visitors.",
+            "I was one of the Decapolis cities.",
+            "My ancient name was Gerasa.",
+            "My Temple of Artemis still has tall columns."
+          ],
+          "decoys": [
+            "Umm Qais",
+            "Petra",
+            "Ajloun"
+          ]
+        },
+        {
+          "id": "en-bd-475",
+          "answer": "Baalbek",
+          "clues": [
+            "One of the biggest stones ever cut by people lies in my quarry.",
+            "My Temple of Bacchus is one of the best-kept Roman temples.",
+            "Six giant columns of my Temple of Jupiter still stand.",
+            "Big music festivals are held among my ruins.",
+            "I'm the Roman temple city in Lebanon's Bekaa Valley."
+          ],
+          "secrets": [
+            "I'm ruins.",
+            "I'm in Lebanon.",
+            "I'm very old."
+          ],
+          "hard": [
+            "The Greeks called me Heliopolis, 'city of the sun'.",
+            "Some of my stones weigh hundreds of tonnes.",
+            "Umm Kulthum and Fairuz sang at my festival.",
+            "I'm a World Heritage Site."
+          ],
+          "decoys": [
+            "Byblos",
+            "Tyre",
+            "Palmyra"
+          ]
+        },
+        {
+          "id": "en-bd-476",
+          "answer": "Red Sea",
+          "clues": [
+            "I'm one of the saltiest seas joined to the ocean.",
+            "Africa and Arabia are slowly pulling me wider.",
+            "Some say my name comes from red algae that bloom in me.",
+            "The Suez Canal joins me to the Mediterranean.",
+            "I'm the sea between Arabia and Africa."
+          ],
+          "secrets": [
+            "I'm a sea.",
+            "I'm warm.",
+            "I'm full of coral."
+          ],
+          "hard": [
+            "Jeddah and Aqaba are on my shores.",
+            "Divers love my reefs.",
+            "In old stories, Moses parted me.",
+            "The Bab al-Mandab strait leads from me to the ocean."
+          ],
+          "decoys": [
+            "Dead Sea",
+            "Arabian Sea",
+            "Gulf of Aden"
+          ]
+        },
+        {
+          "id": "en-bd-477",
+          "answer": "Suez Canal",
+          "clues": [
+            "A giant ship got stuck in me for six days in 2021.",
+            "I have no locks, as the seas at my two ends are about level.",
+            "I opened in 1869.",
+            "Egypt took me over in 1956, sparking a crisis.",
+            "I'm the canal in Egypt joining the Mediterranean to the Red Sea."
+          ],
+          "secrets": [
+            "I'm a canal.",
+            "I'm in Egypt.",
+            "Ships pass through me."
+          ],
+          "hard": [
+            "About 12% of world trade passes through me.",
+            "I'm about 193 km long.",
+            "Ferdinand de Lesseps led my building.",
+            "Port Said is at my northern end."
+          ],
+          "decoys": [
+            "Panama Canal",
+            "Corinth Canal",
+            "Kiel Canal"
+          ]
+        },
+        {
+          "id": "en-bd-478",
+          "answer": "Saudi Arabia",
+          "clues": [
+            "I have no permanent rivers.",
+            "The Empty Quarter, the biggest sand desert, is mostly in me.",
+            "I'll host the 2034 World Cup.",
+            "Mecca and Medina are in me.",
+            "I'm the biggest country in Arabia."
+          ],
+          "secrets": [
+            "I'm a country.",
+            "I'm in Arabia.",
+            "I'm mostly desert."
+          ],
+          "hard": [
+            "My capital is Riyadh.",
+            "My flag is green with writing and a sword.",
+            "My national team is called the Green Falcons.",
+            "My national day is 23 September."
+          ],
+          "decoys": [
+            "Yemen",
+            "Kuwait",
+            "UAE"
+          ]
         }
       ]
     },
