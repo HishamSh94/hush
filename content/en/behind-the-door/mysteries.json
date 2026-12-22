@@ -10963,6 +10963,573 @@
             "Hatshepsut",
             "Nefertari"
           ]
+        },
+        {
+          "id": "en-bd-621",
+          "answer": "Christopher Columbus",
+          "clues": [
+            "I used a lunar eclipse to scare people into giving my crew food.",
+            "I thought I'd reached Asia until the day I died.",
+            "Spain's king and queen paid for my voyage.",
+            "My three ships were the Niña, the Pinta and the Santa María.",
+            "I'm the explorer who sailed across the Atlantic to the Americas in 1492."
+          ],
+          "secrets": [
+            "I'm an explorer.",
+            "I was born in Genoa, Italy.",
+            "I sailed ships."
+          ],
+          "hard": [
+            "I made four voyages across the Atlantic.",
+            "I called the people I met 'Indians'.",
+            "A US holiday in October was named after me.",
+            "A South American country is named after me."
+          ],
+          "decoys": [
+            "Amerigo Vespucci",
+            "Ferdinand Magellan",
+            "Vasco da Gama"
+          ]
+        },
+        {
+          "id": "en-bd-622",
+          "answer": "Marco Polo",
+          "clues": [
+            "I dictated my travel stories to a writer while I was in prison.",
+            "People said I exaggerated, and called my book 'The Million'.",
+            "I served Kublai Khan for about 17 years.",
+            "I travelled along the Silk Road to China in the 1270s.",
+            "I'm the Venetian merchant famous for travelling to China."
+          ],
+          "secrets": [
+            "I'm a traveller.",
+            "I'm from Venice.",
+            "I lived in the 1200s."
+          ],
+          "hard": [
+            "I was away from home for 24 years.",
+            "A swimming-pool game is named after me.",
+            "Venice's airport is named after me.",
+            "My book inspired Columbus."
+          ],
+          "decoys": [
+            "Ibn Battuta",
+            "Vasco da Gama",
+            "Niccolò Polo"
+          ]
+        },
+        {
+          "id": "en-bd-623",
+          "answer": "Ferdinand Magellan",
+          "clues": [
+            "I named the Pacific Ocean for its calm waters.",
+            "A strait at the tip of South America is named after me.",
+            "I died in the Philippines before my voyage ended.",
+            "Only one of my five ships made it home.",
+            "I'm the Portuguese explorer whose fleet first sailed around the world."
+          ],
+          "secrets": [
+            "I'm an explorer.",
+            "I'm Portuguese.",
+            "I lived in the 1500s."
+          ],
+          "hard": [
+            "I sailed for the king of Spain.",
+            "My voyage began in 1519.",
+            "Two small galaxies are named after me.",
+            "Juan Sebastián Elcano finished my voyage."
+          ],
+          "decoys": [
+            "Vasco da Gama",
+            "Christopher Columbus",
+            "James Cook"
+          ]
+        },
+        {
+          "id": "en-bd-624",
+          "answer": "Yuri Gagarin",
+          "clues": [
+            "Before space, I worked in a steel factory.",
+            "I said 'Poyekhali!', meaning 'Let's go!', at launch.",
+            "My flight lasted just 108 minutes.",
+            "My spacecraft was called Vostok 1.",
+            "I'm the first human to travel into space, in 1961."
+          ],
+          "secrets": [
+            "I'm an astronaut.",
+            "I'm Russian.",
+            "I flew in 1961."
+          ],
+          "hard": [
+            "I landed by parachute, apart from my capsule.",
+            "12 April is celebrated as a space day for me.",
+            "I died in a plane crash in 1968.",
+            "A Moon crater is named after me."
+          ],
+          "decoys": [
+            "Alexei Leonov",
+            "Valentina Tereshkova",
+            "Neil Armstrong"
+          ]
+        },
+        {
+          "id": "en-bd-625",
+          "answer": "Amelia Earhart",
+          "clues": [
+            "I bought my first plane with my own savings, and it was bright yellow.",
+            "I set a women's altitude record in 1922.",
+            "I disappeared over the Pacific in 1937.",
+            "I tried to fly around the world.",
+            "I'm the American woman who first flew solo across the Atlantic."
+          ],
+          "secrets": [
+            "I'm a pilot.",
+            "I'm American.",
+            "I'm a woman."
+          ],
+          "hard": [
+            "My plane was never found.",
+            "I flew a Lockheed Electra.",
+            "I helped start a club for women pilots.",
+            "My solo Atlantic flight was in 1932."
+          ],
+          "decoys": [
+            "Bessie Coleman",
+            "Amy Johnson",
+            "Jacqueline Cochran"
+          ]
+        },
+        {
+          "id": "en-bd-626",
+          "answer": "Edmund Hillary",
+          "clues": [
+            "I kept bees for a living before climbing made me famous.",
+            "I drove a tractor to the South Pole.",
+            "I built schools and hospitals for Sherpa people.",
+            "I reached the top with Tenzing Norgay.",
+            "I'm the New Zealander who first climbed Mount Everest, in 1953."
+          ],
+          "secrets": [
+            "I'm a climber.",
+            "I'm from New Zealand.",
+            "I lived in the 1900s."
+          ],
+          "hard": [
+            "I was on New Zealand's $5 note.",
+            "The news of my climb reached London on coronation day.",
+            "I was knighted by the Queen.",
+            "My ice axe has been shown in museums."
+          ],
+          "decoys": [
+            "Tenzing Norgay",
+            "George Mallory",
+            "Reinhold Messner"
+          ]
+        },
+        {
+          "id": "en-bd-627",
+          "answer": "Ahmad ibn Majid",
+          "clues": [
+            "I wrote sea poems that sailors memorised to find their way.",
+            "I was born in Julfar, in today's Ras Al Khaimah.",
+            "Arab sailors called me 'the Lion of the Sea'.",
+            "I wrote a great book on navigating the Indian Ocean.",
+            "I'm the famous Arab navigator of the 1400s."
+          ],
+          "secrets": [
+            "I'm a sailor.",
+            "I'm Arab.",
+            "I lived in the 1400s."
+          ],
+          "hard": [
+            "Some say I guided Vasco da Gama to India, but this is doubted.",
+            "I studied the stars to navigate.",
+            "My famous book is called 'Kitab al-Fawa'id'.",
+            "I wrote about the magnetic compass."
+          ],
+          "decoys": [
+            "Sulayman al-Mahri",
+            "Ibn Battuta",
+            "Sinbad"
+          ]
+        },
+        {
+          "id": "en-bd-628",
+          "answer": "Pablo Picasso",
+          "clues": [
+            "My full name has more than 20 words.",
+            "My first word was said to be 'pencil' in Spanish.",
+            "I had a sad 'Blue Period'.",
+            "I painted 'Guernica' about a bombed town.",
+            "I'm the Spanish artist who started Cubism."
+          ],
+          "secrets": [
+            "I'm an artist.",
+            "I'm Spanish.",
+            "I lived in the 1900s."
+          ],
+          "hard": [
+            "I lived most of my life in France.",
+            "My faces often show both eyes from the side.",
+            "I made around 50,000 artworks.",
+            "I was born in Málaga."
+          ],
+          "decoys": [
+            "Salvador Dalí",
+            "Henri Matisse",
+            "Joan Miró"
+          ]
+        },
+        {
+          "id": "en-bd-629",
+          "answer": "Vincent van Gogh",
+          "clues": [
+            "I sold only about one painting while I was alive.",
+            "My brother Theo supported me with money and letters.",
+            "I cut off part of my own ear.",
+            "I painted 'The Starry Night'.",
+            "I'm the Dutch painter famous for 'Sunflowers'."
+          ],
+          "secrets": [
+            "I'm an artist.",
+            "I'm Dutch.",
+            "I lived in the 1800s."
+          ],
+          "hard": [
+            "My paintings have thick swirling brushstrokes.",
+            "I painted many self-portraits.",
+            "A museum in Amsterdam is named after me.",
+            "I died at 37."
+          ],
+          "decoys": [
+            "Claude Monet",
+            "Paul Gauguin",
+            "Rembrandt"
+          ]
+        },
+        {
+          "id": "en-bd-630",
+          "answer": "Michelangelo",
+          "clues": [
+            "I wrote about 300 poems.",
+            "My nose was broken in a fight with another artist.",
+            "I carved the statue of David from one block of marble.",
+            "I painted the ceiling of the Sistine Chapel lying on scaffolding.",
+            "I'm the Italian Renaissance sculptor and painter of the Sistine Chapel."
+          ],
+          "secrets": [
+            "I'm an artist.",
+            "I'm Italian.",
+            "I lived in the 1400s and 1500s."
+          ],
+          "hard": [
+            "I designed the dome of St Peter's Basilica.",
+            "I lived to 88.",
+            "I carved the 'Pietà'.",
+            "A Ninja Turtle is named after me."
+          ],
+          "decoys": [
+            "Leonardo da Vinci",
+            "Raphael",
+            "Donatello"
+          ]
+        },
+        {
+          "id": "en-bd-631",
+          "answer": "Naguib Mahfouz",
+          "clues": [
+            "I was named after the doctor who delivered me.",
+            "I worked as a civil servant for most of my life.",
+            "I wrote the 'Cairo Trilogy'.",
+            "I won the Nobel Prize in Literature in 1988.",
+            "I'm the Egyptian novelist, the first Arab to win the Nobel Prize in Literature."
+          ],
+          "secrets": [
+            "I'm a writer.",
+            "I'm Egyptian.",
+            "I lived in the 1900s."
+          ],
+          "hard": [
+            "My novels are set in Cairo's old streets.",
+            "I sat in the same café every week.",
+            "Many of my novels became films.",
+            "I was attacked with a knife in 1994."
+          ],
+          "decoys": [
+            "Taha Hussein",
+            "Tawfiq al-Hakim",
+            "Yusuf Idris"
+          ]
+        },
+        {
+          "id": "en-bd-632",
+          "answer": "Khalil Gibran",
+          "clues": [
+            "I'm one of the best-selling poets in history, after Shakespeare and Laozi.",
+            "I painted as well as wrote.",
+            "I moved to Boston as a boy.",
+            "I wrote 'The Prophet'.",
+            "I'm the Lebanese-American poet and artist."
+          ],
+          "secrets": [
+            "I'm a writer.",
+            "I'm Lebanese.",
+            "I lived in the 1800s and 1900s."
+          ],
+          "hard": [
+            "I was born in Bsharri.",
+            "My museum is in Lebanon's mountains.",
+            "I wrote in Arabic and English.",
+            "I helped found the Pen League of Arab writers in New York."
+          ],
+          "decoys": [
+            "Mikhail Naimy",
+            "Ameen Rihani",
+            "Elia Abu Madi"
+          ]
+        },
+        {
+          "id": "en-bd-633",
+          "answer": "Al-Mutanabbi",
+          "clues": [
+            "A line of my own poetry is said to have got me killed.",
+            "My name means 'the one who claimed to be a prophet'.",
+            "I praised the ruler Sayf al-Dawla in Aleppo.",
+            "A famous book street in Baghdad is named after me.",
+            "I'm often called the greatest Arab poet ever."
+          ],
+          "secrets": [
+            "I'm a poet.",
+            "I'm Arab.",
+            "I lived in the 900s."
+          ],
+          "hard": [
+            "I was born in Kufa.",
+            "I wrote: 'The horse, the night and the desert know me'.",
+            "I had a famous feud with Kafur in Egypt.",
+            "I was very proud of myself."
+          ],
+          "decoys": [
+            "Abu Tammam",
+            "Al-Buhturi",
+            "Abu al-Ala al-Ma'arri"
+          ]
+        },
+        {
+          "id": "en-bd-634",
+          "answer": "Charles Dickens",
+          "clues": [
+            "As a boy I worked in a factory sticking labels on pots of shoe polish.",
+            "My stories first came out in monthly parts, like a TV series.",
+            "I wrote about an orphan who asks, 'Please, sir, I want some more'.",
+            "I wrote 'A Christmas Carol'.",
+            "I'm the famous Victorian English novelist of 'Oliver Twist'."
+          ],
+          "secrets": [
+            "I'm a writer.",
+            "I'm English.",
+            "I lived in the 1800s."
+          ],
+          "hard": [
+            "My father was sent to prison for debt.",
+            "I created the miser Ebenezer Scrooge.",
+            "I gave reading tours in America.",
+            "I wrote 'Great Expectations'."
+          ],
+          "decoys": [
+            "Mark Twain",
+            "Thomas Hardy",
+            "Jane Austen"
+          ]
+        },
+        {
+          "id": "en-bd-635",
+          "answer": "J.K. Rowling",
+          "clues": [
+            "Twelve publishers turned down my first book.",
+            "My idea came to me on a delayed train to London.",
+            "My publisher asked me to use initials instead of my first name.",
+            "I wrote much of my first book in Edinburgh cafés.",
+            "I'm the British author of the Harry Potter books."
+          ],
+          "secrets": [
+            "I'm a writer.",
+            "I'm British.",
+            "I'm a woman."
+          ],
+          "hard": [
+            "I also write crime novels under a man's name.",
+            "My books sold more than 500 million copies.",
+            "I live in Scotland.",
+            "My first name is Joanne."
+          ],
+          "decoys": [
+            "J.R.R. Tolkien",
+            "Roald Dahl",
+            "C.S. Lewis"
+          ]
+        },
+        {
+          "id": "en-bd-636",
+          "answer": "Agatha Christie",
+          "clues": [
+            "I once vanished for 11 days, and nobody knows exactly why.",
+            "I learned about poisons working in a hospital pharmacy.",
+            "My play 'The Mousetrap' has run in London since 1952.",
+            "I created the Belgian detective Hercule Poirot.",
+            "I'm the best-selling English writer of murder mysteries."
+          ],
+          "secrets": [
+            "I'm a writer.",
+            "I'm English.",
+            "I'm a woman."
+          ],
+          "hard": [
+            "I wrote 'Murder on the Orient Express'.",
+            "I also created the detective Miss Marple.",
+            "My second husband was an archaeologist, and I joined digs in Iraq.",
+            "I wrote 'Death on the Nile'."
+          ],
+          "decoys": [
+            "Arthur Conan Doyle",
+            "Dorothy L. Sayers",
+            "P.D. James"
+          ]
+        },
+        {
+          "id": "en-bd-637",
+          "answer": "Ludwig van Beethoven",
+          "clues": [
+            "I counted exactly 60 coffee beans for each cup.",
+            "I wrote a piano piece called 'Für Elise'.",
+            "I kept composing after I went completely deaf.",
+            "My Fifth Symphony begins 'da-da-da-DUM'.",
+            "I'm the German composer who wrote nine symphonies."
+          ],
+          "secrets": [
+            "I'm a composer.",
+            "I'm German.",
+            "I lived in the 1700s and 1800s."
+          ],
+          "hard": [
+            "I was born in Bonn.",
+            "My 'Ode to Joy' is Europe's anthem.",
+            "I lived in Vienna.",
+            "I wrote only one opera."
+          ],
+          "decoys": [
+            "Wolfgang Amadeus Mozart",
+            "Johann Sebastian Bach",
+            "Franz Schubert"
+          ]
+        },
+        {
+          "id": "en-bd-638",
+          "answer": "Walt Disney",
+          "clues": [
+            "I was fired from a newspaper for 'lacking imagination'.",
+            "I hold the record for the most Oscars won by one person.",
+            "I was the first voice of Mickey Mouse.",
+            "I made the first full-length animated feature, 'Snow White'.",
+            "I'm the American who created Mickey Mouse and famous theme parks."
+          ],
+          "secrets": [
+            "I'm a filmmaker.",
+            "I'm American.",
+            "I lived in the 1900s."
+          ],
+          "hard": [
+            "I opened my first theme park in 1955.",
+            "My first big character was Oswald the Lucky Rabbit.",
+            "My brother Roy ran the business side.",
+            "A Florida resort bears my name."
+          ],
+          "decoys": [
+            "Walt Lantz",
+            "Chuck Jones",
+            "Hanna-Barbera"
+          ]
+        },
+        {
+          "id": "en-bd-639",
+          "answer": "Charlie Chaplin",
+          "clues": [
+            "I once lost a look-alike contest of myself — so the story goes.",
+            "I co-founded a film studio, United Artists.",
+            "I mocked Hitler in 'The Great Dictator'.",
+            "My character, the Tramp, wore a bowler hat and carried a cane.",
+            "I'm the silent-film comedian with a small moustache."
+          ],
+          "secrets": [
+            "I'm an actor.",
+            "I'm English.",
+            "I lived in the 1900s."
+          ],
+          "hard": [
+            "I wrote, directed and scored my own films.",
+            "I made 'Modern Times'.",
+            "I walked with a funny waddle.",
+            "I lived my last years in Switzerland."
+          ],
+          "decoys": [
+            "Buster Keaton",
+            "Harold Lloyd",
+            "Laurel and Hardy"
+          ]
+        },
+        {
+          "id": "en-bd-640",
+          "answer": "Taha Hussein",
+          "clues": [
+            "I married a French woman who read books aloud to me.",
+            "I studied at Al-Azhar and then at the Sorbonne in Paris.",
+            "As education minister, I said learning should be free 'like water and air'.",
+            "I lost my sight as a young child.",
+            "I'm the Egyptian writer called the 'Dean of Arabic Literature'."
+          ],
+          "secrets": [
+            "I'm a writer.",
+            "I'm Egyptian.",
+            "I was blind."
+          ],
+          "hard": [
+            "My life story is called 'The Days'.",
+            "I was nominated for the Nobel Prize many times.",
+            "I wore dark glasses.",
+            "I was born in a village in Upper Egypt."
+          ],
+          "decoys": [
+            "Naguib Mahfouz",
+            "Abbas al-Aqqad",
+            "Tawfiq al-Hakim"
+          ]
+        },
+        {
+          "id": "en-bd-641",
+          "answer": "Nizar Qabbani",
+          "clues": [
+            "My grandfather's brother founded Arab theatre in Damascus.",
+            "I worked as a diplomat in many countries.",
+            "My wife Balqis was killed in a bombing in Beirut, and I wrote a poem for her.",
+            "Kadim Al Sahir and Abdel Halim sang my poems.",
+            "I'm the Syrian poet famous for poems of love."
+          ],
+          "secrets": [
+            "I'm a poet.",
+            "I'm Syrian.",
+            "I lived in the 1900s."
+          ],
+          "hard": [
+            "I was born in Damascus.",
+            "I wrote about women's freedom.",
+            "I died in London in 1998.",
+            "My poems are easy to read but deep."
+          ],
+          "decoys": [
+            "Mahmoud Darwish",
+            "Badr Shakir al-Sayyab",
+            "Adonis"
+          ]
         }
       ]
     },
