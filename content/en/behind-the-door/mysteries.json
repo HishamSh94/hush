@@ -4741,6 +4741,411 @@
             "Chicago",
             "Toronto"
           ]
+        },
+        {
+          "id": "en-bd-421",
+          "answer": "Rome",
+          "clues": [
+            "A whole country sits inside me.",
+            "Tourists throw coins into my most famous fountain to be sure they return.",
+            "Legend says twin brothers raised by a she-wolf founded me.",
+            "Gladiators once fought in my Colosseum.",
+            "I'm the capital of Italy."
+          ],
+          "secrets": [
+            "I'm a city.",
+            "I'm in Europe.",
+            "I'm very old."
+          ],
+          "hard": [
+            "I'm called the Eternal City.",
+            "I'm built on seven hills.",
+            "People say all roads lead to me.",
+            "Lazio is one of my football clubs."
+          ],
+          "decoys": [
+            "Milan",
+            "Florence",
+            "Naples"
+          ]
+        },
+        {
+          "id": "en-bd-422",
+          "answer": "Barcelona",
+          "clues": [
+            "My most famous church has been under construction since 1882.",
+            "I hosted the 1992 Summer Olympics.",
+            "Gaudí designed many of my most famous buildings.",
+            "My football club plays at Camp Nou.",
+            "I'm the Spanish city by the sea, capital of Catalonia."
+          ],
+          "secrets": [
+            "I'm a city.",
+            "I'm in Spain.",
+            "I'm by the sea."
+          ],
+          "hard": [
+            "My busy main street is La Rambla.",
+            "Many people here speak Catalan.",
+            "My club's motto is 'More than a club'.",
+            "I'm Spain's second-biggest city."
+          ],
+          "decoys": [
+            "Valencia",
+            "Madrid",
+            "Seville"
+          ]
+        },
+        {
+          "id": "en-bd-423",
+          "answer": "Amman",
+          "clues": [
+            "In Roman times I was called Philadelphia.",
+            "I was first built on seven hills.",
+            "A Roman theatre sits right in my old downtown.",
+            "The Temple of Hercules stands on my Citadel hill.",
+            "I'm the capital of Jordan."
+          ],
+          "secrets": [
+            "I'm a city.",
+            "I'm in the Middle East.",
+            "I'm hilly."
+          ],
+          "hard": [
+            "My big roundabouts are called circles.",
+            "My Rainbow Street is full of cafés.",
+            "Most of my buildings are white stone.",
+            "Al-Faisaly and Al-Wehdat are my football clubs."
+          ],
+          "decoys": [
+            "Irbid",
+            "Zarqa",
+            "Aqaba"
+          ]
+        },
+        {
+          "id": "en-bd-424",
+          "answer": "Beirut",
+          "clues": [
+            "Pigeons' Rock stands in the sea off my coast.",
+            "My Roman-era law school was famous across the empire.",
+            "A huge explosion hit my port in August 2020.",
+            "My seaside promenade is called the Corniche.",
+            "I'm the capital of Lebanon."
+          ],
+          "secrets": [
+            "I'm a city.",
+            "I'm by the sea.",
+            "I'm in the Middle East."
+          ],
+          "hard": [
+            "My Hamra Street is famous for cafés.",
+            "People once called me the Paris of the Middle East.",
+            "Fairuz sang a famous song to me.",
+            "My name may come from an old word for 'wells'."
+          ],
+          "decoys": [
+            "Tripoli",
+            "Sidon",
+            "Byblos"
+          ]
+        },
+        {
+          "id": "en-bd-425",
+          "answer": "Damascus",
+          "clues": [
+            "A kind of patterned sword steel is named after me.",
+            "My Umayyad Mosque is one of the oldest great mosques.",
+            "I'm one of the oldest cities in the world still lived in.",
+            "Jasmine is my symbol.",
+            "I'm the capital of Syria."
+          ],
+          "secrets": [
+            "I'm a city.",
+            "I'm very old.",
+            "I'm in the Middle East."
+          ],
+          "hard": [
+            "My covered Souq al-Hamidiyah is very famous.",
+            "Mount Qasioun looks down over me.",
+            "A patterned fabric, damask, is named after me.",
+            "Many Arabs simply call me Al-Sham."
+          ],
+          "decoys": [
+            "Aleppo",
+            "Homs",
+            "Hama"
+          ]
+        },
+        {
+          "id": "en-bd-426",
+          "answer": "Baghdad",
+          "clues": [
+            "My House of Wisdom was a great centre of learning.",
+            "Caliph al-Mansur built me as a round city.",
+            "The Tigris River runs through me.",
+            "Many 'One Thousand and One Nights' tales are set in me.",
+            "I'm the capital of Iraq."
+          ],
+          "secrets": [
+            "I'm a city.",
+            "I'm by a river.",
+            "I'm in the Middle East."
+          ],
+          "hard": [
+            "My Al-Mutanabbi Street is famous for books.",
+            "I was the capital of the Abbasid Caliphate.",
+            "Masgouf grilled fish is my famous dish.",
+            "I was founded in the year 762."
+          ],
+          "decoys": [
+            "Basra",
+            "Mosul",
+            "Erbil"
+          ]
+        },
+        {
+          "id": "en-bd-427",
+          "answer": "Riyadh",
+          "clues": [
+            "My name comes from the Arabic word for gardens.",
+            "My Masmak Fortress was captured in a famous raid in 1902.",
+            "I'm set to host Expo 2030.",
+            "My Kingdom Centre tower has a sky bridge on top.",
+            "I'm the capital of Saudi Arabia."
+          ],
+          "secrets": [
+            "I'm a city.",
+            "I'm in the desert.",
+            "I'm in Arabia."
+          ],
+          "hard": [
+            "My big yearly entertainment season is named after me.",
+            "Al-Hilal and Al-Nassr play in me.",
+            "I'm the biggest city in Saudi Arabia.",
+            "Old Diriyah sits on my edge."
+          ],
+          "decoys": [
+            "Jeddah",
+            "Dammam",
+            "Medina"
+          ]
+        },
+        {
+          "id": "en-bd-428",
+          "answer": "Doha",
+          "clues": [
+            "My Museum of Islamic Art was designed by I. M. Pei.",
+            "My Souq Waqif was rebuilt in the old style.",
+            "I hosted the 2006 Asian Games.",
+            "Al Jazeera TV is based in me.",
+            "I'm the capital of Qatar."
+          ],
+          "secrets": [
+            "I'm a city.",
+            "I'm by the sea.",
+            "I'm in the Gulf."
+          ],
+          "hard": [
+            "My seaside walk is the Corniche.",
+            "My island, The Pearl, is man-made.",
+            "My airport is Hamad International.",
+            "The 2022 World Cup was played in and around me."
+          ],
+          "decoys": [
+            "Manama",
+            "Abu Dhabi",
+            "Kuwait City"
+          ]
+        },
+        {
+          "id": "en-bd-429",
+          "answer": "Muscat",
+          "clues": [
+            "My Royal Opera House opened in 2011.",
+            "Two Portuguese forts guard my old harbour.",
+            "My Grand Mosque has a giant hand-woven carpet.",
+            "My Mutrah Souq sits by the sea.",
+            "I'm the capital of Oman."
+          ],
+          "secrets": [
+            "I'm a city.",
+            "I'm by the sea.",
+            "I'm in Arabia."
+          ],
+          "hard": [
+            "Rocky mountains rise right behind me.",
+            "Frankincense is sold in my markets.",
+            "My buildings are kept low and mostly white.",
+            "My name may mean 'anchorage'."
+          ],
+          "decoys": [
+            "Salalah",
+            "Nizwa",
+            "Sohar"
+          ]
+        },
+        {
+          "id": "en-bd-430",
+          "answer": "Marrakesh",
+          "clues": [
+            "My Koutoubia minaret inspired the Giralda in Seville.",
+            "My pinkish-red walls give me the nickname 'the Red City'.",
+            "Majorelle Garden, with its bright blue walls, is in me.",
+            "Storytellers and snake charmers fill my Jemaa el-Fnaa square.",
+            "I'm the famous Moroccan city near the Atlas Mountains."
+          ],
+          "secrets": [
+            "I'm a city.",
+            "I'm in Africa.",
+            "I'm in Morocco."
+          ],
+          "hard": [
+            "I was founded around 1070.",
+            "My old town is a maze of souks.",
+            "My riads are houses built around garden courtyards.",
+            "Tanjia, a slow-cooked meat pot, is my special dish."
+          ],
+          "decoys": [
+            "Fez",
+            "Casablanca",
+            "Rabat"
+          ]
+        },
+        {
+          "id": "en-bd-431",
+          "answer": "Alexandria",
+          "clues": [
+            "My lighthouse was one of the Seven Wonders.",
+            "My ancient library was the greatest of its time.",
+            "A Macedonian king who conquered Egypt founded me and gave me his name.",
+            "Cleopatra ruled Egypt from me.",
+            "I'm Egypt's big city on the Mediterranean."
+          ],
+          "secrets": [
+            "I'm a city.",
+            "I'm by the sea.",
+            "I'm in Egypt."
+          ],
+          "hard": [
+            "Qaitbay Citadel stands where my lighthouse once stood.",
+            "My long Corniche curves along the sea.",
+            "My new Bibliotheca opened in 2002.",
+            "I'm Egypt's second-biggest city."
+          ],
+          "decoys": [
+            "Port Said",
+            "Cairo",
+            "Aswan"
+          ]
+        },
+        {
+          "id": "en-bd-432",
+          "answer": "Luxor",
+          "clues": [
+            "The ancient Greeks called me Thebes.",
+            "Hot-air balloons float over my temples at sunrise.",
+            "Tutankhamun's tomb was found near me in 1922.",
+            "My Valley of the Kings holds pharaohs' tombs.",
+            "I'm the Egyptian city called the world's biggest open-air museum."
+          ],
+          "secrets": [
+            "I'm a city.",
+            "I'm by the Nile.",
+            "I'm in Egypt."
+          ],
+          "hard": [
+            "My Karnak temple is enormous.",
+            "An avenue of sphinxes links my two great temples.",
+            "I'm in Upper Egypt.",
+            "My Arabic name means 'the palaces'."
+          ],
+          "decoys": [
+            "Aswan",
+            "Giza",
+            "Memphis"
+          ]
+        },
+        {
+          "id": "en-bd-433",
+          "answer": "Tokyo",
+          "clues": [
+            "My old name was Edo.",
+            "My Shibuya crossing is one of the busiest in the world.",
+            "I've hosted the Summer Olympics twice.",
+            "My Skytree is one of the tallest towers in the world.",
+            "I'm the capital of Japan."
+          ],
+          "secrets": [
+            "I'm a city.",
+            "I'm in Asia.",
+            "I'm huge."
+          ],
+          "hard": [
+            "My trains are famous for being on time.",
+            "My metro area is the most populated on Earth.",
+            "My Toyosu market sells huge tuna.",
+            "On clear days you can see Mount Fuji from me."
+          ],
+          "decoys": [
+            "Osaka",
+            "Kyoto",
+            "Seoul"
+          ]
+        },
+        {
+          "id": "en-bd-434",
+          "answer": "Moscow",
+          "clues": [
+            "My metro stations look like palaces.",
+            "My Red Square's name comes from an old word for 'beautiful'.",
+            "My Bolshoi Theatre is famous for ballet.",
+            "St Basil's Cathedral, with its colourful domes, is in me.",
+            "I'm the capital of Russia."
+          ],
+          "secrets": [
+            "I'm a city.",
+            "I'm very cold in winter.",
+            "I'm in Europe."
+          ],
+          "hard": [
+            "The Kremlin is in me.",
+            "I hosted the 1980 Summer Olympics.",
+            "I'm Europe's biggest city by population.",
+            "My river shares my name."
+          ],
+          "decoys": [
+            "St Petersburg",
+            "Kyiv",
+            "Minsk"
+          ]
+        },
+        {
+          "id": "en-bd-435",
+          "answer": "Sydney",
+          "clues": [
+            "My harbour is one of the biggest natural harbours in the world.",
+            "My Harbour Bridge is nicknamed 'the Coathanger'.",
+            "I hosted the 2000 Summer Olympics.",
+            "My Opera House roof looks like sails.",
+            "I'm Australia's biggest city."
+          ],
+          "secrets": [
+            "I'm a city.",
+            "I'm by the sea.",
+            "I'm in Australia."
+          ],
+          "hard": [
+            "My Bondi Beach is famous for surfers.",
+            "My New Year fireworks are among the first in the world.",
+            "I'm not my country's capital.",
+            "A lost clownfish ends up in my harbour in a film."
+          ],
+          "decoys": [
+            "Melbourne",
+            "Brisbane",
+            "Perth"
+          ]
         }
       ]
     },
