@@ -27,7 +27,6 @@ export const behindTheDoorInfo: GameInfo = {
         { id: 'places', label: 'Places', hint: 'Cities, countries, landmarks', byLanguage: { ar: { label: 'أماكن', hint: 'مدن ودول ومعالم' } } },
         { id: 'food', label: 'Food & drink', byLanguage: { ar: { label: 'أكل وشرب' } } },
         { id: 'people', label: 'People from history', byLanguage: { ar: { label: 'شخصيات من التاريخ' } } },
-        { id: 'heritage', label: 'Gulf & Arab heritage', byLanguage: { ar: { label: 'تراث خليجي وعربي' } } },
       ],
     },
     {

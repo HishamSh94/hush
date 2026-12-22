@@ -254,7 +254,7 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
       opens (so a lucky first guess doesn't end the round). Double door once per game: x2 or -200. Everyone for
       themselves or two teams (one answer per team), Easy (5 clues) or Hard (3 really hard clues), 5/10/15 doors.
       Built 2026-12-18 (games/behind-the-door): 75 mysteries per language in 5 categories (animals, places, food,
-      people from history, Gulf & Arab heritage). 2026-12-19: mix category removed, "Who is the player?" added (60
+      people from history; Gulf & Arab heritage removed by the owner 2026-12-22). 2026-12-19: mix category removed, "Who is the player?" added (60
       football stars, today's and retired), and Hard has its own clues (4 for each of the 135 mysteries, both languages). Played in the browser in English (solo) and Arabic (teams)
 - [x] **Act It Out** (Arabic: **مثّلها**; owner picked it 2026-12-19), 3-10 players: one player acts without a sound.
       Only movies, series and songs, mixed, no category to choose (owner). The actor's phone offers an easy one
