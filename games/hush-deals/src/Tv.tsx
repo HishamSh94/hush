@@ -10,7 +10,7 @@ import { Avatar } from '@hush/theme/avatar';
 import type { PlayerInfo } from '@hush/shared';
 import { JAM, SPACES, TOWER, ownable, type Space } from './board.ts';
 import { cardText, eventText, money, spaceName } from './labels.ts';
-import type { DealEvent, DealsView, DeedView } from './types.ts';
+import { DICE_MS, STEP_MS, type DealEvent, type DealsView, type DeedView } from './types.ts';
 import './hushDeals.css';
 
 const TEXT = texts(
@@ -42,6 +42,9 @@ const TEXT = texts(
     loan: 'Loan',
     log: 'Log',
     thisTurn: 'This turn',
+    drew: (name: string, deck: string) => `${name} drew a ${deck} card`,
+    happens: (s: number) => `Happens in ${s} s`,
+    decks: 'Wasta and Souq cards',
     seconds: (s: number) => `${s} s`,
   },
   {
@@ -72,14 +75,15 @@ const TEXT = texts(
     loan: 'قرض',
     log: 'سجل اللعب',
     thisTurn: 'في هذا الدور',
+    drew: (name, deck) => `${name} سحب بطاقة ${deck}`,
+    happens: (s) => `تُنفَّذ بعد ${s} ث`,
+    decks: 'بطاقات الواسطة والسوق',
     seconds: (s) => `${s} ث`,
   },
 );
 type T = (typeof TEXT)['en'];
 
-/** How long the dice tumble before they land, and the time per space while a pin walks. */
-const ROLL_MS = 1000;
-const STEP_MS = 260;
+/** The dice tumble DICE_MS, then a pin walks STEP_MS per space (the referee waits for this before a card acts). */
 const FAST_STEP_MS = 120; // a card that sends you far walks faster
 
 /** Row and column (1..11) of each space: Downtown in a corner, then round the edge. */
@@ -120,7 +124,7 @@ function SpaceIcon({ d }: { d: string }) {
   );
 }
 
-/** The dice: after a new roll they show random faces for ROLL_MS, then the real roll. */
+/** The dice: after a new roll they show random faces for DICE_MS, then the real roll. */
 function useRolling(rollId: number | undefined) {
   const [rolling, setRolling] = useState(false);
   const [faces, setFaces] = useState<[number, number]>([1, 1]);
@@ -134,7 +138,7 @@ function useRolling(rollId: number | undefined) {
     const stop = setTimeout(() => {
       clearInterval(spin);
       setRolling(false);
-    }, ROLL_MS);
+    }, DICE_MS);
     return () => {
       clearInterval(spin);
       clearTimeout(stop);
@@ -335,6 +339,7 @@ function Middle({
   let prompt: string;
   if (rolling) prompt = t.rolling;
   else if (!settled) prompt = t.moving;
+  else if (view.step === 'card' && view.card) prompt = t.drew(nameOf(view.turn), view.card.deck === 'wasta' ? t.wasta : t.souq);
   else if (view.step === 'buy' && view.offer !== null) prompt = t.buy(spaceName(view.offer, language), m(ownable(view.offer)!.price));
   else if (view.step === 'auction') prompt = t.auction;
   else if (view.step === 'debt' && view.debt) prompt = t.debt(nameOf(view.debt.from), m(view.debt.amount));
@@ -350,6 +355,7 @@ function Middle({
         {view.minutesLeft !== null && <span className="hd-clock tag">{t.minutesLeft(view.minutesLeft)}</span>}
       </div>
       <div className="hd-centre">
+        <Decks drawing={view.step === 'card' && view.card ? view.card.deck : null} t={t} />
         <div className="hd-main">
           <div className="hd-turn">
             <SeatBadge seat={seatOf(view.turn)} className="big" />
@@ -386,7 +392,7 @@ function Middle({
                   ))}
                 </div>
               )}
-              {view.card && view.step !== 'auction' && view.step !== 'trade' && (
+              {view.card && view.step !== 'card' && view.step !== 'auction' && view.step !== 'trade' && (
                 <div className={`hd-card sticker ${view.card.deck} flip-${view.card.id % 2}`}>
                   <span className="hd-card-deck">{view.card.deck === 'wasta' ? t.wasta : t.souq}</span>
                   <span className="hd-card-text">{cardText(view.card.deck, view.card.card, language)}</span>
@@ -406,6 +412,34 @@ function Middle({
         </div>
         <Log events={view.events} nameOf={nameOf} seatOf={seatOf} t={t} />
       </div>
+      {view.step === 'card' && view.card && settled && (
+        <div className="hd-reveal">
+          <div className={`hd-card big sticker ${view.card.deck} draw-${view.card.id % 2}`}>
+            <span className="hd-card-deck">{view.card.deck === 'wasta' ? t.wasta : t.souq}</span>
+            <span className="hd-card-text">{cardText(view.card.deck, view.card.card, language)}</span>
+            <bdi className="hd-card-who">{t.drew(nameOf(view.turn), view.card.deck === 'wasta' ? t.wasta : t.souq)}</bdi>
+            {secondsLeft !== null && <span className="hd-card-time tag">{t.happens(Math.min(secondsLeft, 5))}</span>}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** The two card piles in the middle of the board; the one being drawn from lifts. */
+function Decks({ drawing, t }: { drawing: 'wasta' | 'souq' | null; t: T }) {
+  return (
+    <div className="hd-decks" aria-label={t.decks}>
+      {(['wasta', 'souq'] as const).map((deck) => (
+        <div key={deck} className={`hd-pile ${deck} ${drawing === deck ? 'drawing' : ''}`}>
+          <span className="hd-pile-card" />
+          <span className="hd-pile-card" />
+          <span className="hd-pile-card top">
+            <span className="hd-pile-mark">?</span>
+            <span className="hd-pile-name">{deck === 'wasta' ? t.wasta : t.souq}</span>
+          </span>
+        </div>
+      ))}
     </div>
   );
 }

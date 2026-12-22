@@ -13,9 +13,14 @@ export const AFTER_SECONDS = 40; // then your turn ends (or you roll again after
 export const DEBT_SECONDS = 60; // then the referee sells and borrows for you, or you are out
 export const TRADE_SECONDS = 30; // then the offer is declined
 export const OVER_SECONDS = 9;
+/** A drawn Wasta or Souq card shows this long (after the piece arrives), then it happens. */
+export const CARD_SECONDS = 5;
+/** How the TV moves a piece: the dice tumble this long, then the piece walks this long per space. */
+export const DICE_MS = 1000;
+export const STEP_MS = 260;
 
 /** The step of the current turn. */
-export type Step = 'roll' | 'buy' | 'auction' | 'after' | 'debt' | 'trade';
+export type Step = 'roll' | 'buy' | 'card' | 'auction' | 'after' | 'debt' | 'trade';
 
 export interface PlayerView {
   id: string;

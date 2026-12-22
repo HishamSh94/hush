@@ -272,6 +272,8 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
       news stays in big letters until the turn ends, name pins in seat colours that walk space by space, dice that
       tumble; phone: you + money on top, Your turn banner, big Roll button, the place you land on as a card with
       Buy / Auction under it, the Wasta/Souq card you drew, places list (tap to build / sell / borrow), deal in 3 steps
+- [x] Hush Deals cards (owner 2026-12-22): the Wasta and Souq piles sit in the middle of the board; a drawn card
+      flies out big in the middle of the TV (and shows on every phone) for 5 s after the piece arrives, then it happens
 - [ ] Hush Deals later: the classic details left out (see the design file), a computer player, moving pieces step by step
 - [ ] Lawyer: Hush Deals uses the classic property-game rules with our own names and look: fine to sell? (before Hush Pro)
 - [ ] Behind the Door, more content (the plan was about 200 per language): inventions, more players, more of each category

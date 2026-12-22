@@ -51,6 +51,23 @@ describe('Hush Deals', () => {
     expect(view(t).turn).toBe('Sara');
   });
 
+  it('shows a drawn card for 5 seconds after the piece arrives, then does it', () => {
+    const t = game(dice([3, 4])); // Downtown + 7 = Wasta
+    t.input('Ali', { roll: true });
+    expect(SPACES[7]!.kind).toBe('card');
+    expect(t.phase().name).toBe('card');
+    expect(view(t).card?.deck).toBe('wasta');
+    const before = { ...player(t, 'Ali') };
+    t.input('Ali', { end: true }); // nothing can be done while everyone reads it
+    t.input('Ali', { build: 3 });
+    expect(t.phase().name).toBe('card');
+    t.advance(1000 + 7 * 260 + 4000); // dice + walk + 4 s: still reading
+    expect(t.phase().name).toBe('card');
+    expect(player(t, 'Ali')).toEqual(before);
+    t.advance(1100);
+    expect(t.phase().name).not.toBe('card');
+  });
+
   it('marks which news belongs to the current turn', () => {
     const t = game(dice([1, 2]));
     t.input('Ali', { roll: true });

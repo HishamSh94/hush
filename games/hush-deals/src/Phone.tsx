@@ -100,6 +100,9 @@ const TEXT = texts(
     wasta: 'Wasta',
     souq: 'Souq',
     seconds: (s: number) => `${s} s`,
+    youDrew: 'You drew a card',
+    theyDrew: (name: string) => `${name} drew a card`,
+    happens: (s: number) => `Happens in ${s} s`,
   },
   {
     play: 'العب',
@@ -185,6 +188,9 @@ const TEXT = texts(
     wasta: 'واسطة',
     souq: 'سوق',
     seconds: (s) => `${s} ث`,
+    youDrew: 'سحبت بطاقة',
+    theyDrew: (name) => `${name} سحب بطاقة`,
+    happens: (s) => `تُنفَّذ بعد ${s} ث`,
   },
 );
 type T = (typeof TEXT)['en'];
@@ -275,7 +281,7 @@ export function HushDealsPhone({ view, me, players, send, secondsLeft }: PhoneSc
           <p className="hd-note">{t.dealOnTurn}</p>
         )
       ) : (
-        <Play view={view} me={mine} myTurn={myTurn} inDebt={inDebt} deeds={deeds} nameOf={nameOf} send={send} goTo={goTo} t={t} />
+        <Play view={view} me={mine} secondsLeft={secondsLeft} myTurn={myTurn} inDebt={inDebt} deeds={deeds} nameOf={nameOf} send={send} goTo={goTo} t={t} />
       )}
     </div>
   );
@@ -345,6 +351,7 @@ function Landed({ view, me, deeds, nameOf, t }: { view: DealsView; me: PlayerVie
 function Play({
   view,
   me,
+  secondsLeft,
   myTurn,
   inDebt,
   deeds,
@@ -355,6 +362,7 @@ function Play({
 }: {
   view: DealsView;
   me: PlayerView;
+  secondsLeft: number | null;
   myTurn: boolean;
   inDebt: boolean;
   deeds: Map<number, Owned>;
@@ -447,6 +455,19 @@ function Play({
         <button className="button danger" onClick={() => (sure ? send({ giveUp: true }) : setSure(true))}>
           {sure ? t.sure : t.giveUp}
         </button>
+      </div>
+    );
+  }
+
+  if (view.step === 'card' && view.card) {
+    return (
+      <div className="hd-actions">
+        <p className="hd-note hd-big">{myTurn ? t.youDrew : t.theyDrew(nameOf(view.turn))}</p>
+        <div className={`hd-drawn sticker ${view.card.deck}`}>
+          <span className="hd-drawn-deck">{view.card.deck === 'wasta' ? t.wasta : t.souq}</span>
+          <span className="hd-drawn-text">{cardText(view.card.deck, view.card.card, language)}</span>
+        </div>
+        {secondsLeft !== null && <p className="hd-note">{t.happens(Math.min(secondsLeft, 5))}</p>}
       </div>
     );
   }

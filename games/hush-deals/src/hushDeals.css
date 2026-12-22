@@ -116,6 +116,7 @@
 
 /* The middle: players on top, then the turn, dice and news, and the log box beside them. */
 .hd-middle {
+  position: relative;
   grid-row: 2 / 11;
   grid-column: 2 / 11;
   background: var(--cream);
@@ -143,7 +144,7 @@
 .hd-middle.over .hd-player-name { font-size: 2.8vh; }
 .hd-middle.over .hd-player-sub { font-size: 2.2vh; }
 
-.hd-centre { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr minmax(0, 31%); gap: 1.8vh; }
+.hd-centre { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 17%) 1fr minmax(0, 28%); gap: 1.8vh; }
 .hd-main { min-width: 0; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.6vh; text-align: center; }
 .hd-turn { display: flex; align-items: center; gap: 1.2vh; }
 .hd-turn-name { font-size: 4.2vh; font-weight: 800; }
@@ -190,6 +191,38 @@
 .hd-news li:first-child { background: var(--butter); color: var(--text); font-size: 3vh; padding: 1.4vh 3vh; animation: hd-pop 0.35s ease-out; }
 .hd-win { margin: 0; padding: 2vh 4vh; border-radius: 3vh; font-size: 6vh; font-weight: 800; background: var(--yellow); color: var(--on-tone); }
 .hd-title { margin: 0; font-size: 6vh; line-height: 1; transform: rotate(-3deg); }
+
+/* The two card piles. */
+.hd-decks { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5vh; }
+.hd-pile { position: relative; width: min(100%, 19vh); aspect-ratio: 3 / 2; }
+.hd-pile-card { position: absolute; inset: 0; border-radius: 1.4vh; border: 0.35vh solid var(--ink); background: var(--paper); }
+.hd-pile-card:nth-child(1) { translate: 1.2vh 1.2vh; }
+.hd-pile-card:nth-child(2) { translate: 0.6vh 0.6vh; }
+.hd-pile-card.top { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.4vh; color: var(--on-tone); transition: transform 0.3s; }
+.hd-pile.wasta .hd-pile-card { background: var(--lavender); }
+.hd-pile.souq .hd-pile-card { background: var(--teal); }
+.hd-pile .hd-pile-card:not(.top) { filter: brightness(0.85); }
+.hd-pile { rotate: -4deg; }
+.hd-pile.souq { rotate: 4deg; }
+.hd-pile-mark { font-size: 4.4vh; font-weight: 800; line-height: 1; }
+.hd-pile-name { font-size: 2vh; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; }
+.hd-pile.drawing .hd-pile-card.top { transform: translateY(-2.4vh) rotate(-6deg); box-shadow: 0 0 0 0.6vh var(--yellow); }
+
+/* The card just drawn: big in the middle for 5 seconds, then it happens. */
+.hd-reveal { position: absolute; inset: 0; z-index: 4; display: grid; place-items: center; background: color-mix(in srgb, var(--ink) 30%, transparent); }
+.hd-card.big { width: min(64vh, 80%); min-height: 34vh; max-width: none; padding: 4vh 5vh; gap: 2vh; align-items: center; justify-content: center; text-align: center; border-radius: 3vh; }
+.hd-card.big .hd-card-deck { font-size: 3vh; }
+.hd-card.big .hd-card-text { font-size: 4.4vh; }
+.hd-card-who { font-size: 2.3vh; font-weight: 800; opacity: 0.85; }
+.hd-card-time { font-size: 2.2vh; padding: 0.4vh 1.6vh; }
+.hd-card.big.draw-0 { animation: hd-draw-a 0.7s cubic-bezier(0.2, 0.8, 0.3, 1.1) both; }
+.hd-card.big.draw-1 { animation: hd-draw-b 0.7s cubic-bezier(0.2, 0.8, 0.3, 1.1) both; }
+@keyframes hd-draw-a { from { transform: translateX(-60vh) scale(0.25) rotateY(180deg) rotate(-10deg); } to { transform: none; } }
+@keyframes hd-draw-b { from { transform: translateX(-60vh) scale(0.25) rotateY(180deg) rotate(-10deg); } to { transform: none; } }
+[dir="rtl"] .hd-card.big.draw-0 { animation-name: hd-draw-rtl-a; }
+[dir="rtl"] .hd-card.big.draw-1 { animation-name: hd-draw-rtl-b; }
+@keyframes hd-draw-rtl-a { from { transform: translateX(60vh) scale(0.25) rotateY(180deg) rotate(10deg); } to { transform: none; } }
+@keyframes hd-draw-rtl-b { from { transform: translateX(60vh) scale(0.25) rotateY(180deg) rotate(10deg); } to { transform: none; } }
 
 /* The log box. */
 .hd-log { min-height: 0; display: flex; flex-direction: column; border-radius: 2vh; padding: 1.4vh 1.6vh; overflow: hidden; text-align: start; }

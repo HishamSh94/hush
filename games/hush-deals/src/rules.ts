@@ -29,6 +29,9 @@ import {
   DEBT_SECONDS,
   OVER_SECONDS,
   ROLL_SECONDS,
+  CARD_SECONDS,
+  DICE_MS,
+  STEP_MS,
   TRADE_SECONDS,
   type DealEvent,
   type DealsView,
@@ -57,6 +60,7 @@ interface Debt {
 const STEP_SECONDS: Record<Step, number> = {
   roll: ROLL_SECONDS,
   buy: BUY_SECONDS,
+  card: CARD_SECONDS,
   auction: AUCTION_SECONDS,
   after: AFTER_SECONDS,
   debt: DEBT_SECONDS,
@@ -93,6 +97,8 @@ export const hushDeals: GameRules = {
     let resume: Step = 'roll';
     const events: DealEvent[] = [];
     let eventId = 0;
+    /** Seconds the TV needs to roll and walk the last move (a card waits for it). */
+    let travel = 0;
     /** The last event before the current turn began (the TV shows this turn's news until the turn ends). */
     let turnFrom = 0;
     let endsAt = 0;
@@ -204,6 +210,7 @@ export const hushDeals: GameRules = {
 
     function move(ctx: GameContext, steps: number): void {
       const p = cur();
+      travel = (DICE_MS + steps * STEP_MS) / 1000;
       const to = (p.pos + steps) % SPACES.length;
       if (p.pos + steps >= SPACES.length) salary(p);
       p.pos = to;
@@ -298,14 +305,21 @@ export const hushDeals: GameRules = {
 
     // ---------- Cards ----------
 
+    /** Draw the top card: everyone reads it for CARD_SECONDS (once the piece has arrived), then useCard. */
     function drawCard(ctx: GameContext, deck: Deck): void {
       const p = cur();
       const index = decks[deck].shift()!;
+      card = { deck, card: index, id: ++cardId };
+      log({ kind: 'card', who: p.id, deck, card: index });
+      setStep(ctx, 'card', CARD_SECONDS + travel);
+    }
+
+    function useCard(ctx: GameContext): void {
+      const p = cur();
+      const { deck, card: index } = card!;
       const info = CARDS[deck][index]!;
       if ('free' in info.effect) p.free.push(deck);
       else decks[deck].push(index);
-      card = { deck, card: index, id: ++cardId };
-      log({ kind: 'card', who: p.id, deck, card: index });
       const e = info.effect;
       if ('money' in e) {
         if (e.money > 0) {
@@ -316,6 +330,7 @@ export const hushDeals: GameRules = {
       else if ('nearest' in e) return moveTo(ctx, nearest(p.pos, e.nearest));
       else if ('back' in e) {
         p.pos = (p.pos - e.back + SPACES.length) % SPACES.length;
+        travel = (e.back * STEP_MS) / 1000;
         return land(ctx);
       } else if ('jam' in e) toJam(p, 'card');
       else if ('repairs' in e) {
@@ -486,6 +501,7 @@ export const hushDeals: GameRules = {
         const p = cur();
         if (phase === 'roll') roll(ctx);
         else if (phase === 'buy') startAuction(ctx, offer!);
+        else if (phase === 'card') useCard(ctx);
         else if (phase === 'auction') {
           // A late bid moved the end: wait for the rest of the time.
           const left = auction ? auction.until - ctx.now() : 0;
@@ -561,6 +577,8 @@ export const hushDeals: GameRules = {
           } else if (input.pass === true) startAuction(ctx, offer!);
           return;
         }
+
+        if (step === 'card') return; // everyone is reading the card
 
         // 'roll' and 'after': manage places, offer trades, then roll / end the turn.
         if (manage(ctx, me, input, false)) return;
