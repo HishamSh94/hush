@@ -211,7 +211,7 @@ describe('Quick Quiz', () => {
     // Fewer than 10 new ones left: they come first, then the set starts over; still 10 different questions.
     const third = askedIn('10');
     expect(new Set(third).size).toBe(10);
-    expect(third.filter((q) => ![...first, ...second].includes(q))).toHaveLength(pool - 20);
+    expect(third.filter((q) => ![...first, ...second].includes(q))).toHaveLength(Math.min(pool - 20, 10)); // all new while at least 10 are left
   });
 
   it('Easy asks only easy questions; Hard asks only medium and hard ones', () => {
