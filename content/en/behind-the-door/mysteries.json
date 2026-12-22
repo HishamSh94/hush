@@ -5146,6 +5146,411 @@
             "Brisbane",
             "Perth"
           ]
+        },
+        {
+          "id": "en-bd-436",
+          "answer": "Eiffel Tower",
+          "clues": [
+            "I grow about 15 cm taller in the summer heat.",
+            "I'm repainted about every seven years.",
+            "I was built for the 1889 World's Fair.",
+            "I was the tallest structure in the world for 41 years.",
+            "I'm the famous iron tower in Paris."
+          ],
+          "secrets": [
+            "I'm a tower.",
+            "I'm in Europe.",
+            "I'm made of metal."
+          ],
+          "hard": [
+            "Many artists hated me when I was built.",
+            "I sparkle with lights every hour at night.",
+            "I was meant to stand for only 20 years.",
+            "My engineer also built the inside frame of the Statue of Liberty."
+          ],
+          "decoys": [
+            "Tokyo Tower",
+            "Blackpool Tower",
+            "CN Tower"
+          ]
+        },
+        {
+          "id": "en-bd-437",
+          "answer": "Statue of Liberty",
+          "clues": [
+            "I was shipped across the ocean in 350 pieces.",
+            "My copper skin turned green over time.",
+            "France gave me to the USA as a gift.",
+            "I hold a torch high in my right hand.",
+            "I'm the giant statue of a woman in New York Harbor."
+          ],
+          "secrets": [
+            "I'm a statue.",
+            "I'm in America.",
+            "I'm green."
+          ],
+          "hard": [
+            "My crown has seven rays.",
+            "The tablet in my arm shows July 4, 1776.",
+            "Broken chains lie at my feet.",
+            "I was opened in 1886."
+          ],
+          "decoys": [
+            "Christ the Redeemer",
+            "The Motherland Calls",
+            "Lady Justice"
+          ]
+        },
+        {
+          "id": "en-bd-438",
+          "answer": "Taj Mahal",
+          "clues": [
+            "My builder was later imprisoned by his own son.",
+            "My four minarets lean slightly outward so they'd fall away from the tomb.",
+            "About 20,000 workers built me over around 20 years.",
+            "An emperor built me in memory of his beloved wife.",
+            "I'm the white marble tomb in Agra, India."
+          ],
+          "secrets": [
+            "I'm a building.",
+            "I'm in Asia.",
+            "I'm white."
+          ],
+          "hard": [
+            "My marble seems to change colour through the day.",
+            "I stand beside the Yamuna River.",
+            "Shah Jahan built me.",
+            "I'm one of the New Seven Wonders."
+          ],
+          "decoys": [
+            "Humayun's Tomb",
+            "Red Fort",
+            "Jama Masjid"
+          ]
+        },
+        {
+          "id": "en-bd-439",
+          "answer": "Colosseum",
+          "clues": [
+            "My arena could reportedly be flooded for mock sea battles.",
+            "Earthquakes and stone robbers took much of my outer wall.",
+            "I could hold about 50,000 people.",
+            "Gladiators fought inside me.",
+            "I'm the giant ancient arena in Rome."
+          ],
+          "secrets": [
+            "I'm a building.",
+            "I'm in Europe.",
+            "I'm very old."
+          ],
+          "hard": [
+            "A huge cloth roof once shaded my crowds.",
+            "I was opened in the year 80.",
+            "I'm oval, not round.",
+            "Tunnels under my floor held animals and fighters."
+          ],
+          "decoys": [
+            "Circus Maximus",
+            "Pantheon",
+            "Verona Arena"
+          ]
+        },
+        {
+          "id": "en-bd-440",
+          "answer": "Machu Picchu",
+          "clues": [
+            "My stones fit together so well that no mortar was used.",
+            "An American explorer made me famous in 1911.",
+            "I was built for an Inca emperor around the 1450s.",
+            "Llamas wander among my ruins.",
+            "I'm the ancient Inca city high in the Andes of Peru."
+          ],
+          "secrets": [
+            "I'm ruins.",
+            "I'm in South America.",
+            "I'm on a mountain."
+          ],
+          "hard": [
+            "My name means 'old mountain'.",
+            "Many visitors hike the Inca Trail to reach me.",
+            "I'm one of the New Seven Wonders.",
+            "Clouds often cover me."
+          ],
+          "decoys": [
+            "Cusco",
+            "Chichén Itzá",
+            "Tikal"
+          ]
+        },
+        {
+          "id": "en-bd-441",
+          "answer": "Burj Khalifa",
+          "clues": [
+            "My tip can be seen from about 95 km away.",
+            "My shape is based on a desert flower, the spider lily.",
+            "I was opened in 2010.",
+            "I'm more than 828 metres tall.",
+            "I'm the tallest building in the world, in Dubai."
+          ],
+          "secrets": [
+            "I'm a building.",
+            "I'm in the Gulf.",
+            "I'm very tall."
+          ],
+          "hard": [
+            "Tom Cruise climbed me in a Mission: Impossible film.",
+            "Fireworks shoot from me every New Year.",
+            "My name was going to include 'Dubai'.",
+            "I'm named after the President of the UAE."
+          ],
+          "decoys": [
+            "Jeddah Tower",
+            "Burj Al Arab",
+            "Shanghai Tower"
+          ]
+        },
+        {
+          "id": "en-bd-442",
+          "answer": "Leaning Tower of Pisa",
+          "clues": [
+            "Engineers stopped my fall by removing soil from under one side.",
+            "I started tilting while I was still being built in the 1170s.",
+            "Galileo is said to have dropped balls from me.",
+            "I'm actually a cathedral's bell tower.",
+            "I'm the famous tilting tower in Italy."
+          ],
+          "secrets": [
+            "I'm a tower.",
+            "I'm in Europe.",
+            "I'm made of white marble."
+          ],
+          "hard": [
+            "Tourists pose as if they're holding me up.",
+            "I have seven bells.",
+            "I lean about 4 degrees.",
+            "I took about 200 years to finish."
+          ],
+          "decoys": [
+            "Asinelli Tower",
+            "Giotto's Campanile",
+            "St Mark's Campanile"
+          ]
+        },
+        {
+          "id": "en-bd-443",
+          "answer": "Big Ben",
+          "clues": [
+            "My name really belongs to the great bell, not the tower.",
+            "My tower was renamed Elizabeth Tower in 2012.",
+            "Old pennies on my pendulum adjust my timekeeping.",
+            "I chime over the Houses of Parliament.",
+            "I'm the famous clock tower in London."
+          ],
+          "secrets": [
+            "I'm a clock.",
+            "I'm in Europe.",
+            "I'm a tower."
+          ],
+          "hard": [
+            "My bell weighs more than 13 tonnes.",
+            "My chimes ring in the New Year on British TV.",
+            "My clock faces glow at night.",
+            "I stand by the River Thames."
+          ],
+          "decoys": [
+            "Tower Bridge",
+            "London Eye",
+            "Tower of London"
+          ]
+        },
+        {
+          "id": "en-bd-444",
+          "answer": "Niagara Falls",
+          "clues": [
+            "Daredevils have gone over me in barrels.",
+            "Some of my water is turned away at night to make electricity.",
+            "I'm made up of three waterfalls.",
+            "I sit on the border of the USA and Canada.",
+            "I'm the giant waterfall famous for honeymoons."
+          ],
+          "secrets": [
+            "I'm a waterfall.",
+            "I'm in North America.",
+            "I'm very loud."
+          ],
+          "hard": [
+            "Boats take visitors right into my spray.",
+            "My biggest part is called the Horseshoe Falls.",
+            "I'm lit up in colours at night.",
+            "In very cold winters I partly freeze."
+          ],
+          "decoys": [
+            "Victoria Falls",
+            "Iguazu Falls",
+            "Angel Falls"
+          ]
+        },
+        {
+          "id": "en-bd-445",
+          "answer": "Grand Canyon",
+          "clues": [
+            "My rock layers show nearly two billion years of history.",
+            "The Colorado River carved me.",
+            "I'm about 1.8 km deep.",
+            "A glass Skywalk hangs over my edge.",
+            "I'm the giant red-rock gorge in Arizona."
+          ],
+          "secrets": [
+            "I'm natural.",
+            "I'm in America.",
+            "I'm very deep."
+          ],
+          "hard": [
+            "Mules carry visitors down my trails.",
+            "I'm a national park.",
+            "I'm one of the natural wonders of the world.",
+            "I'm about 446 km long."
+          ],
+          "decoys": [
+            "Fish River Canyon",
+            "Antelope Canyon",
+            "Monument Valley"
+          ]
+        },
+        {
+          "id": "en-bd-446",
+          "answer": "Stonehenge",
+          "clues": [
+            "Some of my stones came from Wales, over 200 km away.",
+            "I line up with the sunrise at midsummer.",
+            "I was built about 5,000 years ago.",
+            "Nobody knows for sure why I was built.",
+            "I'm the ancient ring of giant stones in England."
+          ],
+          "secrets": [
+            "I'm very old.",
+            "I'm in Europe.",
+            "I'm made of stone."
+          ],
+          "hard": [
+            "Crowds gather at me for the summer solstice.",
+            "My biggest stones weigh about 25 tonnes.",
+            "I stand on Salisbury Plain.",
+            "Some of my stones are called bluestones."
+          ],
+          "decoys": [
+            "Avebury",
+            "Carnac stones",
+            "Callanish Stones"
+          ]
+        },
+        {
+          "id": "en-bd-447",
+          "answer": "Wadi Rum",
+          "clues": [
+            "Lawrence of Arabia passed through me.",
+            "My nickname is the Valley of the Moon.",
+            "Many films set on Mars were shot in me.",
+            "Bedouins host visitors in camps among my red rocks.",
+            "I'm the red-sand desert valley in southern Jordan."
+          ],
+          "secrets": [
+            "I'm a desert.",
+            "I'm in Jordan.",
+            "I'm red."
+          ],
+          "hard": [
+            "My natural rock bridges are popular to climb.",
+            "Ancient drawings are carved on my rocks.",
+            "I'm not far from Aqaba.",
+            "Hot-air balloons float over me."
+          ],
+          "decoys": [
+            "Wadi Mujib",
+            "Empty Quarter",
+            "Sinai Desert"
+          ]
+        },
+        {
+          "id": "en-bd-448",
+          "answer": "Christ the Redeemer",
+          "clues": [
+            "Lightning strikes me several times every year.",
+            "My face was made by a Romanian sculptor.",
+            "I was finished in 1931.",
+            "I stand with my arms wide open above Rio de Janeiro.",
+            "I'm the giant statue on Corcovado mountain in Brazil."
+          ],
+          "secrets": [
+            "I'm a statue.",
+            "I'm in South America.",
+            "I'm on a mountain."
+          ],
+          "hard": [
+            "I'm one of the New Seven Wonders.",
+            "I'm covered in small soapstone tiles.",
+            "I'm about 30 metres tall.",
+            "I'm lit up in team colours for big events."
+          ],
+          "decoys": [
+            "Cristo Rei",
+            "Statue of Liberty",
+            "Christ of the Abyss"
+          ]
+        },
+        {
+          "id": "en-bd-449",
+          "answer": "Alhambra",
+          "clues": [
+            "My walls repeat the words 'There is no victor but God'.",
+            "In my Court of the Lions, 12 stone lions hold up a fountain.",
+            "My name means 'the red one' in Arabic.",
+            "I was the last Muslim palace in Spain, handed over in 1492.",
+            "I'm the Moorish palace and fortress in Granada."
+          ],
+          "secrets": [
+            "I'm a palace.",
+            "I'm in Spain.",
+            "I'm on a hill."
+          ],
+          "hard": [
+            "My Generalife gardens are full of fountains.",
+            "Washington Irving wrote tales about me.",
+            "My ceilings look like honeycomb.",
+            "The Nasrid kings built me."
+          ],
+          "decoys": [
+            "Alcázar of Seville",
+            "Mosque of Córdoba",
+            "Medina Azahara"
+          ]
+        },
+        {
+          "id": "en-bd-450",
+          "answer": "Mount Fuji",
+          "clues": [
+            "My last eruption was in 1707.",
+            "My summit belongs to a shrine, not the government.",
+            "Climbers race to my top to watch the sunrise.",
+            "I'm a nearly perfect volcano cone, often capped with snow.",
+            "I'm Japan's highest mountain."
+          ],
+          "secrets": [
+            "I'm a mountain.",
+            "I'm in Asia.",
+            "I'm a volcano."
+          ],
+          "hard": [
+            "I'm about 3,776 metres high.",
+            "Artists have painted me for centuries.",
+            "Five lakes lie at my feet.",
+            "I'm sacred in Japan."
+          ],
+          "decoys": [
+            "Mount Etna",
+            "Kilimanjaro",
+            "Vesuvius"
+          ]
         }
       ]
     },
