@@ -2305,6 +2305,276 @@
             "manatee",
             "walrus"
           ]
+        },
+        {
+          "id": "en-bd-346",
+          "answer": "rhinoceros",
+          "clues": [
+            "My horn is made of the same stuff as your fingernails.",
+            "Small birds ride on my back and eat my bugs.",
+            "I see badly but smell and hear very well.",
+            "A group of us is called a 'crash'.",
+            "I'm the huge grey animal with a horn on my nose."
+          ],
+          "secrets": [
+            "I'm very heavy.",
+            "I eat plants.",
+            "I have thick, armour-like skin."
+          ],
+          "hard": [
+            "Some of my kind have two horns.",
+            "One of my kinds is covered in reddish hair.",
+            "Poachers hunt me for my horn.",
+            "My white kind isn't white at all."
+          ],
+          "decoys": [
+            "hippopotamus",
+            "tapir",
+            "buffalo"
+          ]
+        },
+        {
+          "id": "en-bd-347",
+          "answer": "ostrich",
+          "clues": [
+            "My eyes are bigger than my brain.",
+            "I only have two toes on each foot.",
+            "My kick can kill a lion.",
+            "I lay the biggest eggs of any bird.",
+            "I'm the biggest bird in the world, and I can't fly."
+          ],
+          "secrets": [
+            "I'm a bird.",
+            "I live in Africa.",
+            "I have a long neck and long legs."
+          ],
+          "hard": [
+            "I can run at about 70 km/h.",
+            "I don't really bury my head in the sand.",
+            "My feathers were once very fashionable on hats.",
+            "My wild kind once lived in Arabia too."
+          ],
+          "decoys": [
+            "emu",
+            "cassowary",
+            "rhea"
+          ]
+        },
+        {
+          "id": "en-bd-348",
+          "answer": "flamingo",
+          "clues": [
+            "What look like my backward knees are really my ankles.",
+            "I eat with my head upside down.",
+            "I'm born grey, not pink.",
+            "A group of us is called a 'flamboyance'.",
+            "I'm the pink bird that stands on one leg."
+          ],
+          "secrets": [
+            "I'm a bird.",
+            "I live near lakes and lagoons.",
+            "I have very long legs."
+          ],
+          "hard": [
+            "I get my colour from the shrimp and algae I eat.",
+            "My beak is bent in the middle.",
+            "I live in huge flocks.",
+            "I can sleep standing on one leg."
+          ],
+          "decoys": [
+            "heron",
+            "stork",
+            "crane"
+          ]
+        },
+        {
+          "id": "en-bd-349",
+          "answer": "peacock",
+          "clues": [
+            "The female of my kind is called a peahen.",
+            "My scream sounds like someone shouting 'help'.",
+            "My long tail feathers are covered in 'eyes'.",
+            "I'm the national bird of India.",
+            "I'm the bird that fans out a huge colourful tail."
+          ],
+          "secrets": [
+            "I'm a bird.",
+            "I'm blue and green.",
+            "I show off my tail to impress females."
+          ],
+          "hard": [
+            "I have a little crown of feathers on my head.",
+            "I can fly, even with my long tail.",
+            "I drop my long tail feathers every year.",
+            "People say someone vain is 'proud as' me."
+          ],
+          "decoys": [
+            "pheasant",
+            "lyrebird",
+            "bird of paradise"
+          ]
+        },
+        {
+          "id": "en-bd-350",
+          "answer": "parrot",
+          "clues": [
+            "My feet have two toes forward and two back.",
+            "A grey one of my kind called Alex learned over 100 words.",
+            "Some of my kind live for more than 80 years.",
+            "I can copy human speech.",
+            "I'm the colourful talking bird."
+          ],
+          "secrets": [
+            "I'm a bird.",
+            "I'm often very colourful.",
+            "I have a strong, curved beak."
+          ],
+          "hard": [
+            "I'm a popular pet.",
+            "I can hold food in my foot like a hand.",
+            "Some of my kind eat clay from riverbanks.",
+            "Pirates in stories carry me on their shoulder."
+          ],
+          "decoys": [
+            "cockatoo",
+            "toucan",
+            "budgie"
+          ]
+        },
+        {
+          "id": "en-bd-351",
+          "answer": "bat",
+          "clues": [
+            "Some fruit-eating kinds of me help plant forests.",
+            "A few of my kind drink blood.",
+            "I find food in the dark by listening to echoes.",
+            "I'm the only mammal that can truly fly.",
+            "I'm the night animal that sleeps hanging upside down."
+          ],
+          "secrets": [
+            "I come out at night.",
+            "I live in caves.",
+            "My wings are made of skin."
+          ],
+          "hard": [
+            "I'm a mammal, not a bird.",
+            "My droppings make great fertiliser.",
+            "A superhero dresses like me.",
+            "My wing is really a hand with long fingers."
+          ],
+          "decoys": [
+            "flying squirrel",
+            "moth",
+            "owl"
+          ]
+        },
+        {
+          "id": "en-bd-352",
+          "answer": "cobra",
+          "clues": [
+            "I can't hear music; I follow the charmer's moving flute.",
+            "Some of my kind spit venom at your eyes.",
+            "My king kind is the longest venomous snake.",
+            "Pharaohs wore me on their crowns.",
+            "I'm the snake that spreads a hood when I'm angry."
+          ],
+          "secrets": [
+            "I'm a snake.",
+            "I'm venomous.",
+            "I live in Africa and Asia."
+          ],
+          "hard": [
+            "I can raise the front of my body off the ground.",
+            "Snake charmers keep me in baskets.",
+            "My king kind eats other snakes.",
+            "I'm the reptile on the Egyptian royal crown."
+          ],
+          "decoys": [
+            "viper",
+            "python",
+            "rattlesnake"
+          ]
+        },
+        {
+          "id": "en-bd-353",
+          "answer": "scorpion",
+          "clues": [
+            "I glow blue-green under ultraviolet light.",
+            "I can live a whole year without eating.",
+            "My mother carries her babies on her back.",
+            "I'm related to spiders and have eight legs.",
+            "I'm the desert creature with pincers and a stinger on my tail."
+          ],
+          "secrets": [
+            "I live in deserts.",
+            "I come out at night.",
+            "I'm venomous."
+          ],
+          "hard": [
+            "I'm a star sign.",
+            "My tail curls up over my back.",
+            "I've been around for over 400 million years.",
+            "I hide under rocks in the day."
+          ],
+          "decoys": [
+            "centipede",
+            "tarantula",
+            "crayfish"
+          ]
+        },
+        {
+          "id": "en-bd-354",
+          "answer": "spider",
+          "clues": [
+            "My silk is stronger than steel for its weight.",
+            "Many of my kind have eight eyes.",
+            "I'm not an insect, because I have eight legs.",
+            "Some of my kind can jump many times their length.",
+            "I'm the eight-legged creature that spins webs."
+          ],
+          "secrets": [
+            "I have eight legs.",
+            "I catch flies.",
+            "Many people are scared of me."
+          ],
+          "hard": [
+            "I wrap my food in silk.",
+            "A pig's friend in a famous book is one of my kind.",
+            "I can fly through the air on a thread of silk.",
+            "My bite turned a teenager into a superhero."
+          ],
+          "decoys": [
+            "scorpion",
+            "tick",
+            "ant"
+          ]
+        },
+        {
+          "id": "en-bd-355",
+          "answer": "butterfly",
+          "clues": [
+            "I taste with my feet.",
+            "My wings are covered in tiny scales.",
+            "One of my kind flies thousands of kilometres every year.",
+            "I start life as a caterpillar.",
+            "I'm the insect with big colourful wings."
+          ],
+          "secrets": [
+            "I'm an insect.",
+            "I drink nectar from flowers.",
+            "I have four wings."
+          ],
+          "hard": [
+            "I can't fly when I'm too cold.",
+            "I rest with my wings folded up.",
+            "I wrap myself in a chrysalis before I change.",
+            "My tongue rolls up like a straw."
+          ],
+          "decoys": [
+            "moth",
+            "dragonfly",
+            "bee"
+          ]
         }
       ]
     },

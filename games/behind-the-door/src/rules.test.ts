@@ -4,7 +4,22 @@ import { behindTheDoor } from './rules.ts';
 import { MYSTERY_FILES } from './mysteries.ts';
 
 const ALL = MYSTERY_FILES.en.categories.flatMap((c) => c.mysteries);
-const find = (secret: string) => ALL.find((m) => [...m.clues, ...m.secrets, ...m.hard].includes(secret))!;
+const PLAYERS = ['Ali', 'Sara', 'Omar', 'Lina'];
+/** The door's mystery: the one holding every phone's secret clue (simple clues like "I'm a bird." are shared by several). */
+const find = (t: TestGame, id: string) => {
+  const own = t.privateView(id);
+  const all = PLAYERS.map((p) => {
+    try {
+      return t.privateView(p)?.secret as string | undefined;
+    } catch {
+      return undefined;
+    }
+  }).filter((s): s is string => !!s);
+  return ALL.find((m) => {
+    const lines = [...m.clues, ...m.secrets, ...m.hard];
+    return [own.secret, ...all].every((s) => lines.includes(s)) && (!own.choices || own.choices.includes(m.answer));
+  })!;
+};
 
 /** Starts a game and skips the how-to-play: the first door's secret clues are showing. */
 function play(names = ['Ali', 'Sara', 'Omar'], options: Record<string, string> = {}, memory?: Record<string, unknown>) {
@@ -14,7 +29,7 @@ function play(names = ['Ali', 'Sara', 'Omar'], options: Record<string, string> =
   t.input('Ali', { next: true });
   return t;
 }
-const answerOf = (t: TestGame, id: string) => find(t.privateView(id).secret).answer;
+const answerOf = (t: TestGame, id: string) => find(t, id).answer;
 const wrongOf = (t: TestGame, id: string) => t.privateView(id).choices.find((c: string) => c !== answerOf(t, id));
 const toClue = (t: TestGame, n: number) => {
   while (t.view().stage === 'secret' || t.view().clues.length < n) t.advance(1_000);
@@ -138,7 +153,7 @@ describe('Behind the Door', () => {
   it('hard: 3 hard clues on the TV, and no easy secret clues', () => {
     const names = ['Ali', 'Sara', 'Omar'];
     const t = play(names, { level: 'hard', category: 'players' });
-    const mystery = find(t.privateView('Ali').secret);
+    const mystery = find(t, 'Ali');
     expect(names.map((id) => t.privateView(id).secret).sort()).toEqual([mystery.hard[3], ...mystery.clues.slice(0, 2)].sort());
     toClue(t, 3);
     expect(t.view()).toMatchObject({ of: 3, points: 300, clues: mystery.hard.slice(0, 3) });
