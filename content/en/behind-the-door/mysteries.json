@@ -4624,6 +4624,1356 @@
             "Niall Horan",
             "Zayn Malik"
           ]
+        },
+        {
+          "id": "en-bd-186",
+          "answer": "Asmahan",
+          "clues": [
+            "My real first name was Amal.",
+            "I'm said to have been born on a ship in 1912.",
+            "I was a princess of the al-Atrash family.",
+            "I died in 1944 when my car fell into a canal.",
+            "I'm the Syrian-born star whose brother was Farid al-Atrash."
+          ],
+          "secrets": [
+            "I sang 'Layali al-Uns fi Vienna'.",
+            "I starred in the film 'Gharam wa Intiqam'.",
+            "My brother was a great oud player."
+          ],
+          "hard": [
+            "My mother Alia was a singer too.",
+            "Mohammed al-Qasabgi composed songs for me.",
+            "I died young, at about 31.",
+            "My last film came out just after I died."
+          ],
+          "decoys": [
+            "Layla Murad",
+            "Fayza Ahmed",
+            "Nour al-Huda"
+          ]
+        },
+        {
+          "id": "en-bd-187",
+          "answer": "Sabah Fakhri",
+          "clues": [
+            "My real family name was Abu Qaws.",
+            "A patriotic leader gave me my stage surname.",
+            "I was born in 1933.",
+            "I once sang for 10 hours without a break in Venezuela.",
+            "I'm the Aleppo master of muwashahat and qudud."
+          ],
+          "secrets": [
+            "I sang 'Ya Mal el-Sham'.",
+            "My son Anas sings too.",
+            "I died in 2021 at 88."
+          ],
+          "hard": [
+            "I began singing as a child in Aleppo.",
+            "I sang old Andalusian songs and classical poetry.",
+            "My concerts went on late into the night.",
+            "My record is in the Guinness book."
+          ],
+          "decoys": [
+            "Sabri Moudallal",
+            "Mohammed Khairy",
+            "Adib al-Dayekh"
+          ]
+        },
+        {
+          "id": "en-bd-188",
+          "answer": "Saber Rebai",
+          "clues": [
+            "I studied at the music conservatory in Tunis.",
+            "I was born in Sfax in 1967.",
+            "I've sung at the Carthage festival many times.",
+            "I sang the Tunisian folk song 'Sidi Mansour'.",
+            "I'm the Tunisian star who sang 'Atahadda al-Alam'."
+          ],
+          "secrets": [
+            "I'm from Tunisia.",
+            "My voice is deep and warm.",
+            "I sing in Tunisian, Egyptian and Gulf styles."
+          ],
+          "hard": [
+            "My home city is Tunisia's second biggest.",
+            "I often sing poems in classical Arabic.",
+            "I studied music before I was famous.",
+            "My big Arab hits began in the 1990s."
+          ],
+          "decoys": [
+            "Lotfi Bouchnak",
+            "Hedi Jouini",
+            "Zied Gharsa"
+          ]
+        },
+        {
+          "id": "en-bd-189",
+          "answer": "Latifa",
+          "clues": [
+            "My family name is Arfaoui.",
+            "I moved from Tunisia to Cairo to study and sing.",
+            "Ziad Rahbani wrote a whole album for me.",
+            "I starred in Youssef Chahine's 'Silence, We're Rolling'.",
+            "I'm the Tunisian diva known by my first name alone."
+          ],
+          "secrets": [
+            "I was born in Tunis in 1961.",
+            "I've lived for many years in Egypt.",
+            "I sing in Tunisian and Egyptian dialects."
+          ],
+          "hard": [
+            "I acted in a film about a singer who loves a younger man.",
+            "My name means 'gentle' in Arabic.",
+            "I worked with a famous son of the Rahbani family.",
+            "My album with a Lebanese composer came out in 2006."
+          ],
+          "decoys": [
+            "Amina Fakhet",
+            "Dorsaf Hamdani",
+            "Sonia M'barek"
+          ]
+        },
+        {
+          "id": "en-bd-190",
+          "answer": "Najwa Karam",
+          "clues": [
+            "I won the TV talent show 'Layali Lubnan' in 1985.",
+            "I was born in Zahle in 1966.",
+            "I sing in the Lebanese mountain style.",
+            "I'm a judge on 'Arabs Got Talent'.",
+            "I'm the Lebanese star called the Sun of the Song."
+          ],
+          "secrets": [
+            "I'm from the Bekaa valley.",
+            "Many of my songs are about Lebanon.",
+            "I'm known for strong Lebanese folk songs."
+          ],
+          "hard": [
+            "My nickname is about something in the sky.",
+            "I sat beside Nasser Al Qasabi as a TV judge.",
+            "My hometown is famous for its river cafés.",
+            "I've been a TV judge for more than ten years."
+          ],
+          "decoys": [
+            "Nawal Al Zoghbi",
+            "Diana Haddad",
+            "Yara"
+          ]
+        },
+        {
+          "id": "en-bd-191",
+          "answer": "Ragheb Alama",
+          "clues": [
+            "I won 'Studio El Fan' as a young singer.",
+            "I was born in 1962.",
+            "I was a judge on the first 'Arab Idol'.",
+            "I sang 'Albi Ashe'ha'.",
+            "I'm the Lebanese star fans call the Arab Superstar."
+          ],
+          "secrets": [
+            "I'm Lebanese.",
+            "I judged with Ahlam and Nancy Ajram.",
+            "I've been singing for over 40 years."
+          ],
+          "hard": [
+            "I've been famous since the 1980s.",
+            "My nickname is in English, not Arabic.",
+            "I judged a talent show filmed in Beirut.",
+            "I sing mostly in Lebanese and Egyptian Arabic."
+          ],
+          "decoys": [
+            "Wael Kfoury",
+            "Assi El Hallani",
+            "Walid Toufic"
+          ]
+        },
+        {
+          "id": "en-bd-192",
+          "answer": "Angham",
+          "clues": [
+            "My father was the composer Mohamed Ali Suleiman.",
+            "I was born in Alexandria in 1972.",
+            "I started singing as a teenager in the 1980s.",
+            "My name means 'melodies' in Arabic.",
+            "I'm the Egyptian star known as the Voice of Egypt."
+          ],
+          "secrets": [
+            "I'm Egyptian.",
+            "My family is full of musicians.",
+            "My first name is my stage name."
+          ],
+          "hard": [
+            "A composer raised me.",
+            "My hometown is on the Mediterranean.",
+            "I'm known by one word.",
+            "I've been singing for more than 35 years."
+          ],
+          "decoys": [
+            "Sherine",
+            "Ruby",
+            "Mona Abdel Ghani"
+          ]
+        },
+        {
+          "id": "en-bd-193",
+          "answer": "Assala Nasri",
+          "clues": [
+            "My father was the composer Mustafa Nasri.",
+            "I sang on Syrian TV as a little girl.",
+            "I was born in Damascus in 1969.",
+            "I moved my career to Egypt in the 1990s.",
+            "I'm the Syrian diva fans know by her first name."
+          ],
+          "secrets": [
+            "I live and work in Egypt.",
+            "I'm Syrian.",
+            "I've sung Gulf, Egyptian and Syrian songs."
+          ],
+          "hard": [
+            "I was a child singer before I grew up.",
+            "My first name means 'authenticity'.",
+            "I come from one of the oldest cities in the world.",
+            "I've recorded songs with Gulf composers."
+          ],
+          "decoys": [
+            "Mayada El Hennawy",
+            "Rouwaida Attieh",
+            "Latifa"
+          ]
+        },
+        {
+          "id": "en-bd-194",
+          "answer": "Omar Al-Abdallat",
+          "clues": [
+            "I've performed at the Jerash festival.",
+            "I sing in the Jordanian dialect.",
+            "Many of my songs praise the Hashemite kings.",
+            "I sang 'Hashemi, Hashemi'.",
+            "I'm the Jordanian singer famous for patriotic songs."
+          ],
+          "secrets": [
+            "I'm from Jordan.",
+            "My voice is deep and strong.",
+            "My songs play at Jordanian weddings."
+          ],
+          "hard": [
+            "My songs are about my country's army and king.",
+            "Jordanians sing my songs on national days.",
+            "I sing Bedouin-style songs.",
+            "My songs are played at parades in Amman."
+          ],
+          "decoys": [
+            "Toni Qattan",
+            "Mutaab Al Saqqar",
+            "Hani Mitwasi"
+          ]
+        },
+        {
+          "id": "en-bd-195",
+          "answer": "Hussain Al Jassmi",
+          "clues": [
+            "I was born in Khor Fakkan in 1979.",
+            "I sing in Gulf and Egyptian dialects.",
+            "My song 'Boshret Kheir' urged Egyptians to vote in 2014.",
+            "I sang 'Bahebak Wahashteeni'.",
+            "I'm the best-known male singer from the UAE."
+          ],
+          "secrets": [
+            "I'm from the UAE.",
+            "I've sung many national songs for the Emirates.",
+            "My election song became a party hit in Egypt."
+          ],
+          "hard": [
+            "My hometown is on the Gulf of Oman coast.",
+            "I'm from the emirate of Sharjah.",
+            "I sang about Egypt even though I'm not Egyptian.",
+            "I was born at the end of the 1970s."
+          ],
+          "decoys": [
+            "Eida Al Menhali",
+            "Mehad Hamad",
+            "Fayez Al Saeed"
+          ]
+        },
+        {
+          "id": "en-bd-196",
+          "answer": "Ahlam",
+          "clues": [
+            "My father was the singer Ali Al Shamsi.",
+            "My husband is from Qatar.",
+            "I'm known for wearing big jewels on stage.",
+            "I was a judge on 'Arab Idol'.",
+            "I'm the Emirati star who calls herself the Queen."
+          ],
+          "secrets": [
+            "I'm from the UAE.",
+            "I sing Gulf songs.",
+            "My TV comments often go viral."
+          ],
+          "hard": [
+            "My stage name means 'dreams'.",
+            "I come from a family of singers.",
+            "I judged alongside Ragheb Alama.",
+            "I've been famous since the 1990s."
+          ],
+          "decoys": [
+            "Balqees",
+            "Diana Haddad",
+            "Nawal El Kuwaitia"
+          ]
+        },
+        {
+          "id": "en-bd-197",
+          "answer": "Balqees",
+          "clues": [
+            "I'm the daughter of oud master Ahmed Fathi.",
+            "I grew up in the UAE.",
+            "My family comes from Yemen.",
+            "I share my name with the Queen of Sheba.",
+            "I'm the young Yemeni-Gulf star known by one name."
+          ],
+          "secrets": [
+            "I sing Gulf songs.",
+            "My father is a famous musician.",
+            "I started singing professionally when I was young."
+          ],
+          "hard": [
+            "My name belongs to a queen in the Quran.",
+            "My father plays the oud.",
+            "My roots are in the south of Arabia.",
+            "I was born in the late 1980s."
+          ],
+          "decoys": [
+            "Ahlam",
+            "Arwa",
+            "Shamma Hamdan"
+          ]
+        },
+        {
+          "id": "en-bd-198",
+          "answer": "Majid Al Mohandis",
+          "clues": [
+            "My family name means 'the engineer'.",
+            "I was born in Baghdad in 1971.",
+            "I later became a Saudi citizen.",
+            "I sing in Iraqi and Gulf styles.",
+            "I'm the singer called the Prince of Arab Singing."
+          ],
+          "secrets": [
+            "I'm Iraqi by birth.",
+            "I sing many Gulf songs.",
+            "I've been famous since the 1990s."
+          ],
+          "hard": [
+            "My surname is a job title.",
+            "I left Iraq and built my career in the Gulf.",
+            "My nickname is a royal title.",
+            "I was born in the early 1970s."
+          ],
+          "decoys": [
+            "Hatem Al Iraqi",
+            "Saif Nabeel",
+            "Kadim Al Sahir"
+          ]
+        },
+        {
+          "id": "en-bd-199",
+          "answer": "Sayed Darwish",
+          "clues": [
+            "I worked as a builder and sang while I worked.",
+            "I was born in Alexandria in 1892.",
+            "I died at only 31, in 1923.",
+            "I composed the tune of Egypt's national anthem.",
+            "I'm called the Artist of the People, composer of 'Biladi'."
+          ],
+          "secrets": [
+            "I sang 'Salma Ya Salama'.",
+            "I wrote songs for workers and ordinary people.",
+            "I composed for musical theatre."
+          ],
+          "hard": [
+            "My songs supported the 1919 revolution.",
+            "People called me Sheikh.",
+            "I composed 'Zuruni Kull Sana Marra'.",
+            "I'm called the father of modern Egyptian music."
+          ],
+          "decoys": [
+            "Zakaria Ahmed",
+            "Dawood Hosni",
+            "Mohammed al-Qasabgi"
+          ]
+        },
+        {
+          "id": "en-bd-200",
+          "answer": "Mohammed Fawzi",
+          "clues": [
+            "I started Egypt's first record-pressing company.",
+            "My company was taken over by the state in 1961.",
+            "I married the actress Madiha Yousri.",
+            "I sang the children's song 'Mama Zamanha Gaya'.",
+            "I'm the Egyptian who composed Algeria's anthem."
+          ],
+          "secrets": [
+            "I acted in many musical films.",
+            "I was born in 1918.",
+            "I died in 1966."
+          ],
+          "hard": [
+            "A North African country sings my music every day.",
+            "I wrote happy songs for children.",
+            "I was a singer, an actor and a composer.",
+            "My records were pressed in my own factory."
+          ],
+          "decoys": [
+            "Kamal El Taweel",
+            "Mohamed El Mougy",
+            "Mohammed Abdel Wahab"
+          ]
+        },
+        {
+          "id": "en-bd-201",
+          "answer": "Shadia",
+          "clues": [
+            "My real name was Fatma Kamal Shaker.",
+            "I starred in 'Something of Fear' in 1969.",
+            "I quit acting and singing in 1986.",
+            "I sang 'Ya Habibti Ya Masr'.",
+            "I'm the Egyptian star called the Darling of the Cinema."
+          ],
+          "secrets": [
+            "I acted in more than 100 films.",
+            "I died in 2017.",
+            "I starred in films of Naguib Mahfouz novels."
+          ],
+          "hard": [
+            "I sang a famous love song to Egypt.",
+            "I was married to actor Salah Zulfikar.",
+            "I began acting as a teenager in the 1940s.",
+            "I acted with Abdel Halim Hafez in a film."
+          ],
+          "decoys": [
+            "Najat Al Saghira",
+            "Fayza Ahmed",
+            "Sabah"
+          ]
+        },
+        {
+          "id": "en-bd-202",
+          "answer": "George Wassouf",
+          "clues": [
+            "I was born in the village of Kafroun.",
+            "I sang at parties when I was about 10.",
+            "My husky voice is famous.",
+            "I sang 'Kalam el-Nas'.",
+            "I'm the Syrian singer called the Sultan of Tarab."
+          ],
+          "secrets": [
+            "I'm Syrian.",
+            "I've lived in Lebanon for many years.",
+            "I was born in 1961."
+          ],
+          "hard": [
+            "My nickname is a royal title from history.",
+            "I started singing as a child.",
+            "I'm famous for long, emotional concerts.",
+            "I'm from a mountain village near Tartus."
+          ],
+          "decoys": [
+            "Melhem Barakat",
+            "Assi El Hallani",
+            "Marwan Khoury"
+          ]
+        },
+        {
+          "id": "en-bd-203",
+          "answer": "Tamer Hosny",
+          "clues": [
+            "I shared my first album with Sherine in 2002.",
+            "I was born in Cairo in 1977.",
+            "I write and compose many of my own songs.",
+            "I starred in the film 'Omar & Salma'.",
+            "I'm the Egyptian singer called the Star of the Generation."
+          ],
+          "secrets": [
+            "I act in comedy films.",
+            "I'm Egyptian.",
+            "I'm very popular with young fans."
+          ],
+          "hard": [
+            "My nickname is about a whole generation.",
+            "My films often mix love and comedy.",
+            "I've been famous since the early 2000s.",
+            "My first album was a duet album."
+          ],
+          "decoys": [
+            "Mohamed Hamaki",
+            "Ahmed Saad",
+            "Amr Diab"
+          ]
+        },
+        {
+          "id": "en-bd-204",
+          "answer": "Marcel Khalife",
+          "clues": [
+            "I was put on trial in 1999 over a song, and freed.",
+            "I was born in Amchit in 1950.",
+            "My band was called Al Mayadeen.",
+            "I sang 'Ummi', a poem by Mahmoud Darwish.",
+            "I'm the Lebanese oud player who sings Mahmoud Darwish."
+          ],
+          "secrets": [
+            "I play the oud.",
+            "My son Rami is a pianist.",
+            "I sing poems about the homeland."
+          ],
+          "hard": [
+            "Students and activists love my songs.",
+            "I sang about a girl called Rita.",
+            "My village is on the coast near Byblos.",
+            "My sons are musicians too."
+          ],
+          "decoys": [
+            "Ahmad Kaabour",
+            "Ziad Rahbani",
+            "Sheikh Imam"
+          ]
+        },
+        {
+          "id": "en-bd-205",
+          "answer": "Julia Boutros",
+          "clues": [
+            "My first song, at 12, was in French.",
+            "My brother Ziad composes my songs.",
+            "My husband has been a government minister.",
+            "I sang 'Ghabet Shams el-Haq'.",
+            "I'm the Lebanese singer of 'Wein el-Malayeen'."
+          ],
+          "secrets": [
+            "I'm Lebanese.",
+            "Many of my songs are about the homeland.",
+            "I was born in 1968."
+          ],
+          "hard": [
+            "I sang a famous 1988 song with two other singers.",
+            "My family works in music with me.",
+            "I started singing as a schoolgirl.",
+            "My songs are full of marching drums."
+          ],
+          "decoys": [
+            "Carole Samaha",
+            "Hiba Tawaji",
+            "Majida El Roumi"
+          ]
+        },
+        {
+          "id": "en-bd-206",
+          "answer": "Mariah Carey",
+          "clues": [
+            "My twins are named Moroccan and Monroe.",
+            "I married the boss of Sony Music in 1993.",
+            "I can sing very high notes in the 'whistle' range.",
+            "My Christmas song tops the charts every December.",
+            "I'm the singer of 'All I Want for Christmas Is You'."
+          ],
+          "secrets": [
+            "I sang 'Hero'.",
+            "My voice covers five octaves.",
+            "I was a judge on 'American Idol' in 2013."
+          ],
+          "hard": [
+            "I was born in New York in 1969.",
+            "I've had 19 number ones in the US.",
+            "My first single was 'Vision of Love' in 1990.",
+            "Fans call me 'the Elusive Chanteuse'."
+          ],
+          "decoys": [
+            "Christina Aguilera",
+            "Toni Braxton",
+            "Janet Jackson"
+          ]
+        },
+        {
+          "id": "en-bd-207",
+          "answer": "Tina Turner",
+          "clues": [
+            "My real name was Anna Mae Bullock.",
+            "I grew up in Nutbush, Tennessee.",
+            "I played Aunty Entity in a 'Mad Max' film.",
+            "I became a Swiss citizen in 2013.",
+            "I'm the Queen of Rock 'n' Roll who sang 'The Best'."
+          ],
+          "secrets": [
+            "I sang 'What's Love Got to Do with It'.",
+            "I sang the Bond song 'GoldenEye'.",
+            "I died in 2023."
+          ],
+          "hard": [
+            "I was born in 1939.",
+            "I first sang in a duo with my husband Ike.",
+            "My big solo comeback came in 1984.",
+            "I was famous for my wild hair and strong legs."
+          ],
+          "decoys": [
+            "Diana Ross",
+            "Donna Summer",
+            "Gladys Knight"
+          ]
+        },
+        {
+          "id": "en-bd-208",
+          "answer": "Louis Armstrong",
+          "clues": [
+            "I learned the cornet in a boys' home.",
+            "I was born in New Orleans in 1901.",
+            "My 'Hello, Dolly!' knocked the Beatles off number one.",
+            "My nickname was Satchmo.",
+            "I'm the jazz trumpeter who sang 'What a Wonderful World'."
+          ],
+          "secrets": [
+            "I played the trumpet.",
+            "My voice was famous for being gravelly.",
+            "I died in 1971."
+          ],
+          "hard": [
+            "I helped make the jazz solo famous.",
+            "My nickname comes from a joke about my big mouth.",
+            "I always carried a white handkerchief on stage.",
+            "I toured the world as a 'jazz ambassador'."
+          ],
+          "decoys": [
+            "Duke Ellington",
+            "Dizzy Gillespie",
+            "Nat King Cole"
+          ]
+        },
+        {
+          "id": "en-bd-209",
+          "answer": "Édith Piaf",
+          "clues": [
+            "My real family name was Gassion.",
+            "I sang in the streets of Paris as a girl.",
+            "The boxer I loved died in a plane crash in 1949.",
+            "My stage name is slang for 'little sparrow'.",
+            "I'm the French singer of 'La Vie en rose'."
+          ],
+          "secrets": [
+            "I sang 'Non, je ne regrette rien'.",
+            "I was born in Paris in 1915.",
+            "I died in 1963."
+          ],
+          "hard": [
+            "Marion Cotillard won an Oscar playing me.",
+            "I was very small, under 1.5 metres tall.",
+            "I always sang in a simple black dress.",
+            "My songs are the sound of old Paris."
+          ],
+          "decoys": [
+            "Juliette Gréco",
+            "Mireille Mathieu",
+            "Patricia Kaas"
+          ]
+        },
+        {
+          "id": "en-bd-210",
+          "answer": "Luciano Pavarotti",
+          "clues": [
+            "I was a schoolteacher before I sang opera.",
+            "My father was a baker and an amateur tenor.",
+            "I was born in Modena, Italy, in 1935.",
+            "I was one of the Three Tenors at the 1990 World Cup.",
+            "I'm the Italian tenor famous for 'Nessun dorma'."
+          ],
+          "secrets": [
+            "I was a big man with a big beard.",
+            "I held a white handkerchief when I sang.",
+            "I died in 2007."
+          ],
+          "hard": [
+            "I was called the King of the High Cs.",
+            "I sang with pop stars in charity concerts.",
+            "I dreamed of being a football goalkeeper.",
+            "My final big show was at the 2006 Turin Olympics."
+          ],
+          "decoys": [
+            "Plácido Domingo",
+            "José Carreras",
+            "Andrea Bocelli"
+          ]
+        },
+        {
+          "id": "en-bd-211",
+          "answer": "Andrea Bocelli",
+          "clues": [
+            "I earned a law degree and worked as a lawyer.",
+            "I played the piano in bars to pay for singing lessons.",
+            "I lost my sight at 12 after a football accident.",
+            "I sang alone in an empty Milan cathedral at Easter 2020.",
+            "I'm the blind Italian tenor of 'Time to Say Goodbye'."
+          ],
+          "secrets": [
+            "I'm from Tuscany.",
+            "I sing opera and pop songs.",
+            "I was born in 1958."
+          ],
+          "hard": [
+            "Pavarotti heard my demo and praised me.",
+            "My son Matteo sings too.",
+            "My hit duet was with Sarah Brightman.",
+            "My album 'Sogno' sold millions in 1999."
+          ],
+          "decoys": [
+            "Plácido Domingo",
+            "Josh Groban",
+            "Eros Ramazzotti"
+          ]
+        },
+        {
+          "id": "en-bd-212",
+          "answer": "Psy",
+          "clues": [
+            "My real name is Park Jae-sang.",
+            "I studied music in Boston but didn't finish.",
+            "My stage name comes from the word 'psycho'.",
+            "My video was the first to reach a billion YouTube views.",
+            "I'm the South Korean star of 'Gangnam Style'."
+          ],
+          "secrets": [
+            "I'm from Seoul.",
+            "My famous dance looks like riding a horse.",
+            "My song made fun of a rich part of my city."
+          ],
+          "hard": [
+            "My follow-up hit was called 'Gentleman'.",
+            "My hit came out in 2012.",
+            "I wore sunglasses and a smart suit in my video.",
+            "I had been famous at home for ten years before."
+          ],
+          "decoys": [
+            "G-Dragon",
+            "Rain",
+            "Jungkook"
+          ]
+        },
+        {
+          "id": "en-bd-213",
+          "answer": "The Weeknd",
+          "clues": [
+            "My real name is Abel Tesfaye.",
+            "My parents came from Ethiopia.",
+            "I dropped one letter from my name because of another band.",
+            "My 'Blinding Lights' is a record-breaking hit.",
+            "I'm the Canadian singer of 'Starboy'."
+          ],
+          "secrets": [
+            "I'm from Toronto.",
+            "I did the Super Bowl show in 2021.",
+            "I first put songs on YouTube without showing my face."
+          ],
+          "hard": [
+            "I left home at 17.",
+            "I'm famous for my big hair in early photos.",
+            "I starred in the TV series 'The Idol'.",
+            "I sang 'Save Your Tears'."
+          ],
+          "decoys": [
+            "Drake",
+            "Frank Ocean",
+            "Usher"
+          ]
+        },
+        {
+          "id": "en-bd-214",
+          "answer": "Dalida",
+          "clues": [
+            "My real name was Iolanda Gigliotti.",
+            "I was born in Cairo to Italian parents.",
+            "I was crowned Miss Egypt in 1954.",
+            "I starred in Youssef Chahine's 'The Sixth Day'.",
+            "I'm the Cairo-born French star who sang 'Helwa ya Baladi'."
+          ],
+          "secrets": [
+            "I sang 'Bambino'.",
+            "I sang 'Paroles, paroles' with Alain Delon.",
+            "I died in Paris in 1987."
+          ],
+          "hard": [
+            "I grew up in Shubra.",
+            "I sang in French, Italian and Arabic.",
+            "I also sang 'Salma Ya Salama'.",
+            "My song 'Gigi l'amoroso' was a hit in 1974."
+          ],
+          "decoys": [
+            "Nana Mouskouri",
+            "Mireille Mathieu",
+            "Juliette Gréco"
+          ]
+        },
+        {
+          "id": "en-bd-215",
+          "answer": "Demis Roussos",
+          "clues": [
+            "I was taken hostage on a hijacked plane in 1985.",
+            "I was born in Alexandria, Egypt, in 1946.",
+            "I sang in the band Aphrodite's Child with Vangelis.",
+            "I always wore long, flowing kaftans.",
+            "I'm the bearded Greek singer of 'Forever and Ever'."
+          ],
+          "secrets": [
+            "I was Greek.",
+            "My voice was high and gentle.",
+            "I died in 2015."
+          ],
+          "hard": [
+            "My family left Egypt when I was a boy.",
+            "I was very big, and later lost a lot of weight.",
+            "I was hugely popular in the 1970s.",
+            "I sang 'Goodbye, My Love, Goodbye'."
+          ],
+          "decoys": [
+            "Julio Iglesias",
+            "Engelbert Humperdinck",
+            "Tom Jones"
+          ]
+        },
+        {
+          "id": "en-bd-216",
+          "answer": "Mika",
+          "clues": [
+            "My full name is Michael Holbrook Penniman.",
+            "I was born in Beirut in 1983.",
+            "My mother is Lebanese and my father is American.",
+            "I co-hosted Eurovision in Turin in 2022.",
+            "I'm the pop singer of 'Grace Kelly' and 'Relax'."
+          ],
+          "secrets": [
+            "I grew up in Paris and London.",
+            "I was a coach on 'The Voice' in France.",
+            "I sing in a very high voice."
+          ],
+          "hard": [
+            "I held a big concert for Beirut in 2020.",
+            "I have dyslexia.",
+            "My first album came out in 2007.",
+            "My songs are bright, fun and colourful."
+          ],
+          "decoys": [
+            "Robbie Williams",
+            "Olly Murs",
+            "Rufus Wainwright"
+          ]
+        },
+        {
+          "id": "en-bd-217",
+          "answer": "Tarkan",
+          "clues": [
+            "My family name is Tevetoğlu.",
+            "I was born in Germany in 1972.",
+            "I moved to Turkey when I was 13.",
+            "My hit has a kissing sound in it.",
+            "I'm the Turkish pop prince who sang 'Şımarık'."
+          ],
+          "secrets": [
+            "I'm Turkish.",
+            "I'm known by my first name only.",
+            "My songs were hits across Europe in the 1990s."
+          ],
+          "hard": [
+            "I sang 'Dudu'.",
+            "My hit was renamed 'Kiss Kiss' abroad.",
+            "My hips and dancing made me famous.",
+            "I'm called the Prince of Turkish Pop."
+          ],
+          "decoys": [
+            "Mustafa Sandal",
+            "Murat Boz",
+            "Kenan Doğulu"
+          ]
+        },
+        {
+          "id": "en-bd-218",
+          "answer": "Aretha Franklin",
+          "clues": [
+            "My father was a famous Detroit preacher.",
+            "I was born in Memphis in 1942.",
+            "I was the first woman in the Rock and Roll Hall of Fame.",
+            "I wore a giant bow hat at Obama's inauguration.",
+            "I'm the Queen of Soul who sang 'Respect'."
+          ],
+          "secrets": [
+            "I first sang in church.",
+            "I played the piano.",
+            "I died in 2018."
+          ],
+          "hard": [
+            "I sang 'Think' in the film 'The Blues Brothers'.",
+            "I sang '(You Make Me Feel Like) A Natural Woman'.",
+            "I won 18 Grammy Awards.",
+            "My hit spelled out a word letter by letter."
+          ],
+          "decoys": [
+            "Gladys Knight",
+            "Diana Ross",
+            "Nina Simone"
+          ]
+        },
+        {
+          "id": "en-bd-219",
+          "answer": "Ray Charles",
+          "clues": [
+            "My brother drowned when I was five.",
+            "I lost my sight by the age of seven.",
+            "I went to a school for deaf and blind children.",
+            "Jamie Foxx won an Oscar playing me.",
+            "I'm the blind piano genius of 'Hit the Road Jack'."
+          ],
+          "secrets": [
+            "I played the piano.",
+            "I was born in Georgia in 1930.",
+            "I died in 2004."
+          ],
+          "hard": [
+            "My song about my home state became its official song.",
+            "Fans called me 'The Genius'.",
+            "I mixed gospel and blues into soul music.",
+            "I always wore dark sunglasses."
+          ],
+          "decoys": [
+            "Sam Cooke",
+            "Nat King Cole",
+            "Stevie Wonder"
+          ]
+        },
+        {
+          "id": "en-bd-220",
+          "answer": "Bob Dylan",
+          "clues": [
+            "My real name is Robert Zimmerman.",
+            "Fans booed when I went electric in 1965.",
+            "I won the Nobel Prize in Literature in 2016.",
+            "Timothée Chalamet played me in 'A Complete Unknown'.",
+            "I'm the folk legend who sang 'Blowin' in the Wind'."
+          ],
+          "secrets": [
+            "I play the harmonica and guitar.",
+            "I was born in Minnesota in 1941.",
+            "I sang 'Like a Rolling Stone'."
+          ],
+          "hard": [
+            "I didn't go to my Nobel Prize ceremony.",
+            "My songs were anthems of the 1960s protests.",
+            "My voice is rough and nasal.",
+            "I've toured almost non-stop since 1988."
+          ],
+          "decoys": [
+            "Leonard Cohen",
+            "Bruce Springsteen",
+            "Neil Young"
+          ]
+        },
+        {
+          "id": "en-bd-221",
+          "answer": "Dolly Parton",
+          "clues": [
+            "I'm one of 12 children from the Smoky Mountains.",
+            "I gave $1 million to COVID vaccine research.",
+            "My theme park is named after me.",
+            "I wrote 'I Will Always Love You' before Whitney sang it.",
+            "I'm the country queen who sang 'Jolene' and '9 to 5'."
+          ],
+          "secrets": [
+            "I'm from Tennessee.",
+            "My big blonde wigs are famous.",
+            "My charity gives free books to children."
+          ],
+          "hard": [
+            "I was born in 1946.",
+            "Miley Cyrus is my goddaughter.",
+            "I starred in the film '9 to 5'.",
+            "I've written thousands of songs."
+          ],
+          "decoys": [
+            "Loretta Lynn",
+            "Reba McEntire",
+            "Shania Twain"
+          ]
+        },
+        {
+          "id": "en-bd-222",
+          "answer": "Paul McCartney",
+          "clues": [
+            "I play the bass guitar left-handed.",
+            "My daughter Stella is a fashion designer.",
+            "After my first band, I formed Wings.",
+            "I wrote 'Yesterday', one of the most covered songs ever.",
+            "I'm the Beatle who sang 'Hey Jude'."
+          ],
+          "secrets": [
+            "I'm from Liverpool.",
+            "I was born in 1942.",
+            "The Queen made me a knight in 1997."
+          ],
+          "hard": [
+            "My mother died when I was 14.",
+            "I've been a vegetarian for decades.",
+            "I met John at a church fair in 1957.",
+            "I still play stadium concerts in my eighties."
+          ],
+          "decoys": [
+            "John Lennon",
+            "George Harrison",
+            "Ringo Starr"
+          ]
+        },
+        {
+          "id": "en-bd-223",
+          "answer": "David Bowie",
+          "clues": [
+            "My real name was David Jones.",
+            "A fight as a teenager left one pupil always wide open.",
+            "My last album came out two days before I died.",
+            "I played the Goblin King in 'Labyrinth'.",
+            "I'm the British star who became Ziggy Stardust."
+          ],
+          "secrets": [
+            "I sang 'Space Oddity'.",
+            "I was married to the Somali model Iman.",
+            "I died in 2016."
+          ],
+          "hard": [
+            "I was born in London in 1947.",
+            "I changed my look and style many times.",
+            "I sang 'Heroes'.",
+            "I painted a lightning bolt on my face for an album."
+          ],
+          "decoys": [
+            "Iggy Pop",
+            "Mick Jagger",
+            "Freddie Mercury"
+          ]
+        },
+        {
+          "id": "en-bd-224",
+          "answer": "Wael Kfoury",
+          "clues": [
+            "I was born in Zahle in 1974.",
+            "My voice is soft and smooth.",
+            "I was a judge on 'Arab Idol'.",
+            "I'm a Lebanese star with a famous romantic voice.",
+            "I'm the Lebanese singer called the King of Romance."
+          ],
+          "secrets": [
+            "I'm Lebanese.",
+            "I sing mostly love songs.",
+            "My songs are often slow ballads."
+          ],
+          "hard": [
+            "I'm from the same city as Najwa Karam.",
+            "My nickname is about love.",
+            "I judged with Ahlam and Nancy Ajram.",
+            "I've been famous since the 1990s."
+          ],
+          "decoys": [
+            "Ragheb Alama",
+            "Assi El Hallani",
+            "Marwan Khoury"
+          ]
+        },
+        {
+          "id": "en-bd-225",
+          "answer": "Sami Yusuf",
+          "clues": [
+            "I was born in Tehran in 1980.",
+            "My family has Azerbaijani roots.",
+            "I grew up in London.",
+            "My first album was 'Al-Mu'allim'.",
+            "I'm the British singer of 'Hasbi Rabbi'."
+          ],
+          "secrets": [
+            "I sing songs of faith.",
+            "I play many instruments.",
+            "I sing in English, Arabic, Persian and Turkish."
+          ],
+          "hard": [
+            "I studied at the Royal Academy of Music.",
+            "The UN food agency made me an ambassador.",
+            "My first album came out in 2003.",
+            "I compose my own music."
+          ],
+          "decoys": [
+            "Maher Zain",
+            "Harris J",
+            "Mesut Kurtis"
+          ]
+        },
+        {
+          "id": "en-bd-226",
+          "answer": "Charles Aznavour",
+          "clues": [
+            "I was Armenia's ambassador to Switzerland.",
+            "My parents were Armenian refugees in Paris.",
+            "Édith Piaf took me on tour early in my career.",
+            "I was short, but called the French Frank Sinatra.",
+            "I'm the French singer of 'La Bohème' and 'She'."
+          ],
+          "secrets": [
+            "I was born in Paris in 1924.",
+            "I wrote more than 1,000 songs.",
+            "I died in 2018 at 94."
+          ],
+          "hard": [
+            "I also acted in many films.",
+            "I sang in French, English, Italian and more.",
+            "I was still touring in my nineties.",
+            "I raised money for Armenia after the 1988 earthquake."
+          ],
+          "decoys": [
+            "Gilbert Bécaud",
+            "Jacques Brel",
+            "Yves Montand"
+          ]
+        },
+        {
+          "id": "en-bd-227",
+          "answer": "Sia",
+          "clues": [
+            "My family name is Furler.",
+            "I'm from Adelaide in Australia.",
+            "I wrote 'Diamonds' for Rihanna.",
+            "A young dancer, Maddie Ziegler, stars in my videos.",
+            "I'm the singer who hides her face under a two-tone wig."
+          ],
+          "secrets": [
+            "I sang 'Chandelier'.",
+            "I sang 'Cheap Thrills'.",
+            "I write songs for many other stars."
+          ],
+          "hard": [
+            "I was born in 1975.",
+            "I directed a film called 'Music'.",
+            "I sang in an Australian band called Crisp.",
+            "My big solo fame came in my late thirties."
+          ],
+          "decoys": [
+            "Lorde",
+            "Kylie Minogue",
+            "Natalie Imbruglia"
+          ]
+        },
+        {
+          "id": "en-bd-228",
+          "answer": "Drake",
+          "clues": [
+            "My real first name is Aubrey.",
+            "I played a boy in a wheelchair on 'Degrassi'.",
+            "I gave away my video budget in 'God's Plan'.",
+            "I'm a global ambassador for the Toronto Raptors.",
+            "I'm the Canadian rapper of 'Hotline Bling'."
+          ],
+          "secrets": [
+            "I'm from Toronto.",
+            "I was born in 1986.",
+            "My label and brand is called OVO."
+          ],
+          "hard": [
+            "My father is a musician from Memphis.",
+            "My nickname is 'Champagne Papi'.",
+            "I've had more Billboard Hot 100 hits than most stars ever.",
+            "My album 'Views' has me sitting on the CN Tower."
+          ],
+          "decoys": [
+            "The Weeknd",
+            "Kendrick Lamar",
+            "J. Cole"
+          ]
+        },
+        {
+          "id": "en-bd-229",
+          "answer": "Kylie Minogue",
+          "clues": [
+            "I played Charlene in the soap 'Neighbours'.",
+            "My younger sister Dannii is a singer too.",
+            "My first hit was a cover of 'The Loco-Motion'.",
+            "My song 'Padam Padam' was a hit in 2023.",
+            "I'm the Australian pop princess of 'Can't Get You Out of My Head'."
+          ],
+          "secrets": [
+            "I was born in Melbourne in 1968.",
+            "I'm from Australia.",
+            "My gold hot pants became famous."
+          ],
+          "hard": [
+            "I beat breast cancer after 2005.",
+            "I sang 'Spinning Around'.",
+            "I've had hits in five decades.",
+            "My 2020 album was called 'Disco'."
+          ],
+          "decoys": [
+            "Dannii Minogue",
+            "Sia",
+            "Natalie Imbruglia"
+          ]
+        },
+        {
+          "id": "en-bd-230",
+          "answer": "Nusrat Fateh Ali Khan",
+          "clues": [
+            "I was born in Faisalabad in 1948.",
+            "My family sang qawwali for about 600 years.",
+            "I sang with Peter Gabriel on a film soundtrack.",
+            "I'm in the Guinness book for my many qawwali records.",
+            "I'm the Pakistani King of Qawwali."
+          ],
+          "secrets": [
+            "I'm from Pakistan.",
+            "I sang Sufi songs for hours on end.",
+            "I died in 1997."
+          ],
+          "hard": [
+            "My nephew Rahat sings qawwali too.",
+            "My voice could soar very high and very fast.",
+            "I sang with Eddie Vedder for a Hollywood film.",
+            "I sat cross-legged on stage with my group."
+          ],
+          "decoys": [
+            "Rahat Fateh Ali Khan",
+            "Abida Parveen",
+            "Mehdi Hassan"
+          ]
+        },
+        {
+          "id": "en-bd-231",
+          "answer": "Hani Shaker",
+          "clues": [
+            "As a boy I played young Sayed Darwish in a film.",
+            "I was born in Cairo in 1952.",
+            "I studied at the Cairo music conservatory.",
+            "I was head of Egypt's musicians' union.",
+            "I'm the Egyptian singer who began as a child actor in 1966."
+          ],
+          "secrets": [
+            "I'm Egyptian.",
+            "I sing romantic songs.",
+            "I've been singing since the 1960s."
+          ],
+          "hard": [
+            "My first film role was a famous composer.",
+            "I ran a union that gives singers licences.",
+            "I'm one of Egypt's veteran stars.",
+            "Abdel Halim Hafez was a star when I began."
+          ],
+          "decoys": [
+            "Mohamed Tharwat",
+            "Medhat Saleh",
+            "Ali El Haggar"
+          ]
+        },
+        {
+          "id": "en-bd-232",
+          "answer": "Assi El Hallani",
+          "clues": [
+            "My daughter Maritta is a singer too.",
+            "I'm from the Baalbek area.",
+            "I love horses and ride them in my videos.",
+            "I was a coach on the first 'The Voice' in Arabic.",
+            "I'm the Lebanese singer called the Knight of the Song."
+          ],
+          "secrets": [
+            "I'm Lebanese.",
+            "I sing dabke and folk songs.",
+            "I was born in 1970."
+          ],
+          "hard": [
+            "My nickname is about a horse rider.",
+            "I coached alongside Kadim Al Sahir and Sherine.",
+            "I'm from the Bekaa valley.",
+            "My songs often celebrate villages and the mountains."
+          ],
+          "decoys": [
+            "Fares Karam",
+            "Wael Jassar",
+            "Ragheb Alama"
+          ]
+        },
+        {
+          "id": "en-bd-233",
+          "answer": "Lata Mangeshkar",
+          "clues": [
+            "I started singing for a living at 13 after my father died.",
+            "My sister Asha Bhosle is a famous singer too.",
+            "India gave me its highest award, the Bharat Ratna.",
+            "I sang for heroines in thousands of Bollywood films.",
+            "I'm the singer called the Nightingale of India."
+          ],
+          "secrets": [
+            "I'm from India.",
+            "I sang in more than 30 languages.",
+            "I died in 2022."
+          ],
+          "hard": [
+            "I was born in 1929.",
+            "Actresses only moved their lips to my voice.",
+            "I sang 'Aye Mere Watan Ke Logon' for fallen soldiers.",
+            "I never married."
+          ],
+          "decoys": [
+            "Asha Bhosle",
+            "Shreya Ghoshal",
+            "Kishore Kumar"
+          ]
+        },
+        {
+          "id": "en-bd-234",
+          "answer": "Julio Iglesias",
+          "clues": [
+            "I was a youth goalkeeper for Real Madrid.",
+            "A car crash ended my football career.",
+            "I learned guitar while recovering in hospital.",
+            "I sang for Spain at Eurovision in 1970.",
+            "I'm the Spanish crooner whose son is Enrique."
+          ],
+          "secrets": [
+            "I'm from Madrid.",
+            "I sing romantic songs in many languages.",
+            "I was born in 1943."
+          ],
+          "hard": [
+            "I'm one of the best-selling Spanish singers ever.",
+            "I sang 'To All the Girls I've Loved Before' with Willie Nelson.",
+            "I studied law before I sang.",
+            "My son is a big pop star too."
+          ],
+          "decoys": [
+            "Raphael",
+            "Camilo Sesto",
+            "José Luis Perales"
+          ]
+        },
+        {
+          "id": "en-bd-235",
+          "answer": "Selena Gomez",
+          "clues": [
+            "I was named after the singer Selena Quintanilla.",
+            "My friend gave me a kidney in 2017.",
+            "I started on the children's show 'Barney & Friends'.",
+            "I starred in 'Wizards of Waverly Place'.",
+            "I'm the singer-actress who founded Rare Beauty."
+          ],
+          "secrets": [
+            "I'm from Texas.",
+            "I was born in 1992.",
+            "I act in 'Only Murders in the Building'."
+          ],
+          "hard": [
+            "I've spoken openly about having lupus.",
+            "My first band was called the Scene.",
+            "I sang 'Lose You to Love Me'.",
+            "I married music producer Benny Blanco."
+          ],
+          "decoys": [
+            "Demi Lovato",
+            "Miley Cyrus",
+            "Hailee Steinfeld"
+          ]
         }
       ]
     }
