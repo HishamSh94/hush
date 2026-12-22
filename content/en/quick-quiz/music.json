@@ -57,7 +57,7 @@
     { "id": "en-mu-54", "level": "hard", "question": "Which instrument does Yo-Yo Ma play?", "answers": ["The cello", "The violin", "The piano", "The guitar"] },
     { "id": "en-mu-55", "level": "hard", "question": "Who wrote \"The Four Seasons\"?", "answers": ["Antonio Vivaldi", "Johann Sebastian Bach", "George Frideric Handel", "Joseph Haydn"] },
     { "id": "en-mu-56", "level": "hard", "question": "How many violins play in a string quartet?", "answers": ["2", "1", "3", "4"] },
-    { "id": "en-mu-57", "level": "easy", "question": "Which instrument has a bow and is held under the chin?", "answers": ["Violin", "Cello", "Guitar", "Harp"] },
+    { "id": "en-mu-57", "level": "easy", "question": "What do you call a person who plays the piano?", "answers": ["A pianist", "A drummer", "A violinist", "A guitarist"] },
     { "id": "en-mu-58", "level": "easy", "question": "What do you call a person who writes music?", "answers": ["A composer", "A conductor", "A drummer", "A painter"] },
     { "id": "en-mu-59", "level": "easy", "question": "How many people sing in a solo?", "answers": ["1", "2", "3", "4"] },
     { "id": "en-mu-60", "level": "easy", "question": "Which instrument is a big wooden box with strings and keys inside, often in concert halls?", "answers": ["Grand piano", "Drum kit", "Organ pipe", "Accordion"] },
