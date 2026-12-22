@@ -10153,6 +10153,411 @@
             "Alexander the Great",
             "Louis XIV"
           ]
+        },
+        {
+          "id": "en-bd-591",
+          "answer": "Isaac Newton",
+          "clues": [
+            "I spent years trying to turn metals into gold.",
+            "I ran England's Royal Mint and hunted down coin forgers.",
+            "I showed that white light is made of all the colours.",
+            "My three laws explain how things move.",
+            "A falling apple is said to have made me think about gravity."
+          ],
+          "secrets": [
+            "I'm a scientist.",
+            "I'm English.",
+            "I lived in the 1600s and 1700s."
+          ],
+          "hard": [
+            "I built the first reflecting telescope.",
+            "I helped invent calculus.",
+            "A unit of force is named after me.",
+            "I was born on Christmas Day 1642, by the old calendar."
+          ],
+          "decoys": [
+            "Galileo Galilei",
+            "Robert Hooke",
+            "Johannes Kepler"
+          ]
+        },
+        {
+          "id": "en-bd-592",
+          "answer": "Galileo Galilei",
+          "clues": [
+            "One of my fingers is on display in a museum in Florence.",
+            "I discovered the four biggest moons of Jupiter.",
+            "The Church put me under house arrest for my ideas.",
+            "I said the Earth goes around the Sun.",
+            "I'm the Italian astronomer who improved the telescope."
+          ],
+          "secrets": [
+            "I'm a scientist.",
+            "I'm Italian.",
+            "I studied the sky."
+          ],
+          "hard": [
+            "I studied how pendulums swing.",
+            "A spacecraft sent to Jupiter was named after me.",
+            "Legend says I dropped balls from the Leaning Tower of Pisa.",
+            "I lived from 1564 to 1642."
+          ],
+          "decoys": [
+            "Nicolaus Copernicus",
+            "Johannes Kepler",
+            "Isaac Newton"
+          ]
+        },
+        {
+          "id": "en-bd-593",
+          "answer": "Thomas Edison",
+          "clues": [
+            "I invented a machine that recorded and played back sound.",
+            "I held more than 1,000 patents.",
+            "I said genius is 1% inspiration and 99% perspiration.",
+            "My famous lab was in Menlo Park, New Jersey.",
+            "I'm the American inventor famous for the light bulb."
+          ],
+          "secrets": [
+            "I'm an inventor.",
+            "I'm American.",
+            "I lived in the 1800s."
+          ],
+          "hard": [
+            "I was partly deaf.",
+            "As a boy I sold newspapers on trains.",
+            "I fought a rival over which electric current was best.",
+            "I made early film cameras."
+          ],
+          "decoys": [
+            "Nikola Tesla",
+            "Henry Ford",
+            "Alexander Graham Bell"
+          ]
+        },
+        {
+          "id": "en-bd-594",
+          "answer": "Nikola Tesla",
+          "clues": [
+            "I said I could picture whole machines in my head before building them.",
+            "I loved feeding pigeons in New York.",
+            "A unit of magnetism is named after me.",
+            "I developed the alternating current (AC) system.",
+            "I'm the Serbian-American inventor; an electric car brand bears my name."
+          ],
+          "secrets": [
+            "I'm an inventor.",
+            "I worked with electricity.",
+            "I lived in America."
+          ],
+          "hard": [
+            "I worked for Edison before we became rivals.",
+            "I dreamed of sending power without wires.",
+            "My coil makes huge sparks.",
+            "I was born in 1856."
+          ],
+          "decoys": [
+            "Thomas Edison",
+            "Michael Faraday",
+            "Guglielmo Marconi"
+          ]
+        },
+        {
+          "id": "en-bd-595",
+          "answer": "Charles Darwin",
+          "clues": [
+            "I studied barnacles for eight years.",
+            "My ship, HMS Beagle, sailed around the world.",
+            "Finches on the Galápagos Islands shaped my ideas.",
+            "I wrote 'On the Origin of Species'.",
+            "I'm the English naturalist famous for the theory of evolution."
+          ],
+          "secrets": [
+            "I'm a scientist.",
+            "I'm English.",
+            "I studied nature."
+          ],
+          "hard": [
+            "I appeared on the British £10 note.",
+            "I studied giant tortoises.",
+            "I nearly became a priest.",
+            "I lived from 1809 to 1882."
+          ],
+          "decoys": [
+            "Alfred Russel Wallace",
+            "Gregor Mendel",
+            "David Attenborough"
+          ]
+        },
+        {
+          "id": "en-bd-596",
+          "answer": "Stephen Hawking",
+          "clues": [
+            "I was born exactly 300 years after Galileo died.",
+            "I appeared as myself in 'The Simpsons'.",
+            "I showed that black holes can give off radiation.",
+            "I wrote 'A Brief History of Time'.",
+            "I'm the British scientist who spoke through a computer voice."
+          ],
+          "secrets": [
+            "I'm a scientist.",
+            "I'm British.",
+            "I used a wheelchair."
+          ],
+          "hard": [
+            "I lived with motor neurone disease for over 50 years.",
+            "I worked at Cambridge University.",
+            "I floated in zero gravity in 2007.",
+            "A film about my life is 'The Theory of Everything'."
+          ],
+          "decoys": [
+            "Albert Einstein",
+            "Carl Sagan",
+            "Roger Penrose"
+          ]
+        },
+        {
+          "id": "en-bd-597",
+          "answer": "Ibn al-Haytham",
+          "clues": [
+            "Legend says I pretended to be mad to escape a caliph's impossible order.",
+            "I'm called the father of the scientific method.",
+            "I explained that we see because light enters the eye.",
+            "My 'Book of Optics' changed how people understood light.",
+            "I'm the Arab scientist from Basra famous for optics."
+          ],
+          "secrets": [
+            "I'm a scientist.",
+            "I'm from the Islamic Golden Age.",
+            "I studied light."
+          ],
+          "hard": [
+            "I described the camera obscura.",
+            "I lived in Cairo.",
+            "In Europe I was called Alhazen.",
+            "The UN's Year of Light in 2015 celebrated my work."
+          ],
+          "decoys": [
+            "Al-Biruni",
+            "Al-Kindi",
+            "Ibn Sina"
+          ]
+        },
+        {
+          "id": "en-bd-598",
+          "answer": "Ibn Khaldun",
+          "clues": [
+            "I met the conqueror Timur outside Damascus.",
+            "I was born in Tunis in 1332.",
+            "I wrote about 'asabiyya', the bond that holds groups together.",
+            "My famous book is the 'Muqaddimah'.",
+            "I'm the Arab thinker called a founder of sociology."
+          ],
+          "secrets": [
+            "I'm a historian.",
+            "I'm from North Africa.",
+            "I lived in the 1300s."
+          ],
+          "hard": [
+            "I was a judge in Cairo.",
+            "I wrote about why empires rise and fall.",
+            "My statue stands in the middle of Tunis.",
+            "My face appeared on a Tunisian banknote."
+          ],
+          "decoys": [
+            "Ibn Rushd",
+            "Al-Maqrizi",
+            "Ibn Battuta"
+          ]
+        },
+        {
+          "id": "en-bd-599",
+          "answer": "Abbas ibn Firnas",
+          "clues": [
+            "I made a water clock and worked with crystal glass.",
+            "A crater on the Moon is named after me.",
+            "I lived in Córdoba in al-Andalus.",
+            "I jumped from a height wearing wings, about 1,000 years before planes.",
+            "I'm the Andalusian inventor who tried to fly."
+          ],
+          "secrets": [
+            "I'm an inventor.",
+            "I'm from al-Andalus.",
+            "I lived in the 800s."
+          ],
+          "hard": [
+            "I hurt my back when I landed.",
+            "I said I forgot to give myself a tail.",
+            "A bridge in Córdoba is named after me.",
+            "I also studied the stars."
+          ],
+          "decoys": [
+            "Al-Jazari",
+            "Ibn al-Haytham",
+            "Jabir ibn Hayyan"
+          ]
+        },
+        {
+          "id": "en-bd-600",
+          "answer": "Al-Jazari",
+          "clues": [
+            "My elephant clock had a figure on top that struck a cymbal.",
+            "I wrote a famous book of ingenious machines in 1206.",
+            "I designed automatic figures that played music and poured drinks.",
+            "My crankshaft ideas helped later engines.",
+            "I'm the Muslim engineer called the father of robotics."
+          ],
+          "secrets": [
+            "I'm an engineer.",
+            "I'm from the Islamic Golden Age.",
+            "I built machines."
+          ],
+          "hard": [
+            "I worked for kings in Diyarbakır.",
+            "I built machines to raise water.",
+            "My drawings are colourful.",
+            "I lived around 1136 to 1206."
+          ],
+          "decoys": [
+            "Abbas ibn Firnas",
+            "Banu Musa",
+            "Taqi al-Din"
+          ]
+        },
+        {
+          "id": "en-bd-601",
+          "answer": "Archimedes",
+          "clues": [
+            "A Roman soldier killed me while I was drawing circles in the sand.",
+            "Legend says my giant mirrors set ships on fire.",
+            "My screw is still used to lift water.",
+            "I shouted 'Eureka!' in my bath.",
+            "I'm the ancient Greek genius of Syracuse."
+          ],
+          "secrets": [
+            "I'm a mathematician.",
+            "I'm Greek.",
+            "I lived over 2,000 years ago."
+          ],
+          "hard": [
+            "I said: give me a place to stand and I'll move the world.",
+            "I worked out pi very closely.",
+            "I discovered why things float.",
+            "I built war machines to defend my city."
+          ],
+          "decoys": [
+            "Pythagoras",
+            "Euclid",
+            "Aristotle"
+          ]
+        },
+        {
+          "id": "en-bd-602",
+          "answer": "Alexander Graham Bell",
+          "clues": [
+            "I refused to have my most famous invention in my study.",
+            "My mother and my wife were both deaf.",
+            "I helped found National Geographic.",
+            "I made the first telephone call in 1876.",
+            "I'm the Scottish-born inventor of the telephone."
+          ],
+          "secrets": [
+            "I'm an inventor.",
+            "I was born in Scotland.",
+            "I lived in the 1800s."
+          ],
+          "hard": [
+            "My first words on the phone were 'Mr. Watson, come here'.",
+            "I taught deaf children.",
+            "I worked on early flying machines.",
+            "A unit for measuring loudness is named after me."
+          ],
+          "decoys": [
+            "Thomas Edison",
+            "Guglielmo Marconi",
+            "Samuel Morse"
+          ]
+        },
+        {
+          "id": "en-bd-603",
+          "answer": "Louis Pasteur",
+          "clues": [
+            "I studied why milk and juices go sour.",
+            "I kept working even after a stroke left me partly paralysed.",
+            "I made the first rabies vaccine.",
+            "I proved that germs cause disease.",
+            "I'm the French scientist who found how to heat milk to make it safe."
+          ],
+          "secrets": [
+            "I'm a scientist.",
+            "I'm French.",
+            "I lived in the 1800s."
+          ],
+          "hard": [
+            "A famous research institute in Paris bears my name.",
+            "I saved a boy bitten by a rabid dog.",
+            "I saved France's silkworms from disease.",
+            "A milk-heating process is named after me."
+          ],
+          "decoys": [
+            "Robert Koch",
+            "Edward Jenner",
+            "Joseph Lister"
+          ]
+        },
+        {
+          "id": "en-bd-604",
+          "answer": "Alexander Fleming",
+          "clues": [
+            "I painted pictures using living bacteria.",
+            "I came back from holiday to find mould growing in my dishes.",
+            "I shared the Nobel Prize in 1945.",
+            "I discovered penicillin.",
+            "I'm the Scottish doctor who found the first antibiotic."
+          ],
+          "secrets": [
+            "I'm a scientist.",
+            "I'm Scottish.",
+            "I worked in medicine."
+          ],
+          "hard": [
+            "My discovery saved millions of lives in World War II.",
+            "I worked at a London hospital.",
+            "My lab was famously messy.",
+            "I made my big discovery in 1928."
+          ],
+          "decoys": [
+            "Louis Pasteur",
+            "Edward Jenner",
+            "Jonas Salk"
+          ]
+        },
+        {
+          "id": "en-bd-605",
+          "answer": "Ada Lovelace",
+          "clues": [
+            "My father was the famous poet Lord Byron.",
+            "I called my way of thinking 'poetical science'.",
+            "A computer language used by the US military is named after me.",
+            "I wrote what's called the first computer program, in the 1840s.",
+            "I'm the English mathematician called the first computer programmer."
+          ],
+          "secrets": [
+            "I'm a mathematician.",
+            "I'm English.",
+            "I'm a woman."
+          ],
+          "hard": [
+            "I worked with Charles Babbage.",
+            "I said machines might one day compose music.",
+            "A day each October celebrates women in science in my name.",
+            "I died at just 36."
+          ],
+          "decoys": [
+            "Grace Hopper",
+            "Marie Curie",
+            "Mary Somerville"
+          ]
         }
       ]
     },
