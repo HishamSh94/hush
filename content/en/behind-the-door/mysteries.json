@@ -8410,6 +8410,276 @@
             "Sabrina",
             "Stranger Things"
           ]
+        },
+        {
+          "id": "en-bd-326",
+          "answer": "Paranormal",
+          "clues": [
+            "My author Ahmed Khaled Tawfik wrote more than 200 books.",
+            "My story is set in Egypt in the 1960s.",
+            "My director is Amr Salama.",
+            "Ahmed Amin plays Dr. Refaat Ismail in me.",
+            "I'm Netflix's first Egyptian original series, about ghosts and curses."
+          ],
+          "secrets": [
+            "I'm a TV series.",
+            "I'm from Egypt.",
+            "I'm a horror series."
+          ],
+          "hard": [
+            "My first season has six episodes.",
+            "My hero is a grumpy, sickly doctor.",
+            "I came out in 2020.",
+            "My Arabic name means 'beyond nature'."
+          ],
+          "decoys": [
+            "AlRawabi School for Girls",
+            "The Blue Elephant",
+            "Jinn"
+          ]
+        },
+        {
+          "id": "en-bd-327",
+          "answer": "Day'aa Day'aa",
+          "clues": [
+            "My village is called Umm al-Tanafes al-Fouqa.",
+            "My village seems to have missed modern technology.",
+            "My two heroes are called Joudeh and Asaad.",
+            "Bassem Yakhour and Nidal Sijri star in me.",
+            "I'm the Syrian comedy about a forgotten village."
+          ],
+          "secrets": [
+            "I'm a TV series.",
+            "I'm a comedy.",
+            "I'm from Syria."
+          ],
+          "hard": [
+            "My first season aired in 2008.",
+            "My jokes are about simple village life.",
+            "My heroes speak in a coastal Syrian accent.",
+            "My name means 'lost village'."
+          ],
+          "decoys": [
+            "Maraya",
+            "Sah El Nom",
+            "Bab Al-Hara"
+          ]
+        },
+        {
+          "id": "en-bd-328",
+          "answer": "Maraya",
+          "clues": [
+            "My first season aired in 1982.",
+            "Each of my episodes is a separate story.",
+            "I came back for new seasons over more than 30 years.",
+            "Yasser Al-Azma writes and stars in me.",
+            "I'm the Syrian sketch series that pokes fun at society."
+          ],
+          "secrets": [
+            "I'm a TV series.",
+            "I'm a comedy.",
+            "I'm from Syria."
+          ],
+          "hard": [
+            "My star plays a different character every episode.",
+            "My jokes are often about officials and red tape.",
+            "Many famous actors started in my sketches.",
+            "My name means 'mirrors'."
+          ],
+          "decoys": [
+            "Day'aa Day'aa",
+            "Spotlight",
+            "Tash Ma Tash"
+          ]
+        },
+        {
+          "id": "en-bd-329",
+          "answer": "Al-Taghreba Al-Falastiniya",
+          "clues": [
+            "My writer Walid Saif is a poet and historian.",
+            "Hatem Ali directed me in 2004.",
+            "My story starts with the revolt of the 1930s.",
+            "My family loses its village in 1948 and lives in a camp.",
+            "I'm the Syrian series about a Palestinian family's exile."
+          ],
+          "secrets": [
+            "I'm a TV series.",
+            "My story is about Palestine.",
+            "My family are farmers."
+          ],
+          "hard": [
+            "My story covers about 30 years.",
+            "My youngest son studies and becomes a teacher.",
+            "Many people call me one of the best Arab series ever.",
+            "My name means 'the Palestinian exodus'."
+          ],
+          "decoys": [
+            "Al-Zeer Salem",
+            "Rabi' Qurtuba",
+            "Bab Al-Hara"
+          ]
+        },
+        {
+          "id": "en-bd-330",
+          "answer": "Cairo Station",
+          "clues": [
+            "My director also plays my lead role.",
+            "My whole story happens in one railway station.",
+            "Hind Rostom plays a woman who sells drinks to travellers.",
+            "My hero is a lame newspaper seller called Qinawi.",
+            "I'm Youssef Chahine's 1958 film set at Cairo's main station."
+          ],
+          "secrets": [
+            "I'm a film.",
+            "I'm from Egypt.",
+            "I'm in black and white."
+          ],
+          "hard": [
+            "My hero is lonely and dangerous.",
+            "Farid Shawqi plays a porter who wants a union.",
+            "My Arabic name means 'the iron gate'.",
+            "Critics call me one of the best Arab films ever."
+          ],
+          "decoys": [
+            "Al-Ard",
+            "Doaa Al-Karawan",
+            "Al-Haram"
+          ]
+        },
+        {
+          "id": "en-bd-331",
+          "answer": "Encanto",
+          "clues": [
+            "My song about a missing uncle beat 'Let It Go' in the US charts.",
+            "My family's magic comes from a candle that never goes out.",
+            "My family lives in a magical house that moves.",
+            "Everyone in my family has a gift except my heroine.",
+            "I'm the Disney film about the Madrigal family."
+          ],
+          "secrets": [
+            "I'm a film.",
+            "I'm a cartoon film.",
+            "My story is set in Colombia."
+          ],
+          "hard": [
+            "I came out in 2021.",
+            "My heroine Mirabel wears glasses.",
+            "My strong sister can lift donkeys.",
+            "Lin-Manuel Miranda wrote my songs."
+          ],
+          "decoys": [
+            "Coco",
+            "Moana",
+            "Wish"
+          ]
+        },
+        {
+          "id": "en-bd-332",
+          "answer": "Peppa Pig",
+          "clues": [
+            "There's a theme park about me in England.",
+            "My episodes are only about five minutes long.",
+            "My little brother George loves his toy dinosaur.",
+            "My favourite thing is jumping in muddy puddles.",
+            "I'm the British cartoon about a little pink pig."
+          ],
+          "secrets": [
+            "I'm a cartoon series.",
+            "I'm from Britain.",
+            "I'm for little children."
+          ],
+          "hard": [
+            "I first aired in 2004.",
+            "I snort when I laugh.",
+            "My best friend is a sheep called Suzy.",
+            "My dad has a big round tummy."
+          ],
+          "decoys": [
+            "Ben & Holly",
+            "Hey Duggee",
+            "Paw Patrol"
+          ]
+        },
+        {
+          "id": "en-bd-333",
+          "answer": "Bluey",
+          "clues": [
+            "My special 28-minute episode was called 'The Sign'.",
+            "My family lives in Brisbane.",
+            "My dad Bandit is always ready to play pretend.",
+            "My little sister is called Bingo.",
+            "I'm the Australian cartoon about a blue puppy and her family."
+          ],
+          "secrets": [
+            "I'm a cartoon series.",
+            "I'm from Australia.",
+            "I'm for children, but parents love me too."
+          ],
+          "hard": [
+            "I first aired in 2018.",
+            "My family are dogs called Blue Heelers.",
+            "My mum is called Chilli.",
+            "My games are all about imagination."
+          ],
+          "decoys": [
+            "Peppa Pig",
+            "Paw Patrol",
+            "Hey Duggee"
+          ]
+        },
+        {
+          "id": "en-bd-334",
+          "answer": "Lupin",
+          "clues": [
+            "I was the first French series in Netflix's US top 10.",
+            "My hero's father was framed for stealing a necklace.",
+            "My hero tries to steal Marie Antoinette's necklace from the Louvre.",
+            "Omar Sy plays the gentleman thief Assane Diop.",
+            "I'm the French Netflix series about a thief inspired by old novels."
+          ],
+          "secrets": [
+            "I'm a TV series.",
+            "I'm from France.",
+            "My story is set in Paris."
+          ],
+          "hard": [
+            "My hero is a master of disguise.",
+            "My hero's father gave him a book that changed his life.",
+            "I came out in 2021.",
+            "My hero's enemies are the rich Pellegrini family."
+          ],
+          "decoys": [
+            "Money Heist",
+            "Sherlock",
+            "Call My Agent!"
+          ]
+        },
+        {
+          "id": "en-bd-335",
+          "answer": "Lilo & Stitch",
+          "clues": [
+            "My alien was made in a lab as 'Experiment 626'.",
+            "My story is set on the Hawaiian island of Kauai.",
+            "My songs include many by Elvis Presley.",
+            "My motto is that 'Ohana' means family.",
+            "I'm the Disney film about a Hawaiian girl and a blue alien."
+          ],
+          "secrets": [
+            "I'm a film.",
+            "I'm a cartoon film.",
+            "I came out in 2002."
+          ],
+          "hard": [
+            "My alien pretends to be a dog.",
+            "My girl lives with her big sister Nani.",
+            "My live-action remake was a huge hit in 2025.",
+            "My alien loves to cause chaos."
+          ],
+          "decoys": [
+            "Moana",
+            "Bolt",
+            "Treasure Planet"
+          ]
         }
       ]
     }
