@@ -2137,6 +2137,573 @@
             "Rafael Márquez",
             "Carlos Marchena"
           ]
+        },
+        {
+          "id": "en-bd-695",
+          "answer": "Gabriel Batistuta",
+          "clues": [
+            "Fiorentina fans built a statue of me while I was still playing there.",
+            "I stayed with Fiorentina when they were relegated.",
+            "I celebrated goals by pretending to fire a machine gun.",
+            "People called me 'Batigol'.",
+            "I'm the long-haired Argentine striker of the 1990s."
+          ],
+          "secrets": [
+            "I'm a striker.",
+            "I'm Argentine.",
+            "I played in the 1990s and 2000s."
+          ],
+          "hard": [
+            "I won the Italian league with Roma in 2001.",
+            "I scored hat-tricks at two different World Cups.",
+            "I finished my career in Qatar.",
+            "I won two Copa Américas."
+          ],
+          "decoys": [
+            "Hernán Crespo",
+            "Claudio Caniggia",
+            "Mario Kempes"
+          ]
+        },
+        {
+          "id": "en-bd-696",
+          "answer": "Sergio Agüero",
+          "clues": [
+            "My nickname 'Kun' comes from a cartoon character I loved as a child.",
+            "I made my league debut at 15, the youngest ever in Argentina.",
+            "Heart trouble forced me to stop playing in 2021.",
+            "My goal at 93:20 won Manchester City the 2012 title.",
+            "I'm the Argentine striker who is Manchester City's top scorer."
+          ],
+          "secrets": [
+            "I'm a striker.",
+            "I'm Argentine.",
+            "I played in the 2000s, 2010s and 2020s."
+          ],
+          "hard": [
+            "I played for Atlético Madrid before City.",
+            "I was once Maradona's son-in-law.",
+            "A statue of me stands outside City's stadium.",
+            "I won the 2021 Copa América."
+          ],
+          "decoys": [
+            "Carlos Tevez",
+            "Gonzalo Higuaín",
+            "Ángel Di María"
+          ]
+        },
+        {
+          "id": "en-bd-697",
+          "answer": "Carlos Valderrama",
+          "clues": [
+            "A giant statue of me stands in my home city, Santa Marta.",
+            "I later played many seasons in the USA.",
+            "My nickname is 'El Pibe', meaning 'the kid'.",
+            "I was famous for my huge curly blond hair.",
+            "I'm the Colombian playmaker of the 1990s."
+          ],
+          "secrets": [
+            "I'm a midfielder.",
+            "I'm Colombian.",
+            "I played in the 1980s and 1990s."
+          ],
+          "hard": [
+            "I played in three World Cups.",
+            "I wore the number 10.",
+            "I was twice South American Footballer of the Year.",
+            "I was famous for slow, clever passes."
+          ],
+          "decoys": [
+            "René Higuita",
+            "Faustino Asprilla",
+            "Freddy Rincón"
+          ]
+        },
+        {
+          "id": "en-bd-698",
+          "answer": "Alessandro Del Piero",
+          "clues": [
+            "My nickname 'Pinturicchio' came from a Renaissance painter.",
+            "I later played in Australia and India.",
+            "I stayed with Juventus when they were sent down to Serie B.",
+            "I scored in the 2006 World Cup semi-final against Germany.",
+            "I'm the Italian number 10 who is Juventus's all-time top scorer."
+          ],
+          "secrets": [
+            "I'm a forward.",
+            "I'm Italian.",
+            "I played in the 1990s, 2000s and 2010s."
+          ],
+          "hard": [
+            "I won the World Cup in 2006.",
+            "I won the Champions League in 1996.",
+            "My curling shots into the top corner were famous.",
+            "I was Juventus captain for many years."
+          ],
+          "decoys": [
+            "Roberto Baggio",
+            "Filippo Inzaghi",
+            "Christian Vieri"
+          ]
+        },
+        {
+          "id": "en-bd-699",
+          "answer": "Fernando Torres",
+          "clues": [
+            "I became Atlético Madrid's captain at only 19.",
+            "I won the golden boot at Euro 2012.",
+            "My goal won the Euro 2008 final against Germany.",
+            "People called me 'El Niño', the kid.",
+            "I'm the blond Spanish striker who starred for Liverpool."
+          ],
+          "secrets": [
+            "I'm a striker.",
+            "I'm Spanish.",
+            "I played in the 2000s and 2010s."
+          ],
+          "hard": [
+            "I moved to Chelsea for a British record fee in 2011.",
+            "I won the World Cup in 2010.",
+            "I won the Champions League with Chelsea.",
+            "I finished my career in Japan."
+          ],
+          "decoys": [
+            "David Villa",
+            "Fernando Morientes",
+            "Álvaro Morata"
+          ]
+        },
+        {
+          "id": "en-bd-700",
+          "answer": "Mohamed Aboutrika",
+          "clues": [
+            "I studied philosophy at university.",
+            "I won bronze at the 2006 Club World Cup and was its joint top scorer.",
+            "I lifted my shirt to show a message of support for Gaza in 2008.",
+            "Fans call me 'the Magician' and 'the Prince of Hearts'.",
+            "I'm the Egyptian playmaker of Al Ahly."
+          ],
+          "secrets": [
+            "I'm a midfielder.",
+            "I'm Egyptian.",
+            "I played in the 2000s and 2010s."
+          ],
+          "hard": [
+            "I won two Africa Cups of Nations.",
+            "I won the African Champions League five times.",
+            "I scored the winning goal in the 2008 Africa Cup final.",
+            "I'm now a TV football analyst."
+          ],
+          "decoys": [
+            "Mohamed Barakat",
+            "Ahmed Hassan",
+            "Emad Moteab"
+          ]
+        },
+        {
+          "id": "en-bd-701",
+          "answer": "Hossam Hassan",
+          "clues": [
+            "My twin brother Ibrahim played beside me for most of my career.",
+            "I played until I was about 40.",
+            "My goal against Algeria in 1989 sent Egypt to the 1990 World Cup.",
+            "I won the Africa Cup of Nations three times.",
+            "I'm Egypt's all-time top scorer."
+          ],
+          "secrets": [
+            "I'm a striker.",
+            "I'm Egyptian.",
+            "I played in the 1980s, 1990s and 2000s."
+          ],
+          "hard": [
+            "I played for both Al Ahly and Zamalek.",
+            "I later coached Egypt's national team.",
+            "I was famous for my passion on the pitch.",
+            "I played over 170 games for Egypt."
+          ],
+          "decoys": [
+            "Ahmed Hassan",
+            "Mohamed Aboutrika",
+            "Mahmoud El Khatib"
+          ]
+        },
+        {
+          "id": "en-bd-702",
+          "answer": "Majed Abdullah",
+          "clues": [
+            "I retired in 1998 after more than 20 years in the game.",
+            "I scored in the final of the 1984 Asian Cup.",
+            "People called me 'the Arabian Pelé'.",
+            "I won the Asian Cup twice, in 1984 and 1988.",
+            "I'm the Saudi striker legend of Al Nassr."
+          ],
+          "secrets": [
+            "I'm a striker.",
+            "I'm Saudi.",
+            "I played in the 1970s, 80s and 90s."
+          ],
+          "hard": [
+            "I played at the 1994 World Cup.",
+            "I played my whole career for Al Nassr.",
+            "I was Saudi Arabia's top scorer for many years.",
+            "I'm nicknamed 'the Arrow'."
+          ],
+          "decoys": [
+            "Sami Al-Jaber",
+            "Yasser Al-Qahtani",
+            "Saeed Al-Owairan"
+          ]
+        },
+        {
+          "id": "en-bd-703",
+          "answer": "Younis Mahmoud",
+          "clues": [
+            "I was joint top scorer of the 2007 Asian Cup.",
+            "We won the Asian Cup while war raged at home, uniting the country.",
+            "My header beat Saudi Arabia in the 2007 Asian Cup final.",
+            "I captained Iraq to its only Asian Cup title.",
+            "I'm the Iraqi striker and captain."
+          ],
+          "secrets": [
+            "I'm a striker.",
+            "I'm Iraqi.",
+            "I played in the 2000s and 2010s."
+          ],
+          "hard": [
+            "I played for clubs in Qatar, including Al-Gharafa.",
+            "I was born in Kirkuk.",
+            "I played over 140 games for Iraq.",
+            "I'm one of Iraq's top scorers ever."
+          ],
+          "decoys": [
+            "Nashat Akram",
+            "Hawar Mulla Mohammed",
+            "Ahmed Radhi"
+          ]
+        },
+        {
+          "id": "en-bd-704",
+          "answer": "Salem Al-Dawsari",
+          "clues": [
+            "I scored against Egypt at the 2018 World Cup too.",
+            "I was named Asian Footballer of the Year in 2022.",
+            "I did a somersault after my famous goal.",
+            "My goal gave Saudi Arabia a 2-1 win over Argentina in 2022.",
+            "I'm the Saudi winger of Al Hilal."
+          ],
+          "secrets": [
+            "I'm a winger.",
+            "I'm Saudi.",
+            "I play in the 2010s and 2020s."
+          ],
+          "hard": [
+            "I played briefly for Villarreal in Spain.",
+            "I won the Asian Champions League with Al Hilal.",
+            "I wear the number 10.",
+            "I scored at the 2022 Club World Cup."
+          ],
+          "decoys": [
+            "Firas Al-Buraikan",
+            "Saleh Al-Shehri",
+            "Yasser Al-Shahrani"
+          ]
+        },
+        {
+          "id": "en-bd-705",
+          "answer": "Omar Abdulrahman",
+          "clues": [
+            "As a boy, I had a trial at Manchester City.",
+            "I was born in Riyadh.",
+            "Fans call me 'Amoory'.",
+            "I was named Asian Footballer of the Year in 2016.",
+            "I'm the Emirati playmaker with big curly hair."
+          ],
+          "secrets": [
+            "I'm a midfielder.",
+            "I'm Emirati.",
+            "I played in the 2010s."
+          ],
+          "hard": [
+            "I starred for Al Ain.",
+            "I won the Gulf Cup in 2013.",
+            "I'm famous for my clever passes.",
+            "I played at the 2012 Olympics."
+          ],
+          "decoys": [
+            "Ali Mabkhout",
+            "Ismail Matar",
+            "Ahmed Khalil"
+          ]
+        },
+        {
+          "id": "en-bd-706",
+          "answer": "Achraf Hakimi",
+          "clues": [
+            "I was born in Madrid and came through Real Madrid's academy.",
+            "I celebrated with my mother in the stands at the 2022 World Cup.",
+            "I scored a cheeky chipped penalty to knock Spain out in 2022.",
+            "I helped Morocco reach the 2022 World Cup semi-finals.",
+            "I'm the Moroccan right-back who plays for Paris Saint-Germain."
+          ],
+          "secrets": [
+            "I'm a defender.",
+            "I play for Morocco.",
+            "I play in the 2010s and 2020s."
+          ],
+          "hard": [
+            "I played for Dortmund and Inter.",
+            "I'm very fast.",
+            "I won the Champions League with PSG.",
+            "My parents moved to Spain from Morocco."
+          ],
+          "decoys": [
+            "Noussair Mazraoui",
+            "Hakim Ziyech",
+            "Sofyan Amrabat"
+          ]
+        },
+        {
+          "id": "en-bd-707",
+          "answer": "Yassine Bounou",
+          "clues": [
+            "I was born in Montreal, Canada.",
+            "I won Spain's award for the goalkeeper who conceded least, in 2022.",
+            "I won the Europa League with Sevilla.",
+            "Spain missed all three penalties against me in a 2022 World Cup shootout.",
+            "I'm the Moroccan goalkeeper known as 'Bono'."
+          ],
+          "secrets": [
+            "I'm a goalkeeper.",
+            "I play for Morocco.",
+            "I play in the 2010s and 2020s."
+          ],
+          "hard": [
+            "I moved to Al Hilal in 2023.",
+            "I played for Atlético Madrid's youth team.",
+            "I helped Morocco reach the 2022 semi-finals.",
+            "I also played for Girona."
+          ],
+          "decoys": [
+            "Badou Zaki",
+            "Munir Mohamedi",
+            "Mohamed El Shenawy"
+          ]
+        },
+        {
+          "id": "en-bd-708",
+          "answer": "George Weah",
+          "clues": [
+            "Arsène Wenger brought me to Europe at Monaco.",
+            "I ran the length of the pitch to score a famous solo goal against Verona.",
+            "I never played at a World Cup.",
+            "I'm the only African to win the Ballon d'Or, in 1995.",
+            "I'm the Liberian striker who later became his country's president."
+          ],
+          "secrets": [
+            "I'm a striker.",
+            "I'm Liberian.",
+            "I played in the 1980s and 1990s."
+          ],
+          "hard": [
+            "I starred for AC Milan.",
+            "I played for Paris Saint-Germain.",
+            "My son Timothy plays for the USA.",
+            "I became president in 2018."
+          ],
+          "decoys": [
+            "Abedi Pele",
+            "Roger Milla",
+            "Nwankwo Kanu"
+          ]
+        },
+        {
+          "id": "en-bd-709",
+          "answer": "Roger Milla",
+          "clues": [
+            "The president of my country asked me to come out of retirement.",
+            "I was playing on the island of Réunion before the 1990 World Cup.",
+            "At 42, I became the oldest scorer in World Cup history.",
+            "I danced at the corner flag after my goals in 1990.",
+            "I'm the Cameroonian striker who starred at the 1990 World Cup."
+          ],
+          "secrets": [
+            "I'm a striker.",
+            "I'm Cameroonian.",
+            "I played in the 1970s, 80s and 90s."
+          ],
+          "hard": [
+            "I helped Cameroon reach the 1990 quarter-finals.",
+            "I played in France for many years.",
+            "I was African Footballer of the Year twice.",
+            "I played at three World Cups."
+          ],
+          "decoys": [
+            "Samuel Eto'o",
+            "Thomas N'Kono",
+            "Patrick Mboma"
+          ]
+        },
+        {
+          "id": "en-bd-710",
+          "answer": "Yaya Touré",
+          "clues": [
+            "I once played in Ukraine and Greece before becoming famous.",
+            "My agent once complained that my club forgot my birthday cake.",
+            "My brother Kolo played with me at Manchester City.",
+            "I was African Footballer of the Year four years in a row.",
+            "I'm the powerful Ivorian midfielder of Manchester City."
+          ],
+          "secrets": [
+            "I'm a midfielder.",
+            "I'm Ivorian.",
+            "I played in the 2000s and 2010s."
+          ],
+          "hard": [
+            "I won the Champions League with Barcelona.",
+            "I won the 2015 Africa Cup of Nations.",
+            "I scored the winner in the 2011 FA Cup final.",
+            "I was famous for long runs from midfield."
+          ],
+          "decoys": [
+            "Kolo Touré",
+            "Michael Essien",
+            "Didier Zokora"
+          ]
+        },
+        {
+          "id": "en-bd-711",
+          "answer": "Jay-Jay Okocha",
+          "clues": [
+            "A goal I scored after dribbling past Oliver Kahn twice became famous.",
+            "Bolton fans sang that I was 'so good they named him twice'.",
+            "I won Olympic gold with Nigeria in 1996.",
+            "I was famous for tricks, flicks and step-overs.",
+            "I'm the skilful Nigerian playmaker."
+          ],
+          "secrets": [
+            "I'm a midfielder.",
+            "I'm Nigerian.",
+            "I played in the 1990s and 2000s."
+          ],
+          "hard": [
+            "I played for Paris Saint-Germain.",
+            "I captained Bolton Wanderers.",
+            "I played in Germany for Eintracht Frankfurt.",
+            "I played in three World Cups."
+          ],
+          "decoys": [
+            "Nwankwo Kanu",
+            "Sunday Oliseh",
+            "Rashidi Yekini"
+          ]
+        },
+        {
+          "id": "en-bd-712",
+          "answer": "Ali Daei",
+          "clues": [
+            "I studied metallurgy at university.",
+            "I played for Bayern Munich in the late 1990s.",
+            "Cristiano Ronaldo broke my international goals record in 2021.",
+            "I scored 109 goals for my country.",
+            "I'm the Iranian striker who was once the world's top international scorer."
+          ],
+          "secrets": [
+            "I'm a striker.",
+            "I'm Iranian.",
+            "I played in the 1990s and 2000s."
+          ],
+          "hard": [
+            "I played at two World Cups.",
+            "I played for Hertha Berlin.",
+            "I later coached Iran's national team.",
+            "I was famous for my headers."
+          ],
+          "decoys": [
+            "Karim Bagheri",
+            "Ali Karimi",
+            "Mehdi Mahdavikia"
+          ]
+        },
+        {
+          "id": "en-bd-713",
+          "answer": "Rabah Madjer",
+          "clues": [
+            "Arab commentators named the backheel goal after me.",
+            "I scored with a backheel in the 1987 European Cup final for Porto.",
+            "Algeria beat West Germany at the 1982 World Cup with me in the team.",
+            "I won the Africa Cup of Nations with Algeria in 1990.",
+            "I'm the Algerian legend of FC Porto."
+          ],
+          "secrets": [
+            "I'm a forward.",
+            "I'm Algerian.",
+            "I played in the 1980s and 1990s."
+          ],
+          "hard": [
+            "I scored against West Germany in 1982.",
+            "I was African Footballer of the Year in 1987.",
+            "I later coached Algeria's national team.",
+            "Porto won the European Cup with my help."
+          ],
+          "decoys": [
+            "Lakhdar Belloumi",
+            "Salah Assad",
+            "Djamel Menad"
+          ]
+        },
+        {
+          "id": "en-bd-714",
+          "answer": "Marta",
+          "clues": [
+            "As a girl, I played with boys and some coaches tried to stop me.",
+            "I travelled three days by bus to my first trial in Rio.",
+            "I've scored 17 goals at World Cups, more than anyone.",
+            "I was FIFA World Player of the Year six times.",
+            "I'm the Brazilian star often called the greatest woman footballer."
+          ],
+          "secrets": [
+            "I'm a forward.",
+            "I'm Brazilian.",
+            "I'm a woman."
+          ],
+          "hard": [
+            "I wear the number 10.",
+            "FIFA named a goal award after me.",
+            "I played many years in Sweden and the USA.",
+            "I won two Olympic silver medals."
+          ],
+          "decoys": [
+            "Formiga",
+            "Cristiane",
+            "Birgit Prinz"
+          ]
+        },
+        {
+          "id": "en-bd-715",
+          "answer": "Alexia Putellas",
+          "clues": [
+            "I missed Euro 2022 after a serious knee injury.",
+            "I won the women's Ballon d'Or in both 2021 and 2022.",
+            "I captained Barcelona to Champions League titles.",
+            "I won the 2023 Women's World Cup with Spain.",
+            "I'm the Spanish midfielder and Barcelona captain."
+          ],
+          "secrets": [
+            "I'm a midfielder.",
+            "I'm Spanish.",
+            "I'm a woman."
+          ],
+          "hard": [
+            "I'm from Catalonia.",
+            "I wear the number 11.",
+            "I joined Barcelona in 2012.",
+            "I started at Espanyol, our city rivals."
+          ],
+          "decoys": [
+            "Aitana Bonmatí",
+            "Jennifer Hermoso",
+            "Ada Hegerberg"
+          ]
         }
       ]
     },
