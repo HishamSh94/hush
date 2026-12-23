@@ -388,7 +388,9 @@ The apps wrap the same website, so every game and fix reaches the apps too.
 - [x] Google TV app, first version (apps/tv-android, ID app.hushparty, 2026-12-20): full-screen hushparty.app/tv, opening screen with
       the logo face and our own sound, remote arrows/OK/Back, screen stays on, icon and banner. Works on the Google TV emulator
   - [ ] Owner tests it on the TCL TV (install steps: apps/tv-android/README.md) and says what feels wrong
-  - [ ] Then: "no internet" screen, Back asks before leaving a game, signed release build, Google Play upload (internal test)
+  - [x] "No internet" screen that recovers by itself, and Back asks "Leave the game?" while players are in the room
+        (2026-12-23; tested on the Google TV emulator, not yet on the TCL)
+  - [ ] Then: signed release build, Google Play upload (internal test)
 - [ ] Google TV app: test on the owner's TCL TV, then publish on Google Play (Android TV / Google TV section)
 - [ ] Phone app for Android: Capacitor wrapper around the player page; Google login; publish on Google Play
 - [ ] Phone app for iPhone: Capacitor wrapper; Sign in with Apple; publish on the App Store

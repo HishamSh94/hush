@@ -1,4 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- English; the Arabic texts are in values-ar/strings.xml. -->
 <resources>
     <string name="app_name" translatable="false">Hush Party</string>
+
+    <string name="offline_title">No internet connection</string>
+    <string name="offline_hint">Check the TV\'s Wi-Fi or network cable. The game opens by itself when the internet is back.</string>
+    <string name="unreachable_title">Can\'t reach Hush Party</string>
+    <string name="unreachable_hint">The TV is online, but the game didn\'t open. The app keeps trying by itself.</string>
+    <string name="try_again">Try again</string>
+    <string name="trying">Trying…</string>
+
+    <string name="leave_title">Leave the game?</string>
+    <string name="leave_hint">The phones can\'t play without the TV.</string>
+    <string name="leave_stay">Keep playing</string>
+    <string name="leave_go">Leave</string>
+    <string name="leave_back">Or press Back again to leave.</string>
 </resources>

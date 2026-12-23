@@ -2,6 +2,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Lets the app and the page know when the TV has no internet. The user is not asked. -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
     <!-- A TV app: needs no touch screen; "leanback" = the TV home screen. -->
     <uses-feature android:name="android.hardware.touchscreen" android:required="false" />

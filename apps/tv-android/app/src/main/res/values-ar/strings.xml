@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="offline_title">لا يوجد اتصال بالإنترنت</string>
+    <string name="offline_hint">تحقّقوا من شبكة الواي فاي أو كابل الشبكة في التلفاز. تفتح اللعبة وحدها عند عودة الإنترنت.</string>
+    <string name="unreachable_title">تعذّر الوصول إلى Hush Party</string>
+    <string name="unreachable_hint">التلفاز متصل بالإنترنت، لكن اللعبة لم تفتح. نواصل المحاولة تلقائيًا.</string>
+    <string name="try_again">حاولوا مجددًا</string>
+    <string name="trying">نحاول…</string>
+
+    <string name="leave_title">هل تريدون مغادرة اللعبة؟</string>
+    <string name="leave_hint">لا تستطيع الهواتف اللعب من دون التلفاز.</string>
+    <string name="leave_stay">نكمل اللعب</string>
+    <string name="leave_go">مغادرة</string>
+    <string name="leave_back">أو اضغطوا زر الرجوع مرة أخرى للمغادرة.</string>
+</resources>

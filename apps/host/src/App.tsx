@@ -9,12 +9,17 @@ import { Results } from './Results.tsx';
 import { roomFor, saveHostTicket } from './room.ts';
 import { useNightMode } from './useNightMode.ts';
 import { useRemoteNavigation } from './remote.ts';
+import { useOnline } from './useOnline.ts';
+import { shouldAskBeforeLeaving, useAskBeforeLeaving } from './leaving.ts';
 import { useSound } from './useSound.ts';
 import { LanguageProvider, deviceLanguage, texts, usePageLanguage, useTexts } from '@hush/sdk/language';
 
 const TEXT = texts(
   {
     lost: 'Connection lost. Reconnecting…',
+    lostOffline: "No internet. Check the TV's Wi-Fi…",
+    offline: 'No internet connection',
+    offlineHint: "Check the TV's Wi-Fi or network cable. The game carries on by itself when the internet is back.",
     unreachable: "Can't reach the game server.",
     opening: 'Opening a room…',
     newRoom: 'New room',
@@ -23,6 +28,9 @@ const TEXT = texts(
   },
   {
     lost: 'انقطع الاتصال. نعيد الاتصال…',
+    lostOffline: 'لا يوجد إنترنت. تحقّقوا من شبكة التلفاز…',
+    offline: 'لا يوجد اتصال بالإنترنت',
+    offlineHint: 'تحقّقوا من شبكة الواي فاي أو كابل الشبكة في التلفاز. تكمل اللعبة وحدها عند عودة الإنترنت.',
     unreachable: 'تعذّر الوصول إلى خادم اللعبة.',
     opening: 'نفتح غرفة…',
     newRoom: 'غرفة جديدة',
@@ -63,6 +71,8 @@ function TvApp({ onLanguage }: { onLanguage: (language: RoomSnapshot['language']
   const [linkStatus, setLinkStatus] = useState<ConnectionStatus>('connected');
   useNightMode(screen.kind === 'room' && screen.snapshot.night);
   const sound = useSound(screen.kind !== 'room' || screen.snapshot.sound);
+  const online = useOnline();
+  useAskBeforeLeaving(shouldAskBeforeLeaving(screen.kind === 'room' ? screen.snapshot : null));
   const roomLanguage = screen.kind === 'room' ? screen.snapshot.language : null;
   useEffect(() => {
     if (roomLanguage) onLanguage(roomLanguage);
@@ -125,7 +135,7 @@ function TvApp({ onLanguage }: { onLanguage: (language: RoomSnapshot['language']
       <>
         {linkStatus === 'reconnecting' && (
           <p className="banner" role="status">
-            {t.lost}
+            {online ? t.lost : t.lostOffline}
           </p>
         )}
         {snapshot.phase === 'playing' ? (
@@ -149,11 +159,13 @@ export const WAKING_AFTER_MS = 3_000;
 
 /** Ask the server if it is up, trying again every 3 seconds while it wakes up. */
 async function waitForServer(stopped: () => boolean) {
-  const started = Date.now();
+  let started = Date.now();
   for (;;) {
     try {
       return await fetchServerHealth();
     } catch (error) {
+      // No internet at the TV: keep waiting for as long as it takes, the clock only runs while online.
+      if (!navigator.onLine) started = Date.now();
       if (stopped() || Date.now() - started > WAKE_LIMIT_MS) throw error;
       await new Promise((resolve) => setTimeout(resolve, 3_000));
     }
@@ -163,6 +175,7 @@ async function waitForServer(stopped: () => boolean) {
 /** "Opening a room…", and after a few seconds: the server is waking up, with a moving bar. */
 function OpeningScreen() {
   const t = useTexts(TEXT);
+  const online = useOnline();
   const [waking, setWaking] = useState(false);
   useEffect(() => {
     const timer = setTimeout(() => setWaking(true), WAKING_AFTER_MS);
@@ -175,9 +188,10 @@ function OpeningScreen() {
         <h1 className="logo brand">{APP_NAME.toLowerCase()}!</h1>
       </div>
       <p className="subtitle" role="status">
-        {waking ? t.waking : t.opening}
+        {!online ? t.offline : waking ? t.waking : t.opening}
       </p>
-      {waking && (
+      {!online && <p className="waking-hint">{t.offlineHint}</p>}
+      {online && waking && (
         <>
           <div className="waking-bar" aria-hidden="true">
             <span />

@@ -8,8 +8,12 @@ What the app itself does:
 - Opening screen: the logo face pops in with our own "hello" sound (`art/make-hello.mjs`), then fades
   once the page has loaded (at least 1.8 s). On Android 12+ it continues the system splash (same face).
 - Keeps the screen on while open (party game: no screensaver mid-round).
-- Remote: arrows and OK go to the page (apps/host/src/remote.ts moves the highlight). Back goes back a page
-  inside the site, otherwise leaves the app.
+- Remote: arrows and OK go to the page (apps/host/src/remote.ts moves the highlight). Back asks
+  "Leave the game?" while players are in the room (Back again = leave); in an empty room it leaves straight away.
+  Google's TV rules: Back may not always be held up by a question, and pressing it again must lead out.
+  The page tells the app when to ask: `<html data-ask-leave="yes">` (apps/host/src/leaving.ts).
+- No internet (or the site can't be reached): our own screen with "Try again" instead of a blank page; it also tries
+  by itself every 5 seconds. If the internet drops during a party, the page itself shows a red banner and reconnects.
 - Only hushparty.app opens inside the app; other links are ignored (Google's TV rules: no web browser).
 - Sends `HushPartyTV/1` at the end of its user agent, so the site can tell it is in the app.
 
