@@ -3,7 +3,8 @@
 //   /tv/       the TV page
 // Run: npm run build:web
 import { execSync } from 'node:child_process';
-import { cpSync, existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { codeFileId } from '../packages/shared/src/errorReport.ts';
 
 const run = (command) => execSync(command, { stdio: 'inherit' });
 
@@ -14,6 +15,40 @@ const site = 'apps/controller/dist';
 const tv = `${site}/tv`;
 if (existsSync(tv)) rmSync(tv, { recursive: true });
 cpSync('apps/host/dist', tv, { recursive: true });
+
+// Source maps: they turn "index-AbC123.js:1:48211" in an error report into our real file and line. They hold our whole
+// code, so they never go on the website: they move to a private folder, together with a copy of each code file marked
+// with its ID (codeFileId), and from there to our Sentry project. The website's own files stay untouched.
+const maps = 'node_modules/.cache/source-maps';
+rmSync(maps, { recursive: true, force: true });
+for (const folder of ['files', 'tv/files']) {
+  mkdirSync(`${maps}/${folder}`, { recursive: true });
+  for (const name of readdirSync(`${site}/${folder}`).filter((file) => file.endsWith('.js.map'))) {
+    const file = `${folder}/${name.slice(0, -'.map'.length)}`;
+    const id = codeFileId(`/${file}`);
+    const map = JSON.parse(readFileSync(`${site}/${file}.map`, 'utf8'));
+    writeFileSync(`${maps}/${file}.map`, JSON.stringify({ ...map, debug_id: id, debugId: id }));
+    const code = readFileSync(`${site}/${file}`, 'utf8').trimEnd();
+    writeFileSync(`${maps}/${file}`, `${code}\n//# debugId=${id}\n//# sourceMappingURL=${name}\n`);
+    rmSync(`${site}/${file}.map`);
+  }
+}
+const left = readdirSync(site, { recursive: true }).filter((file) => String(file).endsWith('.map'));
+if (left.length) throw new Error(`Source maps must not go on the website: ${left.join(', ')}`);
+
+// Only where SENTRY_AUTH_TOKEN is set (Cloudflare's build settings; a secret, never in the repo).
+// If Sentry is down the website still goes live; only the error reports are harder to read.
+if (process.env.SENTRY_AUTH_TOKEN) {
+  try {
+    execSync(`npx --yes sentry@4.8.0 sourcemap upload ${maps} --no-rewrite`, {
+      stdio: 'inherit',
+      timeout: 180_000,
+      env: { ...process.env, SENTRY_ORG: 'hushparty', SENTRY_PROJECT: 'hush-party-web' },
+    });
+  } catch {
+    console.warn('\nWARNING: the source maps did not reach Sentry. The website is fine; error reports show unreadable code.');
+  }
+}
 
 // Cache rules for Cloudflare. Files in files/ get a new name whenever they change (index-AbC123.js),
 // so a TV or phone may keep them for a year without asking again: a second visit starts almost instantly.

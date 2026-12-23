@@ -4,7 +4,8 @@ import { PORTS } from '@hush/shared';
 
 export default defineConfig({
   // Not the usual "assets": until 2026-12-23 browsers could keep a wrong copy under those names (apps/edge/src/files.ts).
-  build: { assetsDir: 'files' },
+  // 'hidden': source maps for the error reports; scripts/build-web.mjs takes them out of the public website.
+  build: { assetsDir: 'files', sourcemap: 'hidden' },
   plugins: [react()],
   // Games live in their own packages; make sure everyone shares one copy of React.
   resolve: { dedupe: ['react', 'react-dom'] },

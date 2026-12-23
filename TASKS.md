@@ -169,7 +169,8 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
       (apps/edge/src/files.ts; code files now live in /files/); no automatic page translation (likely cause of the Android crash);
       a crash shows "Something went wrong" + Reload instead of a blank page (packages/sdk/src/crashGuard.ts)
 - [ ] Owner reviews the Arabic of the crash screen: حدث خطأ ما / أعد التحميل لتكمل من حيث كنت. / إعادة التحميل
-- [ ] Error tracking later: readable code locations for website errors (source maps uploaded at build; needs a Sentry auth token in Cloudflare)
+- [x] Readable crash reports: the build sends source maps to Sentry, never to the website (scripts/build-web.mjs; 2026-12-24; tested with a real report)
+- [ ] Owner: SENTRY_AUTH_TOKEN as a build secret in Cloudflare (docs/HOSTING.md, "Readable crash reports"); then publish and check one build
 
 - [x] Game pictures (owner idea, 2026-12-17): every game has its own drawing (games/<id>/src/Art.tsx, theme colours,
       no words). Phone: the leader picks from a grid of picture squares (greyed when the room has too few/many players).

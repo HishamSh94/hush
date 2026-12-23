@@ -63,6 +63,26 @@ export function parseStack(stack: string | undefined): StackFrame[] {
   return frames.reverse().slice(-50);
 }
 
+/**
+ * The ID that links one of the website's code files to its source map in Sentry, so a report shows our real code.
+ * Worked out from the file's address: its name changes with its content (index-AbC123.js), so the page and
+ * scripts/build-web.mjs get the same ID without storing it anywhere. Null for anything that is not our code file.
+ */
+export function codeFileId(address: string): string | null {
+  const path = /^(?:https?:\/\/[^/]+)?(\/(?:tv\/)?files\/[^/?#]+\.js)$/.exec(address)?.[1];
+  if (!path) return null;
+  let hex = '';
+  for (let part = 0; part < 4; part++) {
+    let hash = 0x811c9dc5 ^ part;
+    for (let i = 0; i < path.length; i++) hash = Math.imul(hash ^ path.charCodeAt(i), 0x01000193);
+    hash = Math.imul(hash ^ (hash >>> 16), 0x85ebca6b);
+    hash = Math.imul(hash ^ (hash >>> 13), 0xc2b2ae35);
+    hex += ((hash ^ (hash >>> 16)) >>> 0).toString(16).padStart(8, '0');
+  }
+  // Written as a standard (version 4) UUID.
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-4${hex.slice(13, 16)}-a${hex.slice(17, 20)}-${hex.slice(20)}`;
+}
+
 /** Room codes in page paths (/j/ABCD) are replaced, so reports from different rooms group together. */
 export function cleanPath(path: string): string {
   return path.replace(/\/j\/[^/?#]+/i, '/j/CODE');
@@ -116,6 +136,11 @@ export function buildEnvelope(target: SentryTarget, input: ReportInput): string 
   if (isError) {
     const frames = parseStack(error.stack);
     event.exception = { values: [{ type, value, ...(frames.length ? { stacktrace: { frames } } : {}) }] };
+    const images = [...new Set(frames.map((frame) => frame.filename))].flatMap((file) => {
+      const id = codeFileId(file);
+      return id ? [{ type: 'sourcemap', code_file: file, debug_id: id }] : [];
+    });
+    if (images.length) event.debug_meta = { images };
   } else {
     event.message = { formatted: value };
   }

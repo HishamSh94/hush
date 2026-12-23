@@ -108,5 +108,12 @@ Cloudflare's dashboard now offers Workers first (Pages is hidden); `wrangler.jso
 
 After this, every `git push` to `main` updates both the website and the server by itself.
 
+**Readable crash reports (Sentry).** The build sends the website's source maps to our private Sentry project, so a
+report shows our real file and line. They never go on the website. It needs one secret, made by the owner:
+1. Sentry: https://hushparty.sentry.io/settings/auth-tokens/ → create an organization token named `cloudflare-build`; copy it (shown once).
+2. Cloudflare: **hushparty → Settings → Build → Variables and secrets** (the build ones, not the ones at the top of
+   the page) → add `SENTRY_AUTH_TOKEN`, type **Secret**, paste, save.
+Without it, or when Sentry is down, the website still goes live; new reports are just hard to read.
+
 **What players notice.** Cloudflare restarts every open room about 5 minutes after an update. Since 2026-12-19
 the room is saved, so everyone gets back in by themselves, but a running game ends (they land in the lobby).
