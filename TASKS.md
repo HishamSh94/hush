@@ -170,7 +170,7 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
       a crash shows "Something went wrong" + Reload instead of a blank page (packages/sdk/src/crashGuard.ts)
 - [ ] Owner reviews the Arabic of the crash screen: حدث خطأ ما / أعد التحميل لتكمل من حيث كنت. / إعادة التحميل
 - [x] Readable crash reports: the build sends source maps to Sentry, never to the website (scripts/build-web.mjs; 2026-12-24; tested with a real report)
-- [ ] Owner: SENTRY_AUTH_TOKEN as a build secret in Cloudflare (docs/HOSTING.md, "Readable crash reports"); then publish and check one build
+- [x] SENTRY_AUTH_TOKEN added as a build secret by the owner; published 2026-12-24, the upload from Cloudflare worked, the maps are not public
 
 - [x] Game pictures (owner idea, 2026-12-17): every game has its own drawing (games/<id>/src/Art.tsx, theme colours,
       no words). Phone: the leader picks from a grid of picture squares (greyed when the room has too few/many players).
