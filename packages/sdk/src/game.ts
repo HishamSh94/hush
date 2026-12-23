@@ -49,6 +49,8 @@ export interface GameInfo {
   ar?: { name: string; tagline: string };
   minPlayers: number;
   maxPlayers: number;
+  /** Always played in teams (teammates have the same points): the results name a winning team, not a tie. */
+  teams?: boolean;
   /** Choices the leader makes, in order, before the game starts. */
   options?: readonly GameOption[];
 }

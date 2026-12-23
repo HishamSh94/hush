@@ -1,0 +1,1023 @@
+{
+  "title": "Line It Up",
+  "notTypos": ["Afghanistan","Åland Islands","Albania","Algeria","American Samoa","Andorra","Angola","Anguilla","Antarctica","Antigua & Barbuda","Argentina","Armenia","Aruba","Ascension Island","Australia","Austria","Azerbaijan","Bahamas","Bahrain","Bangladesh","Barbados","Belarus","Belgium","Belize","Benin","Bermuda","Bhutan","Bolivia","Bosnia & Herzegovina","Botswana","Bouvet Island","Brazil","British Indian Ocean Territory","British Virgin Islands","Brunei","Bulgaria","Burkina Faso","Burundi","Cambodia","Cameroon","Canada","Canary Islands","Cape Verde","Caribbean Netherlands","Cayman Islands","Central African Republic","Ceuta & Melilla","Chad","Chile","China","Christmas Island","Clipperton Island","Cocos (Keeling) Islands","Colombia","Comoros","Congo - Brazzaville","Congo - Kinshasa","Cook Islands","Costa Rica","Côte d’Ivoire","Croatia","Cuba","Curaçao","Cyprus","Czechia","Denmark","Diego Garcia","Djibouti","Dominica","Dominican Republic","Ecuador","Egypt","El Salvador","Equatorial Guinea","Eritrea","Estonia","Eswatini","Ethiopia","Falkland Islands","Faroe Islands","Fiji","Finland","France","French Guiana","French Polynesia","French Southern Territories","Gabon","Gambia","Georgia","Germany","Ghana","Gibraltar","Greece","Greenland","Grenada","Guadeloupe","Guam","Guatemala","Guernsey","Guinea","Guinea-Bissau","Guyana","Haiti","Heard & McDonald Islands","Honduras","Hong Kong SAR China","Hungary","Iceland","India","Indonesia","Iran","Iraq","Ireland","Isle of Man","Israel","Italy","Jamaica","Japan","Jersey","Jordan","Kazakhstan","Kenya","Kiribati","Kosovo","Kuwait","Kyrgyzstan","Laos","Latvia","Lebanon","Lesotho","Liberia","Libya","Liechtenstein","Lithuania","Luxembourg","Macao SAR China","Madagascar","Malawi","Malaysia","Maldives","Mali","Malta","Marshall Islands","Martinique","Mauritania","Mauritius","Mayotte","Mexico","Micronesia","Moldova","Monaco","Mongolia","Montenegro","Montserrat","Morocco","Mozambique","Myanmar (Burma)","Namibia","Nauru","Nepal","Netherlands","New Caledonia","New Zealand","Nicaragua","Niger","Nigeria","Niue","Norfolk Island","North Korea","North Macedonia","Northern Mariana Islands","Norway","Oman","Pakistan","Palau","Palestinian Territories","Panama","Papua New Guinea","Paraguay","Peru","Philippines","Pitcairn Islands","Poland","Portugal","Puerto Rico","Qatar","Réunion","Romania","Russia","Rwanda","Samoa","San Marino","São Tomé & Príncipe","Sark","Saudi Arabia","Senegal","Serbia","Seychelles","Sierra Leone","Singapore","Sint Maarten","Slovakia","Slovenia","Solomon Islands","Somalia","South Africa","South Georgia & South Sandwich Islands","South Korea","South Sudan","Spain","Sri Lanka","St. Barthélemy","St. Helena","St. Kitts & Nevis","St. Lucia","St. Martin","St. Pierre & Miquelon","St. Vincent & Grenadines","Sudan","Suriname","Svalbard & Jan Mayen","Sweden","Switzerland","Syria","Taiwan","Tajikistan","Tanzania","Thailand","Timor-Leste","Togo","Tokelau","Tonga","Trinidad & Tobago","Tristan da Cunha","Tunisia","Türkiye","Turkmenistan","Turks & Caicos Islands","Tuvalu","U.S. Outlying Islands","U.S. Virgin Islands","Uganda","Ukraine","United Arab Emirates","United Kingdom","United States","Uruguay","Uzbekistan","Vanuatu","Vatican City","Venezuela","Vietnam","Wallis & Futuna","Western Sahara","Yemen","Zambia","Zimbabwe"],
+  "questions": [
+    {
+      "id":"en-li-planets-big","topic":"space","question":"The largest planets in our solar system","source":"NASA",
+      "answers": [
+        {"text":"Jupiter"},
+        {"text":"Saturn"},
+        {"text":"Uranus"},
+        {"text":"Neptune"},
+        {"text":"Earth"},
+        {"text":"Venus"}
+      ],
+      "near": [
+        {"text":"Mars"},
+        {"text":"Mercury"}
+      ]
+    },
+    {
+      "id":"en-li-planets-small","topic":"space","question":"The smallest planets in our solar system","source":"NASA",
+      "answers": [
+        {"text":"Mercury"},
+        {"text":"Mars"},
+        {"text":"Venus"},
+        {"text":"Earth"},
+        {"text":"Neptune"},
+        {"text":"Uranus"}
+      ],
+      "near": [
+        {"text":"Saturn"},
+        {"text":"Jupiter"}
+      ]
+    },
+    {
+      "id":"en-li-planets-sun","topic":"space","question":"The planets closest to the Sun","source":"NASA",
+      "answers": [
+        {"text":"Mercury"},
+        {"text":"Venus"},
+        {"text":"Earth"},
+        {"text":"Mars"},
+        {"text":"Jupiter"},
+        {"text":"Saturn"}
+      ],
+      "near": [
+        {"text":"Uranus"},
+        {"text":"Neptune"}
+      ]
+    },
+    {
+      "id":"en-li-planets-hot","topic":"space","question":"The hottest planets, on average","source":"NASA, average temperature",
+      "answers": [
+        {"text":"Venus"},
+        {"text":"Mercury"},
+        {"text":"Earth"},
+        {"text":"Mars"},
+        {"text":"Jupiter"},
+        {"text":"Saturn"}
+      ],
+      "near": [
+        {"text":"Uranus"},
+        {"text":"Neptune"}
+      ]
+    },
+    {
+      "id":"en-li-moons","topic":"space","question":"The largest moons in our solar system","source":"NASA",
+      "answers": [
+        {"text":"Ganymede"},
+        {"text":"Titan"},
+        {"text":"Callisto"},
+        {"text":"Io"},
+        {"text":"The Moon","also":["our Moon","Earth's Moon","Luna"]},
+        {"text":"Europa"}
+      ],
+      "near": [
+        {"text":"Triton"},
+        {"text":"Titania"}
+      ]
+    },
+    {
+      "id":"en-li-continents-area","topic":"places","question":"The largest continents by area","source":"Encyclopaedia Britannica",
+      "answers": [
+        {"text":"Asia"},
+        {"text":"Africa"},
+        {"text":"North America"},
+        {"text":"South America"},
+        {"text":"Antarctica","also":["Antarctic","South Pole"]},
+        {"text":"Europe"}
+      ],
+      "near": [
+        {"text":"Oceania","also":["Australia"]}
+      ]
+    },
+    {
+      "id":"en-li-continents-people","topic":"people","question":"The continents with the most people","year":2025,"source":"United Nations",
+      "answers": [
+        {"text":"Asia"},
+        {"text":"Africa"},
+        {"text":"Europe"},
+        {"text":"North America"},
+        {"text":"South America"},
+        {"text":"Oceania","also":["Australia"]}
+      ],
+      "near": [
+        {"text":"Antarctica","also":["Antarctic","South Pole"]}
+      ]
+    },
+    {
+      "id":"en-li-islands","topic":"places","question":"The largest islands in the world","source":"Wikipedia: List of islands by area",
+      "answers": [
+        {"text":"Greenland"},
+        {"text":"New Guinea","also":["Papua New Guinea","Papua"]},
+        {"text":"Borneo"},
+        {"text":"Madagascar"},
+        {"text":"Baffin Island","also":["Baffin"]},
+        {"text":"Sumatra"}
+      ],
+      "near": [
+        {"text":"Honshu"},
+        {"text":"Victoria Island","also":["Victoria"]},
+        {"text":"Great Britain","also":["Britain"]},
+        {"text":"Ellesmere Island","also":["Ellesmere"]}
+      ]
+    },
+    {
+      "id":"en-li-lakes","topic":"places","question":"The largest lakes in the world by area","source":"Encyclopaedia Britannica",
+      "answers": [
+        {"text":"Caspian Sea","also":["Caspian"]},
+        {"text":"Lake Superior","also":["Superior"]},
+        {"text":"Lake Victoria","also":["Victoria"]},
+        {"text":"Lake Huron","also":["Huron"]},
+        {"text":"Lake Michigan","also":["Michigan"]},
+        {"text":"Lake Tanganyika","also":["Tanganyika"]}
+      ],
+      "near": [
+        {"text":"Lake Baikal","also":["Baikal"]}
+      ]
+    },
+    {
+      "id":"en-li-summits","topic":"places","question":"The highest mountain of each continent, from the highest (not counting Oceania)","source":"The Seven Summits (Messner list without Oceania)",
+      "answers": [
+        {"text":"Everest","also":["Mount Everest"]},
+        {"text":"Aconcagua"},
+        {"text":"Denali","also":["Mount McKinley","McKinley"]},
+        {"text":"Kilimanjaro","also":["Mount Kilimanjaro"]},
+        {"text":"Elbrus","also":["Mount Elbrus"]},
+        {"text":"Vinson","also":["Vinson Massif","Mount Vinson"]}
+      ]
+    },
+    {
+      "id":"en-li-towers","topic":"places","question":"The tallest buildings in the world","year":2025,"source":"Wikipedia: List of tallest buildings",
+      "answers": [
+        {"text":"Burj Khalifa"},
+        {"text":"Merdeka 118","also":["Merdeka","Merdeka Maybank Tower"]},
+        {"text":"Shanghai Tower"},
+        {"text":"Mecca Clock Tower","also":["Makkah Clock Tower","Clock Tower","Abraj Al Bait","Mecca Royal Clock Tower","Makkah Royal Clock Tower"]},
+        {"text":"Ping An Finance Centre","also":["Ping An","Ping An Finance Center"]},
+        {"text":"Lotte World Tower","also":["Lotte","Lotte Tower"]}
+      ],
+      "near": [
+        {"text":"One World Trade Center","also":["World Trade Center","Freedom Tower"]}
+      ]
+    },
+    {
+      "id":"en-li-us-states-area","topic":"places","question":"The largest US states by area","source":"Wikipedia: U.S. states by area",
+      "answers": [
+        {"text":"Alaska"},
+        {"text":"Texas"},
+        {"text":"California"},
+        {"text":"Montana"},
+        {"text":"New Mexico"},
+        {"text":"Arizona"}
+      ],
+      "near": [
+        {"text":"Nevada"},
+        {"text":"Colorado"},
+        {"text":"Oregon"},
+        {"text":"Wyoming"}
+      ]
+    },
+    {
+      "id":"en-li-us-states-people","topic":"people","question":"The US states with the most people","year":2024,"source":"US Census Bureau",
+      "answers": [
+        {"text":"California"},
+        {"text":"Texas"},
+        {"text":"Florida"},
+        {"text":"New York","also":["New York State"]},
+        {"text":"Pennsylvania"},
+        {"text":"Illinois"}
+      ]
+    },
+    {
+      "id":"en-li-us-cities","topic":"people","question":"The US cities with the most people","year":2025,"source":"US Census Bureau estimate",
+      "answers": [
+        {"text":"New York","also":["New York City","NYC"]},
+        {"text":"Los Angeles","also":["LA"]},
+        {"text":"Chicago"},
+        {"text":"Houston"},
+        {"text":"Phoenix"},
+        {"text":"Philadelphia","also":["Philly"]}
+      ],
+      "near": [
+        {"text":"San Antonio"},
+        {"text":"San Diego"},
+        {"text":"Dallas"},
+        {"text":"Fort Worth"}
+      ]
+    },
+    {
+      "id":"en-li-countries-small","topic":"places","question":"The smallest countries in the world by area","source":"Encyclopaedia Britannica",
+      "answers": [
+        {"text":"Vatican City","also":["Vatican","the Holy See"]},
+        {"text":"Monaco"},
+        {"text":"Nauru"},
+        {"text":"Tuvalu"},
+        {"text":"San Marino"},
+        {"text":"Liechtenstein"}
+      ]
+    },
+    {
+      "id":"en-li-languages","topic":"people","question":"The languages with the most native speakers","source":"Ethnologue, through Wikipedia",
+      "answers": [
+        {"text":"Mandarin Chinese","also":["Chinese","Mandarin"]},
+        {"text":"Spanish"},
+        {"text":"English"},
+        {"text":"Hindi"},
+        {"text":"Portuguese"},
+        {"text":"Bengali","also":["Bangla"]}
+      ],
+      "near": [
+        {"text":"Punjabi"},
+        {"text":"Russian"},
+        {"text":"Japanese"}
+      ]
+    },
+    {
+      "id":"en-li-tourism","topic":"countries","question":"The countries with the most foreign visitors","year":2024,"source":"UN Tourism",
+      "answers": [
+        {"text":"France"},
+        {"text":"Spain"},
+        {"text":"United States","also":["USA","US","America","United States of America","the States"]},
+        {"text":"Turkey","also":["Türkiye","Turkiye"]},
+        {"text":"Italy"},
+        {"text":"Mexico"}
+      ],
+      "near": [
+        {"text":"United Kingdom","also":["UK","Great Britain","Britain","England"]},
+        {"text":"Germany"},
+        {"text":"Japan"},
+        {"text":"Greece"}
+      ]
+    },
+    {
+      "id":"en-li-africa-area","topic":"countries","question":"The largest countries in Africa by area","source":"World Bank",
+      "answers": [
+        {"text":"Algeria"},
+        {"text":"DR Congo","also":["Congo","Democratic Republic of the Congo","Congo Kinshasa","DRC"]},
+        {"text":"Sudan"},
+        {"text":"Libya"},
+        {"text":"Chad"},
+        {"text":"Niger"}
+      ],
+      "near": [
+        {"text":"Angola"}
+      ]
+    },
+    {
+      "id":"en-li-samerica-area","topic":"countries","question":"The largest countries in South America by area","source":"World Bank",
+      "answers": [
+        {"text":"Brazil"},
+        {"text":"Argentina"},
+        {"text":"Peru"},
+        {"text":"Colombia"},
+        {"text":"Bolivia"},
+        {"text":"Venezuela"}
+      ],
+      "near": [
+        {"text":"Chile"},
+        {"text":"Paraguay"},
+        {"text":"Ecuador"}
+      ]
+    },
+    {
+      "id":"en-li-arab-area","topic":"countries","question":"The largest Arab countries by area","source":"World Bank",
+      "answers": [
+        {"text":"Algeria"},
+        {"text":"Saudi Arabia","also":["Saudi","KSA"]},
+        {"text":"Sudan"},
+        {"text":"Libya"},
+        {"text":"Mauritania"},
+        {"text":"Egypt"}
+      ],
+      "near": [
+        {"text":"Somalia"},
+        {"text":"Yemen"},
+        {"text":"Morocco"}
+      ]
+    },
+    {
+      "id":"en-li-asia-area","topic":"countries","question":"The largest countries in Asia by area (not counting Russia)","source":"World Bank",
+      "answers": [
+        {"text":"China"},
+        {"text":"India"},
+        {"text":"Kazakhstan"},
+        {"text":"Saudi Arabia","also":["Saudi","KSA"]},
+        {"text":"Indonesia"},
+        {"text":"Iran"}
+      ],
+      "near": [
+        {"text":"Mongolia"},
+        {"text":"Pakistan"},
+        {"text":"Turkey","also":["Türkiye","Turkiye"]}
+      ]
+    },
+    {
+      "id":"en-li-gcc-area","topic":"countries","question":"The Gulf (GCC) countries, from the largest by area","source":"World Bank",
+      "answers": [
+        {"text":"Saudi Arabia","also":["Saudi","KSA"]},
+        {"text":"Oman"},
+        {"text":"United Arab Emirates","also":["UAE","Emirates"]},
+        {"text":"Kuwait"},
+        {"text":"Qatar"},
+        {"text":"Bahrain"}
+      ]
+    },
+    {
+      "id":"en-li-gcc-people","topic":"people","question":"The Gulf (GCC) countries, from the most people","year":2025,"source":"World Bank",
+      "answers": [
+        {"text":"Saudi Arabia","also":["Saudi","KSA"]},
+        {"text":"United Arab Emirates","also":["UAE","Emirates"]},
+        {"text":"Oman"},
+        {"text":"Kuwait"},
+        {"text":"Qatar"},
+        {"text":"Bahrain"}
+      ]
+    },
+    {
+      "id":"en-li-world-people","topic":"people","question":"The countries with the most people","year":2025,"source":"World Bank",
+      "answers": [
+        {"text":"India"},
+        {"text":"China"},
+        {"text":"United States","also":["USA","US","America","United States of America","the States"]},
+        {"text":"Indonesia"},
+        {"text":"Pakistan"},
+        {"text":"Nigeria"}
+      ],
+      "near": [
+        {"text":"Brazil"},
+        {"text":"Bangladesh"},
+        {"text":"Russia","also":["Russian Federation"]},
+        {"text":"Ethiopia"}
+      ]
+    },
+    {
+      "id":"en-li-africa-people","topic":"people","question":"The African countries with the most people","year":2025,"source":"World Bank",
+      "answers": [
+        {"text":"Nigeria"},
+        {"text":"Ethiopia"},
+        {"text":"Egypt"},
+        {"text":"DR Congo","also":["Congo","Democratic Republic of the Congo","Congo Kinshasa","DRC"]},
+        {"text":"Tanzania"},
+        {"text":"South Africa"}
+      ],
+      "near": [
+        {"text":"Kenya"}
+      ]
+    },
+    {
+      "id":"en-li-samerica-people","topic":"people","question":"The South American countries with the most people","year":2025,"source":"World Bank",
+      "answers": [
+        {"text":"Brazil"},
+        {"text":"Colombia"},
+        {"text":"Argentina"},
+        {"text":"Peru"},
+        {"text":"Venezuela"},
+        {"text":"Chile"}
+      ],
+      "near": [
+        {"text":"Ecuador"},
+        {"text":"Bolivia"},
+        {"text":"Paraguay"}
+      ]
+    },
+    {
+      "id":"en-li-sea-people","topic":"people","question":"The Southeast Asian countries with the most people","year":2025,"source":"World Bank",
+      "answers": [
+        {"text":"Indonesia"},
+        {"text":"Philippines"},
+        {"text":"Vietnam"},
+        {"text":"Thailand"},
+        {"text":"Myanmar","also":["Burma"]},
+        {"text":"Malaysia"}
+      ],
+      "near": [
+        {"text":"Cambodia"},
+        {"text":"Laos"},
+        {"text":"Singapore"}
+      ]
+    },
+    {
+      "id":"en-li-eu-people","topic":"people","question":"The European Union countries with the most people","year":2025,"source":"World Bank",
+      "answers": [
+        {"text":"Germany"},
+        {"text":"France"},
+        {"text":"Italy"},
+        {"text":"Spain"},
+        {"text":"Poland"},
+        {"text":"Romania"}
+      ],
+      "near": [
+        {"text":"Netherlands","also":["Holland"]},
+        {"text":"Belgium"}
+      ]
+    },
+    {
+      "id":"en-li-namerica-people","topic":"people","question":"The North American countries with the most people (with Central America and the Caribbean)","year":2025,"source":"World Bank",
+      "answers": [
+        {"text":"United States","also":["USA","US","America","United States of America","the States"]},
+        {"text":"Mexico"},
+        {"text":"Canada"},
+        {"text":"Guatemala"},
+        {"text":"Haiti"},
+        {"text":"Dominican Republic","also":["Dominican Rep"]}
+      ]
+    },
+    {
+      "id":"en-li-jordan-people","topic":"people","question":"The governorates of Jordan with the most people","year":2022,"source":"Jordan Department of Statistics, through Wikipedia",
+      "answers": [
+        {"text":"Amman"},
+        {"text":"Irbid"},
+        {"text":"Zarqa","also":["Al Zarqa"]},
+        {"text":"Mafraq","also":["Al Mafraq"]},
+        {"text":"Balqa","also":["Al Balqa","Salt"]},
+        {"text":"Karak","also":["Al Karak"]}
+      ],
+      "near": [
+        {"text":"Jerash"},
+        {"text":"Madaba"},
+        {"text":"Ajloun"}
+      ]
+    },
+    {
+      "id":"en-li-world-gdp","topic":"money","question":"The countries with the largest economies (GDP)","year":2025,"source":"World Bank",
+      "answers": [
+        {"text":"United States","also":["USA","US","America","United States of America","the States"]},
+        {"text":"China"},
+        {"text":"Germany"},
+        {"text":"Japan"},
+        {"text":"United Kingdom","also":["UK","Great Britain","Britain","England"]},
+        {"text":"India"}
+      ],
+      "near": [
+        {"text":"France"}
+      ]
+    },
+    {
+      "id":"en-li-arab-gdp","topic":"money","question":"The Arab countries with the largest economies (GDP)","year":2025,"source":"World Bank",
+      "answers": [
+        {"text":"Saudi Arabia","also":["Saudi","KSA"]},
+        {"text":"United Arab Emirates","also":["UAE","Emirates"]},
+        {"text":"Egypt"},
+        {"text":"Algeria"},
+        {"text":"Iraq"},
+        {"text":"Qatar"}
+      ],
+      "near": [
+        {"text":"Morocco"},
+        {"text":"Kuwait"},
+        {"text":"Oman"}
+      ]
+    },
+    {
+      "id":"en-li-eu-gdp","topic":"money","question":"The European Union countries with the largest economies (GDP)","year":2025,"source":"World Bank",
+      "answers": [
+        {"text":"Germany"},
+        {"text":"France"},
+        {"text":"Italy"},
+        {"text":"Spain"},
+        {"text":"Netherlands","also":["Holland"]},
+        {"text":"Poland"}
+      ],
+      "near": [
+        {"text":"Belgium"}
+      ]
+    },
+    {
+      "id":"en-li-coffee","topic":"food","question":"The countries that grow the most coffee","year":2024,"source":"Our World in Data, from FAO figures",
+      "answers": [
+        {"text":"Brazil"},
+        {"text":"Vietnam"},
+        {"text":"Colombia"},
+        {"text":"Indonesia"},
+        {"text":"Ethiopia"},
+        {"text":"Uganda"}
+      ]
+    },
+    {
+      "id":"en-li-cocoa","topic":"food","question":"The countries that grow the most cocoa","year":2024,"source":"Our World in Data, from FAO figures",
+      "answers": [
+        {"text":"Ivory Coast","also":["Côte d'Ivoire","Cote d Ivoire"]},
+        {"text":"Indonesia"},
+        {"text":"Ghana"},
+        {"text":"Ecuador"},
+        {"text":"Nigeria"},
+        {"text":"Cameroon"}
+      ],
+      "near": [
+        {"text":"Brazil"},
+        {"text":"Peru"}
+      ]
+    },
+    {
+      "id":"en-li-rice","topic":"food","question":"The countries that grow the most rice","year":2024,"source":"Our World in Data, from FAO figures",
+      "answers": [
+        {"text":"India"},
+        {"text":"China"},
+        {"text":"Bangladesh"},
+        {"text":"Indonesia"},
+        {"text":"Vietnam"},
+        {"text":"Thailand"}
+      ],
+      "near": [
+        {"text":"Myanmar","also":["Burma"]},
+        {"text":"Philippines"}
+      ]
+    },
+    {
+      "id":"en-li-bananas","topic":"food","question":"The countries that grow the most bananas","year":2024,"source":"Our World in Data, from FAO figures",
+      "answers": [
+        {"text":"India"},
+        {"text":"China"},
+        {"text":"Indonesia"},
+        {"text":"Ecuador"},
+        {"text":"Brazil"},
+        {"text":"Nigeria"}
+      ],
+      "near": [
+        {"text":"Philippines"},
+        {"text":"Angola"},
+        {"text":"Tanzania"}
+      ]
+    },
+    {
+      "id":"en-li-potatoes","topic":"food","question":"The countries that grow the most potatoes","year":2024,"source":"Our World in Data, from FAO figures",
+      "answers": [
+        {"text":"China"},
+        {"text":"India"},
+        {"text":"Ukraine"},
+        {"text":"United States","also":["USA","US","America","United States of America","the States"]},
+        {"text":"Russia","also":["Russian Federation"]},
+        {"text":"Germany"}
+      ],
+      "near": [
+        {"text":"Bangladesh"},
+        {"text":"France"},
+        {"text":"Pakistan"}
+      ]
+    },
+    {
+      "id":"en-li-tomatoes","topic":"food","question":"The countries that grow the most tomatoes","year":2024,"source":"Our World in Data, from FAO figures",
+      "answers": [
+        {"text":"China"},
+        {"text":"India"},
+        {"text":"Turkey","also":["Türkiye","Turkiye"]},
+        {"text":"United States","also":["USA","US","America","United States of America","the States"]},
+        {"text":"Egypt"},
+        {"text":"Italy"}
+      ],
+      "near": [
+        {"text":"Spain"}
+      ]
+    },
+    {
+      "id":"en-li-apples","topic":"food","question":"The countries that grow the most apples","year":2024,"source":"Our World in Data, from FAO figures",
+      "answers": [
+        {"text":"China"},
+        {"text":"United States","also":["USA","US","America","United States of America","the States"]},
+        {"text":"Turkey","also":["Türkiye","Turkiye"]},
+        {"text":"Poland"},
+        {"text":"India"},
+        {"text":"Italy"}
+      ],
+      "near": [
+        {"text":"Iran"},
+        {"text":"Russia","also":["Russian Federation"]}
+      ]
+    },
+    {
+      "id":"en-li-oranges","topic":"food","question":"The countries that grow the most oranges","year":2024,"source":"Our World in Data, from FAO figures",
+      "answers": [
+        {"text":"Brazil"},
+        {"text":"China"},
+        {"text":"Mexico"},
+        {"text":"Egypt"},
+        {"text":"India"},
+        {"text":"Spain"}
+      ]
+    },
+    {
+      "id":"en-li-wheat","topic":"food","question":"The countries that grow the most wheat","year":2024,"source":"Our World in Data, from FAO figures",
+      "answers": [
+        {"text":"China"},
+        {"text":"India"},
+        {"text":"Russia","also":["Russian Federation"]},
+        {"text":"United States","also":["USA","US","America","United States of America","the States"]},
+        {"text":"Canada"},
+        {"text":"Australia"}
+      ],
+      "near": [
+        {"text":"Pakistan"},
+        {"text":"France"},
+        {"text":"Ukraine"},
+        {"text":"Turkey","also":["Türkiye","Turkiye"]}
+      ]
+    },
+    {
+      "id":"en-li-corn","topic":"food","question":"The countries that grow the most corn","year":2024,"source":"Our World in Data, from FAO figures",
+      "answers": [
+        {"text":"United States","also":["USA","US","America","United States of America","the States"]},
+        {"text":"China"},
+        {"text":"Brazil"},
+        {"text":"Argentina"},
+        {"text":"India"},
+        {"text":"Ukraine"}
+      ],
+      "near": [
+        {"text":"Mexico"}
+      ]
+    },
+    {
+      "id":"en-li-cows","topic":"food","question":"The countries with the most cattle","year":2024,"source":"Our World in Data, from FAO figures",
+      "answers": [
+        {"text":"Brazil"},
+        {"text":"India"},
+        {"text":"United States","also":["USA","US","America","United States of America","the States"]},
+        {"text":"Ethiopia"},
+        {"text":"China"},
+        {"text":"Pakistan"}
+      ],
+      "near": [
+        {"text":"Argentina"}
+      ]
+    },
+    {
+      "id":"en-li-elements","topic":"science","question":"The first six elements of the periodic table","source":"Periodic table",
+      "answers": [
+        {"text":"Hydrogen"},
+        {"text":"Helium"},
+        {"text":"Lithium"},
+        {"text":"Beryllium"},
+        {"text":"Boron"},
+        {"text":"Carbon"}
+      ],
+      "near": [
+        {"text":"Nitrogen"},
+        {"text":"Oxygen"},
+        {"text":"Fluorine"},
+        {"text":"Neon"}
+      ]
+    },
+    {
+      "id":"en-li-body","topic":"science","question":"What the human body is made of: the elements with the most weight","source":"Wikipedia: Composition of the human body",
+      "answers": [
+        {"text":"Oxygen"},
+        {"text":"Carbon"},
+        {"text":"Hydrogen"},
+        {"text":"Nitrogen"},
+        {"text":"Calcium"},
+        {"text":"Phosphorus"}
+      ]
+    },
+    {
+      "id":"en-li-air","topic":"science","question":"The gases there is the most of in dry air","source":"NOAA, dry air",
+      "answers": [
+        {"text":"Nitrogen"},
+        {"text":"Oxygen"},
+        {"text":"Argon"},
+        {"text":"Carbon dioxide","also":["CO2"]},
+        {"text":"Neon"},
+        {"text":"Helium"}
+      ],
+      "near": [
+        {"text":"Methane"},
+        {"text":"Krypton"}
+      ]
+    },
+    {
+      "id":"en-li-minerals","topic":"science","question":"The hardest minerals on the Mohs scale","source":"Mohs scale",
+      "answers": [
+        {"text":"Diamond"},
+        {"text":"Corundum","also":["Ruby","Sapphire"]},
+        {"text":"Topaz"},
+        {"text":"Quartz"},
+        {"text":"Feldspar","also":["Orthoclase"]},
+        {"text":"Apatite"}
+      ],
+      "near": [
+        {"text":"Fluorite"},
+        {"text":"Calcite"},
+        {"text":"Gypsum"},
+        {"text":"Talc"}
+      ]
+    },
+    {
+      "id":"en-li-bones","topic":"science","question":"The longest bones in the human body","source":"Gray's Anatomy, average lengths",
+      "answers": [
+        {"text":"Femur","also":["thigh bone","thigh"]},
+        {"text":"Tibia","also":["shin bone","shin"]},
+        {"text":"Fibula","also":["calf bone"]},
+        {"text":"Humerus","also":["upper arm bone","upper arm"]},
+        {"text":"Ulna"},
+        {"text":"Radius"}
+      ]
+    },
+    {
+      "id":"en-li-shapes","topic":"science","question":"Shapes with the fewest straight sides","source":"Geometry",
+      "answers": [
+        {"text":"Triangle"},
+        {"text":"Square","also":["Rectangle","Quadrilateral","four sides"]},
+        {"text":"Pentagon"},
+        {"text":"Hexagon"},
+        {"text":"Heptagon","also":["Septagon"]},
+        {"text":"Octagon"}
+      ],
+      "near": [
+        {"text":"Nonagon"},
+        {"text":"Decagon"}
+      ]
+    },
+    {
+      "id":"en-li-primes","topic":"science","question":"The smallest prime numbers","source":"Mathematics",
+      "answers": [
+        {"text":"2"},
+        {"text":"3"},
+        {"text":"5"},
+        {"text":"7"},
+        {"text":"11"},
+        {"text":"13"}
+      ],
+      "near": [
+        {"text":"17"},
+        {"text":"19"},
+        {"text":"23"},
+        {"text":"29"}
+      ]
+    },
+    {
+      "id":"en-li-roman","topic":"science","question":"The Roman numeral letters, from the smallest","source":"Roman numerals",
+      "answers": [
+        {"text":"I","also":["1"]},
+        {"text":"V","also":["5"]},
+        {"text":"X","also":["10"]},
+        {"text":"L","also":["50"]},
+        {"text":"C","also":["100"]},
+        {"text":"D","also":["500"]}
+      ],
+      "near": [
+        {"text":"M","also":["1000"]}
+      ]
+    },
+    {
+      "id":"en-li-rainbow","topic":"science","question":"The colours of a rainbow, from the outside in","source":"Isaac Newton's seven colours",
+      "answers": [
+        {"text":"Red"},
+        {"text":"Orange"},
+        {"text":"Yellow"},
+        {"text":"Green"},
+        {"text":"Blue"},
+        {"text":"Indigo"}
+      ],
+      "near": [
+        {"text":"Violet","also":["Purple"]}
+      ]
+    },
+    {
+      "id":"en-li-greek","topic":"words","question":"The first letters of the Greek alphabet","source":"Greek alphabet",
+      "answers": [
+        {"text":"Alpha"},
+        {"text":"Beta"},
+        {"text":"Gamma"},
+        {"text":"Delta"},
+        {"text":"Epsilon"},
+        {"text":"Zeta"}
+      ],
+      "near": [
+        {"text":"Eta"},
+        {"text":"Theta"},
+        {"text":"Iota"},
+        {"text":"Kappa"}
+      ]
+    },
+    {
+      "id":"en-li-nato","topic":"words","question":"The first words of the pilots' alphabet (A, B, C…)","source":"ICAO spelling alphabet",
+      "answers": [
+        {"text":"Alpha","also":["Alfa"]},
+        {"text":"Bravo"},
+        {"text":"Charlie"},
+        {"text":"Delta"},
+        {"text":"Echo"},
+        {"text":"Foxtrot"}
+      ],
+      "near": [
+        {"text":"Golf"},
+        {"text":"Hotel"},
+        {"text":"India"},
+        {"text":"Juliet","also":["Juliett"]}
+      ]
+    },
+    {
+      "id":"en-li-notes","topic":"words","question":"The musical notes, starting from Do","source":"Solfège",
+      "answers": [
+        {"text":"Do","also":["Doh","C"]},
+        {"text":"Re","also":["Ray","D"]},
+        {"text":"Mi","also":["Me","E"]},
+        {"text":"Fa","also":["Far","F"]},
+        {"text":"Sol","also":["So","Soh","G"]},
+        {"text":"La","also":["Lah"]}
+      ],
+      "near": [
+        {"text":"Si","also":["Ti","Tea","B"]}
+      ]
+    },
+    {
+      "id":"en-li-zodiac","topic":"words","question":"The signs of the zodiac, starting from the end of March","source":"Western zodiac",
+      "answers": [
+        {"text":"Aries"},
+        {"text":"Taurus"},
+        {"text":"Gemini"},
+        {"text":"Cancer"},
+        {"text":"Leo"},
+        {"text":"Virgo"}
+      ],
+      "near": [
+        {"text":"Libra"},
+        {"text":"Scorpio"},
+        {"text":"Sagittarius"},
+        {"text":"Capricorn"}
+      ]
+    },
+    {
+      "id":"en-li-chinese-zodiac","topic":"words","question":"The animals of the Chinese zodiac, in order","source":"Chinese zodiac",
+      "answers": [
+        {"text":"Rat","also":["Mouse"]},
+        {"text":"Ox","also":["Cow","Bull","Buffalo"]},
+        {"text":"Tiger"},
+        {"text":"Rabbit","also":["Hare","Bunny"]},
+        {"text":"Dragon"},
+        {"text":"Snake"}
+      ],
+      "near": [
+        {"text":"Horse"},
+        {"text":"Goat","also":["Sheep","Ram"]},
+        {"text":"Monkey"},
+        {"text":"Rooster","also":["Chicken"]}
+      ]
+    },
+    {
+      "id":"en-li-pixar","topic":"screen","question":"The first Pixar movies, from the oldest","source":"Pixar release dates",
+      "answers": [
+        {"text":"Toy Story","also":["Toy Story 1"]},
+        {"text":"A Bug's Life","also":["Bugs Life"]},
+        {"text":"Toy Story 2"},
+        {"text":"Monsters Inc","also":["Monsters Incorporated"]},
+        {"text":"Finding Nemo","also":["Nemo"]},
+        {"text":"The Incredibles"}
+      ],
+      "near": [
+        {"text":"Cars"},
+        {"text":"Ratatouille"},
+        {"text":"WALL-E","also":["Walle","Wall E"]},
+        {"text":"Up"}
+      ]
+    },
+    {
+      "id":"en-li-marvel","topic":"screen","question":"The first Marvel Studios movies, from the oldest","source":"Marvel Studios release dates",
+      "answers": [
+        {"text":"Iron Man","also":["Iron Man 1"]},
+        {"text":"The Incredible Hulk","also":["Hulk"]},
+        {"text":"Iron Man 2"},
+        {"text":"Thor"},
+        {"text":"Captain America","also":["Captain America The First Avenger"]},
+        {"text":"The Avengers","also":["Avengers"]}
+      ],
+      "near": [
+        {"text":"Iron Man 3"}
+      ]
+    },
+    {
+      "id":"en-li-disney","topic":"screen","question":"The first Disney animated movies, from the oldest","source":"Walt Disney Animation Studios release dates",
+      "answers": [
+        {"text":"Snow White","also":["Snow White and the Seven Dwarfs"]},
+        {"text":"Pinocchio"},
+        {"text":"Fantasia"},
+        {"text":"Dumbo"},
+        {"text":"Bambi"},
+        {"text":"Saludos Amigos"}
+      ]
+    },
+    {
+      "id":"en-li-potter","topic":"screen","question":"The Harry Potter books, from the first","source":"Publication dates",
+      "answers": [
+        {"text":"Philosopher's Stone","also":["Sorcerer's Stone","Harry Potter and the Philosopher's Stone","Harry Potter and the Sorcerer's Stone"]},
+        {"text":"Chamber of Secrets","also":["Harry Potter and the Chamber of Secrets"]},
+        {"text":"Prisoner of Azkaban","also":["Azkaban","Harry Potter and the Prisoner of Azkaban"]},
+        {"text":"Goblet of Fire","also":["Harry Potter and the Goblet of Fire"]},
+        {"text":"Order of the Phoenix","also":["Harry Potter and the Order of the Phoenix"]},
+        {"text":"Half-Blood Prince","also":["Harry Potter and the Half-Blood Prince"]}
+      ],
+      "near": [
+        {"text":"Deathly Hallows","also":["Harry Potter and the Deathly Hallows"]}
+      ]
+    },
+    {
+      "id":"en-li-presidents","topic":"people","question":"The first presidents of the United States","source":"White House Historical Association",
+      "answers": [
+        {"text":"George Washington","also":["Washington"]},
+        {"text":"John Adams","also":["Adams"]},
+        {"text":"Thomas Jefferson","also":["Jefferson"]},
+        {"text":"James Madison","also":["Madison"]},
+        {"text":"James Monroe","also":["Monroe"]},
+        {"text":"John Quincy Adams","also":["Quincy Adams"]}
+      ],
+      "near": [
+        {"text":"Andrew Jackson","also":["Jackson"]}
+      ]
+    },
+    {
+      "id":"en-li-wc-first","topic":"sport","question":"The first countries to host the men's World Cup","source":"FIFA",
+      "answers": [
+        {"text":"Uruguay"},
+        {"text":"Italy"},
+        {"text":"France"},
+        {"text":"Brazil"},
+        {"text":"Switzerland"},
+        {"text":"Sweden"}
+      ],
+      "near": [
+        {"text":"Chile"},
+        {"text":"England","also":["UK","United Kingdom"]},
+        {"text":"Mexico"},
+        {"text":"West Germany","also":["Germany"]}
+      ]
+    },
+    {
+      "id":"en-li-wc-last","topic":"sport","question":"World Cup hosts, going back from Qatar 2022","source":"FIFA",
+      "answers": [
+        {"text":"Qatar"},
+        {"text":"Russia","also":["Russian Federation"]},
+        {"text":"Brazil"},
+        {"text":"South Africa"},
+        {"text":"Germany"},
+        {"text":"Japan and South Korea","also":["Japan","South Korea","Korea","Korea and Japan","Japan Korea"]}
+      ],
+      "near": [
+        {"text":"France"},
+        {"text":"United States","also":["USA","US","America","United States of America","the States"]},
+        {"text":"Italy"},
+        {"text":"Mexico"}
+      ]
+    },
+    {
+      "id":"en-li-olympics","topic":"sport","question":"Summer Olympics host cities, going back from Paris 2024","source":"International Olympic Committee",
+      "answers": [
+        {"text":"Paris"},
+        {"text":"Tokyo"},
+        {"text":"Rio de Janeiro","also":["Rio"]},
+        {"text":"London"},
+        {"text":"Beijing","also":["Peking"]},
+        {"text":"Athens"}
+      ],
+      "near": [
+        {"text":"Sydney"},
+        {"text":"Atlanta"},
+        {"text":"Barcelona"},
+        {"text":"Seoul"}
+      ]
+    },
+    {
+      "id":"en-li-paris-medals","topic":"sport","question":"The countries with the most medals at the Paris 2024 Olympics","source":"Olympic medal table",
+      "answers": [
+        {"text":"United States","also":["USA","US","America","United States of America","the States"]},
+        {"text":"China"},
+        {"text":"United Kingdom","also":["UK","Great Britain","Britain","England"]},
+        {"text":"France"},
+        {"text":"Australia"},
+        {"text":"Japan"}
+      ],
+      "near": [
+        {"text":"Italy"},
+        {"text":"Netherlands","also":["Holland"]},
+        {"text":"Germany"}
+      ]
+    },
+    {
+      "id":"en-li-snooker","topic":"sport","question":"The snooker balls worth the most points","source":"World Snooker rules",
+      "answers": [
+        {"text":"Black"},
+        {"text":"Pink"},
+        {"text":"Blue"},
+        {"text":"Brown"},
+        {"text":"Green"},
+        {"text":"Yellow"}
+      ],
+      "near": [
+        {"text":"Red"}
+      ]
+    },
+    {
+      "id":"en-li-judo","topic":"sport","question":"Judo belt colours, from the beginner","source":"International Judo Federation",
+      "answers": [
+        {"text":"White"},
+        {"text":"Yellow"},
+        {"text":"Orange"},
+        {"text":"Green"},
+        {"text":"Blue"},
+        {"text":"Brown"}
+      ],
+      "near": [
+        {"text":"Black"}
+      ]
+    }
+  ]
+}

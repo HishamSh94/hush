@@ -33,6 +33,9 @@ Cloudflare server (2026-12-17; since step 3 every party plays on it, no ?server=
 - [x] Owner said go ahead with retiring Render (2026-12-19); what is left: move step 4b and 4c below
 
 Play on real devices (TV + phones) and send notes:
+- [ ] Line It Up / وين مكاني؟ (new 2026-12-23): play once with 4+ friends, once in each language. Are 45 seconds enough? Was a right
+      answer ever refused, or a wrong one accepted? (Tell Claude the word: each answer has a list of accepted names.)
+- [ ] Line It Up: review the Arabic (screens and the 69 questions in content/ar/line-it-up)
 - [ ] Act It Out (new 2026-12-19): with 3 players (everyone guesses) and with 4+ in two teams, once with silly rules.
       Is 90 s right? Which titles are too hard, unknown or missing? Review the Arabic list (content/ar/act-it-out/titles.json)
 - [x] Behind the Door: played by the owner (2026-12-19)
@@ -260,6 +263,10 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
       Built 2026-12-18 (games/behind-the-door): 75 mysteries per language in 5 categories (animals, places, food,
       people from history; Gulf & Arab heritage removed by the owner 2026-12-22). 2026-12-19: mix category removed, "Who is the player?" added (60
       football stars, today's and retired), and Hard has its own clues (4 for each of the 135 mysteries, both languages). Played in the browser in English (solo) and Arabic (teams)
+- [x] **Line It Up** (Arabic: **وين مكاني؟**; the owner's rules, 2026-12-23), 4-10 players in two teams: six hidden answers in order,
+      10 to 60 points, 3 rounds, captains type, teammates send ideas. Rules: docs/games/line-it-up-design.md. 69 questions per language.
+- [ ] Act It Out (teams) and Clue Card: the last scores screen says "It's a tie!" when a team wins (teammates have equal points).
+      Fixed for Line It Up with `teams: true` in info.ts; ask the owner before changing the other two.
 - [x] **Act It Out** (Arabic: **مثّلها**; owner picked it 2026-12-19), 3-10 players: one player acts without a sound.
       Only movies, series and songs, mixed, no category to choose (owner). The actor's phone offers an easy one
       (1 point) and a hard one (2). Two teams (the other team sees the answer and taps "They spoke!") or everyone

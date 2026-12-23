@@ -21,7 +21,9 @@ import { GoalRushArt } from '@hush/game-goal-rush/art';
 import { imposterInfo } from '@hush/game-imposter/info';
 import { ImposterArt } from '@hush/game-imposter/art';
 import { actItOutInfo } from '@hush/game-act-it-out/info';
+import { lineItUpInfo } from '@hush/game-line-it-up/info';
 import { ActItOutArt } from '@hush/game-act-it-out/art';
+import { LineItUpArt } from '@hush/game-line-it-up/art';
 import { behindTheDoorInfo } from '@hush/game-behind-the-door/info';
 import { BehindTheDoorArt } from '@hush/game-behind-the-door/art';
 
@@ -36,6 +38,7 @@ export interface TvGame {
 export const TV_GAMES: Record<string, TvGame> = {
   [quickQuizInfo.id]: { info: quickQuizInfo, Tv: lazyScreen(() => import('@hush/game-quick-quiz/tv').then((m) => m.QuickQuizTv)), Art: QuickQuizArt },
   [actItOutInfo.id]: { info: actItOutInfo, Tv: lazyScreen(() => import('@hush/game-act-it-out/tv').then((m) => m.ActItOutTv)), Art: ActItOutArt },
+  [lineItUpInfo.id]: { info: lineItUpInfo, Tv: lazyScreen(() => import('@hush/game-line-it-up/tv').then((m) => m.LineItUpTv)), Art: LineItUpArt },
   [behindTheDoorInfo.id]: { info: behindTheDoorInfo, Tv: lazyScreen(() => import('@hush/game-behind-the-door/tv').then((m) => m.BehindTheDoorTv)), Art: BehindTheDoorArt },
   [fakeFactsInfo.id]: { info: fakeFactsInfo, Tv: lazyScreen(() => import('@hush/game-fake-facts/tv').then((m) => m.FakeFactsTv)), Art: FakeFactsArt },
   [clueCardInfo.id]: { info: clueCardInfo, Tv: lazyScreen(() => import('@hush/game-clue-card/tv').then((m) => m.ClueCardTv)), Art: ClueCardArt },

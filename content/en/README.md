@@ -104,3 +104,15 @@ English game content (questions, prompts, words).
 - `kind`: movie, series or song. `level`: easy (1 point: famous, simple to act) or hard (2 points).
 - Titles only: no lyrics, quotes or artist names. Family friendly, nothing religious. Up to 34 characters.
 - At least 15 of every kind and level (a test checks).
+
+## Line It Up: line-it-up/questions.json
+
+```json
+{ "id": "en-li-planets-big", "topic": "space", "question": "The largest planets in our solar system", "source": "NASA", "answers": [{ "text": "Jupiter" }, { "text": "Venus", "also": ["…"] }], "near": [{ "text": "Mars" }] }
+```
+
+- `answers`: exactly 6, in order. Place 1 gives 10 points, place 6 gives 60. `near`: places 7 to 10, only when known for sure.
+- `also`: other names for the same thing (USA, America). Small typos, "the" and "ال" are accepted without listing them.
+- `year` for facts that change. `source` always. No question where two places are too close to call or disputed.
+- `topic`: the three questions of a game come from different topics. `notTypos`: real names that never count as a typo.
+- At least 60 questions (a test checks).

@@ -88,3 +88,15 @@ translated: check that a clue about a name's meaning doesn't give the answer awa
 
 Same format and rules as content/en/README.md, ids `ar-act-<number>`. Its own list: Arabic movies, series and songs,
 plus famous foreign ones under the name people use in Arabic.
+
+## Line It Up: line-it-up/questions.json
+
+```json
+{ "id": "en-li-planets-big", "topic": "space", "question": "The largest planets in our solar system", "source": "NASA", "answers": [{ "text": "Jupiter" }, { "text": "Venus", "also": ["…"] }], "near": [{ "text": "Mars" }] }
+```
+
+- `answers`: exactly 6, in order. Place 1 gives 10 points, place 6 gives 60. `near`: places 7 to 10, only when known for sure.
+- `also`: other names for the same thing (USA, America). Small typos, "the" and "ال" are accepted without listing them.
+- `year` for facts that change. `source` always. No question where two places are too close to call or disputed.
+- `topic`: the three questions of a game come from different topics. `notTypos`: real names that never count as a typo.
+- At least 60 questions (a test checks).

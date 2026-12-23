@@ -11,12 +11,14 @@ import { hushDeals } from '@hush/game-hush-deals/rules';
 import { goalRush } from '@hush/game-goal-rush/rules';
 import { imposter } from '@hush/game-imposter/rules';
 import { actItOut } from '@hush/game-act-it-out/rules';
+import { lineItUp } from '@hush/game-line-it-up/rules';
 import { behindTheDoor } from '@hush/game-behind-the-door/rules';
 
 export const EDGE_GAMES: ReadonlyMap<string, GameRules> = new Map([
   [quickQuiz.info.id, quickQuiz],
   [behindTheDoor.info.id, behindTheDoor],
   [actItOut.info.id, actItOut],
+  [lineItUp.info.id, lineItUp],
   [fakeFacts.info.id, fakeFacts],
   [clueCard.info.id, clueCard],
   [imposter.info.id, imposter],
