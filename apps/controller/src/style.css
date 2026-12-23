@@ -23,6 +23,10 @@ html, body, #root { min-height: 100%; }
 .eyebrow { margin: 0; font-size: 17px; font-weight: 700; color: var(--ink-soft); }
 .hint { margin: 0; font-size: 18px; font-weight: 500; color: var(--ink-soft); max-width: 22em; }
 
+/* Something crashed (CrashGuard). */
+.crash-title { margin: 0; font-size: 32px; }
+.crash-hint { margin: 0; font-size: 18px; font-weight: 500; color: var(--ink-soft); }
+
 /* ---------- Join form ---------- */
 .join-form { width: 100%; max-width: 380px; display: flex; flex-direction: column; gap: 20px; text-align: start; }
 .field { display: flex; flex-direction: column; gap: 6px; }

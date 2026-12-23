@@ -2,6 +2,7 @@
 import '@hush/theme/pop.css';
 import { StrictMode } from 'react';
 import { configureEdgeServer, edgeServerWanted, reportProblem, startErrorReporting } from '@hush/sdk';
+import { CrashGuard } from '@hush/sdk/crash-guard';
 import { preloadScreens } from '@hush/sdk/lazy-screen';
 import { createRoot } from 'react-dom/client';
 import { App } from './App.tsx';
@@ -16,7 +17,9 @@ startErrorReporting('tv', import.meta.env.PROD);
 
 createRoot(document.getElementById('root')!, { onUncaughtError: (error) => reportProblem(error) }).render(
   <StrictMode>
-    <App />
+    <CrashGuard className="center">
+      <App />
+    </CrashGuard>
   </StrictMode>,
 );
 // The lobby is up: fetch the game screens in the background, so starting a game is instant.

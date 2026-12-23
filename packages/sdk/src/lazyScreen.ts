@@ -31,11 +31,12 @@ export function preloadScreens(delayMs = 4000): void {
   }, delayMs);
 }
 
-function reloadOnce(error: unknown): never {
+function reloadOnce(error: unknown): Promise<never> {
   const last = Number(sessionStorage.getItem(RELOAD_KEY) ?? 0);
   if (Date.now() - last > 60_000) {
     sessionStorage.setItem(RELOAD_KEY, String(Date.now()));
     location.reload();
+    return new Promise(() => {}); // the page is going away: keep waiting, no crash screen
   }
-  throw error;
+  throw error; // it failed again: CrashGuard shows "Something went wrong"
 }

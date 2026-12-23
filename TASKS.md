@@ -162,6 +162,10 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
       English text counts until a lawyer has checked it (apps/controller/src/LegalAr.tsx)
 - [x] Tap Rush in Arabic rooms: انطلق! and Arabic fake words (DECISIONS #28, 2026-12-18)
 - [x] Error tracking: phones, TV, server -> Sentry (EU), projects hush-party-web and hush-party-server; own small code, no library; IP storage off in both projects; test errors confirmed
+- [x] Three fixes from the Sentry reports of 2026-12-22 (2026-12-23): a missing code file is a real "not found" nobody keeps
+      (apps/edge/src/files.ts; code files now live in /files/); no automatic page translation (likely cause of the Android crash);
+      a crash shows "Something went wrong" + Reload instead of a blank page (packages/sdk/src/crashGuard.ts)
+- [ ] Owner reviews the Arabic of the crash screen: حدث خطأ ما / أعد التحميل لتكمل من حيث كنت. / إعادة التحميل
 - [ ] Error tracking later: readable code locations for website errors (source maps uploaded at build; needs a Sentry auth token in Cloudflare)
 
 - [x] Game pictures (owner idea, 2026-12-17): every game has its own drawing (games/<id>/src/Art.tsx, theme colours,

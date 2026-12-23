@@ -2,6 +2,7 @@
 import '@hush/theme/pop.css';
 import { StrictMode, type ReactNode } from 'react';
 import { configureEdgeServer, edgeServerWanted, reportProblem, startErrorReporting } from '@hush/sdk';
+import { CrashGuard } from '@hush/sdk/crash-guard';
 import { preloadScreens } from '@hush/sdk/lazy-screen';
 import { createRoot } from 'react-dom/client';
 import { App } from './App.tsx';
@@ -38,7 +39,7 @@ function page(): ReactNode {
 const toTv = import.meta.env.PROD && (location.pathname === '/' || location.pathname === '') && isTvLike();
 if (toTv) location.replace(tvUrl());
 else {
-  createRoot(document.getElementById('root')!, { onUncaughtError: (error) => reportProblem(error) }).render(<StrictMode>{page()}</StrictMode>);
+  createRoot(document.getElementById('root')!, { onUncaughtError: (error) => reportProblem(error) }).render(<StrictMode><CrashGuard className="screen">{page()}</CrashGuard></StrictMode>);
   // The first screen is up: fetch the game screens in the background, so starting a game is instant.
   preloadScreens();
 }

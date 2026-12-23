@@ -18,6 +18,21 @@
         "dev:accounts"
       ],
       "port": 5174
+    },
+    {
+      "name": "built",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "wrangler",
+        "dev",
+        "--config",
+        "wrangler.jsonc",
+        "--port",
+        "8788",
+        "--var",
+        "DEV_ACCOUNTS:off"
+      ],
+      "port": 8788
     }
   ]
 }

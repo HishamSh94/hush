@@ -15,8 +15,9 @@
     // /j/ABCD and /join are pages of the phone app: answer them with the home page's index.html.
     // /tv/ has its own index.html, so the TV page still loads there.
     "not_found_handling": "single-page-application",
-    // Only the game rooms and sign-in go to the Worker's code; every other address is the website, as before.
-    "run_worker_first": ["/rooms/*", "/auth/*"]
+    // The game rooms and sign-in go to the Worker's code, and the website's code files, so that a missing one is
+    // "not found" instead of the home page (apps/edge/src/files.ts). Every other address is the website.
+    "run_worker_first": ["/rooms/*", "/auth/*", "/files/*", "/tv/files/*", "/assets/*", "/tv/assets/*"]
   },
   // One Durable Object per party room, named by its 4-letter code, and one for the play statistics.
   "durable_objects": {

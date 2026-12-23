@@ -12,6 +12,7 @@ import { DurableObject } from 'cloudflare:workers';
 import { ACCOUNTS, APP_NAME, PORTS, PlayStats, generateRoomCode, isValidRoomCode, normalizeRoomCode, statsPage, type PlayStatsData, type ServerHealth, type StatsEvent } from '@hush/shared';
 import { cleanUpAccounts, handleAccounts, isSignedIn, report, type AccountDeps } from './accounts.ts';
 import { CODE_SENDER, codeEmail } from './codeEmail.ts';
+import { isCodeFile, missingFileCheck } from './files.ts';
 import { EDGE_GAMES } from './games.ts';
 import { EDGE_CLOSE } from './protocol.ts';
 import { PartyCore, SAVE_VALID_MS, type JoinRequest, type Peer, type SavedRoom } from './room.ts';
@@ -112,6 +113,7 @@ export default {
 
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
+    if (isCodeFile(url.pathname)) return missingFileCheck(await env.ASSETS.fetch(request));
     if (!url.pathname.startsWith('/auth/') && !url.pathname.startsWith('/rooms/')) return env.ASSETS.fetch(request);
     try {
       if (!originAllowed(request, url)) {

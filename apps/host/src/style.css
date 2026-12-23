@@ -44,6 +44,10 @@
   cursor: pointer;
 }
 
+/* Something crashed (CrashGuard). */
+.crash-title { margin: 0; font-size: 8vh; }
+.crash-hint { margin: 0; font-size: 3.6vh; font-weight: 700; color: var(--ink-soft); }
+
 /* The TV's own connection dropped. */
 .banner {
   position: fixed;

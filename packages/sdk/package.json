@@ -10,7 +10,8 @@
     "./sound": "./src/sound.ts",
     "./language": "./src/language.ts",
     "./tap-guard": "./src/tapGuard.ts",
-    "./lazy-screen": "./src/lazyScreen.ts"
+    "./lazy-screen": "./src/lazyScreen.ts",
+    "./crash-guard": "./src/crashGuard.ts"
   },
   "scripts": {
     "typecheck": "tsc -p ."
