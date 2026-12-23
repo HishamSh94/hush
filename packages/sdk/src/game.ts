@@ -49,8 +49,11 @@ export interface GameInfo {
   ar?: { name: string; tagline: string };
   minPlayers: number;
   maxPlayers: number;
-  /** Always played in teams (teammates have the same points): the results name a winning team, not a tie. */
-  teams?: boolean;
+  /**
+   * Played in teams (teammates have the same points): the results name a winning team, not a tie.
+   * A game with and without teams tells which from the last view it showed.
+   */
+  teams?: boolean | ((lastView: unknown) => boolean);
   /** Choices the leader makes, in order, before the game starts. */
   options?: readonly GameOption[];
 }
@@ -74,6 +77,10 @@ export function resolveOptions(info: GameInfo, raw: unknown): GameOptions | null
   }
   return result;
 }
+
+/** Was the game that just ended played in teams? */
+export const playedInTeams = (info: GameInfo | undefined, lastView: unknown): boolean =>
+  typeof info?.teams === 'function' ? info.teams(lastView) : info?.teams === true;
 
 /** A player as game rules see them. */
 export interface GamePlayer {

@@ -1,6 +1,7 @@
 // After a game: your place. The leader chooses what happens next.
 import { rankPlayers, type PlayerInfo, type RoomSnapshot } from '@hush/shared';
 import type { PartyConnection } from '@hush/sdk';
+import { playedInTeams } from '@hush/sdk/game';
 import { PHONE_GAMES } from './games.ts';
 
 import { arCount, texts, useLanguage, useTexts } from '@hush/sdk/language';
@@ -62,7 +63,7 @@ export function PhoneResults({ snapshot, connection, me, isLeader }: Props) {
   const info = PHONE_GAMES[gameId]?.info;
   /** In a team game teammates share a place, so it is the team that won, tied or came second. */
   const place = (n: number) =>
-    info?.teams ? (n > 1 ? t.teamSecond : ranked.every((p) => p.place === 1) ? t.teamTie : t.teamWon) : n === 1 ? t.won : t.place(n);
+    playedInTeams(info, snapshot.game?.view) ? (n > 1 ? t.teamSecond : ranked.every((p) => p.place === 1) ? t.teamTie : t.teamWon) : n === 1 ? t.won : t.place(n);
   const gameName = info ? nameOf(info, language) : t.theGame;
 
   return (

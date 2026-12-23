@@ -1,0 +1,36 @@
+// The last screen, drawn from a finished room: a winning team, a tie, or one winner.
+import { describe, expect, it } from 'vitest';
+import { renderToStaticMarkup } from 'react-dom/server';
+import type { RoomSnapshot } from '@hush/shared';
+import { Results } from './Results.tsx';
+
+const TEAMS = { stage: 'recap', teams: [{ id: 'coral' }, { id: 'teal' }] };
+const ALL = { stage: 'recap', teams: null };
+
+function draw(gameId: string, view: unknown, scores: number[]) {
+  const players = scores.map((score, i) => ({ id: `p${i}`, name: `Player ${i}`, score, seat: i, connected: true }));
+  const snapshot = { code: 'ABCD', phase: 'results', players, leaderId: 'p0', game: { id: gameId, view } } as unknown as RoomSnapshot;
+  return renderToStaticMarkup(<Results snapshot={snapshot} />);
+}
+
+describe('the TV after a game', () => {
+  it.each([
+    ['act-it-out', TEAMS],
+    ['clue-card', TEAMS],
+    ['line-it-up', { stage: 'final', teams: [] }],
+  ])('%s in teams: a winning team, or a tie', (id, view) => {
+    expect(draw(id, view, [3, 1, 3, 1])).toContain('The winning team!');
+    expect(draw(id, view, [3, 1, 1])).toContain('The winning team!'); // a teammate left
+    expect(draw(id, view, [2, 2, 2, 2])).toContain('It&#x27;s a tie!');
+  });
+
+  it('Act It Out when everyone guesses: one winner, or a tie', () => {
+    expect(draw('act-it-out', ALL, [3, 1, 2])).toContain('<bdi>Player 0</bdi> wins!');
+    expect(draw('act-it-out', ALL, [3, 1, 3])).toContain('It&#x27;s a tie!');
+  });
+
+  it('other games stay as they were', () => {
+    expect(draw('quick-quiz', { stage: 'x' }, [3, 1, 3])).toContain('It&#x27;s a tie!');
+    expect(draw('quick-quiz', { stage: 'x' }, [3, 1, 2])).toContain('<bdi>Player 0</bdi> wins!');
+  });
+});

@@ -1,5 +1,6 @@
 // After a game: a podium for the top three, everyone else below. Same score = same place.
 import { rankPlayers, type RoomSnapshot } from '@hush/shared';
+import { playedInTeams } from '@hush/sdk/game';
 import { useSoundCue } from '@hush/sdk/sound';
 import { Avatar } from '@hush/theme/avatar';
 import { TV_GAMES } from './games.ts';
@@ -49,7 +50,7 @@ export function Results({ snapshot }: { snapshot: RoomSnapshot }) {
       <h1 className="results-title">
         {snapshot.game?.computerWon ? (
           t.computerWins
-        ) : info?.teams && winners.length > 0 && winners.length < ranked.length ? (
+        ) : playedInTeams(info, snapshot.game?.view) && winners.length > 0 && winners.length < ranked.length ? (
           t.team
         ) : winners.length === 1 ? (
           <>

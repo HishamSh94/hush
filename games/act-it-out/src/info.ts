@@ -7,6 +7,8 @@ export const actItOutInfo: GameInfo = {
   ar: { name: 'مثّلها', tagline: 'مثّل فيلمًا أو مسلسلًا أو أغنية دون أي صوت. هل سيعرفونها؟' },
   minPlayers: 3,
   maxPlayers: 10,
+  // Not when everyone guesses: then the view has no teams.
+  teams: (view) => !!(view as { teams?: unknown } | null)?.teams,
   options: [
     {
       // The room's language (set by the platform, never asked).

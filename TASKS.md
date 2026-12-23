@@ -265,8 +265,8 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
       football stars, today's and retired), and Hard has its own clues (4 for each of the 135 mysteries, both languages). Played in the browser in English (solo) and Arabic (teams)
 - [x] **Line It Up** (Arabic: **وين مكاني؟**; the owner's rules, 2026-12-23), 4-10 players in two teams: six hidden answers in order,
       10 to 60 points, 3 rounds, captains type, teammates send ideas. Rules: docs/games/line-it-up-design.md. 69 questions per language.
-- [ ] Act It Out (teams) and Clue Card: the last scores screen says "It's a tie!" when a team wins (teammates have equal points).
-      Fixed for Line It Up with `teams: true` in info.ts; ask the owner before changing the other two.
+- [x] Act It Out (teams) and Clue Card (fixed 2026-12-23): the last scores screen said "It's a tie!" when a team wins (teammates have equal points).
+      Now "The winning team!", with `teams` in the game's info.ts.
 - [x] **Act It Out** (Arabic: **مثّلها**; owner picked it 2026-12-19), 3-10 players: one player acts without a sound.
       Only movies, series and songs, mixed, no category to choose (owner). The actor's phone offers an easy one
       (1 point) and a hard one (2). Two teams (the other team sees the answer and taps "They spoke!") or everyone
