@@ -90,7 +90,7 @@ Set up (free unless noted; I give click-by-click steps):
 - [x] Package manager: npm (comes with Node). pnpm dropped, see DECISIONS.md
 - [x] Git name and email set (git config --global)
 - [x] Local Git repository created (branch main)
-- [ ] Code editor installed (VS Code, optional but useful for viewing files)
+- [x] Code editor installed (VS Code, optional but useful for viewing files) (optional; closed by the owner 2026-12-23)
 - [x] GitHub account + private repository created (HishamSh94/hush)
 - [x] Project folder created from the starter kit, first commit pushed
 - [x] Test devices listed in docs/DEVICES.md (phones, TV or laptop, Wi-Fi)
@@ -112,7 +112,7 @@ Set up (free unless noted; I give click-by-click steps):
 - [x] AFK flag: TV shows 'AFK' while a player leaves the game page, then 'left N×' (anti-cheat hint)
 - [x] AFK on the real iPhone: switch app, check the TV (owner confirmed)
 - [x] Tested on my real phone and real TV or laptop browser (iPhone 17 Pro Max + TCL Google TV in BrowseHere: text readable, AFK works, round trip ~20 ms)
-- [ ] Demo recorded or screenshots saved (optional: drop photos into docs/screenshots/)
+- [x] Demo recorded or screenshots saved (optional: drop photos into docs/screenshots/) (closed by the owner 2026-12-23)
 
 Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, timers and Quick Tap done; Pop Party look picked and applied to every screen; Quick Quiz v1 playable (English/Arabic, Football/General/Mix); Fake Facts v1 playable; next: owner tests both games on real devices.
 
