@@ -263,6 +263,9 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
       Built 2026-12-18 (games/behind-the-door): 75 mysteries per language in 5 categories (animals, places, food,
       people from history; Gulf & Arab heritage removed by the owner 2026-12-22). 2026-12-19: mix category removed, "Who is the player?" added (60
       football stars, today's and retired), and Hard has its own clues (4 for each of the 135 mysteries, both languages). Played in the browser in English (solo) and Arabic (teams)
+- [x] Bug hunt through all 12 games (owner 2026-12-23: "fix all bugs"): Behind the Door names the winning team; Jakaroo and Hush Deals
+      no longer stop when someone leaves at a bad moment; Imposter votes stay counted; an empty room shows its code again; "Play again"
+      is off with too few players. New tests: random careless players in every game (apps/edge/src/careless.ts), all screens drawn
 - [x] **Line It Up** (Arabic: **وين مكاني؟**; the owner's rules, 2026-12-23), 4-10 players in two teams: six hidden answers in order,
       10 to 60 points, 3 rounds, captains type, teammates send ideas. Rules: docs/games/line-it-up-design.md. 69 questions per language.
 - [x] Act It Out (teams) and Clue Card (fixed 2026-12-23): the last scores screen said "It's a tie!" when a team wins (teammates have equal points).

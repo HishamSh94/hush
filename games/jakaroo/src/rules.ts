@@ -84,6 +84,13 @@ export const jakaroo: GameRules = {
       return people(ctx).map((p) => ({ id: p.id, name: p.name, tone: choices.get(p.id)?.tone ?? null, team: choices.get(p.id)?.team ?? null }));
     }
 
+    /** Who plays: alone or with 3 the computer fills in (again when someone leaves before the start). */
+    function chooseMode(ctx: GameContext) {
+      const count = people(ctx).length;
+      mode = count === 1 ? 'cpu' : count === 2 ? '1v1' : '2v2';
+      computer = count === 1 || count === 3;
+    }
+
     function needsTeam() {
       return mode === '2v2';
     }
@@ -326,9 +333,7 @@ export const jakaroo: GameRules = {
 
     return {
       start(ctx) {
-        const count = people(ctx).length;
-        mode = count === 1 ? 'cpu' : count === 2 ? '1v1' : '2v2';
-        computer = count === 1 || count === 3;
+        chooseMode(ctx);
         ctx.setPhase('setup', SETUP_SECONDS);
         showSetup(ctx);
       },
@@ -373,8 +378,11 @@ export const jakaroo: GameRules = {
         if (!board) {
           choices.delete(playerId);
           if (people(ctx).length === 0) return ctx.endGame();
+          chooseMode(ctx);
           return showSetup(ctx);
         }
+        // The winner is on the TV: nothing left to play.
+        if (ctx.phase().name === 'over') return;
         const seat = board.seats.findIndex((s) => s.id === playerId);
         if (seat < 0) return;
         // The server plays for them from now on.

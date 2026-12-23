@@ -86,6 +86,28 @@ describe('Cloudflare room: joining', () => {
   });
 });
 
+describe('Cloudflare room: everyone leaves', () => {
+  it('during a game or on the last screen: back to the lobby, so new players can join', async () => {
+    const { connect, say, drop, wait, tv } = setup();
+    const ali = connect({ role: 'player', name: 'Ali' });
+    say(ali, { type: 'start', gameId: 'stopwatch', options: { rounds: '5' } });
+    say(ali, { type: 'leave' });
+    await flush();
+    expect(tv.state()).toMatchObject({ phase: 'lobby', game: null });
+
+    const sara = connect({ role: 'player', name: 'Sara' });
+    say(sara, { type: 'start', gameId: 'stopwatch', options: { rounds: '5' } });
+    await wait(30 * 60_000);
+    expect(tv.state().phase).toBe('results');
+    drop(sara);
+    await wait(RECONNECT_SECONDS * 1000 + 1);
+    const omar = connect({ role: 'player', name: 'Omar' });
+    expect(omar.error()).toBeUndefined();
+    await flush();
+    expect(tv.state()).toMatchObject({ phase: 'lobby', leaderId: omar.id });
+  });
+});
+
 describe('Cloudflare room: reconnect', () => {
   it('holds a dropped seat, and the ticket gets it back with the same id', async () => {
     const { drop, connect, tv } = setup();

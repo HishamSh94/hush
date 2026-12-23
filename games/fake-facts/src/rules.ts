@@ -104,13 +104,16 @@ export const fakeFacts: GameRules = {
       ctx.setPrivateView(id, { number: index + 1, ...view } satisfies FactsPrivate);
     const ownOf = (id: string) => choices.flatMap((c, i) => (c.authors.includes(id) ? [i] : []));
 
+    /** Who is done, of the players still here (never "4 / 3 voted"). */
+    const here = (ctx: GameContext, done: Map<string, unknown>) => ctx.players().map((p) => p.id).filter((id) => done.has(id));
+
     function showWriting(ctx: GameContext) {
       ctx.setView({
         stage: 'write',
         ...counter(),
         prompt: current().prompt,
         dir,
-        done: [...fakes.keys()],
+        done: here(ctx, fakes),
         players: ctx.players().length,
       } satisfies FactsView);
     }
@@ -122,7 +125,7 @@ export const fakeFacts: GameRules = {
         prompt: current().prompt,
         dir,
         choices: choices.map((c) => c.text),
-        voted: [...votes.keys()],
+        voted: here(ctx, votes),
         players: ctx.players().length,
       } satisfies FactsView);
     }

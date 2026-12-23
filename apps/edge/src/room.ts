@@ -649,6 +649,8 @@ export class PartyCore {
       const next = [...this.players.values()].sort((a, b) => a.seat - b.seat)[0];
       this.leaderId = next?.id ?? '';
     }
+    // Nobody left to play or to press "Back to the lobby": show the room code again, so new players can join.
+    if (this.players.size === 0 && this.phase !== 'lobby') this.backToLobby();
     this.changed();
   }
 

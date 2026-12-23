@@ -1,0 +1,26 @@
+// Every game with careless players (careless.ts): nothing may crash the game, and no step may wait forever.
+import { describe, expect, it } from 'vitest';
+import { playCarelessly } from './careless.ts';
+import { EDGE_GAMES } from './games.ts';
+
+const GAMES_EACH = 60;
+/** Steps with no timer: the leader starts when the teams are right. */
+const LEADER_STEPS = ['teams', 'setup'];
+
+describe('careless players', () => {
+  it.each([...EDGE_GAMES])('%s never crashes or gets stuck', (_id, rules) => {
+    for (let seed = 1; seed <= GAMES_EACH; seed++) {
+      let where = '';
+      const t = playCarelessly(rules, seed, (game, at) => {
+        where = at;
+        expect(game.crash, `${at}: ${(game.crash as Error | undefined)?.stack}`).toBeUndefined();
+      });
+      if (t.ended() || t.players.length === 0 || LEADER_STEPS.includes(t.phase().name)) continue;
+      // Left alone from here on, the game moves on by itself.
+      const before = JSON.stringify([t.phase(), t.view()]);
+      t.advance(200_000);
+      expect(t.crash, where).toBeUndefined();
+      expect(t.ended() || JSON.stringify([t.phase(), t.view()]) !== before, `${where} is stuck`).toBe(true);
+    }
+  });
+});

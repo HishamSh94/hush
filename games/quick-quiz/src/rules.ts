@@ -89,7 +89,8 @@ export const quickQuiz: GameRules = {
         question: current().question,
         answers: current().answers,
         dir,
-        answered: answers.size,
+        // Only players who are still here (never "4 / 3 answered").
+        answered: ctx.players().filter((p) => answers.has(p.id)).length,
         players: ctx.players().length,
       };
       ctx.setView(view);

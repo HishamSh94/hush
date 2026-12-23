@@ -180,6 +180,23 @@ describe('Hush Deals', () => {
     expect(t.ended()).toBe(true);
   });
 
+  it('the player who is owed money leaves: the debt is gone and the turn goes on', () => {
+    const t = game(dice([1, 2], [2, 1]), ['Ali', 'Sara', 'Omar']);
+    t.input('Ali', { roll: true });
+    t.input('Ali', { buy: true });
+    t.input('Ali', { offer: { to: 'Sara', give: [], get: [], giveCash: 0, getCash: START_CASH.normal } });
+    t.input('Sara', { answer: true });
+    t.input('Ali', { end: true });
+    t.input('Sara', { roll: true }); // lands on Ali's place with no money
+    expect(t.phase().name).toBe('debt');
+    t.leave('Ali');
+    expect(t.phase().name).toBe('after');
+    t.input('Sara', { pay: true });
+    t.input('Sara', { end: true });
+    expect(t.crash).toBeUndefined();
+    expect(view(t).turn).toBe('Omar');
+  });
+
   it('a player who leaves is out, and their places go back to the bank', () => {
     const t = game(dice([1, 2]), ['Ali', 'Sara', 'Omar']);
     t.input('Ali', { roll: true });

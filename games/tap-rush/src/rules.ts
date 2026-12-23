@@ -162,7 +162,7 @@ export const tapRush: GameRules = {
         challenge: challenge as 'go' | 'traps',
         signal,
         out: ctx.players().filter((p) => out.has(p.id)).map((p) => p.name),
-        tapped: reactions.size,
+        tapped: ctx.players().filter((p) => reactions.has(p.id)).length,
         players: ctx.players().length,
       } satisfies TapRushView);
     }
@@ -353,6 +353,8 @@ export const tapRush: GameRules = {
         if (ctx.players().length === 0) return;
         const phase = ctx.phase().name;
         if (phase === 'go' && ctx.players().every((q) => out.has(q.id) || reactions.has(q.id))) results(ctx);
+        else if (phase === 'go') showSignal(ctx, words.go);
+        else if (phase === 'signal') showSignal(ctx, steps[step]!.signal);
       },
     };
   },

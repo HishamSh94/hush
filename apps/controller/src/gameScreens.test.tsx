@@ -1,0 +1,67 @@
+// Every game's TV and phone screens, drawn at every step of games with careless players: none may crash.
+// A phone gets its secret view and the shared view one after the other, so mixes of old and new are drawn too.
+import { createElement, type ComponentType } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { describe, expect, it } from 'vitest';
+import type { PlayerInfo, RoomLanguage } from '@hush/shared';
+import { LanguageProvider } from '@hush/sdk/language';
+import { playCarelessly } from '../../edge/src/careless.ts';
+import { EDGE_GAMES } from '../../edge/src/games.ts';
+
+const SCREENS: Record<string, () => Promise<Record<string, unknown>[]>> = {
+  'quick-quiz': () => Promise.all([import('@hush/game-quick-quiz/tv'), import('@hush/game-quick-quiz/phone')]),
+  'act-it-out': () => Promise.all([import('@hush/game-act-it-out/tv'), import('@hush/game-act-it-out/phone')]),
+  'line-it-up': () => Promise.all([import('@hush/game-line-it-up/tv'), import('@hush/game-line-it-up/phone')]),
+  'behind-the-door': () => Promise.all([import('@hush/game-behind-the-door/tv'), import('@hush/game-behind-the-door/phone')]),
+  'fake-facts': () => Promise.all([import('@hush/game-fake-facts/tv'), import('@hush/game-fake-facts/phone')]),
+  'clue-card': () => Promise.all([import('@hush/game-clue-card/tv'), import('@hush/game-clue-card/phone')]),
+  'imposter': () => Promise.all([import('@hush/game-imposter/tv'), import('@hush/game-imposter/phone')]),
+  'stopwatch': () => Promise.all([import('@hush/game-stopwatch/tv'), import('@hush/game-stopwatch/phone')]),
+  'jakaroo': () => Promise.all([import('@hush/game-jakaroo/tv'), import('@hush/game-jakaroo/phone')]),
+  'hush-deals': () => Promise.all([import('@hush/game-hush-deals/tv'), import('@hush/game-hush-deals/phone')]),
+  'goal-rush': () => Promise.all([import('@hush/game-goal-rush/tv'), import('@hush/game-goal-rush/phone')]),
+  'tap-rush': () => Promise.all([import('@hush/game-tap-rush/tv'), import('@hush/game-tap-rush/phone')]),
+};
+const find = (module: Record<string, unknown>, ending: string) =>
+  Object.entries(module).find(([name]) => name.endsWith(ending))![1] as ComponentType<any>;
+
+describe('game screens', () => {
+  it.each([...EDGE_GAMES])('%s: the TV and the phones never crash', async (id, rules) => {
+    const [tv, phone] = await SCREENS[id]!();
+    const Tv = find(tv!, 'Tv');
+    const Phone = find(phone!, 'Phone');
+    let drawn = 0;
+    for (let seed = 1; seed <= 12; seed++) {
+      let oldView: unknown = null;
+      const oldPrivate = new Map<string, unknown>();
+      let last = '';
+      playCarelessly(rules, seed, (t, where, options) => {
+        const view = t.view();
+        const now = JSON.stringify([view, t.players.map((p) => t.privateView(p.id))]);
+        if (now === last || !view) return;
+        last = now;
+        const players = t.players.map((p) => ({ ...p, avatar: 'cat', away: false, awayCount: 0, score: t.score(p.id) })) as unknown as PlayerInfo[];
+        const draw = (what: string, Screen: ComponentType<any>, props: object) => {
+          try {
+            const page = { phase: t.phase(), secondsLeft: 5, players, ...props };
+            renderToStaticMarkup(createElement(LanguageProvider, { value: options.language as RoomLanguage }, createElement(Screen, page)));
+            drawn++;
+          } catch (error) {
+            throw new Error(`${where}, ${what}: ${(error as Error).stack}`);
+          }
+        };
+        draw('TV', Tv, { view });
+        players.forEach((me, i) => {
+          const mine = t.privateView(me.id);
+          const common = { me, isLeader: i === 0, send: () => {} };
+          draw('phone', Phone, { ...common, view, privateView: mine });
+          draw('phone, old secret view', Phone, { ...common, view, privateView: oldPrivate.get(me.id) ?? null });
+          if (oldView) draw('phone, old shared view', Phone, { ...common, view: oldView, privateView: mine });
+          oldPrivate.set(me.id, mine);
+        });
+        oldView = view;
+      });
+    }
+    expect(drawn).toBeGreaterThan(100);
+  });
+});

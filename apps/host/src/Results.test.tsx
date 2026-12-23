@@ -17,6 +17,7 @@ describe('the TV after a game', () => {
   it.each([
     ['act-it-out', TEAMS],
     ['clue-card', TEAMS],
+    ['behind-the-door', { ...TEAMS, stage: 'reveal' }],
     ['line-it-up', { stage: 'final', teams: [] }],
   ])('%s in teams: a winning team, or a tie', (id, view) => {
     expect(draw(id, view, [3, 1, 3, 1])).toContain('The winning team!');

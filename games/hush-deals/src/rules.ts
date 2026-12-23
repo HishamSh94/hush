@@ -623,11 +623,14 @@ export const hushDeals: GameRules = {
           auction.by = null;
           auction.high = 0;
         }
-        const wasDebtor = step === 'debt' && debts[0]?.from === playerId;
+        // A card they were reading goes back under its pile.
+        if (wasTurn && step === 'card' && card) decks[card.deck].push(card.card);
+        const waitingFor = step === 'debt' ? debts[0] : undefined;
         goBroke(p, null);
         if (alive().length <= 1) return finish(ctx);
         if (step === 'auction') return show(ctx);
-        if (wasDebtor || (step === 'debt' && wasTurn)) return proceed(ctx);
+        // Their debts are gone, and so is what others owed them: go on with what is left.
+        if (step === 'debt' && (wasTurn || debts[0] !== waitingFor)) return proceed(ctx);
         if (wasTurn) return nextTurn(ctx);
         if (reopen) return setStep(ctx, step);
         show(ctx);

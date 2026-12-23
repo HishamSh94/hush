@@ -174,6 +174,25 @@ describe('Who is the Imposter? rounds', () => {
     expect(view(t)).toMatchObject({ stage: 'word', dir: 'rtl' });
   });
 
+  it('a voter who leaves while the Imposter picks the word does not undo the vote', () => {
+    const t = start({}, ['Ali', 'Sara', 'Omar', 'Lina', 'Rami']);
+    const imp = imposterOf(t);
+    giveHints(t);
+    const others = t.players.map((p) => p.id).filter((id) => id !== imp);
+    const { round } = view(t) as { round: number };
+    // Two against the Imposter, one each against two others.
+    t.input(others[0]!, { vote: imp, round });
+    t.input(others[1]!, { vote: imp, round });
+    t.input(others[2]!, { vote: others[0]!, round });
+    t.input(others[3]!, { vote: others[1]!, round });
+    t.input(imp, { vote: others[2]!, round });
+    expect(view(t).stage).toBe('guess');
+    t.leave(others[0]!);
+    t.advance(GUESS_SECONDS * 1000);
+    expect(view(t)).toMatchObject({ stage: 'reveal', caught: true });
+    expect(t.score(imp)).toBe(0);
+  });
+
   it('the Imposter leaving ends the round with no points; others leaving skips their turns', () => {
     const t = start();
     const imp = imposterOf(t);

@@ -201,6 +201,34 @@ describe('Jakaroo full games (the timer plays every turn)', () => {
   });
 });
 
+describe('Jakaroo: someone leaves', () => {
+  it('while choosing colours: the mode follows the players who are left, and the game starts', () => {
+    const t = start(['Ali', 'Sara', 'Omar', 'Lina']);
+    t.leave('Lina');
+    expect(view(t)).toMatchObject({ stage: 'setup', mode: '2v2', computer: true });
+    t.advance(SETUP_SECONDS * 1000);
+    expect(t.crash).toBeUndefined();
+    const v = view(t);
+    if (v.stage !== 'play') throw new Error('not playing');
+    expect(v.seats).toHaveLength(4);
+
+    const two = start(['Ali', 'Sara']);
+    two.leave('Sara');
+    expect(view(two)).toMatchObject({ mode: 'cpu', computer: true });
+    two.advance(SETUP_SECONDS * 1000);
+    expect(playOut(two)).toBe(true);
+    expect(two.crash).toBeUndefined();
+  });
+
+  it('on the winner screen: the winner stays on the TV', () => {
+    const t = start(['Ali', 'Sara']);
+    for (let i = 0; i < 20_000 && view(t).stage !== 'over'; i++) t.advance(1000);
+    expect(view(t).stage).toBe('over');
+    t.leave('Sara');
+    expect(view(t).stage).toBe('over');
+  });
+});
+
 describe('Jakaroo deals', () => {
   it('one deck lasts three deals: 4, 4, then 5 cards each; each deal starts with the next player', () => {
     const t = start(['Ali', 'Sara', 'Omar', 'Lina']);

@@ -340,8 +340,11 @@ export const imposter: GameRules = {
 
       onPlayerLeft(ctx, playerId) {
         if (ctx.players().length < 3) return ctx.endGame();
-        votes.delete(playerId);
-        for (const [voter, target] of votes) if (target === playerId) votes.delete(voter);
+        // Once the votes are counted they stay as they were.
+        if (stage === 'vote') {
+          votes.delete(playerId);
+          for (const [voter, target] of votes) if (target === playerId) votes.delete(voter);
+        }
         if (playerId === imposterId && stage !== 'reveal' && stage !== 'intro') {
           imposterLeft = true;
           return reveal(ctx);

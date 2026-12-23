@@ -21,6 +21,7 @@ const TEXT = texts(
     place: (place: number) => `You came ${ORDINAL[place] ?? `${place}th`}`,
     points: (n: number) => `${n.toLocaleString('en')} points`,
     again: (game: string) => `Play ${game} again`,
+    needs: (n: number) => `Needs ${n}+ players`,
     lobby: 'Back to the lobby',
     theLeader: 'the party leader',
     theGame: 'the game',
@@ -37,6 +38,7 @@ const TEXT = texts(
     place: (place) => `جئت في المركز ${AR_ORDINAL[place] ?? place}`,
     points: (n) => arCount(n, 'نقطة واحدة', 'نقطتان', 'نقاط', 'نقطة'),
     again: (game) => `العب ${game} مرة أخرى`,
+    needs: (n) => `تحتاج ${arCount(n, 'لاعبًا واحدًا', 'لاعبَين', 'لاعبين', 'لاعبًا')} على الأقل`,
     lobby: 'العودة إلى الردهة',
     theLeader: 'قائد الحفلة',
     theGame: 'اللعبة',
@@ -64,6 +66,8 @@ export function PhoneResults({ snapshot, connection, me, isLeader }: Props) {
   /** In a team game teammates share a place, so it is the team that won, tied or came second. */
   const place = (n: number) =>
     playedInTeams(info, snapshot.game?.view) ? (n > 1 ? t.teamSecond : ranked.every((p) => p.place === 1) ? t.teamTie : t.teamWon) : n === 1 ? t.won : t.place(n);
+  /** Someone left: the server would not start the game again. */
+  const tooFew = !!info && snapshot.players.length < info.minPlayers;
   const gameName = info ? nameOf(info, language) : t.theGame;
 
   return (
@@ -79,9 +83,10 @@ export function PhoneResults({ snapshot, connection, me, isLeader }: Props) {
       )}
       {isLeader ? (
         <div className="leader-actions">
-          <button className="button" onClick={() => connection.send({ type: 'start', gameId })}>
+          <button className="button" disabled={tooFew} onClick={() => connection.send({ type: 'start', gameId })}>
             {t.again(gameName)}
           </button>
+          {tooFew && <p className="hint">{t.needs(info.minPlayers)}</p>}
           <button className="button secondary" onClick={() => connection.send({ type: 'lobby' })}>
             {t.lobby}
           </button>
