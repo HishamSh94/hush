@@ -276,7 +276,9 @@ function Pins({ view, shown, players }: { view: DealsView; shown: Record<string,
         const k = here.indexOf(p.id);
         const shift = here.length > 1 ? (k - (here.length - 1) / 2) : 0;
         const edge = edgeOf(at);
-        const spread = edge === 'top' || edge === 'bottom' ? `${shift * 5}vh 0` : `0 ${shift * 3}vh`;
+        // In a corner the pile grows towards the middle of the board, so no name falls off the screen.
+        const pile = row === 11 ? k - (here.length - 1) : k - Math.min((here.length - 1) / 2, 2);
+        const spread = edge === 'corner' ? `0 ${pile * 3}vh` : edge === 'top' || edge === 'bottom' ? `${shift * 5}vh 0` : `0 ${shift * 3}vh`;
         return (
           <div
             key={p.id}
