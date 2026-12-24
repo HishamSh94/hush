@@ -31,6 +31,15 @@ describe('the TV after a game', () => {
     expect(draw('act-it-out', ALL, [3, 1, 3])).toContain('It&#x27;s a tie!');
   });
 
+  it('Quick Fix: the room wins or loses together, without places or points', () => {
+    const won = draw('quick-fix', { stage: 'won', won: true }, [0, 0, 0]);
+    expect(won).toContain('You did it together!');
+    expect(won).toContain('Player 2');
+    expect(won).not.toContain('podium');
+    expect(won).not.toContain('rest-points');
+    expect(draw('quick-fix', { stage: 'lost', won: false }, [0, 0])).toContain('Not this time!');
+  });
+
   it('other games stay as they were', () => {
     expect(draw('quick-quiz', { stage: 'x' }, [3, 1, 3])).toContain('It&#x27;s a tie!');
     expect(draw('quick-quiz', { stage: 'x' }, [3, 1, 2])).toContain('<bdi>Player 0</bdi> wins!');

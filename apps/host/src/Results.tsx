@@ -15,6 +15,9 @@ const TEXT = texts(
     team: 'The winning team!',
     over: 'Game over',
     computerWins: 'The computer wins!',
+    together: 'You did it together!',
+    notThisTime: 'Not this time!',
+    togetherTag: 'One team',
     next: 'The party leader can play again or go back to the lobby on their phone.',
   },
   {
@@ -25,6 +28,9 @@ const TEXT = texts(
     team: 'الفريق الفائز!',
     over: 'انتهت اللعبة',
     computerWins: 'الكمبيوتر فاز!',
+    together: 'نجحتم معًا!',
+    notThisTime: 'ليس هذه المرة!',
+    togetherTag: 'فريق واحد',
     next: 'يستطيع قائد الحفلة اللعب مجددًا أو العودة إلى الردهة من هاتفه.',
   },
 );
@@ -40,15 +46,20 @@ export function Results({ snapshot }: { snapshot: RoomSnapshot }) {
   const name = info ? (language === 'ar' && info.ar ? info.ar.name : info.name) : t.game;
   const ranked = rankPlayers(snapshot.players);
   const winners = ranked.filter((p) => p.place === 1);
-  const podium = ranked.slice(0, 3);
-  const rest = ranked.slice(3);
-  useSoundCue('fanfare', 'results');
+  /** One team against the clock: won or lost together, so no places and no points. */
+  const together = info?.together === true;
+  const won = (snapshot.game?.view as { won?: boolean } | null)?.won === true;
+  const podium = together ? [] : ranked.slice(0, 3);
+  const rest = together ? ranked : ranked.slice(3);
+  useSoundCue('fanfare', together ? null : 'results');
 
   return (
     <main className="results">
-      <span className="tag game-tag tone-teal">{name} · {t.final}</span>
+      <span className="tag game-tag tone-teal">{name} · {together ? t.togetherTag : t.final}</span>
       <h1 className="results-title">
-        {snapshot.game?.computerWon ? (
+        {together ? (
+          won ? t.together : t.notThisTime
+        ) : snapshot.game?.computerWon ? (
           t.computerWins
         ) : playedInTeams(info, snapshot.game?.view) && winners.length > 0 && winners.length < ranked.length ? (
           t.team
@@ -63,7 +74,7 @@ export function Results({ snapshot }: { snapshot: RoomSnapshot }) {
           t.over
         )}
       </h1>
-      <ol className="podium">
+      {!together && <ol className="podium">
         {PODIUM_SLOTS.map((index) => {
           const p = podium[index];
           if (!p) return null;
@@ -82,17 +93,17 @@ export function Results({ snapshot }: { snapshot: RoomSnapshot }) {
             </li>
           );
         })}
-      </ol>
+      </ol>}
       {rest.length > 0 && (
-        <ol className="results-rest">
+        <ol className={`results-rest ${together ? 'together' : ''}`}>
           {rest.map((p) => (
             <li key={p.id} className="rest-pill">
-              <span className="rest-place">{p.place}</span>
+              {!together && <span className="rest-place">{p.place}</span>}
               <Avatar avatar={p.avatar} size="4.6vh" decorative />
               <span className="name" dir="auto">
                 {p.name}
               </span>
-              <span className="rest-points">{p.score.toLocaleString('en')}</span>
+              {!together && <span className="rest-points">{p.score.toLocaleString('en')}</span>}
             </li>
           ))}
         </ol>

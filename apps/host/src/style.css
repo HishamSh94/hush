@@ -289,3 +289,6 @@
 /* The logo face (TV): big on the opening screens, small next to the badge in the lobby. */
 .center .logo-face { width: 26vh; }
 .brand-lockup-row .logo-face { width: 7.5vh; filter: drop-shadow(0.5vh 0.5vh 0 var(--ink)); }
+/* Won or lost together: everyone's name, large, in the middle. */
+.results-rest.together { margin: auto 0; gap: 2.4vh 3vh; }
+.results-rest.together .rest-pill { font-size: 4.4vh; padding: 1.2vh 3.6vh; }

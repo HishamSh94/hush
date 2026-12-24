@@ -26,6 +26,8 @@ import { letterGrabInfo } from '@hush/game-letter-grab/info';
 import { ActItOutArt } from '@hush/game-act-it-out/art';
 import { LineItUpArt } from '@hush/game-line-it-up/art';
 import { LetterGrabArt } from '@hush/game-letter-grab/art';
+import { quickFixInfo } from '@hush/game-quick-fix/info';
+import { QuickFixArt } from '@hush/game-quick-fix/art';
 import { behindTheDoorInfo } from '@hush/game-behind-the-door/info';
 import { BehindTheDoorArt } from '@hush/game-behind-the-door/art';
 
@@ -42,6 +44,7 @@ export const PHONE_GAMES: Record<string, PhoneGame> = {
   [actItOutInfo.id]: { info: actItOutInfo, Phone: lazyScreen(() => import('@hush/game-act-it-out/phone').then((m) => m.ActItOutPhone)), Art: ActItOutArt },
   [lineItUpInfo.id]: { info: lineItUpInfo, Phone: lazyScreen(() => import('@hush/game-line-it-up/phone').then((m) => m.LineItUpPhone)), Art: LineItUpArt },
   [letterGrabInfo.id]: { info: letterGrabInfo, Phone: lazyScreen(() => import('@hush/game-letter-grab/phone').then((m) => m.LetterGrabPhone)), Art: LetterGrabArt },
+  [quickFixInfo.id]: { info: quickFixInfo, Phone: lazyScreen(() => import('@hush/game-quick-fix/phone').then((m) => m.QuickFixPhone)), Art: QuickFixArt },
   [behindTheDoorInfo.id]: { info: behindTheDoorInfo, Phone: lazyScreen(() => import('@hush/game-behind-the-door/phone').then((m) => m.BehindTheDoorPhone)), Art: BehindTheDoorArt },
   [fakeFactsInfo.id]: { info: fakeFactsInfo, Phone: lazyScreen(() => import('@hush/game-fake-facts/phone').then((m) => m.FakeFactsPhone)), Art: FakeFactsArt },
   [clueCardInfo.id]: { info: clueCardInfo, Phone: lazyScreen(() => import('@hush/game-clue-card/phone').then((m) => m.ClueCardPhone)), Art: ClueCardArt },

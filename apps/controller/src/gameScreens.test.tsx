@@ -13,6 +13,7 @@ const SCREENS: Record<string, () => Promise<Record<string, unknown>[]>> = {
   'act-it-out': () => Promise.all([import('@hush/game-act-it-out/tv'), import('@hush/game-act-it-out/phone')]),
   'line-it-up': () => Promise.all([import('@hush/game-line-it-up/tv'), import('@hush/game-line-it-up/phone')]),
   'letter-grab': () => Promise.all([import('@hush/game-letter-grab/tv'), import('@hush/game-letter-grab/phone')]),
+  'quick-fix': () => Promise.all([import('@hush/game-quick-fix/tv'), import('@hush/game-quick-fix/phone')]),
   'behind-the-door': () => Promise.all([import('@hush/game-behind-the-door/tv'), import('@hush/game-behind-the-door/phone')]),
   'fake-facts': () => Promise.all([import('@hush/game-fake-facts/tv'), import('@hush/game-fake-facts/phone')]),
   'clue-card': () => Promise.all([import('@hush/game-clue-card/tv'), import('@hush/game-clue-card/phone')]),

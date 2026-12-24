@@ -54,6 +54,8 @@ export interface GameInfo {
    * A game with and without teams tells which from the last view it showed.
    */
   teams?: boolean | ((lastView: unknown) => boolean);
+  /** Everyone is one team against the clock: the results show won or lost (the last view's `won`), no places or points. */
+  together?: boolean;
   /** Choices the leader makes, in order, before the game starts. */
   options?: readonly GameOption[];
 }

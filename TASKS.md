@@ -446,6 +446,8 @@ The apps wrap the same website, so every game and fix reaches the apps too.
 
 ## Game ideas to choose from (2026-12-24, after the owner asked to look at kilija.net; nothing decided, nothing copied)
 - [ ] Lawyer, with the name "Hush Party": also the game name "Quick Fix" (a web search found no live US trademark for a game)
+- [x] Quick Fix, step 1: the generator, English and Arabic (branch quick-fix, not on the website: do not merge into main before the owner says yes)
+- [ ] Owner tries the generator at home with 1-2 people (npm run dev): is the talking fun? Is 6 minutes too long or too short? Read the Arabic (games/quick-fix/src/texts.ts)
 - [ ] Quick Fix / صلّحها بسرعة (plan in docs/games/quick-fix-design.md; name chosen by the owner 2026-12-24): the first game where everyone is on one team. The TV shows a broken machine, each phone
       holds a different part of the instructions, and the room must talk to repair it before the time runs out. New machine every time.
 - [ ] Four Families (working name): 16 words on the TV, find the four hidden groups of four; two teams race.

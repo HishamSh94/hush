@@ -15,6 +15,7 @@
     "@hush/game-act-it-out": "*",
     "@hush/game-line-it-up": "*",
     "@hush/game-letter-grab": "*",
+    "@hush/game-quick-fix": "*",
     "@hush/game-behind-the-door": "*",
     "@hush/game-clue-card": "*",
     "@hush/game-fake-facts": "*",

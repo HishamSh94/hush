@@ -1,0 +1,166 @@
+// Quick Fix: the whole room is one team. The TV shows a broken generator; each phone holds different clues and
+// different buttons. Fix three generators before the clock runs out. A wrong try costs time; nobody is ever out.
+import { TAP_GUARD_MS, type GameContext, type GameRules } from '@hush/sdk/game';
+import { FUSES, deal, emptyHand, handOver, makeGenerator, type Fuse, type Generator, type Hand } from './generator.ts';
+import { quickFixInfo } from './info.ts';
+import {
+  END_SECONDS, FIXED_SECONDS, MACHINES, OFFLINE_MS, PARTY_SECONDS, WRONG_SECONDS, starsFor,
+  type News, type QuickFixPrivate, type QuickFixView,
+} from './types.ts';
+
+export const quickFix: GameRules = {
+  info: quickFixInfo,
+  create() {
+    let machine = 0;
+    let generator: Generator | null = null;
+    let order: Fuse[] = [];
+    let hands = new Map<string, Hand>();
+    let news: News | null = null;
+    /** Game time when the clock runs out (while playing), and what is left of it (between machines). */
+    let endsAt = 0;
+    let left = PARTY_SECONDS * 1000;
+    /** Taps before this do nothing: the screen has just changed. */
+    let quietUntil = 0;
+    const offlineSince = new Map<string, number>();
+
+    const at = () => ({ machine, machines: MACHINES, order: [...order] });
+    const show = (ctx: GameContext, view: QuickFixView) => ctx.setView(view);
+    const showPlay = (ctx: GameContext) => show(ctx, { stage: 'play', ...at(), news });
+
+    function showHands(ctx: GameContext) {
+      for (const p of ctx.players()) {
+        const mine: QuickFixPrivate = { machine, ...(hands.get(p.id) ?? emptyHand()) };
+        ctx.setPrivateView(p.id, mine);
+      }
+    }
+
+    function nextMachine(ctx: GameContext) {
+      machine++;
+      // Phones that are offline now get nothing; if everyone is, the clues wait for them.
+      const online = ctx.players().filter((p) => p.connected);
+      const ids = (online.length > 0 ? online : ctx.players()).map((p) => p.id);
+      generator = makeGenerator(machine - 1, ids.length, ctx.random);
+      order = [...generator.start];
+      const hadLever = [...hands].find(([, h]) => h.lever)?.[0];
+      hands = deal(generator.clues, ids, ctx.random, hadLever);
+      news = null;
+      endsAt = ctx.now() + left;
+      quietUntil = ctx.now() + TAP_GUARD_MS;
+      showHands(ctx);
+      showPlay(ctx);
+      ctx.setPhase('play', left / 1000);
+    }
+
+    function lose(ctx: GameContext) {
+      show(ctx, { stage: 'lost', won: false, ...at(), answer: generator!.answer });
+      quietUntil = ctx.now() + TAP_GUARD_MS;
+      ctx.setPhase('end', END_SECONDS);
+    }
+
+    function fixed(ctx: GameContext) {
+      left = Math.max(1000, endsAt - ctx.now());
+      const seconds = Math.floor(left / 1000);
+      if (machine < MACHINES) {
+        show(ctx, { stage: 'fixed', ...at(), left: seconds });
+        ctx.setPhase('fixed', FIXED_SECONDS);
+        return;
+      }
+      const before = typeof ctx.memory.best === 'number' ? ctx.memory.best : null;
+      const best = Math.max(before ?? 0, seconds);
+      ctx.memory.best = best;
+      show(ctx, { stage: 'won', won: true, left: seconds, stars: starsFor(seconds), best, newBest: before !== null && seconds > before });
+      quietUntil = ctx.now() + TAP_GUARD_MS;
+      ctx.setPhase('end', END_SECONDS);
+    }
+
+    function pull(ctx: GameContext, by: string) {
+      if (order.every((f, i) => f === generator!.answer[i])) return fixed(ctx);
+      news = { no: (news?.no ?? 0) + 1, by, kind: 'wrong' };
+      endsAt -= WRONG_SECONDS * 1000;
+      quietUntil = ctx.now() + TAP_GUARD_MS; // a double tap costs 15 seconds once
+      const rest = endsAt - ctx.now();
+      if (rest <= 0) return lose(ctx);
+      showPlay(ctx);
+      ctx.setPhase('play', rest / 1000);
+    }
+
+    /** Every second: a phone that stays offline gives its clues and buttons to the others. */
+    function watchPhones(ctx: GameContext) {
+      if (ctx.phase().name !== 'play') return;
+      const players = ctx.players();
+      const online = players.filter((p) => p.connected).map((p) => p.id);
+      let moved = false;
+      for (const p of players) {
+        if (p.connected) {
+          offlineSince.delete(p.id);
+          continue;
+        }
+        const since = offlineSince.get(p.id) ?? ctx.now();
+        offlineSince.set(p.id, since);
+        const hand = hands.get(p.id);
+        if (ctx.now() - since < OFFLINE_MS || online.length === 0 || !hand) continue;
+        handOver(hands, p.id, online);
+        hands.delete(p.id);
+        moved = true;
+      }
+      if (moved) showHands(ctx);
+    }
+
+    return {
+      start(ctx) {
+        show(ctx, { stage: 'intro' });
+        quietUntil = ctx.now() + TAP_GUARD_MS;
+        ctx.setPhase('intro'); // no timer: the leader starts the game
+        ctx.every(1000, () => watchPhones(ctx));
+      },
+
+      onInput(ctx, playerId, input) {
+        if (!input || typeof input !== 'object' || ctx.now() < quietUntil) return;
+        const move = input as Record<string, unknown>;
+        const phase = ctx.phase().name;
+        if (move.next === true) {
+          if (playerId !== ctx.leaderId()) return;
+          if (phase === 'intro') nextMachine(ctx);
+          else if (phase === 'end') ctx.endGame();
+          return;
+        }
+        const hand = hands.get(playerId);
+        if (phase !== 'play' || !hand) return;
+        const by = ctx.players().find((p) => p.id === playerId)?.name ?? '';
+        if (move.pull === machine && hand.lever) return pull(ctx, by);
+        const fuse = move.fuse as Fuse;
+        const to = move.to as number;
+        if (move.machine !== machine || !FUSES.includes(fuse) || !hand.fuses.includes(fuse)) return;
+        if (!Number.isInteger(to) || to < 0 || to >= order.length || order[to] === fuse) return;
+        const from = order.indexOf(fuse);
+        const other = order[to]!;
+        order[to] = fuse;
+        order[from] = other;
+        news = { no: (news?.no ?? 0) + 1, by, kind: 'swap', a: fuse, b: other };
+        showPlay(ctx);
+      },
+
+      onPhaseEnd(ctx, phase) {
+        if (phase === 'play') lose(ctx);
+        else if (phase === 'fixed') nextMachine(ctx);
+        else if (phase === 'end') ctx.endGame();
+      },
+
+      onPlayerLeft(ctx, playerId) {
+        offlineSince.delete(playerId);
+        const phase = ctx.phase().name;
+        const players = ctx.players().filter((p) => p.id !== playerId);
+        if (players.length < 2 && phase !== 'end') {
+          show(ctx, { stage: 'alone', won: false });
+          ctx.endGame();
+          return;
+        }
+        if (phase !== 'play') return;
+        const online = players.filter((p) => p.connected);
+        handOver(hands, playerId, (online.length > 0 ? online : players).map((p) => p.id));
+        hands.delete(playerId);
+        showHands(ctx);
+      },
+    };
+  },
+};

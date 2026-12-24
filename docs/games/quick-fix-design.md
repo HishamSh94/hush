@@ -1,4 +1,4 @@
-# Quick Fix · صلّحها بسرعة (plan 2026-12-24, name chosen by the owner, nothing built)
+# Quick Fix · صلّحها بسرعة (plan 2026-12-24, approved by the owner; the generator is built, on the git branch quick-fix)
 
 The guests are at the door and everything is broken. The TV shows a broken machine. Every phone holds a different
 piece of the instructions, and different buttons. Nobody can fix it alone: talk, fix every machine, save the party.
@@ -60,6 +60,11 @@ The times are a first guess: they need real games. In the first version a machin
 Talking games where one side sees and the other knows already exist (one is about a bomb with a manual, one about a
 spaceship). An idea like that can be shared, but we keep away from their look and parts: no bomb, no wires, no manual, no
 expert, no three mistakes, no spaceship. Our theme, machines, clues, names and drawings are original. Search the name before publishing.
+
+## Built so far (2026-12-24, branch quick-fix, NOT on the website)
+Three generators in a row on one 6-minute clock, each harder (level 1: no "not" clues; 2: up to two; 3: many, and no place given away).
+The fuses are star, moon, heart, drop and cloud. Somebody new has the Start button each time. No level choice yet.
+Results: "You did it together!" or "Not this time!", without places or points (`together` in info.ts).
 
 ## Building steps
 1. The puzzle maker and its tests: thousands of puzzles per machine, each with exactly one answer, for 2 to 10 players.
