@@ -55,6 +55,7 @@ function tap(rnd: () => number, view: any, mine: any, ids: string[]): unknown {
     () => ({ [one(['select', 'play'])]: Math.floor(rnd() * 3), turn: mine?.turn }),
     () => ({ fuse: one(mine?.fuses?.length ? mine.fuses : ['star']), to: Math.floor(rnd() * 5), machine: view?.machine }),
     () => ({ pull: view?.machine }),
+    () => ({ press: one(mine?.colours?.length ? mine.colours : ['red']), machine: view?.machine }),
     () => ({ roll: true }),
     () => ({ roll: true }),
     () => ({ buy: true }),

@@ -9,11 +9,12 @@ const FACE: Record<Fuse, { fill: string; d: string }> = {
   cloud: { fill: 'var(--card-face)', d: 'M28 80 A20 20 0 0 1 23 41 A25 25 0 0 1 70 34 A23 23 0 0 1 75 80 Z' },
 };
 
-export function FuseIcon({ fuse, className = '' }: { fuse: Fuse; className?: string }) {
+/** `plain`: without its colour (the party lights: there a shape's colour would look like a clue). */
+export function FuseIcon({ fuse, plain }: { fuse: Fuse; plain?: boolean }) {
   const { fill, d } = FACE[fuse];
   return (
-    <svg className={`qf-icon ${className}`} viewBox="0 0 100 100" aria-hidden="true">
-      <path d={d} fill={fill} stroke="var(--ink)" strokeWidth="6" strokeLinejoin="round" />
+    <svg className="qf-icon" viewBox="0 0 100 100" aria-hidden="true">
+      <path d={d} fill={plain ? 'var(--on-tone)' : fill} stroke="var(--ink)" strokeWidth="6" strokeLinejoin="round" />
     </svg>
   );
 }

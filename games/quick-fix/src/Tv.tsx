@@ -1,11 +1,13 @@
 // Quick Fix on the TV: the broken generator, the clock, and what just happened. The clues are only on the phones.
+import { useEffect, useState } from 'react';
 import type { TvScreenProps } from '@hush/sdk';
 import { useTexts } from '@hush/sdk/language';
 import { useSoundCue } from '@hush/sdk/sound';
 import type { Fuse } from './generator.ts';
 import { FuseIcon, StarIcon } from './FuseIcon.tsx';
 import { TEXT, type T } from './texts.ts';
-import { WRONG_SECONDS, clock, type News, type QuickFixView } from './types.ts';
+import type { Colour, Shape } from './lights.ts';
+import { WRONG_SECONDS, clock, type MachineFace, type News, type QuickFixView } from './types.ts';
 import './quickFix.css';
 
 function Generator({ order, works, small }: { order: readonly Fuse[]; works?: boolean; small?: boolean }) {
@@ -37,8 +39,53 @@ function Generator({ order, works, small }: { order: readonly Fuse[]; works?: bo
   );
 }
 
-function NewsLine({ news, t }: { news: News | null; t: T }) {
-  if (!news) return <p className="qf-news">{t.talk}</p>;
+const FLASH_MS = 1100;
+/** Which bulb flashes now: one after another, then a short rest, again and again. -1 = none. */
+function useFlash(count: number): number {
+  const [step, setStep] = useState(-1);
+  useEffect(() => {
+    const timer = setInterval(() => setStep((s) => (s + 1) % (count + 2)), FLASH_MS);
+    return () => clearInterval(timer);
+  }, [count]);
+  return step < count ? step : -1;
+}
+
+/** The party lights: a string of bulbs. Shapes show only while they flash; a bulb that was pressed stays on. */
+function Lights({ row, lit, still }: { row: readonly Shape[]; lit: readonly Colour[]; still?: boolean }) {
+  const flash = useFlash(row.length);
+  return (
+    <ol className={`qf-bulbs ${row.length > 5 ? 'many' : ''}`}>
+      {row.map((shape, i) => {
+        const colour = lit[i];
+        const on = !still && flash === i;
+        return (
+          <li key={i} className="qf-bulb-spot">
+            <span className="qf-cap" />
+            <span className={`qf-bulb ${on ? 'on' : ''} ${colour ? `qf-${colour}` : ''}`}>
+              {(on || colour) && <FuseIcon fuse={shape} plain />}
+            </span>
+            <span className="qf-no">{i + 1}</span>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
+function MachineView({ face, works, small }: { face: MachineFace; works?: boolean; small?: boolean }) {
+  return face.kind === 'generator' ? <Generator order={face.order} works={works} small={small} /> : <Lights row={face.row} lit={face.lit} still={works || small} />;
+}
+
+function NewsLine({ news, face, t }: { news: News | null; face: MachineFace; t: T }) {
+  if (!news) return <p className="qf-news">{face.kind === 'generator' ? t.talk : face.noClue ? t.talkNoClue : t.talkLights}</p>;
+  if (news.kind === 'lit') {
+    return (
+      <p key={news.no} className="qf-news" role="status">
+        <bdi>{news.by}</bdi>
+        {t.lit(news.bulb)}
+      </p>
+    );
+  }
   if (news.kind === 'wrong') {
     return (
       <p key={news.no} className="qf-news wrong" role="status">
@@ -62,6 +109,7 @@ export function QuickFixTv({ view, secondsLeft }: TvScreenProps<QuickFixView | n
   const news = view?.stage === 'play' ? view.news : null;
   const stage = view?.stage;
   useSoundCue('buzz', news?.kind === 'wrong' ? news.no : null);
+  useSoundCue('reveal', news?.kind === 'lit' ? news.no : null);
   useSoundCue('bonk', news?.kind === 'swap' ? news.no : null);
   useSoundCue('ding', stage === 'fixed' ? `fixed ${view && 'machine' in view ? view.machine : 0}` : null);
   useSoundCue('fanfare', stage === 'won' ? 'won' : null);
@@ -113,7 +161,7 @@ export function QuickFixTv({ view, secondsLeft }: TvScreenProps<QuickFixView | n
       <main className="qf-tv">
         <h1 className="qf-big">{t.lost}</h1>
         <p className="qf-news">{t.rightOrder}</p>
-        <Generator order={view.answer} small />
+        <MachineView face={view.face} small />
       </main>
     );
   }
@@ -122,7 +170,7 @@ export function QuickFixTv({ view, secondsLeft }: TvScreenProps<QuickFixView | n
   return (
     <main className="qf-tv">
       <header className="qf-bar">
-        <span className="tag qf-tag">{t.machine(view.machine, view.machines)}</span>
+        <span className="tag qf-tag">{t.machine(view.machine, view.machines)} · {t.kind[view.face.kind]}</span>
         <span className={`qf-clock sticker ${view.stage === 'play' && left <= 30 ? 'hurry' : ''}`}>{clock(left)}</span>
         <span className="qf-pips" aria-hidden="true">
           {Array.from({ length: view.machines }, (_, i) => (
@@ -130,13 +178,13 @@ export function QuickFixTv({ view, secondsLeft }: TvScreenProps<QuickFixView | n
           ))}
         </span>
       </header>
-      <Generator order={view.order} works={view.stage === 'fixed'} />
+      <MachineView key={view.machine} face={view.face} works={view.stage === 'fixed'} />
       {view.stage === 'fixed' ? (
         <p className="qf-news good" role="status">
           {t.fixed} {t.nextSoon}
         </p>
       ) : (
-        <NewsLine news={view.news} t={t} />
+        <NewsLine news={view.news} face={view.face} t={t} />
       )}
     </main>
   );

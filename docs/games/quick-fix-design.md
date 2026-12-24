@@ -1,4 +1,4 @@
-# Quick Fix · صلّحها بسرعة (plan 2026-12-24, approved by the owner; the generator is built, on the git branch quick-fix)
+# Quick Fix · صلّحها بسرعة (plan 2026-12-24, approved by the owner; the generator and the party lights are built, on the git branch quick-fix)
 
 The guests are at the door and everything is broken. The TV shows a broken machine. Every phone holds a different
 piece of the instructions, and different buttons. Nobody can fix it alone: talk, fix every machine, save the party.
@@ -62,7 +62,10 @@ spaceship). An idea like that can be shared, but we keep away from their look an
 expert, no three mistakes, no spaceship. Our theme, machines, clues, names and drawings are original. Search the name before publishing.
 
 ## Built so far (2026-12-24, branch quick-fix, NOT on the website)
-Three generators in a row on one 6-minute clock, each harder (level 1: no "not" clues; 2: up to two; 3: many, and no place given away).
+Four machines on one 6-minute clock: generator, party lights, harder generator (some "not" clues), harder lights.
+Party lights: five shapes, each one means one of five buttons (red, green, yellow, purple, white, each with its own mark). The TV
+flashes a row of 4 shapes, again and again; the hard one has 6, and one shape has no clue (it is the colour nobody mentions). A pressed
+bulb stays on. A wrong button costs 15 seconds and the row starts again; the same button twice within a second is not a mistake.
 The fuses are star, moon, heart, drop and cloud. Somebody new has the Start button each time. No level choice yet.
 Results: "You did it together!" or "Not this time!", without places or points (`together` in info.ts).
 

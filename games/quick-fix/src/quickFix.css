@@ -43,6 +43,25 @@
 .qf-star.on { animation: qf-in 0.5s ease-out; }
 .qf-left { margin: 0; font-size: 6vh; font-weight: 800; }
 
+/* The party lights. The button colours, on bulbs, chips and phone buttons. */
+.qf-red { background: var(--coral); }
+.qf-green { background: var(--teal); }
+.qf-yellow { background: var(--yellow); }
+.qf-purple { background: var(--lavender); }
+.qf-white { background: var(--card-face); }
+.qf-bulbs { list-style: none; margin: 0; padding: 0 2vh; display: flex; justify-content: center; gap: 4vh; border-top: 1.2vh solid var(--ink); border-radius: 1vh; }
+.qf-bulb-spot { display: flex; flex-direction: column; align-items: center; }
+.qf-cap { width: 8vh; height: 5vh; background: var(--ink); border-radius: 0 0 1.4vh 1.4vh; }
+.qf-bulb { width: 27vh; height: 27vh; margin-top: -0.6vh; display: grid; place-items: center; border-radius: 50%; border: calc(var(--line) * 1.4) solid var(--ink); }
+.qf-bulb:not(.on, .qf-red, .qf-green, .qf-yellow, .qf-purple, .qf-white) { background: var(--ink); }
+.qf-bulb.on:not(.qf-red, .qf-green, .qf-yellow, .qf-purple, .qf-white) { background: var(--card-face); }
+.qf-bulb.on { box-shadow: 0 0 0 1.6vh var(--yellow); }
+.qf-bulb .qf-icon { width: 17vh; height: 17vh; }
+.qf-bulbs .qf-no { margin-top: 1.6vh; }
+.qf-bulbs.many { gap: 3vh; }
+.qf-bulbs.many .qf-bulb { width: 21vh; height: 21vh; }
+.qf-bulbs.many .qf-bulb .qf-icon { width: 13vh; height: 13vh; }
+
 /* ---------- Phone ---------- */
 .qf-phone { width: 100%; min-height: 100%; display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 12px 14px 24px; }
 .qf-phone.middle { justify-content: center; text-align: center; }
@@ -69,6 +88,13 @@
 .qf-lever { align-items: center; margin-top: 4px; }
 .qf-start { width: 100%; min-height: 72px; }
 .qf-lever .hint { font-size: 16px; text-align: center; }
+
+.qf-chip { width: 32px; height: 32px; display: grid; place-items: center; border: 2px solid var(--ink); border-radius: 50%; color: var(--on-tone); font-size: 15px; line-height: 1; }
+.qf-colours { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; }
+.qf-colours button { min-height: 104px; border-radius: 22px; color: var(--on-tone); font-size: 24px; font-weight: 800; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.2; touch-action: manipulation; }
+.qf-colours button:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--ink); }
+.qf-colours button:disabled { opacity: 0.55; }
+.qf-mine .hint, .qf-clues .hint { font-size: 16px; text-align: start; }
 
 @keyframes qf-in { from { transform: scale(0.6); opacity: 0.3; } to { transform: scale(1); opacity: 1; } }
 @keyframes qf-hum { from { transform: translateX(-0.3vh); } to { transform: translateX(0.3vh); } }

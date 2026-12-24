@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { FUSES, MOST_CLUES, answers, deal, handOver, isTrue, makeGenerator } from './generator.ts';
+import { FUSES, MOST_CLUES, answers, dealGenerator, isTrue, makeGenerator, type Clue } from './generator.ts';
+import { handOver } from './hands.ts';
 
 function seeded(seed: number) {
   let s = seed;
@@ -37,14 +38,14 @@ describe('the generator puzzle', () => {
     for (let n = 2; n <= 10; n++) {
       for (let i = 0; i < EACH; i++) {
         const { clues } = makeGenerator(i % 3, n, rnd);
-        const hands = [...deal(clues, ids(n), rnd).values()];
+        const hands = [...dealGenerator(clues, ids(n), rnd).values()];
         expect(hands).toHaveLength(n);
         expect(hands.flatMap((h) => h.clues)).toHaveLength(clues.length);
         expect(hands.flatMap((h) => h.fuses).sort()).toEqual([...FUSES].sort());
         expect(hands.filter((h) => h.lever)).toHaveLength(1);
         for (const h of hands) {
           expect(h.clues.length + h.fuses.length + (h.lever ? 1 : 0)).toBeGreaterThan(0);
-          expect(answers(h.clues).length).toBeGreaterThan(1);
+          expect(answers(h.clues as Clue[]).length).toBeGreaterThan(1);
           expect(h.fuses.length).toBeLessThan(FUSES.length);
         }
       }
@@ -54,9 +55,9 @@ describe('the generator puzzle', () => {
   it('a phone that is gone hands everything to the others', () => {
     const rnd = seeded(4);
     const { clues } = makeGenerator(1, 4, rnd);
-    const hands = deal(clues, ids(4), rnd);
+    const hands = dealGenerator(clues, ids(4), rnd);
     handOver(hands, 'p0', ['p1', 'p2', 'p3']);
-    expect(hands.get('p0')).toEqual({ clues: [], fuses: [], lever: false });
+    expect(hands.get('p0')).toEqual({ clues: [], fuses: [], lever: false, colours: [] });
     const rest = ['p1', 'p2', 'p3'].map((id) => hands.get(id)!);
     expect(rest.flatMap((h) => h.clues)).toHaveLength(clues.length);
     expect(rest.flatMap((h) => h.fuses)).toHaveLength(5);

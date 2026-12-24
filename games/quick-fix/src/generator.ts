@@ -1,5 +1,6 @@
 // The generator: five fuses in the wrong places. This file makes the puzzle (a secret right order, and true clues
 // with exactly one answer) and shares the clues and buttons out over the phones.
+import { deal, shuffle, type Hand, type Rnd } from './hands.ts';
 
 export const FUSES = ['star', 'moon', 'heart', 'drop', 'cloud'] as const;
 export type Fuse = (typeof FUSES)[number];
@@ -13,16 +14,6 @@ export type Clue =
   | { kind: 'end' | 'notEnd'; a: Fuse };
 
 const PLACES = FUSES.length;
-type Rnd = () => number;
-
-function shuffle<T>(list: readonly T[], rnd: Rnd): T[] {
-  const out = [...list];
-  for (let i = out.length - 1; i > 0; i--) {
-    const j = Math.min(i, Math.floor(rnd() * (i + 1)));
-    [out[i], out[j]] = [out[j]!, out[i]!];
-  }
-  return out;
-}
 
 function orders(rest: readonly Fuse[]): Fuse[][] {
   return rest.length === 0 ? [[]] : rest.flatMap((f) => orders(rest.filter((x) => x !== f)).map((o) => [f, ...o]));
@@ -110,58 +101,12 @@ export function makeGenerator(level: number, players: number, rnd: Rnd): Generat
   return { answer, start, clues: shuffle(clues, rnd) };
 }
 
-/** What one phone holds. */
-export interface Hand {
-  clues: Clue[];
-  fuses: Fuse[];
-  /** The Start lever. */
-  lever: boolean;
-}
-export const emptyHand = (): Hand => ({ clues: [], fuses: [], lever: false });
-
-const aboutMine = (hand: Hand) => hand.clues.filter((c) => hand.fuses.includes(c.a) || ('b' in c && hand.fuses.includes(c.b))).length;
+const aboutMine = (h: Hand) => h.clues.filter((c) => h.fuses.includes(c.a) || ('b' in c && h.fuses.includes(c.b))).length;
 
 /**
- * Shares the clues, fuses and lever out evenly. Everyone gets something, and nobody can work out the answer from
- * their own clues. Of several tries, the one where players know least about their own fuses, and somebody new has
- * the lever (`hadLever` = who had it on the machine before).
+ * Nobody can work out the answer from their own clues; players know as little as possible about their own fuses; and
+ * somebody new has the Start button (`hadLever` = who had it last time).
  */
-export function deal(clues: readonly Clue[], ids: readonly string[], rnd: Rnd, hadLever = ''): Map<string, Hand> {
-  let best: Map<string, Hand> | null = null;
-  let bestScore = Infinity;
-  for (let i = 0; i < 24; i++) {
-    const order = shuffle(ids, rnd);
-    const hands = new Map(order.map((id) => [id, emptyHand()]));
-    const cards = shuffle(clues, rnd);
-    const buttons = shuffle<Fuse | 'lever'>([...FUSES, 'lever'], rnd);
-    cards.forEach((c, k) => hands.get(order[k % order.length]!)!.clues.push(c));
-    // The buttons start after the last clue, so with many players nobody is left with nothing.
-    buttons.forEach((b, k) => {
-      const hand = hands.get(order[(cards.length + k) % order.length]!)!;
-      if (b === 'lever') hand.lever = true;
-      else hand.fuses.push(b);
-    });
-    const all = [...hands.values()];
-    const score = all.reduce((sum, h) => sum + aboutMine(h) + (answers(h.clues).length === 1 ? 100 : 0), hands.get(hadLever)?.lever ? 20 : 0);
-    if (score < bestScore) {
-      best = hands;
-      bestScore = score;
-    }
-  }
-  return best!;
-}
-
-const size = (h: Hand) => h.clues.length + h.fuses.length + (h.lever ? 1 : 0);
-
-/** A phone is gone: its clues and buttons go one by one to whoever holds the least. */
-export function handOver(hands: Map<string, Hand>, from: string, to: readonly string[]): void {
-  const old = hands.get(from);
-  const others = to.filter((id) => id !== from);
-  if (!old || size(old) === 0 || others.length === 0) return;
-  for (const id of others) if (!hands.has(id)) hands.set(id, emptyHand());
-  const least = () => others.map((id) => hands.get(id)!).reduce((x, y) => (size(y) < size(x) ? y : x));
-  for (const c of old.clues) least().clues.push(c);
-  for (const f of old.fuses) least().fuses.push(f);
-  if (old.lever) least().lever = true;
-  hands.set(from, emptyHand());
-}
+export const dealGenerator = (clues: readonly Clue[], ids: readonly string[], rnd: Rnd, hadLever = '') =>
+  deal(clues, [...FUSES.map((fuse) => ({ fuse })), { lever: true as const }], ids, rnd, (h, id) =>
+    aboutMine(h) + (answers(h.clues as Clue[]).length === 1 ? 100 : 0) + (h.lever && id === hadLever ? 20 : 0));
