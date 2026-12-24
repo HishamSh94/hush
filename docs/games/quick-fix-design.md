@@ -71,5 +71,5 @@ expert, no three mistakes, no spaceship. Our theme, machines, clues, names and d
 
 ## Name check (2026-12-24, a web search only, not a lawyer's check)
 - Found: a small free puzzle game called Quick Fix on itch.io (Global Game Jam 2020). No party game with this name, and nothing in Arabic.
-- US trademark serial 75512195 "QUICK-FIX" is listed under games and playthings (class 28); not yet known what it covers.
-  Look it up at tmsearch.uspto.gov, and add the name to the lawyer's list before charging money or opening store pages.
+- US trademark serial 75512195 "QUICK-FIX" was for toy vehicles and is listed as abandoned in 2002. No live US trademark for a game
+  turned up. "Quick Fix" is a common phrase, so others may use it too: add it to the lawyer's list with "Hush Party".
