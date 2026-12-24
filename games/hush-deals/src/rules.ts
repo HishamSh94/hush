@@ -5,6 +5,7 @@
 // stops the game.
 import type { GameContext, GameRules } from '@hush/sdk/game';
 import { CARDS, JAM, JAM_FINE, SALARY, SPACES, START_CASH, TOWER, ownable, type Deck } from './board.ts';
+import { bidLimit, decide, type BotState } from './bot.ts';
 import {
   buildings,
   canBuild,
@@ -24,6 +25,9 @@ import { hushDealsInfo } from './info.ts';
 import {
   AFTER_SECONDS,
   AUCTION_EXTRA,
+  CPU_ANSWER_SECONDS,
+  CPU_DEBT_SECONDS,
+  CPU_SECONDS,
   AUCTION_SECONDS,
   BUY_SECONDS,
   DEBT_SECONDS,
@@ -34,6 +38,7 @@ import {
   STEP_MS,
   TRADE_SECONDS,
   type DealEvent,
+  type DealsInput,
   type DealsView,
   type Step,
   type TradeOffer,
@@ -42,6 +47,8 @@ import {
 interface Player {
   id: string;
   name: string;
+  seat: number;
+  cpu: boolean;
   cash: number;
   pos: number;
   jam: number;
@@ -67,6 +74,8 @@ const STEP_SECONDS: Record<Step, number> = {
   trade: TRADE_SECONDS,
 };
 
+const CPU_NAME = { en: 'Computer', ar: 'الكمبيوتر' } as const;
+
 const isSpace = (v: unknown): v is number => typeof v === 'number' && Number.isInteger(v) && v >= 0 && v < SPACES.length;
 const isMoney = (v: unknown): v is number => typeof v === 'number' && Number.isInteger(v) && v >= 0;
 const spaceList = (v: unknown): number[] | null =>
@@ -77,6 +86,9 @@ export const hushDeals: GameRules = {
   create(options) {
     const startCash = options.money === 'more' ? START_CASH.more : START_CASH.normal;
     const limitMinutes = options.time === '30' ? 30 : options.time === '60' ? 60 : 0;
+
+    const computers = Number(options.computers) || 0;
+    const language = options.language === 'ar' ? 'ar' : 'en';
 
     let players: Player[] = [];
     const deeds = new Map<number, Owned>();
@@ -105,11 +117,27 @@ export const hushDeals: GameRules = {
     let over = false;
     let winner: string | null = null;
 
+    // The computer players.
+    /** When the piece that just moved has arrived on the TV (the computer waits for it). */
+    let arrives = 0;
+    /** Counts timers set and views shown: tells if what the computer did changed anything. */
+    let armed = 0;
+    let shown = 0;
+    /** Counts turns; asked: how often and in which turn a computer last asked for a place; dealt: ...its last offer. */
+    let turns = 0;
+    const asked = new Map<string, { times: number; turn: number }>();
+    const dealt = new Map<string, number>();
+    /** In an auction: how far each computer goes, and when the next one may bid. */
+    let limits = new Map<string, number>();
+    let nextBid = 0;
+
     // ---------- Helpers ----------
 
     const cur = () => players[turn]!;
     const byId = (id: string | null) => (id ? players.find((p) => p.id === id) : undefined);
     const alive = () => players.filter((p) => !p.out);
+    /** Nobody left to play against, or only computers left: the game ends. */
+    const decided = () => alive().length <= 1 || alive().every((p) => p.cpu);
     const total = () => (dice ? dice[0] + dice[1] : 7);
 
     function log(event: DistributiveOmit<DealEvent, 'id'>) {
@@ -118,9 +146,10 @@ export const hushDeals: GameRules = {
     }
 
     function show(ctx: GameContext) {
+      shown++;
       ctx.setView({
         stage: over ? 'over' : 'play',
-        players: players.map((p) => ({ id: p.id, name: p.name, cash: p.cash, pos: p.pos, jam: p.jam, free: [...p.free], out: p.out, worth: worth(deeds, p) })),
+        players: players.map((p) => ({ id: p.id, name: p.name, seat: p.seat, cpu: p.cpu, cash: p.cash, pos: p.pos, jam: p.jam, free: [...p.free], out: p.out, worth: worth(deeds, p) })),
         deeds: [...deeds.entries()].map(([space, d]) => ({ space, ...d })),
         turn: players.length ? cur().id : '',
         step,
@@ -141,7 +170,11 @@ export const hushDeals: GameRules = {
 
     function setStep(ctx: GameContext, next: Step, seconds = STEP_SECONDS[next]) {
       step = next;
-      ctx.setPhase(next, seconds);
+      armed++;
+      if (waitingFor()?.cpu) {
+        const think = next === 'trade' ? CPU_ANSWER_SECONDS : next === 'debt' ? CPU_DEBT_SECONDS : CPU_SECONDS;
+        ctx.setPhase(next, think + Math.max(0, arrives - ctx.now()) / 1000, { hideTimer: true });
+      } else ctx.setPhase(next, seconds);
       show(ctx);
     }
 
@@ -153,6 +186,65 @@ export const hushDeals: GameRules = {
       return list;
     }
 
+    // ---------- The computer players ----------
+
+    /** Whose answer this step waits for (null: everyone's, or nobody's). */
+    function waitingFor(): Player | undefined {
+      if (over || step === 'auction' || step === 'card') return undefined;
+      return step === 'debt' ? byId(debts[0]?.from ?? null) : step === 'trade' ? byId(trade?.to ?? null) : cur();
+    }
+
+    const botState = (id: string): BotState => ({
+      deeds,
+      players,
+      step,
+      again,
+      offer,
+      debt: debts[0] ?? null,
+      trade,
+      // Don't nag: one offer every 5 rounds; the same place again after 8 rounds, then 16, then never.
+      mayAsk:
+        turns - (dealt.get(id) ?? -Infinity) >= 5 * alive().length
+          ? (space) => {
+              const last = asked.get(`${id}:${space}`);
+              return !last || (last.times < 3 && turns - last.turn >= 8 * last.times * alive().length);
+            }
+          : null,
+    });
+
+    /** The computer does one thing, like a tap on a phone. False if it changed nothing. */
+    function cpuActs(ctx: GameContext, p: Player): boolean {
+      const before = { armed, shown };
+      const input: DealsInput | null = decide(botState(p.id), p.id);
+      if (!input) return false;
+      if ('offer' in input) {
+        dealt.set(p.id, turns);
+        const key = `${p.id}:${input.offer.get[0]}`;
+        asked.set(key, { times: (asked.get(key)?.times ?? 0) + 1, turn: turns });
+      }
+      handle(ctx, p.id, { ...input });
+      if (over || armed !== before.armed) return true;
+      if (shown === before.shown) return false;
+      setStep(ctx, step); // e.g. it built a floor: think about the next thing
+      return true;
+    }
+
+    /** During an auction: now and then one of the computers bids, up to what the place is worth to it. */
+    function cpuBids(ctx: GameContext) {
+      if (over || step !== 'auction' || !auction || ctx.now() < nextBid) return;
+      const a = auction;
+      const ready = alive().filter((p) => p.cpu && p.id !== a.by && a.high + 10 <= Math.min(p.cash, limits.get(p.id) ?? 0));
+      if (!ready.length) return;
+      const p = ready[Math.floor(ctx.random() * ready.length)]!;
+      const room = limits.get(p.id)! - a.high;
+      waitToBid(ctx);
+      handle(ctx, p.id, { bid: a.high + Math.max(10, Math.floor(room / 25) * 10) });
+    }
+
+    function waitToBid(ctx: GameContext) {
+      nextBid = ctx.now() + 1000 + ctx.random() * 1200;
+    }
+
     // ---------- Turns ----------
 
     function startTurn(ctx: GameContext) {
@@ -162,11 +254,12 @@ export const hushDeals: GameRules = {
       again = false;
       offer = null;
       turnFrom = eventId;
+      turns++;
       setStep(ctx, 'roll');
     }
 
     function nextTurn(ctx: GameContext) {
-      if (alive().length <= 1) return finish(ctx);
+      if (decided()) return finish(ctx);
       card = null;
       do turn = (turn + 1) % players.length;
       while (cur().out);
@@ -211,6 +304,7 @@ export const hushDeals: GameRules = {
     function move(ctx: GameContext, steps: number): void {
       const p = cur();
       travel = (DICE_MS + steps * STEP_MS) / 1000;
+      arrives = ctx.now() + travel * 1000;
       const to = (p.pos + steps) % SPACES.length;
       if (p.pos + steps >= SPACES.length) salary(p);
       p.pos = to;
@@ -219,6 +313,8 @@ export const hushDeals: GameRules = {
 
     function moveTo(ctx: GameContext, to: number): void {
       const p = cur();
+      const steps = (to - p.pos + SPACES.length) % SPACES.length;
+      arrives = ctx.now() + steps * STEP_MS;
       if (to < p.pos) salary(p);
       p.pos = to;
       land(ctx);
@@ -298,7 +394,7 @@ export const hushDeals: GameRules = {
         payDebt(d);
         debts.shift();
       }
-      if (alive().length <= 1) return finish(ctx);
+      if (decided()) return finish(ctx);
       if (cur().out) return nextTurn(ctx);
       setStep(ctx, 'after');
     }
@@ -331,6 +427,7 @@ export const hushDeals: GameRules = {
       else if ('back' in e) {
         p.pos = (p.pos - e.back + SPACES.length) % SPACES.length;
         travel = (e.back * STEP_MS) / 1000;
+        arrives = ctx.now() + travel * 1000;
         return land(ctx);
       } else if ('jam' in e) toJam(p, 'card');
       else if ('repairs' in e) {
@@ -356,6 +453,12 @@ export const hushDeals: GameRules = {
     function startAuction(ctx: GameContext, space: number) {
       offer = null;
       auction = { space, high: 0, by: null, until: ctx.now() + AUCTION_SECONDS * 1000 };
+      if (players.some((p) => p.cpu)) {
+        const s = botState('');
+        // Not always exactly the same limit, so people can't learn it by heart.
+        limits = new Map(alive().filter((p) => p.cpu).map((p) => [p.id, bidLimit(s, p, space) * (0.9 + ctx.random() * 0.2)]));
+        waitToBid(ctx);
+      }
       setStep(ctx, 'auction');
     }
 
@@ -483,12 +586,109 @@ export const hushDeals: GameRules = {
       show(ctx);
     }
 
+    /** A tap on a phone, or what a computer player does. Every move is checked here. */
+    function handle(ctx: GameContext, playerId: string, raw: unknown) {
+      if (over || !players.length) return;
+      const input = (raw ?? {}) as Record<string, unknown>;
+      const me = byId(playerId);
+      if (!me || me.out) return;
+      const mine = cur().id === playerId;
+
+      if (step === 'auction') {
+        const a = auction!;
+        if (isMoney(input.bid) && input.bid > a.high && input.bid <= me.cash) {
+          a.high = input.bid;
+          a.by = me.id;
+          const left = a.until - ctx.now();
+          if (left < AUCTION_EXTRA * 1000) {
+            a.until = ctx.now() + AUCTION_EXTRA * 1000;
+            setStep(ctx, 'auction', AUCTION_EXTRA);
+          } else show(ctx);
+        }
+        return;
+      }
+
+      if (step === 'trade') {
+        const t = trade!;
+        if (typeof input.answer === 'boolean' && (playerId === t.to || (playerId === t.from && !input.answer))) closeTrade(ctx, input.answer && playerId === t.to);
+        return;
+      }
+
+      if (step === 'debt') {
+        const d = debts[0]!;
+        if (playerId !== d.from) return;
+        if (manage(ctx, me, input, true)) return;
+        if (input.pay === true && me.cash >= d.amount) {
+          payDebt(d);
+          debts.shift();
+          proceed(ctx);
+        } else if (input.giveUp === true) {
+          goBroke(me, d.to);
+          proceed(ctx);
+        }
+        return;
+      }
+
+      if (!mine) return;
+
+      if (step === 'buy') {
+        const s = offer !== null ? ownable(offer) : null;
+        if (!s) return;
+        if (input.buy === true && me.cash >= s.price) {
+          me.cash -= s.price;
+          deeds.set(offer!, { owner: me.id, floors: 0, loan: false });
+          log({ kind: 'buy', who: me.id, space: offer!, price: s.price });
+          offer = null;
+          proceed(ctx);
+        } else if (input.pass === true) startAuction(ctx, offer!);
+        return;
+      }
+
+      if (step === 'card') return; // everyone is reading the card
+
+      // 'roll' and 'after': manage places, offer trades, then roll / end the turn.
+      if (manage(ctx, me, input, false)) return;
+      if (input.offer !== undefined) {
+        const o = validOffer(me, input.offer);
+        if (!o) return;
+        trade = o;
+        resume = step;
+        setStep(ctx, 'trade');
+        return;
+      }
+      if (step === 'roll') {
+        if (input.roll === true) roll(ctx);
+        else if (input.payJam === true && me.jam >= 0 && me.cash >= JAM_FINE) {
+          me.cash -= JAM_FINE;
+          me.jam = -1;
+          log({ kind: 'leaveJam', who: me.id, how: 'paid' });
+          show(ctx);
+        } else if (input.useCard === true && me.jam >= 0 && me.free.length) {
+          returnFreeCard(me, me.free[0]!);
+          me.jam = -1;
+          log({ kind: 'leaveJam', who: me.id, how: 'card' });
+          show(ctx);
+        }
+      } else if (step === 'after') {
+        if (input.roll === true && again && me.jam < 0) roll(ctx);
+        else if (input.end === true && !(again && me.jam < 0)) nextTurn(ctx);
+      }
+    }
+
     return {
       start(ctx) {
         players = [...ctx.players()]
           .sort((a, b) => a.seat - b.seat)
-          .map((p) => ({ id: p.id, name: p.name, cash: startCash, pos: 0, jam: -1, free: [], out: false }));
-        if (players.length < 2) return ctx.endGame();
+          .map((p) => ({ id: p.id, name: p.name, seat: p.seat, cpu: false, cash: startCash, pos: 0, jam: -1, free: [], out: false }));
+        if (!players.length) return ctx.endGame();
+        const extra = Math.min(players.length === 1 ? Math.max(1, computers) : computers, hushDealsInfo.maxPlayers - players.length);
+        for (let n = 1; n <= extra; n++) {
+          let seat = 1;
+          while (players.some((p) => p.seat === seat)) seat++;
+          const name = extra === 1 ? CPU_NAME[language] : `${CPU_NAME[language]} ${n}`;
+          players.push({ id: `cpu${n}`, name, seat, cpu: true, cash: startCash, pos: 0, jam: -1, free: [], out: false });
+        }
+        if (extra) ctx.every(300, () => cpuBids(ctx));
         decks.wasta = shuffle(CARDS.wasta.map((_, i) => i), ctx);
         decks.souq = shuffle(CARDS.souq.map((_, i) => i), ctx);
         turn = Math.floor(ctx.random() * players.length);
@@ -497,7 +697,9 @@ export const hushDeals: GameRules = {
       },
 
       onPhaseEnd(ctx, phase) {
-        if (phase === 'over') return ctx.endGame();
+        if (phase === 'over') return ctx.endGame({ computerWon: byId(winner)?.cpu === true });
+        const bot = waitingFor();
+        if (bot?.cpu && cpuActs(ctx, bot)) return;
         const p = cur();
         if (phase === 'roll') roll(ctx);
         else if (phase === 'buy') startAuction(ctx, offer!);
@@ -521,93 +723,7 @@ export const hushDeals: GameRules = {
         } else if (phase === 'trade') closeTrade(ctx, false);
       },
 
-      onInput(ctx, playerId, raw) {
-        if (over || !players.length) return;
-        const input = (raw ?? {}) as Record<string, unknown>;
-        const me = byId(playerId);
-        if (!me || me.out) return;
-        const mine = cur().id === playerId;
-
-        if (step === 'auction') {
-          const a = auction!;
-          if (isMoney(input.bid) && input.bid > a.high && input.bid <= me.cash) {
-            a.high = input.bid;
-            a.by = me.id;
-            const left = a.until - ctx.now();
-            if (left < AUCTION_EXTRA * 1000) {
-              a.until = ctx.now() + AUCTION_EXTRA * 1000;
-              setStep(ctx, 'auction', AUCTION_EXTRA);
-            } else show(ctx);
-          }
-          return;
-        }
-
-        if (step === 'trade') {
-          const t = trade!;
-          if (typeof input.answer === 'boolean' && (playerId === t.to || (playerId === t.from && !input.answer))) closeTrade(ctx, input.answer && playerId === t.to);
-          return;
-        }
-
-        if (step === 'debt') {
-          const d = debts[0]!;
-          if (playerId !== d.from) return;
-          if (manage(ctx, me, input, true)) return;
-          if (input.pay === true && me.cash >= d.amount) {
-            payDebt(d);
-            debts.shift();
-            proceed(ctx);
-          } else if (input.giveUp === true) {
-            goBroke(me, d.to);
-            proceed(ctx);
-          }
-          return;
-        }
-
-        if (!mine) return;
-
-        if (step === 'buy') {
-          const s = offer !== null ? ownable(offer) : null;
-          if (!s) return;
-          if (input.buy === true && me.cash >= s.price) {
-            me.cash -= s.price;
-            deeds.set(offer!, { owner: me.id, floors: 0, loan: false });
-            log({ kind: 'buy', who: me.id, space: offer!, price: s.price });
-            offer = null;
-            proceed(ctx);
-          } else if (input.pass === true) startAuction(ctx, offer!);
-          return;
-        }
-
-        if (step === 'card') return; // everyone is reading the card
-
-        // 'roll' and 'after': manage places, offer trades, then roll / end the turn.
-        if (manage(ctx, me, input, false)) return;
-        if (input.offer !== undefined) {
-          const o = validOffer(me, input.offer);
-          if (!o) return;
-          trade = o;
-          resume = step;
-          setStep(ctx, 'trade');
-          return;
-        }
-        if (step === 'roll') {
-          if (input.roll === true) roll(ctx);
-          else if (input.payJam === true && me.jam >= 0 && me.cash >= JAM_FINE) {
-            me.cash -= JAM_FINE;
-            me.jam = -1;
-            log({ kind: 'leaveJam', who: me.id, how: 'paid' });
-            show(ctx);
-          } else if (input.useCard === true && me.jam >= 0 && me.free.length) {
-            returnFreeCard(me, me.free[0]!);
-            me.jam = -1;
-            log({ kind: 'leaveJam', who: me.id, how: 'card' });
-            show(ctx);
-          }
-        } else if (step === 'after') {
-          if (input.roll === true && again && me.jam < 0) roll(ctx);
-          else if (input.end === true && !(again && me.jam < 0)) nextTurn(ctx);
-        }
-      },
+      onInput: handle,
 
       onPlayerLeft(ctx, playerId) {
         const p = byId(playerId);
@@ -625,12 +741,12 @@ export const hushDeals: GameRules = {
         }
         // A card they were reading goes back under its pile.
         if (wasTurn && step === 'card' && card) decks[card.deck].push(card.card);
-        const waitingFor = step === 'debt' ? debts[0] : undefined;
+        const owed = step === 'debt' ? debts[0] : undefined;
         goBroke(p, null);
-        if (alive().length <= 1) return finish(ctx);
+        if (decided()) return finish(ctx);
         if (step === 'auction') return show(ctx);
         // Their debts are gone, and so is what others owed them: go on with what is left.
-        if (step === 'debt' && (wasTurn || debts[0] !== waitingFor)) return proceed(ctx);
+        if (step === 'debt' && (wasTurn || debts[0] !== owed)) return proceed(ctx);
         if (wasTurn) return nextTurn(ctx);
         if (reopen) return setStep(ctx, step);
         show(ctx);

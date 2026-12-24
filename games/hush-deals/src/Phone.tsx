@@ -201,7 +201,7 @@ const groupClass = (i: number) => {
   return s.kind === 'place' ? `hd-g${s.group}` : s.kind === 'trip' ? 'tone-teal' : 'tone-yellow';
 };
 
-export function HushDealsPhone({ view, me, players, send, secondsLeft }: PhoneScreenProps<DealsView | null>) {
+export function HushDealsPhone({ view, me, send, secondsLeft }: PhoneScreenProps<DealsView | null>) {
   const t = useTexts(TEXT);
   const language = useLanguage();
   const [tab, setTab] = useState<Tab>('play');
@@ -226,7 +226,7 @@ export function HushDealsPhone({ view, me, players, send, secondsLeft }: PhoneSc
   const canManage = myTurn && (view.step === 'roll' || view.step === 'after');
   const inDebt = view.step === 'debt' && view.debt?.from === me.id;
   const count = deedsOf(deeds, me.id).length;
-  const turnSeat = players.find((p) => p.id === view.turn)?.seat ?? 0;
+  const turnSeat = view.players.find((p) => p.id === view.turn)?.seat ?? 0;
   const goTo = (k: Tab) => setTab(k);
 
   return (

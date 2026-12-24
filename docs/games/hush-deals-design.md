@@ -39,6 +39,15 @@ Wadi Rum, Dead Sea) · Electricity and Water bills · Floors (up to 4) and a Tow
 Roll 30 s (then rolled for you) · Buy 25 s (then auction) · Auction 12 s · After moving 40 s (then the turn
 ends) · Debt 60 s (then the referee sells and borrows for you, or you are out) · Deal answer 30 s (then no).
 
+## Computer players
+- Option "Computer players?": none, 1, 2 or 3 (6 players in all). Someone playing alone always gets at least one.
+- `src/bot.ts` decides, `src/rules.ts` checks: a computer can only do what a phone could, and knows only what the TV shows.
+- It buys what it can afford, keeps cash for the rents ahead, bids more for places that finish a neighbourhood (or stop
+  someone else's), builds on whole neighbourhoods, borrows or sells to pay, and takes deals that are fair to it.
+- It offers a deal at most every 5 rounds, and asks for the same place 3 times at most.
+- It waits about 1.3 s before each step (3 s before answering a deal) so everyone can follow.
+- When only computers are left the game ends. If a computer is the richest, the results say "The computer wins!".
+
 ## Where we differ from the classic rules (to keep it simple; can be added later)
 - The bank never runs out of floors or towers.
 - Places of a player who goes broke to the bank go back to the bank unowned (not auctioned).

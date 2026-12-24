@@ -10,7 +10,7 @@ import { Avatar } from '@hush/theme/avatar';
 import type { PlayerInfo } from '@hush/shared';
 import { JAM, SPACES, TOWER, ownable, type Space } from './board.ts';
 import { cardText, eventText, money, spaceName } from './labels.ts';
-import { DICE_MS, STEP_MS, type DealEvent, type DealsView, type DeedView } from './types.ts';
+import { DICE_MS, STEP_MS, type DealEvent, type DealsView, type DeedView, type PlayerView } from './types.ts';
 import './hushDeals.css';
 
 const TEXT = texts(
@@ -26,6 +26,7 @@ const TEXT = texts(
     highBid: (name: string, amount: string) => `${name}: ${amount}`,
     after: 'Build, borrow or make a deal on your phone, then end the turn',
     again: 'Double! Roll again',
+    cpuTurn: (name: string) => `${name} is playing…`,
     debt: (name: string, amount: string) => `${name} owes ${amount}: sell or borrow to pay`,
     trade: (a: string, b: string) => `${a} offers ${b} a deal`,
     gives: (name: string) => `${name} gives`,
@@ -59,6 +60,7 @@ const TEXT = texts(
     highBid: (name, amount) => `${name}: ${amount}`,
     after: 'ابنِ أو اقترض أو اعقد صفقة من هاتفك، ثم أنهِ الدور',
     again: 'زوج! ارمِ مرة أخرى',
+    cpuTurn: (name) => `${name} يلعب…`,
     debt: (name, amount) => `على ${name} ${amount}: يبيع أو يقترض ليدفع`,
     trade: (a, b) => `${a} يعرض صفقة على ${b}`,
     gives: (name) => `يعطي ${name}`,
@@ -82,6 +84,9 @@ const TEXT = texts(
   },
 );
 type T = (typeof TEXT)['en'];
+
+/** A player's face (the computer has no phone, so no avatar of its own). */
+const faceOf = (p: PlayerView, info: PlayerInfo | undefined) => info?.avatar ?? (p.cpu ? 'glasses' : '');
 
 /** The dice tumble DICE_MS, then a pin walks STEP_MS per space (the referee waits for this before a card acts). */
 const FAST_STEP_MS = 120; // a card that sends you far walks faster
@@ -211,9 +216,8 @@ export function HushDealsTv({ view, players, secondsLeft }: TvScreenProps<DealsV
   useSoundCue('bonk', settled && lastEvent && (lastEvent.kind === 'jam' || lastEvent.kind === 'out') ? lastEvent.id : null);
   useSoundCue('fanfare', view?.stage === 'over' ? 'over' : null);
   if (!view) return <div className="hd-tv" />;
-  const info = (id: string) => players.find((p) => p.id === id);
   const nameOf = (id: string) => view.players.find((p) => p.id === id)?.name ?? '';
-  const seatOf = (id: string) => info(id)?.seat ?? 0;
+  const seatOf = (id: string) => view.players.find((p) => p.id === id)?.seat ?? 0;
   const deeds = new Map(view.deeds.map((d) => [d.space, d]));
   const current = view.players.find((p) => p.id === view.turn);
   const currentAt = current ? shown[current.id] : undefined;
@@ -274,8 +278,8 @@ function Pins({ view, shown, players }: { view: DealsView; shown: Record<string,
             className={`hd-pin-spot ${edge}`}
             style={{ top: `${top}%`, height: `${height}%`, insetInlineStart: `${start}%`, width: `${width}%`, zIndex: turn ? 3 : 2 }}
           >
-            <span className={`hd-pin ${toneClass(seatTone(info?.seat ?? 0))} ${turn ? 'turn' : ''}`} style={{ translate: spread }}>
-              <Avatar avatar={info?.avatar ?? ''} size="2.8vh" decorative />
+            <span className={`hd-pin ${toneClass(seatTone(p.seat))} ${turn ? 'turn' : ''} ${p.cpu ? 'cpu' : ''}`} style={{ translate: spread }}>
+              <Avatar avatar={faceOf(p, info)} size="2.8vh" decorative />
               <bdi className="hd-pin-name">{p.name}</bdi>
             </span>
           </div>
@@ -344,6 +348,7 @@ function Middle({
   else if (view.step === 'auction') prompt = t.auction;
   else if (view.step === 'debt' && view.debt) prompt = t.debt(nameOf(view.debt.from), m(view.debt.amount));
   else if (view.step === 'trade' && view.trade) prompt = t.trade(nameOf(view.trade.from), nameOf(view.trade.to));
+  else if (view.players.find((p) => p.id === view.turn)?.cpu) prompt = t.cpuTurn(nameOf(view.turn));
   else if (view.step === 'after') prompt = view.again ? t.again : t.after;
   else prompt = t.roll;
   // This turn's news stays in big letters until the turn ends; the dice and the card say the rest.
@@ -478,7 +483,7 @@ function Players({ view, players, seatOf }: { view: DealsView; players: PlayerIn
             className={`hd-player sticker ${p.id === view.turn && view.stage === 'play' ? 'turn' : ''} ${p.out ? 'out' : ''} ${view.winner === p.id ? 'won' : ''} ${info && !info.connected ? 'away' : ''}`}
           >
             <span className="hd-player-face">
-              <Avatar avatar={info?.avatar ?? ''} size="3.6vh" decorative />
+              <Avatar avatar={faceOf(p, info)} size="3.6vh" decorative />
               <SeatBadge seat={seatOf(p.id)} className="corner" />
             </span>
             <span className="hd-player-text">

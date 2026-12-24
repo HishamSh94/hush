@@ -111,6 +111,8 @@
   white-space: nowrap;
   transition: translate 0.2s;
 }
+/* "Computer 1" and "Computer 2" only differ at the end: never cut them. */
+.hd-pin.cpu { max-width: none; flex-shrink: 0; }
 .hd-pin-name { overflow: hidden; text-overflow: ellipsis; max-width: 8vw; }
 .hd-pin.turn { font-size: 2.1vh; animation: hd-bounce 0.55s ease-in-out infinite alternate; }
 

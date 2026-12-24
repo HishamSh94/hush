@@ -15,6 +15,12 @@ export const TRADE_SECONDS = 30; // then the offer is declined
 export const OVER_SECONDS = 9;
 /** A drawn Wasta or Souq card shows this long (after the piece arrives), then it happens. */
 export const CARD_SECONDS = 5;
+/** The computer waits this long before each thing it does (after its piece arrives), so everyone can follow. */
+export const CPU_SECONDS = 1.3;
+/** ...this long between loans and sales when it raises money for a debt... */
+export const CPU_DEBT_SECONDS = 0.7;
+/** ...and this long before it answers a deal. */
+export const CPU_ANSWER_SECONDS = 3;
 /** How the TV moves a piece: the dice tumble this long, then the piece walks this long per space. */
 export const DICE_MS = 1000;
 export const STEP_MS = 260;
@@ -25,6 +31,10 @@ export type Step = 'roll' | 'buy' | 'card' | 'auction' | 'after' | 'debt' | 'tra
 export interface PlayerView {
   id: string;
   name: string;
+  /** Their colour and number on the board. */
+  seat: number;
+  /** Played by the computer. */
+  cpu: boolean;
   cash: number;
   pos: number;
   /** In the traffic jam: how many turns tried so far (0..2), or -1 when not in it. */

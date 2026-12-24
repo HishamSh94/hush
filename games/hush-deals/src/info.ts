@@ -6,9 +6,22 @@ export const hushDealsInfo: GameInfo = {
   name: 'Hush Deals',
   tagline: 'Buy Amman, collect rent, build towers. The last one with money wins.',
   ar: { name: 'Hush Deals', tagline: 'اشترِ عمّان، اقبض الإيجار، وابنِ الأبراج. آخر من يبقى معه مال يفوز.' },
-  minPlayers: 2,
+  /** Playing alone: the computer joins (option "computers"). */
+  minPlayers: 1,
   maxPlayers: 6,
   options: [
+    {
+      id: 'computers',
+      label: 'Computer players?',
+      labelAr: 'لاعبون من الكمبيوتر؟',
+      maxPlayers: 5,
+      choices: [
+        { id: 'none', label: 'None', hint: 'Playing alone? One joins you', byLanguage: { ar: { label: 'لا أحد', hint: 'تلعب وحدك؟ ينضم إليك واحد' } } },
+        { id: '1', label: '1 computer', byLanguage: { ar: { label: 'كمبيوتر واحد' } } },
+        { id: '2', label: '2 computers', byLanguage: { ar: { label: 'اثنان' } } },
+        { id: '3', label: '3 computers', byLanguage: { ar: { label: 'ثلاثة' } } },
+      ],
+    },
     {
       id: 'time',
       label: 'How long?',

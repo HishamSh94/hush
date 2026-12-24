@@ -289,7 +289,9 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
       Buy / Auction under it, the Wasta/Souq card you drew, places list (tap to build / sell / borrow), deal in 3 steps
 - [x] Hush Deals cards (owner 2026-12-22): the Wasta and Souq piles sit in the middle of the board; a drawn card
       flies out big in the middle of the TV (and shows on every phone) for 5 s after the piece arrives, then it happens
-- [ ] Hush Deals later: the classic details left out (see the design file), a computer player, moving pieces step by step
+- [x] Hush Deals computer players (2026-12-24): play alone, or add 1-3 (6 players in all); they buy, bid, build, borrow and make deals (games/hush-deals/src/bot.ts)
+- [ ] Owner tries Hush Deals against the computer: too strong or weak? too fast or slow? Arabic: لاعبون من الكمبيوتر؟ / تلعب وحدك؟ ينضم إليك واحد / الكمبيوتر يلعب…
+- [ ] Hush Deals later: the classic details left out (see the design file), moving pieces step by step
 - [ ] Lawyer: Hush Deals uses the classic property-game rules with our own names and look: fine to sell? (before Hush Pro)
 - [ ] Behind the Door, more content (the plan was about 200 per language): inventions, more players, more of each category
   - 2026-12-22 top-up done: all 9 Behind the Door categories at 100 (900 per language); Quick Quiz every category at 100+ (both languages); Fake Facts 163 English, 153 Arabic. Owner to review the new Arabic (Behind the Door clues, quiz questions, Levantine Fake Facts).
