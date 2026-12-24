@@ -445,7 +445,7 @@ The apps wrap the same website, so every game and fix reaches the apps too.
 - [ ] Bug fixes and go/no-go for Phase 2
 
 ## Game ideas to choose from (2026-12-24, after the owner asked to look at kilija.net; nothing decided, nothing copied)
-- [ ] Fix It Together (working name): the first game where everyone is on one team. The TV shows a broken machine, each phone
+- [ ] Fix It Together (working name; plan in docs/games/fix-it-together-design.md, waits for the owner): the first game where everyone is on one team. The TV shows a broken machine, each phone
       holds a different part of the instructions, and the room must talk to repair it before the time runs out. New machine every time.
 - [ ] Four Families (working name): 16 words on the TV, find the four hidden groups of four; two teams race.
 - [ ] Daily puzzle on the phone, alone, one a day: a reason to open Hush Party between parties.
