@@ -445,7 +445,8 @@ The apps wrap the same website, so every game and fix reaches the apps too.
 - [ ] Bug fixes and go/no-go for Phase 2
 
 ## Game ideas to choose from (2026-12-24, after the owner asked to look at kilija.net; nothing decided, nothing copied)
-- [ ] Fix It Together (working name; plan in docs/games/fix-it-together-design.md, waits for the owner): the first game where everyone is on one team. The TV shows a broken machine, each phone
+- [ ] Lawyer, with the name "Hush Party": also the game name "Quick Fix" (US trademark serial 75512195, class 28 games: what does it cover?)
+- [ ] Quick Fix / صلّحها بسرعة (plan in docs/games/quick-fix-design.md; name chosen by the owner 2026-12-24): the first game where everyone is on one team. The TV shows a broken machine, each phone
       holds a different part of the instructions, and the room must talk to repair it before the time runs out. New machine every time.
 - [ ] Four Families (working name): 16 words on the TV, find the four hidden groups of four; two teams race.
 - [ ] Daily puzzle on the phone, alone, one a day: a reason to open Hush Party between parties.

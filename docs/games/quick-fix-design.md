@@ -1,6 +1,4 @@
-# Fix It Together · working name (plan 2026-12-24, NOT approved, nothing built)
-
-Name to choose: **Save the Party / أنقذوا الحفلة** (suggested), or Fix It Together / نصلّحها سوا.
+# Quick Fix · صلّحها بسرعة (plan 2026-12-24, name chosen by the owner, nothing built)
 
 The guests are at the door and everything is broken. The TV shows a broken machine. Every phone holds a different
 piece of the instructions, and different buttons. Nobody can fix it alone: talk, fix every machine, save the party.
@@ -70,3 +68,8 @@ expert, no three mistakes, no spaceship. Our theme, machines, clues, names and d
 4. The sound system and the lights, levels, stars, Arabic, picture for the game grid.
 5. A full game with pretend players, then publish.
 6. After real play: change the times, then machines 4 to 6.
+
+## Name check (2026-12-24, a web search only, not a lawyer's check)
+- Found: a small free puzzle game called Quick Fix on itch.io (Global Game Jam 2020). No party game with this name, and nothing in Arabic.
+- US trademark serial 75512195 "QUICK-FIX" is listed under games and playthings (class 28); not yet known what it covers.
+  Look it up at tmsearch.uspto.gov, and add the name to the lawyer's list before charging money or opening store pages.
