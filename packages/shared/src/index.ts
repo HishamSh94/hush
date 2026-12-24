@@ -5,6 +5,7 @@ export * from './playerName.ts';
 export * from './protocol.ts';
 export * from './ranking.ts';
 export * from './text.ts';
+export * from './typedAnswer.ts';
 export * from './site.ts';
 export * from './avatar.ts';
 export * from './account.ts';

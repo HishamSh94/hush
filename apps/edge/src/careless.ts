@@ -48,6 +48,7 @@ function tap(rnd: () => number, view: any, mine: any, ids: string[]): unknown {
     () => ({ idea: 'Mars', turn: view?.turn }),
     () => ({ draft: 'Mar', turn: view?.turn }),
     () => ({ reveal: true }),
+    () => ({ letter: Math.floor(rnd() * 20), turn: view?.turn }),
     () => ({ name: `Team ${Math.floor(rnd() * 9)}` }),
     () => ({ tone: one(['coral', 'teal', 'yellow', 'lavender']) }),
     () => ({ team: one([0, 1]) }),

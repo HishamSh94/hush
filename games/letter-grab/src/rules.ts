@@ -1,0 +1,300 @@
+// Letter Grab: a board of 20 letters, two teams. Someone picks a letter, a question appears, and the answer starts
+// with that letter. Everyone types at once; the first right answer grabs the letter for their team.
+// The rules in words: docs/games/letter-grab-design.md
+import { visibleLength } from '@hush/shared';
+import { TAP_GUARD_MS, type GameContext, type GameRules } from '@hush/sdk/game';
+import { letterGrabInfo } from './info.ts';
+import { biggestGroup, hintFor } from './letters.ts';
+import { QUESTION_FILES, check, knownThings, type Language, type Question } from './questions.ts';
+import {
+  ANSWER_MAX,
+  ASK_SECONDS,
+  CHANCES,
+  COIN_SECONDS,
+  FINAL_SECONDS,
+  GOLDEN,
+  GOLD_POINTS,
+  GROUP_POINTS,
+  HINT_SECONDS,
+  LETTERS,
+  LETTER_POINTS,
+  LOCK_SECONDS,
+  MIN_TEAM,
+  PICK_SECONDS,
+  RESULT_SECONDS,
+  TEAM_IDS,
+  otherTeam,
+  type Cell,
+  type GrabPrivate,
+  type GrabView,
+  type Outcome,
+  type TeamId,
+  type TeamInfo,
+} from './types.ts';
+
+type Play = Extract<GrabView, { stage: 'play' }>;
+
+function shuffle<T>(ctx: GameContext, items: readonly T[]): T[] {
+  const result = [...items];
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.min(i, Math.floor(ctx.random() * (i + 1)));
+    [result[i], result[j]] = [result[j]!, result[i]!];
+  }
+  return result;
+}
+
+export const letterGrab: GameRules = {
+  info: letterGrabInfo,
+
+  create(options) {
+    const language: Language = options.language === 'ar' ? 'ar' : 'en';
+    const file = QUESTION_FILES[language];
+    const known = knownThings(file);
+    const questions = file.questions.filter((q) => (options.level !== 'medium' && options.level !== 'hard') || q.level === options.level);
+
+    const names = new Map<string, string>();
+    const members: Record<TeamId, string[]> = { coral: [], teal: [] };
+    /** How often each player picked a letter: the one with the fewest is next. */
+    const picks = new Map<string, number>();
+    let cells: Cell[] = [];
+    /** Questions nobody knew, for each place on the board. */
+    const missed = new Map<number, number>();
+    let starter: TeamId = 'coral';
+    let team: TeamId = 'coral';
+    let picker = '';
+    let turn = 0;
+    let at: number | null = null;
+    let question: Question | null = null;
+    let askedAt = 0;
+    let hint: string[] | null = null;
+    let tried: Play['tried'] = [];
+    let triedNo = 0;
+    let outcome: Outcome | null = null;
+    /** This question's tries: how the last one went, and until when the phone waits. */
+    const tries = new Map<string, { count: number; verdict: GrabPrivate['verdict']; until: number }>();
+    let finalAt = 0;
+
+    const teamOf = (id: string): TeamId | null => TEAM_IDS.find((t) => members[t].includes(id)) ?? null;
+    const enough = () => TEAM_IDS.every((t) => members[t].length >= MIN_TEAM);
+    const open = () => cells.flatMap((c, i) => (c.state === 'open' ? [i] : []));
+    const scoreOf = (t: TeamId) =>
+      cells.reduce((sum, c) => sum + (c.state === t ? (c.gold ? GOLD_POINTS : LETTER_POINTS) : 0), 0) + biggestGroup(cells, t) * GROUP_POINTS;
+    const teams = (): TeamInfo[] =>
+      TEAM_IDS.map((id) => ({ id, members: members[id].map((p) => ({ id: p, name: names.get(p) ?? '?' })), score: scoreOf(id), group: biggestGroup(cells, id) }));
+
+    /** Names, a place for anyone who joined late, and everyone's score equal to their team's. */
+    function sync(ctx: GameContext) {
+      for (const p of ctx.players()) {
+        names.set(p.id, p.name);
+        if (!teamOf(p.id)) members[members.coral.length <= members.teal.length ? 'coral' : 'teal'].push(p.id);
+        const missing = scoreOf(teamOf(p.id)!) - ctx.score(p.id);
+        if (missing) ctx.addScore(p.id, missing);
+      }
+    }
+
+    // ---------- Teams ----------
+
+    function showTeams(ctx: GameContext) {
+      sync(ctx);
+      ctx.setView({ stage: 'teams', teams: teams(), ready: enough() } satisfies GrabView);
+    }
+
+    function sortTeams(ctx: GameContext, data: Record<string, unknown>) {
+      if (typeof data.move === 'string') {
+        const from = teamOf(data.move);
+        if (!from) return;
+        members[from] = members[from].filter((id) => id !== data.move);
+        members[otherTeam(from)].push(data.move);
+      } else if (data.mix === true) {
+        const ids = shuffle(ctx, ctx.players().map((p) => p.id));
+        TEAM_IDS.forEach((t, k) => (members[t] = ids.filter((_, i) => i % 2 === k)));
+      } else {
+        if (data.go === true && enough()) begin(ctx);
+        return;
+      }
+      showTeams(ctx);
+    }
+
+    function begin(ctx: GameContext) {
+      const letters = shuffle(ctx, [...new Set(questions.map((q) => q.letter))]).slice(0, LETTERS);
+      cells = letters.map((letter) => ({ letter, state: 'open', gold: false }));
+      starter = team = ctx.random() < 0.5 ? 'coral' : 'teal';
+      ctx.setPhase('coin', COIN_SECONDS, { hideTimer: true });
+      ctx.setView({ stage: 'coin', teams: teams(), starter } satisfies GrabView);
+    }
+
+    // ---------- A letter ----------
+
+    function show(ctx: GameContext) {
+      ctx.setView({
+        stage: 'play',
+        step: ctx.phase().name as Play['step'],
+        turn,
+        cells,
+        teams: teams(),
+        team,
+        picker: { id: picker, name: names.get(picker) ?? '' },
+        at,
+        question: question?.question ?? null,
+        hint,
+        tried,
+        outcome,
+      } satisfies GrabView);
+    }
+
+    function tell(ctx: GameContext, id: string) {
+      const mine = tries.get(id);
+      ctx.setPrivateView(id, { turn, tries: mine?.count ?? 0, verdict: mine?.verdict ?? null } satisfies GrabPrivate);
+    }
+
+    /** The teammate who picked the least, with a phone that is on if possible. */
+    function choosePicker(ctx: GameContext) {
+      const online = new Set(ctx.players().filter((p) => p.connected).map((p) => p.id));
+      const order = [...members[team]].sort(
+        (a, b) => Number(online.has(b)) - Number(online.has(a)) || (picks.get(a) ?? 0) - (picks.get(b) ?? 0),
+      );
+      picker = order[0] ?? '';
+    }
+
+    function startPick(ctx: GameContext) {
+      if (!open().length) return finish(ctx);
+      sync(ctx);
+      turn++;
+      at = null;
+      question = null;
+      hint = null;
+      tried = [];
+      outcome = null;
+      tries.clear();
+      choosePicker(ctx);
+      ctx.setPhase('pick', PICK_SECONDS);
+      show(ctx);
+      for (const p of ctx.players()) tell(ctx, p.id);
+    }
+
+    /** A question for this letter that the room hasn't had (when all were used: any, but not one from this game). */
+    function nextQuestion(ctx: GameContext, letter: string): Question {
+      let used = Array.isArray(ctx.memory.used) ? (ctx.memory.used as string[]) : [];
+      const all = questions.filter((q) => q.letter === letter);
+      let fresh = all.filter((q) => !used.includes(q.id));
+      if (!fresh.length) {
+        const last = [...used].reverse().find((id) => all.some((q) => q.id === id));
+        used = used.filter((id) => !all.some((q) => q.id === id) || id === last);
+        fresh = all.filter((q) => !used.includes(q.id));
+      }
+      const q = fresh[Math.min(fresh.length - 1, Math.floor(ctx.random() * fresh.length))]!;
+      ctx.memory.used = [...used, q.id];
+      return q;
+    }
+
+    function ask(ctx: GameContext, place: number) {
+      picks.set(picker, (picks.get(picker) ?? 0) + 1);
+      at = place;
+      question = nextQuestion(ctx, cells[place]!.letter);
+      askedAt = ctx.now();
+      ctx.setPhase('ask', ASK_SECONDS);
+      show(ctx);
+    }
+
+    function answer(ctx: GameContext, id: string, typed: string) {
+      const by = teamOf(id);
+      const text = typed.replace(/\s+/g, ' ').trim();
+      if (!by || !question || !text || visibleLength(text) > ANSWER_MAX) return;
+      const mine = tries.get(id);
+      if (mine && ctx.now() < mine.until) return;
+      const verdict = check(text, question, known);
+      if (verdict === 'RIGHT') return grab(ctx, id, by);
+      // The right thing under another name: no waiting.
+      tries.set(id, { count: (mine?.count ?? 0) + 1, verdict, until: verdict === 'WRONG' ? ctx.now() + LOCK_SECONDS * 1000 : 0 });
+      tell(ctx, id);
+      if (verdict !== 'WRONG') return;
+      tried = [...tried, { id: ++triedNo, name: names.get(id) ?? '', team: by }].slice(-4);
+      show(ctx);
+    }
+
+    function grab(ctx: GameContext, id: string, by: TeamId) {
+      const before = scoreOf(by);
+      cells = cells.map((c, i) => (i === at ? { ...c, state: by } : c));
+      showResult(ctx, { team: by, by: names.get(id) ?? '', answer: question!.answer, points: scoreOf(by) - before, closed: false });
+      team = by;
+    }
+
+    function nobody(ctx: GameContext) {
+      const times = (missed.get(at!) ?? 0) + 1;
+      missed.set(at!, times);
+      const closed = times >= CHANCES;
+      if (closed) cells = cells.map((c, i) => (i === at ? { ...c, state: 'closed' } : c));
+      showResult(ctx, { team: null, by: '', answer: question!.answer, points: 0, closed });
+      team = otherTeam(team);
+    }
+
+    function showResult(ctx: GameContext, result: Outcome) {
+      outcome = result;
+      sync(ctx);
+      ctx.setPhase('result', RESULT_SECONDS, { hideTimer: true });
+      show(ctx);
+      // The last letters turn golden with the next pick.
+      const left = open();
+      if (left.length <= GOLDEN) cells = cells.map((c) => (c.state === 'open' ? { ...c, gold: true } : c));
+    }
+
+    function finish(ctx: GameContext) {
+      sync(ctx);
+      const [coral, teal] = [scoreOf('coral'), scoreOf('teal')];
+      finalAt = ctx.now();
+      ctx.setPhase('final', FINAL_SECONDS, { hideTimer: true });
+      ctx.setView({ stage: 'final', cells, teams: teams(), winner: coral === teal ? null : coral > teal ? 'coral' : 'teal' } satisfies GrabView);
+    }
+
+    return {
+      start(ctx) {
+        ctx.players().forEach((p, i) => members[TEAM_IDS[i % 2]!].push(p.id));
+        ctx.every(250, () => {
+          if (ctx.phase().name !== 'ask' || hint || ctx.now() - askedAt < HINT_SECONDS * 1000) return;
+          hint = hintFor(question!.answer);
+          show(ctx);
+        });
+        // No timer: the leader starts when the teams are right.
+        ctx.setPhase('teams');
+        showTeams(ctx);
+      },
+
+      onPhaseEnd(ctx, phase) {
+        if (phase === 'coin' || phase === 'result') startPick(ctx);
+        else if (phase === 'pick') {
+          const left = open();
+          ask(ctx, left[Math.min(left.length - 1, Math.floor(ctx.random() * left.length))]!);
+        } else if (phase === 'ask') nobody(ctx);
+        else if (phase === 'final') ctx.endGame();
+      },
+
+      onInput(ctx, playerId, input) {
+        // Phones can send anything: only plain objects are moves.
+        if (!input || typeof input !== 'object') return;
+        const data = input as Record<string, unknown>;
+        const phase = ctx.phase().name;
+        const leader = playerId === ctx.leaderId();
+        if (phase === 'teams') {
+          if (leader) sortTeams(ctx, data);
+        } else if (phase === 'final') {
+          if (leader && data.next === true && ctx.now() - finalAt >= TAP_GUARD_MS) ctx.endGame();
+        } else if (data.turn !== turn) return;
+        else if (phase === 'pick') {
+          if (playerId === picker && typeof data.letter === 'number' && cells[data.letter]?.state === 'open') ask(ctx, data.letter);
+        } else if (phase === 'ask' && typeof data.answer === 'string') answer(ctx, playerId, data.answer);
+      },
+
+      onPlayerLeft(ctx, playerId) {
+        for (const t of TEAM_IDS) members[t] = members[t].filter((id) => id !== playerId);
+        const phase = ctx.phase().name;
+        if (phase === 'teams') return showTeams(ctx);
+        // A whole team is gone: nobody to play against.
+        if (TEAM_IDS.some((t) => members[t].length === 0)) return ctx.endGame();
+        if (phase === 'coin') return ctx.setView({ stage: 'coin', teams: teams(), starter } satisfies GrabView);
+        if (phase === 'final') return;
+        if (phase === 'pick' && playerId === picker) choosePicker(ctx);
+        show(ctx);
+      },
+    };
+  },
+};

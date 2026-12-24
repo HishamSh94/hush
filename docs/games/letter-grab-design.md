@@ -1,4 +1,4 @@
-# Letter Grab · اخطف الحرف (DRAFT plan 2026-12-24, name and rules not approved yet, nothing built)
+# Letter Grab · اخطف الحرف (approved and built 2026-12-24)
 
 A board of 20 letters. Pick a letter, a question appears, and its answer starts with that letter. Two teams race:
 the first right answer grabs the letter. Letters that touch are worth more.
@@ -10,7 +10,7 @@ the first right answer grabs the letter. Letters that touch are worth more.
 4. The question shows on the TV and phones for 25 s. EVERYONE in both teams types on their own phone, no buzzer.
    - The first right answer, from any phone, grabs the letter for that team.
    - A wrong answer locks only that phone for 3 s. The TV says "Sara tried", never what was typed.
-   - Hint after 12 s: how many letters the answer has, and its second letter.
+   - Hint after 12 s: how many letters the answer has, and its first two letters.
 5. Nobody got it: the TV shows the answer, and the letter stays with a new question. Missed twice: it closes (grey).
 6. The team that grabbed the letter picks next. Nobody did: the other team picks.
 7. The last 5 letters are golden: worth double, so the team that is behind can still win.
@@ -24,7 +24,7 @@ the first right answer grabs the letter. Letters that touch are worth more.
   another letter gets "Right idea, but it must start with ب", with no lock.
 
 ## Options for the leader
-- Level: Easy / Hard. Category: Mix first; more later.
+- Level: Mix / Medium / Hard. No easy questions (owner 2026-12-24). Categories: maybe later.
 
 ## Screens
 - TV: the letter board in team colours, both scores, the question in large letters with the timer, who grabbed it.
@@ -33,7 +33,7 @@ the first right answer grabs the letter. Letters that touch are worth more.
 ## Questions (the biggest part of the work)
 - content/<language>/letter-grab/questions.json: { id, letter, level, question, answer, also: [other names] }.
 - Each question must have ONE clear answer for its letter ("A fruit starting with ت" is bad: تفاح, توت, تين).
-- To start: at least 10 for each letter (5 easy, 5 hard): 24 Arabic letters = 240, 22 English letters = 220.
+- At least 10 for each letter (5 medium, 5 hard): 24 Arabic letters = 240, 22 English letters = 220.
   A game uses 20 to 30, so with one level about 4 to 6 games before repeats. Later: 20 for each letter.
 - Facts checked; the owner reviews both languages. A test checks letter, answer, level and doubles.
 
@@ -44,5 +44,5 @@ Teams and captains' screens and answer checking (Line It Up), lock after a wrong
 A letter board with questions is an old quiz idea (Blockbusters on TV; خلية الحروف apps). There, teams connect two sides
 of a honeycomb. Ours: square tiles, no path to connect, points for groups, golden letters, everyone types at once.
 
-## Steps
-1. Rules on the server with tests. 2. Phone and TV screens. 3. 460 questions. 4. Try with fake phones, then real ones.
+## Still to do
+Try it on real phones; the owner reviews the questions in both languages.

@@ -19,6 +19,7 @@ describe('a phone after a game', () => {
     ['clue-card', TEAMS],
     ['behind-the-door', { ...TEAMS, stage: 'reveal' }],
     ['line-it-up', { stage: 'final', teams: [] }],
+    ['letter-grab', { stage: 'final', teams: [] }],
   ])('%s in teams: the team won, came second or tied', (id, view) => {
     expect(draw(id, view, [3, 1, 3, 1], 0)).toContain('Your team won!');
     expect(draw(id, view, [3, 1, 3, 1], 1)).toContain('Your team came 2nd');

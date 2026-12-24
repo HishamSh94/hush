@@ -100,3 +100,15 @@ plus famous foreign ones under the name people use in Arabic.
 - `year` for facts that change. `source` always. No question where two places are too close to call or disputed.
 - `topic`: the three questions of a game come from different topics. `notTypos`: real names that never count as a typo.
 - At least 60 questions (a test checks).
+
+## Letter Grab: letter-grab/questions.json
+
+```json
+{ "id": "en-lg-001", "letter": "A", "level": "medium", "question": "Which continent has the South Pole?", "answer": "Antarctica", "also": ["…"] }
+```
+
+- `answer` starts with `letter` ("the", "a", "an" and "ال" do not count; أ إ آ ا are one letter). ONE clear answer for that letter.
+- `level`: medium or hard. No easy questions (owner). At least 5 of each level for every letter (a test checks).
+- `also`: other names for the same thing. One that starts with another letter is not a wrong answer: the phone says
+  "Right idea! But the answer must start with…". Small typos are accepted without listing them.
+- Questions up to 90 characters, no facts that change, never the same answer twice. `notTypos`: as in Line It Up.

@@ -19,6 +19,7 @@ describe('the TV after a game', () => {
     ['clue-card', TEAMS],
     ['behind-the-door', { ...TEAMS, stage: 'reveal' }],
     ['line-it-up', { stage: 'final', teams: [] }],
+    ['letter-grab', { stage: 'final', teams: [] }],
   ])('%s in teams: a winning team, or a tie', (id, view) => {
     expect(draw(id, view, [3, 1, 3, 1])).toContain('The winning team!');
     expect(draw(id, view, [3, 1, 1])).toContain('The winning team!'); // a teammate left

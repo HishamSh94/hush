@@ -36,6 +36,9 @@ Play on real devices (TV + phones) and send notes:
 - [ ] Line It Up / وين مكاني؟ (new 2026-12-23): play once with 4+ friends, once in each language. Are 45 seconds enough? Was a right
       answer ever refused, or a wrong one accepted? (Tell Claude the word: each answer has a list of accepted names.)
 - [ ] Line It Up: review the Arabic (screens and the 69 questions in content/ar/line-it-up)
+- [ ] Letter Grab / اخطف الحرف (new 2026-12-24): play once with 4+ friends, once in each language. Are 25 seconds enough? Too hard?
+      Was a right answer ever refused, or a wrong one accepted?
+- [ ] Letter Grab: review the Arabic (screens and the 240 questions in content/ar/letter-grab)
 - [ ] Act It Out (new 2026-12-19): with 3 players (everyone guesses) and with 4+ in two teams, once with silly rules.
       Is 90 s right? Which titles are too hard, unknown or missing? Review the Arabic list (content/ar/act-it-out/titles.json)
 - [x] Behind the Door: played by the owner (2026-12-19)
@@ -269,6 +272,10 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
       is off with too few players. New tests: random careless players in every game (apps/edge/src/careless.ts), all screens drawn
 - [x] **Line It Up** (Arabic: **وين مكاني؟**; the owner's rules, 2026-12-23), 4-10 players in two teams: six hidden answers in order,
       10 to 60 points, 3 rounds, captains type, teammates send ideas. Rules: docs/games/line-it-up-design.md. 69 questions per language.
+- [x] **Letter Grab** (Arabic: **اخطف الحرف**; owner 2026-12-24), 2-10 players in two teams: 20 letters, the answer starts with the letter,
+      everyone types at once, touching letters pay more, the last 5 are golden. Rules: docs/games/letter-grab-design.md. 460 questions,
+      medium and hard only (owner). Played in the browser in English (whole game) and Arabic. Answer checking is shared with Line It Up
+      (packages/shared/src/typedAnswer.ts)
 - [x] Act It Out (teams) and Clue Card (fixed 2026-12-23): the last scores screen said "It's a tie!" when a team wins (teammates have equal points).
       Now "The winning team!", with `teams` in the game's info.ts.
 - [x] **Act It Out** (Arabic: **مثّلها**; owner picked it 2026-12-19), 3-10 players: one player acts without a sound.
