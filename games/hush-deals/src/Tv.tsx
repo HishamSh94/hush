@@ -272,20 +272,25 @@ function Pins({ view, shown, players }: { view: DealsView; shown: Record<string,
         const here = bySpace.get(at)!;
         const info = players.find((x) => x.id === p.id);
         const turn = p.id === view.turn && view.stage === 'play';
-        // Several players on one space: spread them a little so every name shows.
+        // Several players on one space: pile them up so every name shows and none falls off the screen.
+        const n = here.length;
         const k = here.indexOf(p.id);
-        const shift = here.length > 1 ? (k - (here.length - 1) / 2) : 0;
         const edge = edgeOf(at);
-        // In a corner the pile grows towards the middle of the board, so no name falls off the screen.
-        const pile = row === 11 ? k - (here.length - 1) : k - Math.min((here.length - 1) / 2, 2);
-        const spread = edge === 'corner' ? `0 ${pile * 3}vh` : edge === 'top' || edge === 'bottom' ? `${shift * 5}vh 0` : `0 ${shift * 3}vh`;
+        /** On the top and bottom rows the pile covers its own space first (2 names at most), then the middle. */
+        const outside = Math.min(Math.max(n - 2, 0), 2);
+        const pile =
+          edge === 'top' ? k - outside
+          : edge === 'bottom' ? k - (n - 1) + outside
+          : edge === 'corner' && row === 11 ? k - (n - 1)
+          : edge === 'corner' ? k - Math.min((n - 1) / 2, 2)
+          : k - (n - 1) / 2;
         return (
           <div
             key={p.id}
             className={`hd-pin-spot ${edge}`}
             style={{ top: `${top}%`, height: `${height}%`, insetInlineStart: `${start}%`, width: `${width}%`, zIndex: turn ? 3 : 2 }}
           >
-            <span className={`hd-pin ${toneClass(seatTone(p.seat))} ${turn ? 'turn' : ''} ${p.cpu ? 'cpu' : ''}`} style={{ translate: spread }}>
+            <span className={`hd-pin ${toneClass(seatTone(p.seat))} ${turn ? 'turn' : ''} ${p.cpu ? 'cpu' : ''}`} style={{ translate: `0 ${pile * 3.4}vh` }}>
               <Avatar avatar={faceOf(p, info)} size="2.8vh" decorative />
               <bdi className="hd-pin-name">{p.name}</bdi>
             </span>
