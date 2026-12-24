@@ -35,7 +35,7 @@ the first right answer grabs the letter. Letters that touch are worth more.
 - Each question must have ONE clear answer for its letter ("A fruit starting with ت" is bad: تفاح, توت, تين).
 - At least 10 for each letter (5 medium, 5 hard): 24 Arabic letters = 240, 22 English letters = 220.
   A game uses 20 to 30, so with one level about 4 to 6 games before repeats. Later: 20 for each letter.
-- Facts checked; the owner reviews both languages. A test checks letter, answer, level and doubles.
+- Facts checked 2026-12-24 (capitals against Wikidata, the rest mostly against Wikipedia; 17 questions reworded); the owner reviews both languages. A test checks letter, answer, level and doubles.
 
 ## Reuse
 Teams and captains' screens and answer checking (Line It Up), lock after a wrong try (Behind the Door), results.

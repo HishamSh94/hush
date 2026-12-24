@@ -39,6 +39,7 @@ Play on real devices (TV + phones) and send notes:
 - [ ] Letter Grab / اخطف الحرف (new 2026-12-24): play once with 4+ friends, once in each language. Are 25 seconds enough? Too hard?
       Was a right answer ever refused, or a wrong one accepted?
 - [ ] Letter Grab: review the Arabic (screens and the 240 questions in content/ar/letter-grab)
+- [x] Letter Grab: all 460 questions checked against sources (2026-12-24), 17 reworded
 - [ ] Act It Out (new 2026-12-19): with 3 players (everyone guesses) and with 4+ in two teams, once with silly rules.
       Is 90 s right? Which titles are too hard, unknown or missing? Review the Arabic list (content/ar/act-it-out/titles.json)
 - [x] Behind the Door: played by the owner (2026-12-19)
