@@ -414,7 +414,7 @@ The apps wrap the same website, so every game and fix reaches the apps too.
       the logo face and our own sound, remote arrows/OK/Back, screen stays on, icon and banner. Works on the Google TV emulator
   - [ ] Owner tests it on the TCL TV (install steps: apps/tv-android/README.md) and says what feels wrong
   - [x] "No internet" screen that recovers by itself, and Back asks "Leave the game?" while players are in the room
-        (2026-12-23; tested on the Google TV emulator, not yet on the TCL)
+        (2026-12-23; tested on the Google TV emulator; the owner checked both on the TV 2026-12-24)
   - [ ] Then: signed release build, Google Play upload (internal test) - owner: not before Friday 2026-12-25, more app changes may come first
 - [ ] Google TV app: test on the owner's TCL TV, then publish on Google Play (Android TV / Google TV section)
 - [ ] Phone app for Android: Capacitor wrapper around the player page; Google login; publish on Google Play
