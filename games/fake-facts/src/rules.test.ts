@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { testGame, type TestGame } from '@hush/sdk/testing';
 import { fakeFacts } from './rules.ts';
 import { PROMPT_FILES } from './prompts.ts';
-import { FOOL_POINTS, INTRO_SECONDS, REVEAL_SECONDS, SCORES_MAX_SECONDS, TRUTH_POINTS, VOTE_SECONDS } from './types.ts';
+import { FOOL_POINTS, REVEAL_SECONDS, SCORES_MAX_SECONDS, TRUTH_POINTS, VOTE_SECONDS } from './types.ts';
 
 const S = 1000;
 const OPTIONS = { language: 'en', rounds: '7', time: '30', double: 'off' };
@@ -10,7 +10,7 @@ const OPTIONS = { language: 'en', rounds: '7', time: '30', double: 'off' };
 function play(options: Record<string, string> = {}, names = ['Ali', 'Sara', 'Omar']) {
   const t = testGame(fakeFacts, names, { options: { ...OPTIONS, ...options } });
   t.start();
-  t.advance(INTRO_SECONDS * S);
+  t.letsPlay();
   return t;
 }
 
@@ -37,7 +37,7 @@ describe('Fake Facts', () => {
     const t = testGame(fakeFacts, ['Ali', 'Sara', 'Omar'], { options: OPTIONS });
     t.start();
     expect(t.view()).toMatchObject({ stage: 'intro', total: 7, doubleLast: false });
-    t.advance(INTRO_SECONDS * S);
+    t.letsPlay();
     expect(t.view()).toMatchObject({ stage: 'write', number: 1, total: 7, done: [], players: 3 });
     expect(t.view().prompt).toContain('___');
     t.input('Ali', { fake: 'Fake one' });
@@ -199,7 +199,7 @@ describe('Fake Facts', () => {
       const t = testGame(fakeFacts, ['Ali', 'Sara', 'Omar'], { options: { ...OPTIONS, rounds }, memory });
       t.start();
       expect(t.view().total).toBe(Number(rounds));
-      t.advance(INTRO_SECONDS * S);
+      t.letsPlay();
       while (!t.ended()) {
         if (t.view().stage === 'write') seen.push(t.view().prompt);
         t.advance(30 * S + VOTE_SECONDS * S);

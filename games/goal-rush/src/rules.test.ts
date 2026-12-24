@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { testGame, type TestGame } from '@hush/sdk/testing';
 import { APOTHEM, C, GOAL_HALF, PADDLE_RANGE, walls, bounce, goalOf, type Ball } from './arena.ts';
 import { goalRush } from './rules.ts';
-import { GOALS_TO_WIN, INTRO_SECONDS, type GoalRushPrivate, type GoalRushView } from './types.ts';
+import { GOALS_TO_WIN, type GoalRushPrivate, type GoalRushView } from './types.ts';
 
 const RANDOM = Array.from({ length: 997 }, (_, i) => ((i * 7919) % 997) / 997);
 
@@ -59,7 +59,7 @@ describe('Goal Rush setup', () => {
 describe('Goal Rush play', () => {
   it('the ball comes out after the countdown; paddles move with the phone and stop at the posts', () => {
     const t = start(['Ali', 'Sara']);
-    t.advance(INTRO_SECONDS * 1000);
+    t.letsPlay();
     const v = view(t);
     if (v.stage !== 'play') throw new Error('not playing');
     expect(v.balls).toEqual([]);
@@ -78,7 +78,7 @@ describe('Goal Rush play', () => {
 
   it('nobody moves: goals go in, lives drop, the game ends with a winner, and the ball never escapes', () => {
     const t = start(['Ali', 'Sara']);
-    t.advance(INTRO_SECONDS * 1000);
+    t.letsPlay();
     let maxDist = 0;
     run(t, 10 * 60_000, () => {
       const v = view(t);
@@ -95,7 +95,7 @@ describe('Goal Rush play', () => {
 
   it('the computer defends: alone against it, a player who never moves loses', () => {
     const t = start(['Ali']);
-    t.advance(INTRO_SECONDS * 1000);
+    t.letsPlay();
     run(t, 10 * 60_000);
     const v = view(t);
     expect(v.stage).toBe('over');
@@ -109,7 +109,7 @@ describe('Goal Rush play', () => {
     // Four players, then everyone's phone "goes offline": the computer plays every goal.
     const t = start(['Ali', 'Sara', 'Omar', 'Lina']);
     for (const p of t.players) p.connected = false;
-    t.advance(INTRO_SECONDS * 1000);
+    t.letsPlay();
     let firstGoalAt = 0;
     const startAt = t.now();
     run(t, 120_000, () => {
@@ -121,7 +121,7 @@ describe('Goal Rush play', () => {
 
   it('a goal scores 100 for whoever touched the ball last; the winners get 300 more', () => {
     const t = start(['Ali']);
-    t.advance(INTRO_SECONDS * 1000);
+    t.letsPlay();
     // Ali follows the ball and shoots whenever it is close.
     run(t, 10 * 60_000, () => {
       const v = view(t);
@@ -144,7 +144,7 @@ describe('Goal Rush two against two: first team to 5 goals', () => {
   it('every goal counts for the other team, no goal ever closes, and the 5th one wins', () => {
     const t = start(['Ali', 'Sara', 'Omar', 'Lina']);
     expect(view(t)).toMatchObject({ race: { to: GOALS_TO_WIN, score: [0, 0] } });
-    t.advance(INTRO_SECONDS * 1000);
+    t.letsPlay();
     const want: [number, number] = [0, 0];
     let seen = 0;
     run(t, 20 * 60_000, () => {
@@ -179,7 +179,7 @@ describe('Goal Rush two against two: first team to 5 goals', () => {
 describe('Goal Rush ball colour', () => {
   it('a new ball belongs to nobody; after a touch it belongs to the player who hit it', () => {
     const t = start(['Ali']);
-    t.advance(INTRO_SECONDS * 1000);
+    t.letsPlay();
     const owners = new Map<number, number[]>();
     const before = new Map<number, number>();
     let hitsBefore = 0;

@@ -78,6 +78,15 @@ export type DealEvent = { id: number } & (
   | { kind: 'out'; who: string; to: string | null }
 );
 
+/** How to play, before the game: no timer, the party leader starts it. */
+export interface DealsIntro {
+  stage: 'intro';
+  /** Everyone's money at the start. */
+  cash: number;
+  /** The game's time limit in minutes (null = none). */
+  minutes: number | null;
+}
+
 export interface DealsView {
   stage: 'play' | 'over';
   players: PlayerView[];
@@ -110,6 +119,7 @@ export interface DealsView {
 }
 
 export type DealsInput =
+  | { next: true }
   | { roll: true }
   | { buy: true }
   | { pass: true }

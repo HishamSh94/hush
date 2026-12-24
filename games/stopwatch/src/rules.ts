@@ -5,7 +5,6 @@
 import { TAP_GUARD_MS, type GameContext, type GameRules } from '@hush/sdk/game';
 import { stopwatchInfo } from './info.ts';
 import {
-  INTRO_SECONDS,
   LIMIT_CS,
   LONG_EVERY,
   MAX_TARGET_CS,
@@ -108,12 +107,12 @@ export const stopwatch: GameRules = {
 
     return {
       start(ctx) {
-        ctx.setPhase('intro', INTRO_SECONDS);
+        ctx.setPhase('intro'); // no timer: the leader starts the game
         ctx.setView({ stage: 'intro', total } satisfies StopwatchView);
       },
 
       onPhaseEnd(ctx, phase) {
-        if (phase === 'intro' || phase === 'reveal') next(ctx);
+        if (phase === 'reveal') next(ctx);
         else if (phase === 'play') reveal(ctx); // anyone not stopped yet: 25.00 s, 0 points
       },
 

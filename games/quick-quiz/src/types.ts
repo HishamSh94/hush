@@ -3,8 +3,6 @@
 /** Default number of questions; the leader can pick 10, 15 or 20. */
 export const QUESTIONS_PER_GAME = 10;
 /** Seconds: title card, reading the question, answering, showing the right answer. */
-/** How-to-play before the first question (the leader can skip it). */
-export const INTRO_SECONDS = 20;
 export const READ_SECONDS = 4;
 export const ANSWER_SECONDS = 20;
 export const REVEAL_SECONDS = 3;

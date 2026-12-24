@@ -11,7 +11,6 @@ import { CARD_FILES, directionOf, type Card, type Language } from './cards.ts';
 import {
   BUZZ_POINTS,
   GOT_POINTS,
-  INTRO_SECONDS,
   MIN_TEAM,
   TEAM_NAME_MAX,
   READY_SECONDS,
@@ -146,7 +145,7 @@ export const clueCard: GameRules = {
         if (!enough()) return;
         ctx.setPrivateView(playerId, null);
         total = rounds * 2 * Math.max(members.coral.length, members.teal.length);
-        ctx.setPhase('intro', INTRO_SECONDS);
+        ctx.setPhase('intro'); // no timer: the leader starts the game
         ctx.setView({ stage: 'intro', title: file.title, teams: teams(), turns: rounds, seconds } satisfies ClueView);
         return;
       } else {

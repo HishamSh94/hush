@@ -9,7 +9,6 @@ import { directionOf, questionsFor, type Category, type Language, type Question,
 import {
   ANSWER_SECONDS,
   BASE_POINTS,
-  INTRO_SECONDS,
   QUESTIONS_PER_GAME,
   READ_SECONDS,
   REVEAL_SECONDS,
@@ -150,7 +149,7 @@ export const quickQuiz: GameRules = {
     return {
       start(ctx) {
         questions = pick(ctx, pool, count).map((q) => prepare(ctx, q));
-        ctx.setPhase('intro', INTRO_SECONDS);
+        ctx.setPhase('intro'); // no timer: the leader starts the game
         ctx.setView({ stage: 'intro', title, dir, total: questions.length, level } satisfies QuizView);
       },
 

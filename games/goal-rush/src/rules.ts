@@ -34,7 +34,6 @@ import {
 import { goalRushInfo } from './info.ts';
 import {
   GOALS_TO_WIN,
-  INTRO_SECONDS,
   OVER_SECONDS,
   SECOND_BALL_EVERY,
   SERVE_SECONDS,
@@ -360,7 +359,7 @@ export const goalRush: GameRules = {
       start(ctx) {
         setup(ctx);
         introAt = ctx.now();
-        ctx.setPhase('intro', INTRO_SECONDS);
+        ctx.setPhase('intro'); // no timer: the leader starts the game
         ctx.setView({ stage: 'intro', mode, lives: startLives, race: race(), goals: goalViews() } satisfies GoalRushView);
       },
 
@@ -380,8 +379,7 @@ export const goalRush: GameRules = {
       },
 
       onPhaseEnd(ctx, phase) {
-        if (phase === 'intro') startPlay(ctx);
-        else if (phase === 'over') ctx.endGame({ computerWon });
+        if (phase === 'over') ctx.endGame({ computerWon });
       },
 
       onPlayerLeft(ctx, playerId) {

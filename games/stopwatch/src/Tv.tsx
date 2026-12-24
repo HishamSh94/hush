@@ -26,7 +26,7 @@ export const TEXT = texts(
     tooLate: 'Too late',
     rounds: (n: number) => `${n} rounds`,
     how: 'How to play',
-    firstIn: (s: number) => `First target in ${s}…`,
+    leaderStarts: 'Ready? The party leader starts the game',
     stopAt: 'Stop at',
     note: 'Green to start, red to stop. Count in your head!',
     perfect: 'PERFECT!',
@@ -35,7 +35,7 @@ export const TEXT = texts(
     target: 'Target: ',
     // Phone
     letsPlay: "Let's play",
-    coming: 'The first target is coming…',
+    coming: 'The party leader starts when everyone is ready',
     points: (n: number) => `${n} points`,
     targetTime: (time: string) => `Target ${time}`,
     youDidNotStart: 'You did not start',
@@ -69,7 +69,7 @@ export const TEXT = texts(
     tooLate: 'متأخر جدًا',
     rounds: (n) => arCount(n, 'جولة واحدة', 'جولتان', 'جولات', 'جولة'),
     how: 'طريقة اللعب',
-    firstIn: (s) => `الهدف الأول خلال ${s}…`,
+    leaderStarts: 'جاهزون؟ قائد الحفلة يبدأ اللعبة',
     stopAt: 'توقّف عند',
     note: 'الأخضر للبدء، والأحمر للتوقف. عُدّ في رأسك!',
     perfect: 'مثالي!',
@@ -77,7 +77,7 @@ export const TEXT = texts(
     exactly: (time) => ` توقّف عند ${time} بالضبط`,
     target: 'الهدف: ',
     letsPlay: 'لنلعب',
-    coming: 'الهدف الأول قادم…',
+    coming: 'يبدأ قائد الحفلة عندما يجهز الجميع',
     points: (n) => arCount(n, 'نقطة واحدة', 'نقطتان', 'نقاط', 'نقطة'),
     targetTime: (time) => `الهدف ${time}`,
     youDidNotStart: 'لم تبدأ',
@@ -180,7 +180,7 @@ export function StopwatchTv({ view, secondsLeft, players }: TvScreenProps<Stopwa
               <li key={line}>{line}</li>
             ))}
           </ol>
-          {secondsLeft !== null && <p className="sw-soon">{t.firstIn(secondsLeft)}</p>}
+          <p className="sw-soon">{t.leaderStarts}</p>
         </section>
       </main>
     );

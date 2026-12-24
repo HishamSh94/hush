@@ -23,7 +23,7 @@ export const TEXT = texts(
     hard: 'Hard',
     questions: (n: number) => `${n} questions`,
     how: 'How to play',
-    firstIn: (s: number) => `First question in ${s}…`,
+    leaderStarts: 'Ready? The party leader starts the game',
     question: (n: number, of: number) => `Question ${n} of ${of}`,
     scoreboard: 'Scoreboard',
     nextHint: 'The party leader taps Next to continue',
@@ -32,7 +32,7 @@ export const TEXT = texts(
     getReady: 'Get ready…',
     picked: (n: number) => `${n} picked this`,
     letsPlay: "Let's play",
-    coming: 'The first question is coming…',
+    coming: 'The party leader starts when everyone is ready',
     after: (n: number, of: number) => `After question ${n} of ${of}`,
     place: (place: number) => `You're ${['', '1st', '2nd', '3rd'][place] ?? `${place}th`}`,
     points: (n: number) => `${n.toLocaleString('en')} points`,
@@ -61,7 +61,7 @@ export const TEXT = texts(
     hard: 'صعب',
     questions: (n) => arCount(n, 'سؤال واحد', 'سؤالان', 'أسئلة', 'سؤالًا'),
     how: 'طريقة اللعب',
-    firstIn: (s) => `السؤال الأول خلال ${s}…`,
+    leaderStarts: 'جاهزون؟ قائد الحفلة يبدأ اللعبة',
     question: (n, of) => `السؤال ${n} من ${of}`,
     scoreboard: 'النتائج',
     nextHint: 'يضغط قائد الحفلة "التالي" للمتابعة',
@@ -70,7 +70,7 @@ export const TEXT = texts(
     getReady: 'استعد…',
     picked: (n) => `اختارها ${n}`,
     letsPlay: 'لنلعب',
-    coming: 'السؤال الأول قادم…',
+    coming: 'يبدأ قائد الحفلة عندما يجهز الجميع',
     after: (n, of) => `بعد السؤال ${n} من ${of}`,
     place: (place) => `أنت في المركز ${['', 'الأول', 'الثاني', 'الثالث', 'الرابع', 'الخامس', 'السادس', 'السابع', 'الثامن', 'التاسع', 'العاشر'][place] ?? place}`,
     points: (n) => arCount(n, 'نقطة واحدة', 'نقطتان', 'نقاط', 'نقطة'),
@@ -108,7 +108,7 @@ export function QuickQuizTv({ view, secondsLeft, players }: TvScreenProps<QuizVi
               <li key={line}>{line}</li>
             ))}
           </ol>
-          {secondsLeft !== null && <p className="qq-note">{t.firstIn(secondsLeft)}</p>}
+          <p className="qq-note">{t.leaderStarts}</p>
         </section>
       </main>
     );

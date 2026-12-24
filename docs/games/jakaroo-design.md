@@ -53,7 +53,7 @@ The party leader picks these in the game options:
 - **The mode follows the number of players:** 1 player = 1 v Computer, 2 = 1 v 1, 4 = 2 v 2,
   3 = 2 v 2 with the computer as the fourth player.
 - **Start of the game:** each player picks a colour on their phone, and in 2 v 2 also a team (two per
-  team). The leader taps Start when everyone has chosen; after 45 seconds anyone who hasn't chosen gets
+  team). No timer: the leader taps Start (or Start now) when ready; anyone who hasn't chosen gets
   a free colour and team. Team 1 sits on two opposite arms, Team 2 on the other two.
 - 2 v 2 needs 4 players, so on the free plan (2 players) a room plays 1 v 1 or 1 v Computer;
   2 v 2 needs a Hush Pro player in the room (docs/DECISIONS.md #22).

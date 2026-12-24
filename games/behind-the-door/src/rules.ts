@@ -11,7 +11,6 @@ import {
   CLUE_POINTS,
   CLUE_SECONDS,
   DOUBLE_MISS,
-  INTRO_SECONDS,
   LAST_CLUE_SECONDS,
   PICK_SECONDS,
   REVEAL_SECONDS,
@@ -110,7 +109,7 @@ export const behindTheDoor: GameRules = {
     function intro(ctx: GameContext) {
       stage = 'intro';
       stageAt = ctx.now();
-      ctx.setPhase('intro', INTRO_SECONDS);
+      ctx.setPhase('intro'); // no timer: the leader starts the game
       ctx.setView({ stage: 'intro', total, clues: clueCount, teams: teams(ctx) } satisfies DoorView);
     }
 
@@ -352,8 +351,7 @@ export const behindTheDoor: GameRules = {
       },
 
       onPhaseEnd(ctx, phase) {
-        if (phase === 'intro') newRound(ctx);
-        else if (phase === 'secret') nextClue(ctx);
+        if (phase === 'secret') nextClue(ctx);
         else if (phase === 'clue') {
           if (shown < clueCount) return nextClue(ctx);
           // The last clue is over. Someone still choosing gets the rest of their 6 seconds.

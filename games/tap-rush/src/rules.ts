@@ -17,7 +17,6 @@ import {
   FLASH_MAX_SECONDS,
   FLASH_MIN_SECONDS,
   GO_SECONDS,
-  INTRO_SECONDS,
   MIN_TAP_GAP_MS,
   RACE_SECONDS,
   RESULT_SECONDS,
@@ -315,12 +314,12 @@ export const tapRush: GameRules = {
 
     return {
       start(ctx) {
-        ctx.setPhase('intro', INTRO_SECONDS);
+        ctx.setPhase('intro'); // no timer: the leader starts the game
         ctx.setView({ stage: 'intro', total } satisfies TapRushView);
       },
 
       onPhaseEnd(ctx, phase) {
-        if (phase === 'intro' || phase === 'result') next(ctx);
+        if (phase === 'result') next(ctx);
         else if (phase === 'announce') play(ctx);
         else if (phase === 'signal') {
           step++;

@@ -155,10 +155,12 @@ export function ClueCardPhone({ view, privateView, me, isLeader, send, secondsLe
             ))}
           </ol>
         </div>
-        {isLeader && (
+        {isLeader ? (
           <button className="button cc-big-button" onClick={() => say({ next: true })}>
             {t.letsPlay}
           </button>
+        ) : (
+          <p className="hint">{t.waitStart}</p>
         )}
       </div>
     );

@@ -21,7 +21,7 @@ export const TEXT = texts(
     modeClose: "The Imposter gets a similar word, and doesn't even know it!",
     rounds: (n: number) => (n === 1 ? '1 round' : `${n} rounds`),
     round: (r: number, total: number) => `Round ${r} of ${total}`,
-    firstIn: (s: number) => `First round in ${s}…`,
+    leaderStarts: 'Ready? The party leader starts the game',
     checkPhone: 'Check your word on your phone, secretly!',
     starts: (name: string) => `${name} gives the first hint`,
     category: 'Category',
@@ -58,7 +58,7 @@ export const TEXT = texts(
     modeClose: 'الدخيل يحصل على كلمة قريبة، ولا يعرف حتى أنه الدخيل!',
     rounds: (n) => arCount(n, 'جولة واحدة', 'جولتان', 'جولات', 'جولة'),
     round: (r, total) => `الجولة ${r} من ${total}`,
-    firstIn: (s) => `الجولة الأولى بعد ${s}…`,
+    leaderStarts: 'جاهزون؟ قائد الحفلة يبدأ اللعبة',
     checkPhone: 'شاهد كلمتك على هاتفك، بالسر!',
     starts: (name) => `${name} يبدأ بأول تلميح`,
     category: 'الفئة',
@@ -109,7 +109,7 @@ export function ImposterTv({ view, secondsLeft, players }: TvScreenProps<Imposte
             ))}
           </ol>
           <p className="im-mode">{view.mode === 'none' ? t.modeNone : t.modeClose}</p>
-          {secondsLeft !== null && <p className="im-soon">{t.firstIn(secondsLeft)}</p>}
+          <p className="im-soon">{t.leaderStarts}</p>
         </section>
       </main>
     );

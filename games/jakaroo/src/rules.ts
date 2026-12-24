@@ -23,7 +23,6 @@ import { marbleName, moveLabel } from './labels.ts';
 import {
   CPU_SECONDS,
   OVER_SECONDS,
-  SETUP_SECONDS,
   TURN_SECONDS,
   type JakarooPrivate,
   type JakarooView,
@@ -334,13 +333,12 @@ export const jakaroo: GameRules = {
     return {
       start(ctx) {
         chooseMode(ctx);
-        ctx.setPhase('setup', SETUP_SECONDS);
+        ctx.setPhase('setup'); // no timer: the leader starts the game
         showSetup(ctx);
       },
 
       onPhaseEnd(ctx, phase) {
-        if (phase === 'setup') begin(ctx);
-        else if (phase === 'turn' || phase === 'cpu') autoPlay(ctx);
+        if (phase === 'turn' || phase === 'cpu') autoPlay(ctx);
         else if (phase === 'over') ctx.endGame({ computerWon });
       },
 
@@ -355,7 +353,8 @@ export const jakaroo: GameRules = {
             if (!taken) choices.set(playerId, { ...mine, tone: input.tone });
           } else if ((input.team === 0 || input.team === 1) && needsTeam()) {
             if (mine.team !== input.team && teamCount(input.team) < 2) choices.set(playerId, { ...mine, team: input.team });
-          } else if (input.start === true && playerId === ctx.leaderId() && setupReady(ctx)) {
+          } else if (input.start === true && playerId === ctx.leaderId()) {
+            // Anyone who hasn't chosen gets a free colour, so one sleeping phone never holds up the room.
             return begin(ctx);
           } else return;
           showSetup(ctx);

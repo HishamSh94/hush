@@ -11,6 +11,16 @@
 .hd-g7 { background: repeating-linear-gradient(135deg, var(--coral) 0 0.7vh, var(--ink) 0.7vh 1vh); }
 .hd-g8 { background: repeating-linear-gradient(135deg, var(--yellow) 0 0.7vh, var(--ink) 0.7vh 1vh); }
 
+/* ---------- How to play ---------- */
+.hd-how { max-width: 88vw; padding: 4vh 5vh; border-radius: 4vh; background: var(--paper); text-align: start; }
+.hd-how .tag { font-size: 2.8vh; padding: 0.8vh 2.4vh; }
+.hd-how h1 { margin: 2vh 0 1.5vh; font-size: 6vh; line-height: 1.1; }
+.hd-how ol { margin: 0 0 2vh; padding-inline-start: 4vh; display: grid; gap: 1.2vh; font-size: 3.4vh; font-weight: 700; }
+.hd-how p { margin: 0; font-size: 3.4vh; font-weight: 700; color: var(--ink-soft); }
+.hd-phone-how { padding: 16px 18px; border-radius: 22px; background: var(--paper); text-align: start; }
+.hd-phone-how h2 { margin: 0 0 8px; font-size: 20px; }
+.hd-phone-how ol { margin: 0; padding-inline-start: 20px; display: grid; gap: 6px; font-weight: 600; }
+
 /* ---------- TV ---------- */
 /* The board fills the screen: 11 tracks each way, the corners 1.35 times a normal space
    (CORNER in Tv.tsx uses the same number to place the pins). */

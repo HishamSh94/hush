@@ -4,7 +4,6 @@
 export type ImposterMode = 'none' | 'close';
 export type Dir = 'ltr' | 'rtl';
 
-export const INTRO_SECONDS = 20;
 /** Everyone looks at their word (secretly). */
 export const WORD_SECONDS = 10;
 /** Each hint. */

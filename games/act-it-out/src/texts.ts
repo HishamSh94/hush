@@ -51,6 +51,7 @@ export const TEXT = texts(
       `Everyone acts ${rounds === 1 ? 'once' : rounds === 2 ? 'twice' : `${rounds} times`} · ${seconds} seconds a turn`,
     letsPlay: "Let's play",
     soon: 'Look at the TV: how to play',
+    leaderStarts: 'Ready? The party leader starts the game',
     // Get ready
     actsNext: 'acts next',
     stage: 'Come to the front! Tap Start on your phone when you are ready',
@@ -130,6 +131,7 @@ export const TEXT = texts(
       `كل لاعب يمثّل ${rounds === 1 ? 'مرة واحدة' : rounds === 2 ? 'مرتين' : `${rounds} مرات`} · ${seconds} ثانية لكل دور`,
     letsPlay: 'هيا نلعب',
     soon: 'انظر إلى التلفاز: طريقة اللعب',
+    leaderStarts: 'جاهزون؟ قائد الحفلة يبدأ اللعبة',
     actsNext: 'يمثّل الآن',
     stage: 'تفضّل إلى الأمام! اضغط «ابدأ» على هاتفك عندما تجهز',
     yourTurn: 'دورك في التمثيل!',

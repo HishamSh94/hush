@@ -5,7 +5,6 @@ export type TeamId = 'coral' | 'teal';
 export const TEAM_IDS: readonly TeamId[] = ['coral', 'teal'];
 
 // ---------- Timing (seconds) ----------
-export const INTRO_SECONDS = 20;
 /** Read your secret clue, and decide about the double door. */
 export const SECRET_SECONDS = 10;
 /** Each clue stays the newest one this long; the last one a little longer. */

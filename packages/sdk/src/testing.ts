@@ -7,7 +7,7 @@
 //   expect(t.score('Ali')).toBe(100);
 
 import type { PhaseInfo } from '@hush/shared';
-import { GameSession, resolveOptions, type GameEndResult, type GamePlayer, type GameRules } from './game.ts';
+import { GameSession, TAP_GUARD_MS, resolveOptions, type GameEndResult, type GamePlayer, type GameRules } from './game.ts';
 
 interface Timer {
   at: number;
@@ -23,6 +23,8 @@ export interface TestGame {
   input(playerId: string, data: unknown): void;
   /** Move the fake clock forward, firing any timers that come due, in order. */
   advance(ms: number): void;
+  /** The leader has read the how-to-play and presses "Let's play" (it has no timer). */
+  letsPlay(): void;
   /** Remove a player (left the room for good). */
   leave(playerId: string): void;
   now(): number;
@@ -81,6 +83,10 @@ export function testGame(
         next.fn();
       }
       clock = until;
+    },
+    letsPlay() {
+      result.advance(TAP_GUARD_MS + 100); // a tap right as the rules appear is ignored
+      result.input(players[0]!.id, { next: true });
     },
     leave(playerId) {
       const index = players.findIndex((p) => p.id === playerId);

@@ -14,6 +14,7 @@ const dice = (...rolls: [keyof typeof D, keyof typeof D][]) => rolls.flatMap(([a
 function game(rolls: number[], names = ['Ali', 'Sara'], options: Record<string, string> = {}) {
   const t = testGame(hushDeals, names, { random: [...START, ...rolls], options });
   t.start();
+  t.letsPlay();
   return t;
 }
 const view = (t: ReturnType<typeof game>) => t.view<DealsView>();
@@ -21,6 +22,21 @@ const player = (t: ReturnType<typeof game>, id: string) => view(t).players.find(
 const deed = (t: ReturnType<typeof game>, space: number) => view(t).deeds.find((d) => d.space === space);
 
 describe('Hush Deals', () => {
+  it('shows how to play until the leader starts; the time limit only starts then', () => {
+    const t = testGame(hushDeals, ['Ali', 'Sara', 'Omar'], { options: { time: '30', money: 'more' } });
+    t.start();
+    expect(t.view()).toEqual({ stage: 'intro', cash: START_CASH.more, minutes: 30 });
+    t.input('Ali', { next: true }); // a ghost tap from starting the game
+    t.advance(40 * 60_000);
+    t.input('Sara', { next: true }); // not the leader
+    t.input('Sara', { roll: true });
+    expect(t.view().stage).toBe('intro');
+    t.leave('Omar'); // left while reading: not in the game
+    t.input('Ali', { next: true });
+    expect(view(t)).toMatchObject({ stage: 'play', step: 'roll', minutesLeft: 30 });
+    expect(view(t).players.map((p) => p.name)).toEqual(['Ali', 'Sara']);
+  });
+
   it('starts everyone at Downtown with the starting money', () => {
     const t = game([]);
     expect(view(t).players.map((p) => [p.cash, p.pos])).toEqual([
@@ -220,6 +236,7 @@ describe('Hush Deals', () => {
     const random = Array.from({ length: 40_000 }, () => ((seed = (seed * 48271) % 2147483647) / 2147483647));
     const t = testGame(hushDeals, ['Ali', 'Sara', 'Omar', 'Lina'], { random });
     t.start();
+    t.letsPlay();
     for (let minute = 0; minute < 600 && !t.ended(); minute++) {
       t.advance(60_000);
       const v = view(t);
@@ -241,6 +258,7 @@ describe('Hush Deals', () => {
       const names = ['Ali', 'Sara', 'Omar', 'Lina'];
       const t = testGame(hushDeals, names, { random });
       t.start();
+      t.letsPlay();
       let built = 0;
       let traded = 0;
       for (let tick = 0; tick < 20_000 && !t.ended(); tick++) {

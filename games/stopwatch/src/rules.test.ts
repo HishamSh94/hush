@@ -23,7 +23,9 @@ describe('Stopwatch Challenge', () => {
     expect(t.view()).toMatchObject({ stage: 'intro', total: 5 });
     t.input('Sara', { next: true }); // not the leader: ignored
     expect(t.view().stage).toBe('intro');
-    t.advance(20_000);
+    t.advance(600_000); // no timer: the rules stay until the leader starts
+    expect(t.view().stage).toBe('intro');
+    t.letsPlay();
     expect(t.view()).toMatchObject({ stage: 'play', round: 1, total: 5, target: TARGET });
     expect(t.phase().endsAt).toBe(0); // hidden: nothing to count with
     expect(t.privateView('Sara')).toEqual({ round: 1, state: 'waiting' });

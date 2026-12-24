@@ -15,6 +15,7 @@ const view = (t: TestGame) => t.view<DealsView>();
 function game(names: string[], computers: string, seed = 1, options: Record<string, string> = {}) {
   const t = testGame(hushDeals, names, { random: numbers(seed), options: { computers, ...options } });
   t.start();
+  t.letsPlay();
   return t;
 }
 const own = (owner: string, ...spaces: number[]): [number, Owned][] => spaces.map((i) => [i, { owner, floors: 0, loan: false }]);

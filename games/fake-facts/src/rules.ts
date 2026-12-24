@@ -11,7 +11,6 @@ import { PROMPT_FILES, directionOf, fitsLanguage, type Language, type Prompt } f
 import {
   FAKE_MAX,
   FOOL_POINTS,
-  INTRO_SECONDS,
   REVEAL_SECONDS,
   SCORES_MAX_SECONDS,
   TRUTH_POINTS,
@@ -274,7 +273,7 @@ export const fakeFacts: GameRules = {
       start(ctx) {
         prompts = pick(ctx, pool, rounds);
         remember(ctx);
-        ctx.setPhase('intro', INTRO_SECONDS);
+        ctx.setPhase('intro'); // no timer: the leader starts the game
         ctx.setView({ stage: 'intro', title: PROMPT_FILES[language].title, total: prompts.length, doubleLast, dir } satisfies FactsView);
       },
 

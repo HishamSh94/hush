@@ -298,6 +298,9 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
 - [x] Hush Deals cards (owner 2026-12-22): the Wasta and Souq piles sit in the middle of the board; a drawn card
       flies out big in the middle of the TV (and shows on every phone) for 5 s after the piece arrives, then it happens
 - [x] Hush Deals computer players (2026-12-24): play alone, or add 1-3 (6 players in all); they buy, bid, build, borrow and make deals (games/hush-deals/src/bot.ts)
+- [x] Rules screens (owner 2026-12-24): no time limit in any game, the party leader starts; Hush Deals has a rules screen too (TV and
+      phones); Jakaroo's setup also waits, and the leader can start before everyone has chosen
+- [ ] Owner reads the Arabic: Hush Deals rules (games/hush-deals/src/Intro.tsx), "جاهزون؟ قائد الحفلة يبدأ اللعبة", Jakaroo's "ابدأ الآن"
 - [ ] Owner tries Hush Deals against the computer: too strong or weak? too fast or slow? Arabic: لاعبون من الكمبيوتر؟ / تلعب وحدك؟ ينضم إليك واحد / الكمبيوتر يلعب…
 - [ ] Hush Deals later: the classic details left out (see the design file), moving pieces step by step
 - [ ] Lawyer: Hush Deals uses the classic property-game rules with our own names and look: fine to sell? (before Hush Pro)

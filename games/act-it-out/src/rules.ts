@@ -9,7 +9,6 @@ import { TITLE_FILES, type Language, type TitleEntry } from './titles.ts';
 import {
   EASY_POINTS,
   HARD_POINTS,
-  INTRO_SECONDS,
   MIN_FOR_TEAMS,
   MIN_TEAM,
   READY_SECONDS,
@@ -128,7 +127,7 @@ export const actItOut: GameRules = {
 
     function intro(ctx: GameContext) {
       total = rounds * (teamsMode ? 2 * Math.max(members.coral.length, members.teal.length) : order.length);
-      ctx.setPhase('intro', INTRO_SECONDS);
+      ctx.setPhase('intro'); // no timer: the leader starts the game
       ctx.setView({ stage: 'intro', teams: teams(), rounds, seconds, twists } satisfies ActView);
     }
 

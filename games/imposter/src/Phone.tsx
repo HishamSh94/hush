@@ -11,7 +11,7 @@ import './imposter.css';
 const TEXT = texts(
   {
     letsPlay: "Let's play",
-    watchTv: 'Watch the TV: the game starts soon…',
+    watchTv: 'Read the rules on the TV. The party leader starts when everyone is ready',
     hold: 'Hold to see your word',
     holdImposter: 'Hold to see your role',
     yourWord: 'Your word',
@@ -38,7 +38,7 @@ const TEXT = texts(
   },
   {
     letsPlay: 'هيا نلعب',
-    watchTv: 'تابع التلفاز: تبدأ اللعبة بعد قليل…',
+    watchTv: 'اقرأ القواعد على التلفاز. يبدأ قائد الحفلة عندما يجهز الجميع',
     hold: 'اضغط مطوّلًا لترى كلمتك',
     holdImposter: 'اضغط مطوّلًا لترى دورك',
     yourWord: 'كلمتك',

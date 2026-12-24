@@ -36,6 +36,7 @@ Wadi Rum, Dead Sea) · Electricity and Water bills · Floors (up to 4) and a Tow
 - Option: starting money 1,500 or 2,000.
 
 ## Timers (so a sleeping phone never stops the game)
+How to play (TV and phones): no timer, the party leader starts the game; the time limit starts then.
 Roll 30 s (then rolled for you) · Buy 25 s (then auction) · Auction 12 s · After moving 40 s (then the turn
 ends) · Debt 60 s (then the referee sells and borrows for you, or you are out) · Deal answer 30 s (then no).
 

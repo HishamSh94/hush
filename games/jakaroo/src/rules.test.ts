@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { testGame, type TestGame } from '@hush/sdk/testing';
 import { HOME, isSafe } from './engine.ts';
 import { jakaroo } from './rules.ts';
-import { SETUP_SECONDS, TURN_SECONDS, type JakarooPrivate, type JakarooView } from './types.ts';
+import { TURN_SECONDS, type JakarooPrivate, type JakarooView } from './types.ts';
 
 /** A repeatable "random" list so shuffles differ but tests stay the same every run. */
 const RANDOM = Array.from({ length: 997 }, (_, i) => ((i * 7919) % 997) / 997);
@@ -42,9 +42,11 @@ describe('Jakaroo setup', () => {
     t.input('Omar', { team: 0 }); // full
     expect(mine(t, 'Omar')).toMatchObject({ team: null });
     t.input('Omar', { team: 1 });
-    t.input('Ali', { start: true }); // Lina has no team yet
+    expect(view(t)).toMatchObject({ ready: false }); // Lina has no team yet
+    t.advance(600_000); // no timer: it waits for the leader
     expect(view(t).stage).toBe('setup');
     t.input('Lina', { team: 1 });
+    expect(view(t)).toMatchObject({ ready: true });
     t.input('Sara', { start: true }); // not the leader
     expect(view(t).stage).toBe('setup');
     t.input('Ali', { start: true });
@@ -60,10 +62,10 @@ describe('Jakaroo setup', () => {
     expect(v.seats.every((s) => s.cards === 4 && s.marbles.every((m) => m === HOME))).toBe(true);
   });
 
-  it('after the setup time, everyone gets a free colour and team; the computer fills a 2 v 2', () => {
+  it('the leader can start early: whoever has not chosen gets a free colour and team; the computer fills a 2 v 2', () => {
     const t = start(['Ali', 'Sara', 'Omar']);
     t.input('Ali', { tone: 'coral' });
-    t.advance(45_000);
+    t.input('Ali', { start: true });
     const v = view(t);
     if (v.stage !== 'play') throw new Error('not playing');
     expect(v.seats).toHaveLength(4);
@@ -164,14 +166,14 @@ describe('Jakaroo turns', () => {
 describe('Jakaroo full games (the timer plays every turn)', () => {
   it('1 v Computer finishes, and a team ends with all marbles in Safe', () => {
     const t = start(['Ali']);
-    t.advance(45_000);
+    t.input('Ali', { start: true });
     expect(playOut(t)).toBe(true);
     expect(t.crash).toBeUndefined();
   });
 
   it('2 v 2 finishes; a short game too', () => {
     const t = start(['Ali', 'Sara', 'Omar', 'Lina']);
-    t.advance(45_000);
+    t.input('Ali', { start: true });
     let winner: string | null = null;
     for (let i = 0; i < 3000 && !t.ended(); i++) {
       const v = view(t);
@@ -186,13 +188,13 @@ describe('Jakaroo full games (the timer plays every turn)', () => {
     expect(t.score(winner!)).toBeGreaterThanOrEqual(100);
 
     const short = start(['Ali', 'Sara'], 'short');
-    short.advance(45_000);
+    short.input('Ali', { start: true });
     expect(playOut(short)).toBe(true);
   });
 
   it('a player who leaves is played by the computer', () => {
     const t = start(['Ali', 'Sara']);
-    t.advance(45_000);
+    t.input('Ali', { start: true });
     t.leave('Sara');
     const v = view(t);
     if (v.stage !== 'play') throw new Error('not playing');
@@ -206,7 +208,7 @@ describe('Jakaroo: someone leaves', () => {
     const t = start(['Ali', 'Sara', 'Omar', 'Lina']);
     t.leave('Lina');
     expect(view(t)).toMatchObject({ stage: 'setup', mode: '2v2', computer: true });
-    t.advance(SETUP_SECONDS * 1000);
+    t.input('Ali', { start: true });
     expect(t.crash).toBeUndefined();
     const v = view(t);
     if (v.stage !== 'play') throw new Error('not playing');
@@ -215,13 +217,14 @@ describe('Jakaroo: someone leaves', () => {
     const two = start(['Ali', 'Sara']);
     two.leave('Sara');
     expect(view(two)).toMatchObject({ mode: 'cpu', computer: true });
-    two.advance(SETUP_SECONDS * 1000);
+    two.input('Ali', { start: true });
     expect(playOut(two)).toBe(true);
     expect(two.crash).toBeUndefined();
   });
 
   it('on the winner screen: the winner stays on the TV', () => {
     const t = start(['Ali', 'Sara']);
+    t.input('Ali', { start: true });
     for (let i = 0; i < 20_000 && view(t).stage !== 'over'; i++) t.advance(1000);
     expect(view(t).stage).toBe('over');
     t.leave('Sara');
@@ -232,7 +235,7 @@ describe('Jakaroo: someone leaves', () => {
 describe('Jakaroo deals', () => {
   it('one deck lasts three deals: 4, 4, then 5 cards each; each deal starts with the next player', () => {
     const t = start(['Ali', 'Sara', 'Omar', 'Lina']);
-    t.advance(SETUP_SECONDS * 1000); // everyone gets a colour and team
+    t.input('Ali', { start: true }); // everyone gets a colour and team
     const sizes: number[] = [];
     const starters: number[] = [];
     let seen = 0;
@@ -255,7 +258,7 @@ describe('Jakaroo deals', () => {
     for (let k = 0; k < 12; k++) {
       const t = testGame(jakaroo, ['Ali', 'Sara'], { options: { length: 'normal' }, random: RANDOM.slice(k * 37) });
       t.start();
-      t.advance(SETUP_SECONDS * 1000);
+      t.input('Ali', { start: true });
       const v = view(t);
       if (v.stage === 'play') firsts.add(v.turn);
     }

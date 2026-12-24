@@ -40,7 +40,9 @@ describe('Tap Rush', () => {
     const t = testGame(tapRush, ['Ali', 'Sara']);
     t.start();
     expect(t.view()).toMatchObject({ stage: 'intro', total: 5 });
-    t.advance(20_000);
+    t.advance(600_000); // no timer: the rules stay until the leader starts
+    expect(t.view().stage).toBe('intro');
+    t.letsPlay();
     expect(t.view()).toMatchObject({ stage: 'announce', round: 1, challenge: 'go' });
     t.advance(4_000);
     expect(t.view()).toMatchObject({ stage: 'play', challenge: 'go', signal: '' });

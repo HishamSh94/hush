@@ -3,7 +3,7 @@
 // A turn: roll -> move -> buy or auction / pay rent / draw a card -> build, loan, trade -> end turn.
 // Every step has a timer; when it runs out the referee does the safe thing, so a sleeping phone never
 // stops the game.
-import type { GameContext, GameRules } from '@hush/sdk/game';
+import { TAP_GUARD_MS, type GameContext, type GameRules } from '@hush/sdk/game';
 import { CARDS, JAM, JAM_FINE, SALARY, SPACES, START_CASH, TOWER, ownable, type Deck } from './board.ts';
 import { bidLimit, decide, type BotState } from './bot.ts';
 import {
@@ -39,6 +39,7 @@ import {
   TRADE_SECONDS,
   type DealEvent,
   type DealsInput,
+  type DealsIntro,
   type DealsView,
   type Step,
   type TradeOffer,
@@ -114,6 +115,8 @@ export const hushDeals: GameRules = {
     /** The last event before the current turn began (the TV shows this turn's news until the turn ends). */
     let turnFrom = 0;
     let endsAt = 0;
+    /** When the how-to-play appeared. */
+    let introAt = 0;
     let over = false;
     let winner: string | null = null;
 
@@ -675,25 +678,32 @@ export const hushDeals: GameRules = {
       }
     }
 
+    /** Everyone in the room now takes part; the time limit starts here, not while they read the rules. */
+    function begin(ctx: GameContext) {
+      players = [...ctx.players()]
+        .sort((a, b) => a.seat - b.seat)
+        .map((p) => ({ id: p.id, name: p.name, seat: p.seat, cpu: false, cash: startCash, pos: 0, jam: -1, free: [], out: false }));
+      if (!players.length) return ctx.endGame();
+      const extra = Math.min(players.length === 1 ? Math.max(1, computers) : computers, hushDealsInfo.maxPlayers - players.length);
+      for (let n = 1; n <= extra; n++) {
+        let seat = 1;
+        while (players.some((p) => p.seat === seat)) seat++;
+        const name = extra === 1 ? CPU_NAME[language] : `${CPU_NAME[language]} ${n}`;
+        players.push({ id: `cpu${n}`, name, seat, cpu: true, cash: startCash, pos: 0, jam: -1, free: [], out: false });
+      }
+      if (extra) ctx.every(300, () => cpuBids(ctx));
+      decks.wasta = shuffle(CARDS.wasta.map((_, i) => i), ctx);
+      decks.souq = shuffle(CARDS.souq.map((_, i) => i), ctx);
+      turn = Math.floor(ctx.random() * players.length);
+      if (limitMinutes) endsAt = ctx.now() + limitMinutes * 60_000;
+      startTurn(ctx);
+    }
+
     return {
       start(ctx) {
-        players = [...ctx.players()]
-          .sort((a, b) => a.seat - b.seat)
-          .map((p) => ({ id: p.id, name: p.name, seat: p.seat, cpu: false, cash: startCash, pos: 0, jam: -1, free: [], out: false }));
-        if (!players.length) return ctx.endGame();
-        const extra = Math.min(players.length === 1 ? Math.max(1, computers) : computers, hushDealsInfo.maxPlayers - players.length);
-        for (let n = 1; n <= extra; n++) {
-          let seat = 1;
-          while (players.some((p) => p.seat === seat)) seat++;
-          const name = extra === 1 ? CPU_NAME[language] : `${CPU_NAME[language]} ${n}`;
-          players.push({ id: `cpu${n}`, name, seat, cpu: true, cash: startCash, pos: 0, jam: -1, free: [], out: false });
-        }
-        if (extra) ctx.every(300, () => cpuBids(ctx));
-        decks.wasta = shuffle(CARDS.wasta.map((_, i) => i), ctx);
-        decks.souq = shuffle(CARDS.souq.map((_, i) => i), ctx);
-        turn = Math.floor(ctx.random() * players.length);
-        if (limitMinutes) endsAt = ctx.now() + limitMinutes * 60_000;
-        startTurn(ctx);
+        introAt = ctx.now();
+        ctx.setPhase('intro'); // no timer: the leader starts the game
+        ctx.setView({ stage: 'intro', cash: startCash, minutes: limitMinutes || null } satisfies DealsIntro);
       },
 
       onPhaseEnd(ctx, phase) {
@@ -723,9 +733,17 @@ export const hushDeals: GameRules = {
         } else if (phase === 'trade') closeTrade(ctx, false);
       },
 
-      onInput: handle,
+      onInput(ctx, playerId, raw) {
+        if (ctx.phase().name !== 'intro') return handle(ctx, playerId, raw);
+        const next = (raw as { next?: unknown } | null)?.next === true;
+        if (next && playerId === ctx.leaderId() && ctx.now() - introAt > TAP_GUARD_MS) begin(ctx);
+      },
 
       onPlayerLeft(ctx, playerId) {
+        if (ctx.phase().name === 'intro') {
+          if (!ctx.players().length) ctx.endGame();
+          return;
+        }
         const p = byId(playerId);
         if (over || !p || p.out) return;
         const wasTurn = cur().id === playerId;

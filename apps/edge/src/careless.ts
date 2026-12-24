@@ -79,6 +79,9 @@ export function playCarelessly(rules: GameRules, seed: number, onStep: (t: TestG
   const t = testGame(rules, NAMES.slice(0, count), { options, random: Array.from({ length: 4000 }, rnd) });
   t.start();
   for (let i = 0; i < 250 && !t.ended() && t.players.length > 0; i++) {
+    // After some careless taps on the rules (no timer), the leader starts the game.
+    if (i === 10 && t.phase().name === 'intro') t.letsPlay();
+    if (i === 25 && t.phase().name === 'setup') t.input(t.players[0]!.id, { start: true });
     const what = rnd();
     const who = t.players[Math.floor(rnd() * t.players.length)]!;
     if (what < 0.012) t.leave(who.id);

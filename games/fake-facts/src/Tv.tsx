@@ -28,7 +28,7 @@ export const TEXT = texts(
     rounds: (n: number) => `${n} rounds`,
     how: 'How to play',
     doubleLast: 'Double points in the last round! ',
-    firstIn: (s: number) => `First fact in ${s}…`,
+    leaderStarts: 'Ready? The party leader starts the game',
     wrote: (n: number, of: number) => `${n} / ${of} wrote`,
     writeNote: 'Write a fake answer on your phone. Make it believable!',
     voted: (n: number, of: number) => `${n} / ${of} voted`,
@@ -42,7 +42,7 @@ export const TEXT = texts(
     nextHint: 'The party leader taps Next to continue',
     // Phone
     letsPlay: "Let's play",
-    coming: 'The first fact is coming…',
+    coming: 'The party leader starts when everyone is ready',
     doublePoints: ' · double points',
     yourFake: 'Your fake answer',
     sent: 'Sent! Waiting for the others…',
@@ -90,7 +90,7 @@ export const TEXT = texts(
     rounds: (n) => arCount(n, 'جولة واحدة', 'جولتان', 'جولات', 'جولة'),
     how: 'طريقة اللعب',
     doubleLast: 'نقاط مضاعفة في الجولة الأخيرة! ',
-    firstIn: (s) => `المعلومة الأولى خلال ${s}…`,
+    leaderStarts: 'جاهزون؟ قائد الحفلة يبدأ اللعبة',
     wrote: (n, of) => `كتب ${n} من ${of}`,
     writeNote: 'اكتب إجابة مزيّفة على هاتفك، واجعلها مقنعة!',
     voted: (n, of) => `صوّت ${n} من ${of}`,
@@ -103,7 +103,7 @@ export const TEXT = texts(
     scoreboard: 'النتائج',
     nextHint: 'يضغط قائد الحفلة "التالي" للمتابعة',
     letsPlay: 'لنلعب',
-    coming: 'المعلومة الأولى قادمة…',
+    coming: 'يبدأ قائد الحفلة عندما يجهز الجميع',
     doublePoints: ' · نقاط مضاعفة',
     yourFake: 'إجابتك المزيّفة',
     sent: 'أُرسلت! ننتظر الآخرين…',
@@ -210,7 +210,7 @@ export function FakeFactsTv({ view, secondsLeft, players }: TvScreenProps<FactsV
           </ol>
           <p className="ff-note">
             {view.doubleLast && t.doubleLast}
-            {secondsLeft !== null && t.firstIn(secondsLeft)}
+            {t.leaderStarts}
           </p>
         </section>
       </main>

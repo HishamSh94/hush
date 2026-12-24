@@ -1,8 +1,7 @@
 // What the Clue Card rules show to the screens, and what phones send.
 
-/** Seconds: how-to-play on the TV (the leader can skip it); "get ready" before a turn (the clue giver taps Start, or it starts by itself);
+/** Seconds: "get ready" before a turn (the clue giver taps Start, or it starts by itself);
  *  the list of the turn's words (the leader can skip it). Turn time is the leader's choice (45/60/90). */
-export const INTRO_SECONDS = 25;
 export const READY_SECONDS = 20;
 export const RECAP_SECONDS = 12;
 /** Points for the team: a word guessed, a buzz (the clue giver said the word). Skipping is free. */

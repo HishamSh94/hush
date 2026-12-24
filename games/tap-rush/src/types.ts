@@ -26,8 +26,6 @@ export const CHALLENGE_INFO: Record<Challenge, { name: string; rule: string }> =
 };
 
 // ---------- Timing (seconds) ----------
-/** How-to-play before the first round (the leader can skip). */
-export const INTRO_SECONDS = 20;
 /** "Next challenge: …" before each round. */
 export const ANNOUNCE_SECONDS = 4;
 /** Round results (the leader can skip). */

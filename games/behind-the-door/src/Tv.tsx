@@ -45,7 +45,7 @@ export function BehindTheDoorTv({ view, secondsLeft, players }: TvScreenProps<Do
               <li key={line}>{line}</li>
             ))}
           </ol>
-          {secondsLeft !== null && <p className="bd-soon">{t.firstIn(secondsLeft)}</p>}
+          <p className="bd-soon">{t.leaderStarts}</p>
         </section>
       </main>
     );

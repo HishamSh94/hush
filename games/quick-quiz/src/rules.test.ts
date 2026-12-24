@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { testGame, type TestGame } from '@hush/sdk/testing';
 import { quickQuiz } from './rules.ts';
 import { CATEGORIES, QUESTION_FILES, questionsFor, type QuestionLevel } from './questions.ts';
-import { ANSWER_SECONDS, INTRO_SECONDS, QUESTIONS_PER_GAME, READ_SECONDS, REVEAL_SECONDS, SCORES_MAX_SECONDS } from './types.ts';
+import { ANSWER_SECONDS, QUESTIONS_PER_GAME, READ_SECONDS, REVEAL_SECONDS, SCORES_MAX_SECONDS } from './types.ts';
 
 const S = 1000;
 
@@ -22,7 +22,7 @@ function rightChoice(t: TestGame): number {
 
 /** From the intro to the first question's answers. */
 function toAnswers(t: TestGame) {
-  t.advance(INTRO_SECONDS * S);
+  t.letsPlay();
   t.advance(READ_SECONDS * S);
   expect(t.view().stage).toBe('answer');
 }
@@ -31,7 +31,7 @@ describe('Quick Quiz', () => {
   it('opens with the category title, then shows the question before the answers', () => {
     const t = play();
     expect(t.view()).toMatchObject({ stage: 'intro', title: 'Football', dir: 'ltr', total: QUESTIONS_PER_GAME });
-    t.advance(INTRO_SECONDS * S);
+    t.letsPlay();
     expect(t.view()).toMatchObject({ stage: 'read', number: 1, total: 10 });
     expect(t.view().answers).toBeUndefined();
     t.advance(READ_SECONDS * S);
@@ -91,7 +91,7 @@ describe('Quick Quiz', () => {
   it('one answer per question; bad inputs and answers outside the answer time are ignored', () => {
     const t = play();
     t.input('Ali', { choice: 0 }); // intro
-    t.advance(INTRO_SECONDS * S);
+    t.letsPlay();
     t.input('Ali', { choice: 0 }); // still reading
     t.advance(READ_SECONDS * S);
     for (const bad of [null, {}, { choice: 4 }, { choice: -1 }, { choice: 1.5 }, { choice: '1' }]) t.input('Ali', bad);
@@ -111,7 +111,7 @@ describe('Quick Quiz', () => {
 
   it('10 different questions with a scoreboard between them, then the game ends', () => {
     const t = play({ language: 'en', category: 'general' });
-    t.advance(INTRO_SECONDS * S);
+    t.letsPlay();
     const seen = new Set<string>();
     for (let n = 1; n <= QUESTIONS_PER_GAME; n++) {
       expect(t.view()).toMatchObject({ stage: 'read', number: n });
@@ -172,7 +172,7 @@ describe('Quick Quiz', () => {
     for (const n of [15, 20]) {
       const t = play({ language: 'ar', category: 'football', questions: String(n) });
       expect(t.view()).toMatchObject({ stage: 'intro', total: n });
-      t.advance(INTRO_SECONDS * S);
+      t.letsPlay();
       const seen = new Set<string>();
       for (let i = 1; i <= n; i++) {
         expect(t.view()).toMatchObject({ stage: 'read', number: i, total: n });
@@ -193,7 +193,7 @@ describe('Quick Quiz', () => {
     const askedIn = (questions: string) => {
       const t = testGame(quickQuiz, ['Ali'], { options: { language: 'en', category: 'football', questions }, memory, random: [0.3, 0.7, 0.1, 0.9, 0.5] });
       t.start();
-      t.advance(INTRO_SECONDS * S);
+      t.letsPlay();
       const seen: string[] = [];
       while (!t.ended()) {
         seen.push(t.view().question);
@@ -221,7 +221,7 @@ describe('Quick Quiz', () => {
     for (const level of ['easy', 'hard'] as const) {
       const t = testGame(quickQuiz, ['Ali'], { options: { language: 'en', category: 'mix', level, questions: '20' } });
       t.start();
-      t.advance(INTRO_SECONDS * S);
+      t.letsPlay();
       let fits = true;
       while (!t.ended()) {
         const levels = levelsOf.get(t.view().question)!;

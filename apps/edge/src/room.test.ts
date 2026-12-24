@@ -97,6 +97,8 @@ describe('Cloudflare room: everyone leaves', () => {
 
     const sara = connect({ role: 'player', name: 'Sara' });
     say(sara, { type: 'start', gameId: 'stopwatch', options: { rounds: '5' } });
+    await flush();
+    say(sara, { type: 'input', data: { next: true } }); // the leader has read the rules
     await wait(30 * 60_000);
     expect(tv.state().phase).toBe('results');
     drop(sara);

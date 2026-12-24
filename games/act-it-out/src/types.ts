@@ -1,8 +1,7 @@
 // What the Act It Out rules show to the screens, and what phones send.
 
-/** Seconds: how-to-play (the leader can skip it), "get ready" (the actor taps Start, or it starts by itself),
+/** Seconds: "get ready" (the actor taps Start, or it starts by itself),
  *  the list after a turn (the leader can skip it). Turn time is the leader's choice. */
-export const INTRO_SECONDS = 25;
 export const READY_SECONDS = 25;
 export const RECAP_SECONDS = 12;
 export const EASY_POINTS = 1;

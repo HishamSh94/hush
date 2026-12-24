@@ -9,8 +9,9 @@ import { seatTone, toneClass } from '@hush/theme';
 import { Avatar } from '@hush/theme/avatar';
 import type { PlayerInfo } from '@hush/shared';
 import { JAM, SPACES, TOWER, ownable, type Space } from './board.ts';
+import { IntroTv } from './Intro.tsx';
 import { cardText, eventText, money, spaceName } from './labels.ts';
-import { DICE_MS, STEP_MS, type DealEvent, type DealsView, type DeedView, type PlayerView } from './types.ts';
+import { DICE_MS, STEP_MS, type DealEvent, type DealsIntro, type DealsView, type DeedView, type PlayerView } from './types.ts';
 import './hushDeals.css';
 
 const TEXT = texts(
@@ -201,7 +202,11 @@ function useWalk(view: DealsView | null, rolling: boolean) {
   return { shown, walking };
 }
 
-export function HushDealsTv({ view, players, secondsLeft }: TvScreenProps<DealsView | null>) {
+export function HushDealsTv({ view, ...rest }: TvScreenProps<DealsView | DealsIntro | null>) {
+  return view?.stage === 'intro' ? <IntroTv view={view} /> : <Board view={view} {...rest} />;
+}
+
+function Board({ view, players, secondsLeft }: TvScreenProps<DealsView | null>) {
   const language = useLanguage();
   const t = useTexts(TEXT);
   const { rolling, faces } = useRolling(view?.rollId);

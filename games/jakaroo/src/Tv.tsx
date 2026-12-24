@@ -32,7 +32,7 @@ export const TEXT = texts(
     noTeam: 'No team yet',
     team: TEAM_NAMES as readonly string[],
     ready: 'Everyone is ready: the party leader can start',
-    startingIn: (s: number) => `Starting in ${s} s`,
+    choosing: 'Everyone picks on their phone, then the party leader starts',
     title: 'Jakaroo',
     wins: (team: string) => `${team} wins!`,
     deal: (n: number, cards: number, starter: string) => `Deal ${n} of 3 · ${cards} cards each · ${starter} started`,
@@ -62,7 +62,7 @@ export const TEXT = texts(
     noTeam: 'بلا فريق بعد',
     team: TEAM_NAMES_AR,
     ready: 'الجميع جاهز: يستطيع قائد الحفلة البدء',
-    startingIn: (s) => `نبدأ خلال ${s} ث`,
+    choosing: 'يختار الجميع من هواتفهم، ثم يبدأ قائد الحفلة',
     title: 'جاكارو',
     wins: (team) => `${team} يفوز!`,
     deal: (n, cards, starter) => `التوزيعة ${n} من 3 · ${cards} أوراق لكل لاعب · بدأ ${starter}`,
@@ -98,11 +98,11 @@ export function JakarooTv({ view, players, secondsLeft }: TvScreenProps<JakarooV
   useSoundCue('bonk', bonkId);
   useSoundCue('fanfare', view?.stage === 'over' ? 'over' : null);
   if (!view) return <div className="jk-tv" />;
-  if (view.stage === 'setup') return <Setup view={view} secondsLeft={secondsLeft} />;
+  if (view.stage === 'setup') return <Setup view={view} />;
   return <Table view={view} players={players} secondsLeft={secondsLeft} />;
 }
 
-function Setup({ view, secondsLeft }: { view: Extract<JakarooView, { stage: 'setup' }>; secondsLeft: number | null }) {
+function Setup({ view }: { view: Extract<JakarooView, { stage: 'setup' }> }) {
   const t = useTexts(TEXT);
   const teams = view.mode === '2v2';
   return (
@@ -133,7 +133,7 @@ function Setup({ view, secondsLeft }: { view: Extract<JakarooView, { stage: 'set
           ))}
         </ul>
         <p className="jk-pick-note">
-          {view.ready ? t.ready : t.startingIn(secondsLeft ?? 0)}
+          {view.ready ? t.ready : t.choosing}
         </p>
       </section>
     </div>

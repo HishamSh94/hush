@@ -10,7 +10,6 @@ import {
   GUESS_SECONDS,
   HINT_MAX,
   HINT_SECONDS,
-  INTRO_SECONDS,
   POINTS,
   REVEAL_SECONDS,
   VOTE_SECONDS,
@@ -286,7 +285,7 @@ export const imposter: GameRules = {
       start(ctx) {
         stage = 'intro';
         stageAt = ctx.now();
-        ctx.setPhase('intro', INTRO_SECONDS);
+        ctx.setPhase('intro'); // no timer: the leader starts the game
         ctx.setView({ stage: 'intro', total, mode } satisfies ImposterView);
         tellAll(ctx);
       },
@@ -330,8 +329,7 @@ export const imposter: GameRules = {
       },
 
       onPhaseEnd(ctx, phase) {
-        if (phase === 'intro') newRound(ctx);
-        else if (phase === 'word') nextHint(ctx, 0);
+        if (phase === 'word') nextHint(ctx, 0);
         else if (phase === 'hint') nextHint(ctx, turnIndex + 1); // no hint in time: skipped
         else if (phase === 'vote') afterVote(ctx);
         else if (phase === 'guess') reveal(ctx);

@@ -9,8 +9,9 @@ import { seatTone, toneClass } from '@hush/theme';
 import { Avatar } from '@hush/theme/avatar';
 import { BILL_TIMES, JAM_FINE, SPACES, TOWER, TRIP_RENT, ownable } from './board.ts';
 import { canBuild, canLoan, canRepay, canSell, canTrade, deedsOf, floorRefund, loanValue, repayCost, type Owned } from './engine.ts';
+import { IntroPhone } from './Intro.tsx';
 import { cardText, eventText, money, spaceName } from './labels.ts';
-import type { DealsInput, DealsView, PlayerView } from './types.ts';
+import type { DealsInput, DealsIntro, DealsView, PlayerView } from './types.ts';
 import './hushDeals.css';
 
 const TEXT = texts(
@@ -201,7 +202,12 @@ const groupClass = (i: number) => {
   return s.kind === 'place' ? `hd-g${s.group}` : s.kind === 'trip' ? 'tone-teal' : 'tone-yellow';
 };
 
-export function HushDealsPhone({ view, me, send, secondsLeft }: PhoneScreenProps<DealsView | null>) {
+export function HushDealsPhone({ view, ...rest }: PhoneScreenProps<DealsView | DealsIntro | null>) {
+  if (view?.stage === 'intro') return <IntroPhone view={view} isLeader={rest.isLeader} say={rest.send} />;
+  return <Game view={view} {...rest} />;
+}
+
+function Game({ view, me, send, secondsLeft }: PhoneScreenProps<DealsView | null>) {
   const t = useTexts(TEXT);
   const language = useLanguage();
   const [tab, setTab] = useState<Tab>('play');

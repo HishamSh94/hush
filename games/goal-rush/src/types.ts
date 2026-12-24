@@ -4,8 +4,6 @@ import type { Tone } from '@hush/theme';
 /** 1 player: against the computer; 2: one against one; 3 or 4: two against two (the computer fills in). */
 export type Mode = '1v1' | '2v2';
 
-/** Seconds of how-to-play before the first kick-off (the leader can skip). */
-export const INTRO_SECONDS = 15;
 /** "3, 2, 1" before the ball comes out, at the start and after the last ball went in. */
 export const SERVE_SECONDS = 2.5;
 /** The winners' screen, before the platform's results. */

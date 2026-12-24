@@ -94,6 +94,7 @@ export function ActItOutTv({ view, secondsLeft, players }: TvScreenProps<ActView
             ))}
           </ol>
           <p className="ai-note">{t.length(view.rounds, view.seconds)}</p>
+          <p className="ai-note">{t.leaderStarts}</p>
         </section>
       </main>
     );

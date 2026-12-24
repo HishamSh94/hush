@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { testGame, type TestGame } from '@hush/sdk/testing';
 import { checkHint, imposter } from './rules.ts';
-import { GUESS_SECONDS, HINT_SECONDS, INTRO_SECONDS, POINTS, VOTE_SECONDS, WORD_SECONDS, type ImposterPrivate, type ImposterView } from './types.ts';
+import { GUESS_SECONDS, HINT_SECONDS, POINTS, VOTE_SECONDS, WORD_SECONDS, type ImposterPrivate, type ImposterView } from './types.ts';
 
 const RANDOM = Array.from({ length: 997 }, (_, i) => ((i * 7919) % 997) / 997);
 const NAMES = ['Ali', 'Sara', 'Omar', 'Lina'];
@@ -9,7 +9,7 @@ const NAMES = ['Ali', 'Sara', 'Omar', 'Lina'];
 function start(options: Record<string, string> = {}, names = NAMES) {
   const t = testGame(imposter, names, { options: { language: 'en', rounds: '3', ...options }, random: RANDOM });
   t.start();
-  t.advance(INTRO_SECONDS * 1000);
+  t.letsPlay();
   return t;
 }
 const view = (t: TestGame) => t.view<ImposterView>();

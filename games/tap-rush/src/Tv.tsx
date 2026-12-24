@@ -27,7 +27,7 @@ export const TEXT = texts(
     round: (n: number, of: number) => `Round ${n} of ${of}`,
     rounds: (n: number) => `${n} rounds`,
     how: 'How to play',
-    firstIn: (s: number) => `First challenge in ${s}…`,
+    leaderStarts: 'Ready? The party leader starts the game',
     next: 'Next challenge',
     countRule: (n: number) => `Tap exactly ${n} times. No more, no less!`,
     wait: 'Wait for it…',
@@ -42,7 +42,7 @@ export const TEXT = texts(
     numberWas: (n: number) => `: the number was ${n}`,
     // Phone
     letsPlay: "Let's play",
-    coming: 'The first challenge is coming…',
+    coming: 'The party leader starts when everyone is ready',
     eyebrow: (n: number, of: number, points: number) => `Round ${n} of ${of} · ${points} points`,
     countRuleShort: (n: number) => `Tap exactly ${n} times!`,
     yourColour: (colour: string) => `Your colour: ${colour}`,
@@ -74,7 +74,7 @@ export const TEXT = texts(
     round: (n, of) => `الجولة ${n} من ${of}`,
     rounds: (n) => arCount(n, 'جولة واحدة', 'جولتان', 'جولات', 'جولة'),
     how: 'طريقة اللعب',
-    firstIn: (s) => `التحدي الأول خلال ${s}…`,
+    leaderStarts: 'جاهزون؟ قائد الحفلة يبدأ اللعبة',
     next: 'التحدي التالي',
     countRule: (n) => `اضغط ${arCount(n, 'مرة واحدة', 'مرتين', 'مرات', 'مرة')} بالضبط. لا أكثر ولا أقل!`,
     wait: 'انتظر…',
@@ -88,7 +88,7 @@ export const TEXT = texts(
     results: (name) => `نتائج ${name}`,
     numberWas: (n) => `: الرقم كان ${n}`,
     letsPlay: 'لنلعب',
-    coming: 'التحدي الأول قادم…',
+    coming: 'يبدأ قائد الحفلة عندما يجهز الجميع',
     eyebrow: (n, of, points) => `الجولة ${n} من ${of} · ${arCount(points, 'نقطة واحدة', 'نقطتان', 'نقاط', 'نقطة')}`,
     countRuleShort: (n) => `اضغط ${arCount(n, 'مرة واحدة', 'مرتين', 'مرات', 'مرة')} بالضبط!`,
     yourColour: (colour) => `لونك: ${colour}`,
@@ -170,7 +170,7 @@ export function TapRushTv({ view, secondsLeft, players }: TvScreenProps<TapRushV
               <li key={line}>{line}</li>
             ))}
           </ul>
-          {secondsLeft !== null && <p className="tr-soon">{t.firstIn(secondsLeft)}</p>}
+          <p className="tr-soon">{t.leaderStarts}</p>
         </section>
       </main>
     );

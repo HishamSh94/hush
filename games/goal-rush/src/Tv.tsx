@@ -40,7 +40,7 @@ export const TEXT = texts(
     ],
     race: (n: number) => `First team to ${n} goals`,
     lives: (n: number) => (n === 1 ? '1 life each' : `${n} lives each`),
-    firstIn: (s: number) => `Kick-off in ${s}…`,
+    leaderStarts: 'Ready? The party leader starts the game',
     teams: TEAM_NAMES as readonly string[],
     vs: 'vs',
     goal: 'GOAL!',
@@ -65,7 +65,7 @@ export const TEXT = texts(
     ],
     race: (n) => `أول فريق يسجّل ${arCount(n, 'هدفًا واحدًا', 'هدفين', 'أهداف', 'هدفًا')}`,
     lives: (n) => arCount(n, 'روح واحدة لكل لاعب', 'روحان لكل لاعب', 'أرواح لكل لاعب', 'روحًا لكل لاعب'),
-    firstIn: (s) => `ضربة البداية بعد ${s}…`,
+    leaderStarts: 'جاهزون؟ قائد الحفلة يبدأ اللعبة',
     teams: TEAM_NAMES_AR as readonly string[],
     vs: 'ضد',
     goal: 'جووول!',
@@ -112,7 +112,7 @@ export function GoalRushTv({ view, secondsLeft, players }: TvScreenProps<GoalRus
             ))}
           </ol>
           <Teams goals={view.goals} avatarOf={avatarOf} />
-          {secondsLeft !== null && <p className="gr-soon">{t.firstIn(secondsLeft)}</p>}
+          <p className="gr-soon">{t.leaderStarts}</p>
         </section>
       </main>
     );

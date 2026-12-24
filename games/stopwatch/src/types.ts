@@ -1,8 +1,6 @@
 // Stopwatch Challenge: what the rules show to the screens, and the scoring.
 // Times are in centiseconds (hundredths of a second): 735 = 7.35 s.
 
-/** How-to-play screen before the first round (the leader can skip it). */
-export const INTRO_SECONDS = 20;
 /** A stopwatch running this long is stopped for you: 25.00 s and 0 points. */
 export const LIMIT_CS = 2500;
 /** The longest a round can last: time to tap START, plus the 25 seconds, plus a little slack. */

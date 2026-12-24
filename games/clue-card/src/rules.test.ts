@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { testGame } from '@hush/sdk/testing';
 import { clueCard } from './rules.ts';
 import { CARD_FILES } from './cards.ts';
-import { INTRO_SECONDS, READY_SECONDS, RECAP_SECONDS } from './types.ts';
+import { READY_SECONDS, RECAP_SECONDS } from './types.ts';
 
 const S = 1000;
 const OPTIONS = { language: 'en', rounds: '1', time: '60' };
@@ -12,7 +12,7 @@ function play(options: Record<string, string> = {}, names = FOUR, memory: Record
   const t = testGame(clueCard, names, { options: { ...OPTIONS, ...options }, memory });
   t.start();
   t.input(names[0]!, { go: true }); // the leader keeps the first split
-  t.advance(INTRO_SECONDS * S);
+  t.letsPlay();
   return t;
 }
 
@@ -39,7 +39,7 @@ describe('Clue Card', () => {
     ]);
     expect(intro.turns).toBe(1);
     expect(intro.teams.map((team: { name: string }) => team.name)).toEqual(['Team Coral', 'Team Teal']);
-    t.advance(INTRO_SECONDS * S);
+    t.letsPlay();
     expect(t.view()).toMatchObject({ stage: 'ready', turn: 1, total: 4, team: 'coral', giver: { id: 'Ali' } });
   });
 
@@ -222,7 +222,7 @@ describe('Clue Card', () => {
       expect(membersOf(t)).toEqual([['Ali', 'Lina'], ['Sara', 'Omar']]);
       t.input('Ali', { go: true });
       expect(t.view().stage).toBe('intro');
-      t.advance(INTRO_SECONDS * S);
+      t.letsPlay();
       expect(t.view()).toMatchObject({ stage: 'ready', giver: { id: 'Ali' } });
       t.input('Ali', { start: true });
       expect(t.privateView('Lina').role).toBe('guess');
@@ -256,7 +256,7 @@ describe('Clue Card', () => {
       t.input('Ali', { rename: 'teal', name: 'Eagles' });
       expect(t.privateView('Ali')).toBeNull(); // the message goes away
       t.input('Ali', { go: true });
-      t.advance(INTRO_SECONDS * S);
+      t.letsPlay();
       expect(t.view().teams.map((x: { name: string }) => x.name)).toEqual(['الصقور', 'Eagles']);
     });
 

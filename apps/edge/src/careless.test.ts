@@ -16,6 +16,9 @@ describe('careless players', () => {
         expect(game.crash, `${at}: ${(game.crash as Error | undefined)?.stack}`).toBeUndefined();
       });
       if (t.ended() || t.players.length === 0 || LEADER_STEPS.includes(t.phase().name)) continue;
+      // Reading the rules has no timer either, but the leader's press always gets the game going.
+      if (t.phase().name === 'intro') t.letsPlay();
+      expect(t.phase().name === 'intro' && !t.ended(), `${where} does not start`).toBe(false);
       // Left alone from here on, the game moves on by itself.
       const before = JSON.stringify([t.phase(), t.view()]);
       t.advance(200_000);

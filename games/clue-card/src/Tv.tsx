@@ -67,6 +67,8 @@ export const TEXT = texts(
     youreOn: "You're on",
     with: 'with ',
     letsPlay: "Let's play",
+    leaderStarts: 'Ready? The party leader starts the game',
+    waitStart: 'The party leader starts when everyone is ready',
     yourTurn: 'Your turn to give clues!',
     giverTips: [
       'A word appears here. Describe it so your team guesses it',
@@ -142,6 +144,8 @@ export const TEXT = texts(
     youreOn: 'أنت في',
     with: 'مع ',
     letsPlay: 'لنلعب',
+    leaderStarts: 'جاهزون؟ قائد الحفلة يبدأ اللعبة',
+    waitStart: 'يبدأ قائد الحفلة عندما يجهز الجميع',
     yourTurn: 'دورك في التلميح!',
     giverTips: [
       'تظهر كلمة هنا. صِفها حتى يخمّنها فريقك',
@@ -267,6 +271,7 @@ export function ClueCardTv({ view, secondsLeft, players }: TvScreenProps<ClueVie
             <p className="cc-note">
               {t.rules(view.turns, view.seconds)}
             </p>
+            <p className="cc-note">{t.leaderStarts}</p>
           </section>
           <TeamPanels teams={view.teams} players={players} />
         </div>

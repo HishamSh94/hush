@@ -7,8 +7,6 @@ export type { Card, Change, MarbleRef, MoveKind } from './engine.ts';
 /** 1 player: against the computer; 2: one against one; 3 or 4: two against two. */
 export type Mode = 'cpu' | '1v1' | '2v2';
 
-/** Seconds to pick colours and teams. */
-export const SETUP_SECONDS = 45;
 /** Seconds per turn; then the server plays for you. */
 export const TURN_SECONDS = 30;
 /** How long the computer "thinks", so everyone can follow its move. */

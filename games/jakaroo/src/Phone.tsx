@@ -4,6 +4,7 @@
 import { useEffect, useState } from 'react';
 import type { PhoneScreenProps } from '@hush/sdk';
 import { TONES, toneClass, type Tone } from '@hush/theme';
+import { useTapGuard } from '@hush/sdk/tap-guard';
 import { texts, useLanguage, useTexts } from '@hush/sdk/language';
 import { SUIT_SYMBOL, TEAM_NAMES, TEAM_NAMES_AR, type JakarooInput, type JakarooPrivate, type JakarooView, type MoveOption, type SeatView } from './types.ts';
 import { CardFace, TURN_BEFORE } from './Tv.tsx';
@@ -30,8 +31,9 @@ const TEXT = texts(
     pickTeam: 'Pick your team (two each, partners sit opposite)',
     nobody: 'Nobody yet',
     start: 'Start',
-    waitingAll: 'Waiting for everyone…',
-    leaderStarts: 'The party leader starts when everyone has chosen.',
+    startNow: 'Start now',
+    notAll: 'Not everyone has chosen: they get a free place.',
+    leaderStarts: 'The party leader starts when everyone is ready',
     youWin: 'You win!',
     youLose: 'You lose',
     teamWins: (team: string) => `${team} wins!`,
@@ -77,8 +79,9 @@ const TEXT = texts(
     pickTeam: 'اختر فريقك (اثنان في كل فريق، والشريكان متقابلان)',
     nobody: 'لا أحد بعد',
     start: 'ابدأ',
-    waitingAll: 'ننتظر الجميع…',
-    leaderStarts: 'يبدأ قائد الحفلة عندما يختار الجميع.',
+    startNow: 'ابدأ الآن',
+    notAll: 'لم يختر الجميع بعد: من لم يختر نختار له.',
+    leaderStarts: 'يبدأ قائد الحفلة عندما يجهز الجميع',
     youWin: 'فزت!',
     youLose: 'خسرت',
     teamWins: (team) => `${team} يفوز!`,
@@ -112,6 +115,8 @@ export function JakarooPhone({ view, privateView, me, isLeader, send }: PhoneScr
   const toneNames = t.tone;
   const language = useLanguage();
   const send_ = (input: JakarooInput) => send(input);
+  // "Start now" appears where the leader just tapped: a double tap must not skip the setup.
+  const settled = useTapGuard(view?.stage);
   if (!view) return <div className="jk-phone" />;
 
   if (view.stage === 'setup') {
@@ -159,9 +164,12 @@ export function JakarooPhone({ view, privateView, me, isLeader, send }: PhoneScr
           </>
         )}
         {isLeader ? (
-          <button className="button" disabled={!view.ready} onClick={() => send_({ start: true })}>
-            {view.ready ? t.start : t.waitingAll}
-          </button>
+          <>
+            <button className="button" disabled={!settled} onClick={() => send_({ start: true })}>
+              {view.ready ? t.start : t.startNow}
+            </button>
+            {!view.ready && <p className="jk-phone-note">{t.notAll}</p>}
+          </>
         ) : (
           <p className="jk-phone-note">{t.leaderStarts}</p>
         )}
