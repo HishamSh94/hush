@@ -2,7 +2,7 @@
 // with a plain WebSocket instead of Colyseus. connection.ts uses this when a page was opened with ?server=edge.
 import {
   JOIN_ERROR_TEXT,
-  RECONNECT_SECONDS,
+  RECONNECT_PLAYING_SECONDS,
   checkPlayerName,
   isValidRoomCode,
   normalizeRoomCode,
@@ -249,7 +249,7 @@ function wrap(base: string, first: Opened): PartyConnection {
   /** Get the seat back: 0.2 s, 0.4 s, 0.8 s, 1.6 s, then every 3 s, for as long as the server holds it. */
   const reconnect = () => {
     setStatus('reconnecting');
-    const giveUpAt = Date.now() + (RECONNECT_SECONDS + 15) * 1000;
+    const giveUpAt = Date.now() + (RECONNECT_PLAYING_SECONDS + 15) * 1000;
     let delay = 200;
     const attempt = async () => {
       if (finished) return;

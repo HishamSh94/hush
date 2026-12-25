@@ -512,3 +512,13 @@ button.me:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--i
 /* The logo face: a little bigger on the about page. */
 .landing-hero .logo-face { width: 132px; }
 .legal-logo .logo-face { width: 84px; }
+
+/* "Ali left the game page": a small notice at the top. */
+.notice {
+  position: fixed; top: max(10px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); z-index: 9; margin: 0; padding: 6px 16px; max-width: 92vw;
+  border: 2px solid var(--ink); border-radius: 99px; background: var(--yellow); color: var(--on-tone); font-size: 15px; font-weight: 800; pointer-events: none;
+}
+/* Votes in the lobby. */
+.game-tile { position: relative; }
+.game-tile.voted { outline: 4px solid var(--coral); outline-offset: 2px; }
+.game-tile-votes { position: absolute; top: 8px; inset-inline-end: 8px; padding: 2px 10px; border: 2px solid var(--ink); border-radius: 99px; background: var(--yellow); color: var(--on-tone); font-size: 15px; font-weight: 800; }

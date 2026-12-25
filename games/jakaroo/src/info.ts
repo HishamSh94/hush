@@ -7,6 +7,8 @@ export const jakarooInfo: GameInfo = {
   ar: { name: 'جاكارو', tagline: 'سباق الكرات بالأوراق. لاعب واحد ضد الكمبيوتر، اثنان واحد ضد واحد، 3 أو 4 اثنان ضد اثنين.' },
   minPlayers: 1,
   maxPlayers: 4,
+  // Two against two; then the last view has the teams.
+  teams: (view) => !!(view as { teams?: unknown } | null)?.teams,
   options: [
     {
       id: 'length',

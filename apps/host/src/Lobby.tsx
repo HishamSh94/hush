@@ -5,6 +5,7 @@ import { TONES, seatTone, toneClass } from '@hush/theme';
 import { useSoundCue } from '@hush/sdk/sound';
 import { Avatar } from '@hush/theme/avatar';
 import { QrCode } from './QrCode.tsx';
+import { NewRoomButton } from './NewRoomButton.tsx';
 import { GameShow } from './GameShow.tsx';
 import { inTvApp, playerPageUrl } from './site.ts';
 import { serverChoiceParam } from '@hush/sdk';
@@ -63,10 +64,11 @@ interface Props {
   presses: Presses;
   /** Sound is on but the browser needs one press first: show a hint. */
   soundLocked?: boolean;
+  onNewRoom: () => void;
 }
 
 /** The TV lobby: big code, QR code, a slideshow of the games, and the players who have joined. */
-export function Lobby({ snapshot, joinBase, presses, soundLocked }: Props) {
+export function Lobby({ snapshot, joinBase, presses, soundLocked, onNewRoom }: Props) {
   const t = useTexts(TEXT);
   // A pop each time someone joins (not for players already here when the TV page opens).
   const count = snapshot.players.length;
@@ -109,14 +111,17 @@ export function Lobby({ snapshot, joinBase, presses, soundLocked }: Props) {
             {t.sound}
           </p>
         )}
-        {!inTvApp() && (
-          <a className="switch-link" href={playerPageUrl()}>
-            {t.playHere}
-          </a>
-        )}
+        <div className="join-links">
+          <NewRoomButton people={players.length} onNewRoom={onNewRoom} />
+          {!inTvApp() && (
+            <a className="switch-link" href={playerPageUrl()}>
+              {t.playHere}
+            </a>
+          )}
+        </div>
       </section>
 
-      <GameShow />
+      <GameShow votes={snapshot.votes ?? {}} />
 
       <section className="players-panel sticker" aria-label={t.players}>
         <h2>

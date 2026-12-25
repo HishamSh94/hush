@@ -16,7 +16,7 @@ function seeded(seed: number) {
 
 const NAMES = ['Ali', 'Sara', 'Omar', 'Lina', 'Rami', 'Noor'];
 /** Something a phone could send now: what its screen offers, or any button of any game. */
-function tap(rnd: () => number, view: any, mine: any, ids: string[]): unknown {
+export function tap(rnd: () => number, view: any, mine: any, ids: string[]): unknown {
   const one = <T>(list: readonly T[]): T => list[Math.floor(rnd() * list.length)]!;
   const no = view?.round ?? mine?.round ?? 1;
   const card = mine?.card ?? 1;

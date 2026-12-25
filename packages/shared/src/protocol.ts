@@ -22,6 +22,11 @@ export const MAX_PLAYERS = 10;
  * 3 minutes: long enough for a locked phone or a quick trip to the kitchen (owner, 2026-12-16).
  */
 export const RECONNECT_SECONDS = 180;
+/**
+ * While a game runs the seat is held much longer: nobody can join in the middle of a game, so a player whose phone
+ * was locked for 4 minutes was out for good (owner's game night, 2026-12-24).
+ */
+export const RECONNECT_PLAYING_SECONDS = 30 * 60;
 
 // ---------- Room state (server -> everyone, kept in sync automatically) ----------
 
@@ -87,6 +92,8 @@ export interface RoomSnapshot {
   language: RoomLanguage;
   /** Sound effects on the TV. Only the leader switches it (on at the start). */
   sound: boolean;
+  /** The lobby: which game each player would like to play next (player id -> game id). The leader still chooses. */
+  votes?: Record<string, string>;
   /** The game being played or just finished; null in the lobby. */
   game: GameSnapshot | null;
   /** What only this phone may see (e.g. a secret clue). Always null on the TV. */
@@ -143,6 +150,8 @@ export type ControllerMessage =
   | { type: 'avatar'; avatar: AvatarId }
   /** Leader only: hand the leader role to another player. */
   | { type: 'makeLeader'; playerId: string }
+  /** In the lobby: the game you would like to play ('' = none). */
+  | { type: 'vote'; gameId: string }
   /** Leader only: night mode on or off for the whole room. */
   | { type: 'night'; on: boolean }
   /** Leader only: the language every game is played in. */

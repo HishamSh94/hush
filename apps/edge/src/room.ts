@@ -6,6 +6,7 @@ import {
   LANGUAGE_OPTION,
   MAX_MESSAGES_PER_SECOND,
   MAX_PLAYERS,
+  RECONNECT_PLAYING_SECONDS,
   RECONNECT_SECONDS,
   checkPlayerName,
   freeAvatar,
@@ -20,7 +21,8 @@ import {
   type RoomSnapshot,
   type StatsEvent,
 } from '@hush/shared';
-import { GameSession, resolveOptions, type GameOptions, type GameRules } from '@hush/sdk/game';
+import { resolveOptions, type GameOptions, type GameRules } from '@hush/sdk/game';
+import { GameRun, type GameHead, type GameLog, type SavedGame } from './gameRun.ts';
 import { EDGE_CLOSE, HEARTBEAT_TIMEOUT_MS, type EdgeServerMessage } from './protocol.ts';
 
 /** One open socket, as the room sees it. */
@@ -52,6 +54,8 @@ interface Seat {
   /** Messages in the current second (flood protection). */
   burst: number;
   burstStart: number;
+  /** When its phone dropped (0 = connected). */
+  droppedAt: number;
   /** While dropped: cancels the "give the seat away" timer. */
   cancelHold: (() => void) | null;
 }
@@ -61,7 +65,7 @@ export type StatsSink = (event: StatsEvent) => void;
 
 /**
  * The part of a room that outlives a server restart (Cloudflare restarts every room some minutes after a new
- * version is published). A running game can't be saved, so the room comes back in the lobby. Plain data.
+ * version is published, and now and then by itself). The running game is kept apart (gameRun.ts). Plain data.
  */
 export interface SavedRoom {
   savedAt: number;
@@ -70,6 +74,8 @@ export interface SavedRoom {
   seats: { id: string; secret: string }[];
   players: PlayerInfo[];
   leaderId: string;
+  /** The real leader, while someone else stands in. */
+  leaderAway?: string;
   night: boolean;
   language: RoomLanguage;
   languagePicked: boolean;
@@ -92,7 +98,17 @@ export interface RoomKeeping {
   onBusy?: (players: number, playing: boolean) => void;
   /** Bring this room back instead of opening a new one. */
   saved?: SavedRoom;
+  /** The running game's notes: a new game starts (head), another piece of notes, or null: no game to keep. */
+  onGame?: (what: { head: GameHead } | { n: number; notes: GameLog } | null) => void;
+  savedGame?: SavedGame;
+  /** The published version (see GameHead). */
+  version?: string;
 }
+
+/** The leader's phone is off this long: the next player leads until they are back. */
+export const LEADER_AWAY_MS = 45_000;
+/** After a restart a game waits for everyone this long at most (from when the TV is back). */
+export const COMEBACK_MS = 15_000;
 
 /** Far longer than anything our own pages send. */
 export const MAX_MESSAGE_LENGTH = 16_000;
@@ -110,6 +126,9 @@ export class PartyCore {
   private phase: RoomPhase = 'lobby';
   private readonly players = new Map<string, PlayerInfo>();
   private leaderId = '';
+  /** The leader whose phone is off, while someone stands in ('' = nobody). */
+  private leaderAway = '';
+  private votes: Record<string, string> = {};
   private night = false;
   private language: RoomLanguage = 'en';
   private languagePicked = false;
@@ -122,7 +141,9 @@ export class PartyCore {
 
   private host: Seat | null = null;
   private readonly seats = new Map<string, Seat>();
-  private session: GameSession | null = null;
+  private session: GameRun | null = null;
+  /** Back after a restart: the game waits for these players, and since when the TV is back (0 = not yet). */
+  private comeback: { waitFor: Set<string>; tvSince: number } | null = null;
   private readonly lastOptions = new Map<string, GameOptions>();
   private readonly memories = new Map<string, Record<string, unknown>>();
   private closed = false;
@@ -160,7 +181,7 @@ export class PartyCore {
     this.onClosed = onClosed;
     this.stat = stat;
     this.openedAt = keeping.saved?.openedAt ?? clock.now();
-    if (keeping.saved) this.restore(keeping.saved);
+    if (keeping.saved) this.restore(keeping.saved, keeping.savedGame);
     else stat(['roomOpened']);
     // Every few seconds: a socket that went silent (phone asleep, Wi-Fi gone) counts as dropped.
     const beat = () => {
@@ -172,6 +193,8 @@ export class PartyCore {
           peer.close(EDGE_CLOSE.dropped);
         }
       }
+      this.watchLeader(now);
+      this.watchComeback();
       if (now - this.lastSavedAt >= SAVE_EVERY_MS) this.save(true);
       const here = [...this.seats.values()].filter((s) => s.peer).length;
       if (here > 0 && now - this.lastBusyAt >= 60_000) {
@@ -200,6 +223,7 @@ export class PartyCore {
       // Scores and who is online change all the time and don't matter after a restart.
       players: [...this.players.values()].map((p) => ({ ...p, connected: false, away: true, awayCount: 0, score: 0 })),
       leaderId: this.leaderId,
+      leaderAway: this.leaderAway,
       night: this.night,
       language: this.language,
       languagePicked: this.languagePicked,
@@ -218,9 +242,10 @@ export class PartyCore {
   }
 
   /** The same room after a restart: everyone's seat is held until their screen reconnects (by itself). */
-  private restore(saved: SavedRoom) {
+  private restore(saved: SavedRoom, game?: SavedGame) {
     this.nextId = saved.nextId;
     this.leaderId = saved.leaderId;
+    this.leaderAway = saved.leaderAway ?? '';
     this.night = saved.night;
     this.language = saved.language;
     this.languagePicked = saved.languagePicked;
@@ -233,11 +258,18 @@ export class PartyCore {
     const held = (id: string, secret: string): Seat => ({
       ...this.newSeat(id),
       secret,
-      cancelHold: this.clock.setTimer(this.holdMs, () => this.leave(id)),
+      droppedAt: this.clock.now(),
     });
     this.host = held('tv', saved.hostSecret);
     this.hostConnected = false;
-    for (const s of saved.seats) this.seats.set(s.id, held(s.id, s.secret));
+    this.hold(this.host);
+    for (const s of saved.seats) {
+      const seat = held(s.id, s.secret);
+      this.seats.set(s.id, seat);
+      this.hold(seat);
+    }
+    if (game && game.head.version === (this.keeping.version ?? '')) this.continueGame(game);
+    else if (game) this.keeping.onGame?.(null);
   }
 
   // ---------- Sockets coming and going ----------
@@ -319,8 +351,31 @@ export class PartyCore {
       this.setAway(player, true);
     }
     if (seat === this.host) this.hostConnected = false;
-    seat.cancelHold = this.clock.setTimer(this.holdMs, () => this.leave(id));
+    seat.droppedAt = this.clock.now();
+    this.hold(seat);
     this.changed();
+  }
+
+  /** Keeps a dropped seat for a while, and a phone's much longer while a game runs. */
+  private hold(seat: Seat) {
+    const check = () => {
+      const longer = seat !== this.host && this.phase === 'playing' && this.clock.now() - seat.droppedAt < RECONNECT_PLAYING_SECONDS * 1000;
+      if (longer) seat.cancelHold = this.clock.setTimer(30_000, check);
+      else this.leave(seat.id);
+    };
+    seat.cancelHold = this.clock.setTimer(this.holdMs, check);
+  }
+
+  /** The leader's phone is off: somebody must be able to press "Next". The leader gets the role back on return. */
+  private watchLeader(now: number) {
+    const seat = this.seats.get(this.leaderId);
+    if (!seat || seat.peer || now - seat.droppedAt < LEADER_AWAY_MS) return;
+    const next = [...this.players.values()].sort((a, b) => a.seat - b.seat).find((p) => p.connected);
+    if (!next) return;
+    this.set(() => {
+      this.leaderAway ||= this.leaderId;
+      this.leaderId = next.id;
+    });
   }
 
   /** Left for good (pressed leave, kicked, or did not come back in time). */
@@ -401,9 +456,17 @@ export class PartyCore {
       case 'lobby':
         if (isLeader) this.backToLobby();
         return;
+      case 'vote':
+        if (player && this.phase === 'lobby' && typeof m.gameId === 'string' && (m.gameId === '' || this.games.has(m.gameId))) {
+          const { [id]: _old, ...others } = this.votes;
+          this.votes = m.gameId ? { ...others, [id]: m.gameId } : others;
+          this.changed();
+        }
+        return;
       case 'pause':
         if (!isLeader || typeof m.on !== 'boolean' || !this.session) return;
         if (m.on ? this.session.pause() : this.session.resume()) {
+          this.comeback = null;
           this.paused = m.on;
           this.changed();
         }
@@ -438,7 +501,10 @@ export class PartyCore {
       case 'makeLeader':
         if (isLeader && typeof m.playerId === 'string' && m.playerId !== id && this.players.has(m.playerId)) {
           const target = m.playerId;
-          this.set(() => (this.leaderId = target));
+          this.set(() => {
+            this.leaderId = target;
+            this.leaderAway = '';
+          });
         }
         return;
       case 'kick': {
@@ -484,6 +550,7 @@ export class PartyCore {
       night: this.night,
       language: this.language,
       sound: this.sound,
+      votes: this.votes,
       game: this.gameId
         ? { id: this.gameId, phase: { ...this.gamePhase }, paused: this.paused, view: this.gameView, computerWon: this.computerWon }
         : null,
@@ -541,6 +608,7 @@ export class PartyCore {
     this.paused = false;
     this.computerWon = false;
     this.phase = 'playing';
+    this.votes = {};
     this.changed();
     this.stat(['gameStarted', rules.info.id]);
     this.gameRunning = true;
@@ -548,12 +616,25 @@ export class PartyCore {
 
     let memory = this.memories.get(rules.info.id);
     if (!memory) this.memories.set(rules.info.id, (memory = {}));
-    const session: GameSession = new GameSession(
+    const head: GameHead = {
+      gameId: rules.info.id,
+      options,
+      memory: JSON.parse(JSON.stringify(memory)) as Record<string, unknown>,
+      seed: Math.floor(this.clock.random() * 2 ** 32),
+      version: this.keeping.version ?? '',
+    };
+    this.keeping.onGame?.({ head });
+    const session = this.makeRun(rules, head, memory);
+    this.session = session;
+    session.start();
+  }
+
+  private makeRun(rules: GameRules, head: GameHead, memory: Record<string, unknown>): GameRun {
+    const session: GameRun = new GameRun(
       rules,
+      head,
+      this.clock,
       {
-        now: () => this.clock.now(),
-        random: () => this.clock.random(),
-        setTimer: (ms, fn) => this.clock.setTimer(ms, fn),
         players: () =>
           [...this.players.values()].sort((a, b) => a.seat - b.seat).map((p) => ({ id: p.id, name: p.name, seat: p.seat, connected: p.connected })),
         leaderId: () => this.leaderId,
@@ -579,12 +660,43 @@ export class PartyCore {
           this.gameRunning = false;
           if (this.session === session) this.backToLobby();
         },
+        keep: (piece) => this.keeping.onGame?.(piece),
       },
-      options,
       memory,
     );
-    this.session = session;
-    session.start();
+    return session;
+  }
+
+  /** After a restart: the same game, as far as it was, paused until the TV and the players are back. */
+  private continueGame({ head, log }: SavedGame) {
+    const rules = this.games.get(head.gameId);
+    if (!rules) return;
+    const memory = JSON.parse(JSON.stringify(head.memory)) as Record<string, unknown>;
+    this.gameId = head.gameId;
+    this.phase = 'playing';
+    this.gameRunning = true;
+    const run = this.makeRun(rules, head, memory);
+    this.session = run;
+    if (!run.replay(log)) {
+      console.warn(`[${this.code}] game "${head.gameId}" could not go on after a restart`);
+      this.backToLobby();
+      return;
+    }
+    this.memories.set(head.gameId, memory);
+    this.paused = true;
+    const pausedByLeader = [...log].reverse().find((n) => n[0] === 'p')?.[2] === true;
+    const here = [...log].reverse().find((n) => n[0] === 's')?.[2] as { id: string; connected: boolean }[] | undefined;
+    if (!pausedByLeader) this.comeback = { waitFor: new Set(here?.filter((p) => p.connected).map((p) => p.id)), tvSince: 0 };
+  }
+
+  private watchComeback() {
+    const c = this.comeback;
+    if (!c || !this.hostConnected) return;
+    c.tvSince ||= this.clock.now();
+    const missing = [...this.players.values()].some((p) => c.waitFor.has(p.id) && !p.connected);
+    if (missing && this.clock.now() - c.tvSince < COMEBACK_MS) return;
+    this.comeback = null;
+    if (this.session?.resume()) this.set(() => (this.paused = false));
   }
 
   private backToLobby() {
@@ -596,6 +708,7 @@ export class PartyCore {
     this.gameId = '';
     this.gamePhase = { name: '', endsAt: 0 };
     this.gameView = null;
+    this.comeback = null;
     this.paused = false;
     this.computerWon = false;
     this.phase = 'lobby';
@@ -607,7 +720,7 @@ export class PartyCore {
   private newSeat(id: string): Seat {
     // Whoever knows it can take the seat: real randomness, never the games' own (predictable) numbers.
     const secret = [...crypto.getRandomValues(new Uint32Array(4))].map((n) => n.toString(36)).join('');
-    return { id, secret, peer: null, lastSeen: this.clock.now(), burst: 0, burstStart: 0, cancelHold: null };
+    return { id, secret, peer: null, lastSeen: this.clock.now(), burst: 0, burstStart: 0, droppedAt: 0, cancelHold: null };
   }
 
   private attach(seat: Seat, peer: Peer) {
@@ -620,11 +733,16 @@ export class PartyCore {
     if (player) player.connected = true;
     if (this.droppedIds.delete(seat.id)) this.stat(['reconnected']);
     if (seat === this.host) this.hostConnected = true;
+    if (seat.id === this.leaderAway) {
+      this.leaderId = seat.id;
+      this.leaderAway = '';
+    }
     peer.send({ t: 'welcome', code: this.code, id: seat.id, ticket: `${this.code}:${seat.id}.${seat.secret}` });
     // The full room as it is now; from here on it gets the same changes as everyone.
     peer.send({ t: 'state', s: this.snapshot() });
     const privateView = this.session?.privateViewOf(seat.id);
     if (privateView !== undefined && privateView !== null) peer.send({ t: 'private', v: privateView });
+    this.watchComeback();
     this.changed();
   }
 
@@ -644,6 +762,11 @@ export class PartyCore {
 
   private removePlayer(id: string) {
     this.players.delete(id);
+    if (this.leaderAway === id) this.leaderAway = '';
+    if (this.votes[id]) {
+      const { [id]: _gone, ...others } = this.votes;
+      this.votes = others;
+    }
     this.session?.playerLeft(id);
     if (this.leaderId === id) {
       const next = [...this.players.values()].sort((a, b) => a.seat - b.seat)[0];

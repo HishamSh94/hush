@@ -9,6 +9,8 @@
     "./testing": "./src/testing.ts",
     "./sound": "./src/sound.ts",
     "./language": "./src/language.ts",
+    "./teams": "./src/teams.ts",
+    "./leavers": "./src/leavers.ts",
     "./tap-guard": "./src/tapGuard.ts",
     "./lazy-screen": "./src/lazyScreen.ts",
     "./crash-guard": "./src/crashGuard.ts"

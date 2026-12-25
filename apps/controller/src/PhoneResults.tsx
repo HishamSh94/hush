@@ -2,6 +2,7 @@
 import { rankPlayers, type PlayerInfo, type RoomSnapshot } from '@hush/shared';
 import type { PartyConnection } from '@hush/sdk';
 import { playedInTeams } from '@hush/sdk/game';
+import { teamResults } from '@hush/sdk/teams';
 import { PHONE_GAMES } from './games.ts';
 
 import { arCount, texts, useLanguage, useTexts } from '@hush/sdk/language';
@@ -63,6 +64,7 @@ export function PhoneResults({ snapshot, connection, me, isLeader }: Props) {
   const language = useLanguage();
   const ranked = rankPlayers(snapshot.players);
   const mine = ranked.find((p) => p.id === me.id);
+  const myTeam = teamResults(PHONE_GAMES[snapshot.game?.id ?? '']?.info, snapshot.game?.view)?.find((team) => team.members.includes(me.id));
   const computerWon = snapshot.game?.computerWon === true;
   const leaderName = snapshot.players.find((p) => p.id === snapshot.leaderId)?.name ?? t.theLeader;
   const gameId = snapshot.game?.id ?? '';
@@ -84,7 +86,7 @@ export function PhoneResults({ snapshot, connection, me, isLeader }: Props) {
         <>
           <div className={`place-card sticker ${won ? 'tone-yellow' : 'tone-lavender'}`}>
             <span className="place-big">{together ? (won ? t.together : t.notThisTime) : computerWon ? t.computerWon : place(mine.place)}</span>
-            {!together && <span className="place-points">{t.points(mine.score)}</span>}
+            {!together && <span className="place-points">{t.points(myTeam?.score ?? mine.score)}</span>}
           </div>
         </>
       )}

@@ -292,3 +292,31 @@
 /* Won or lost together: everyone's name, large, in the middle. */
 .results-rest.together { margin: auto 0; gap: 2.4vh 3vh; }
 .results-rest.together .rest-pill { font-size: 4.4vh; padding: 1.2vh 3.6vh; }
+
+/* "Ali left the game page": a small notice over any screen. */
+.notices { position: fixed; bottom: 3vh; inset-inline-start: 3vw; z-index: 9; display: flex; flex-direction: column; gap: 1vh; pointer-events: none; }
+.notice {
+  margin: 0; padding: 0.9vh 2.6vh; border: calc(var(--line) * 0.7) solid var(--ink); border-radius: 99px;
+  background: var(--yellow); color: var(--on-tone); font-size: 2.8vh; font-weight: 800; animation: notice-in 0.3s ease-out both;
+}
+@keyframes notice-in { from { transform: translateY(3vh); opacity: 0; } }
+
+/* Close this party, open a new room. */
+.join-links { display: flex; flex-wrap: wrap; align-items: center; gap: 1vh 2.4vh; }
+.new-room { padding: 0.6vh 2.4vh; border: calc(var(--line) * 0.6) solid var(--ink-faint); border-radius: 99px; background: transparent; color: var(--ink-soft); font-size: 2.6vh; font-weight: 700; cursor: pointer; }
+.new-room.armed { background: var(--danger); border-color: var(--ink); color: #fff; }
+
+/* The games players voted for. */
+.game-show-votes { list-style: none; margin: 1.2vh 3vh 0; padding: 0; display: flex; flex-direction: column; gap: 0.5vh; }
+.game-show-votes li { display: flex; justify-content: space-between; gap: 2vh; font-size: 2.6vh; font-weight: 700; }
+.game-show-votes b { flex: none; }
+
+/* A team game: two teams and their points. */
+.team-results { list-style: none; margin: auto 0; padding: 0; display: flex; align-items: stretch; justify-content: center; gap: 5vh; }
+.team-result { width: 62vh; max-width: 42vw; padding: 3vh; border-radius: 4vh; display: flex; flex-direction: column; align-items: center; gap: 1.6vh; opacity: 0.9; }
+.team-result.first { transform: scale(1.06); opacity: 1; }
+.team-result-name { font-size: 5vh; font-weight: 800; line-height: 1.1; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.team-result-points { font-size: 13vh; font-weight: 800; line-height: 1; }
+.team-result-members { display: flex; flex-wrap: wrap; justify-content: center; gap: 1vh 2.4vh; }
+.team-result-member { display: flex; align-items: center; gap: 1vh; font-size: 3vh; font-weight: 700; min-width: 0; }
+.team-result-member .name { max-width: 24vh; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

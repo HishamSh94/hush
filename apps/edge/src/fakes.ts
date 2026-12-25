@@ -1,6 +1,7 @@
 // Test helpers for the Cloudflare room server: a fake clock and fake phones (no network).
 import type { GameRules } from '@hush/sdk/game';
 import type { StatsEvent } from '@hush/shared';
+import { PIECE, type GameHead, type GameLog, type SavedGame } from './gameRun.ts';
 import { PartyCore, type JoinRequest, type Peer, type SavedRoom } from './room.ts';
 import type { EdgeServerMessage } from './protocol.ts';
 
@@ -68,15 +69,29 @@ export class FakePhone implements Peer {
 }
 
 /** `saved`: the room starts again from what an earlier one saved (a server restart); no TV connects by itself. */
-export function setup(games: ReadonlyMap<string, GameRules>, saved?: SavedRoom) {
+export function setup(games: ReadonlyMap<string, GameRules>, saved?: SavedRoom, savedGame?: SavedGame, version = 'v1') {
   const clock = fakeClock();
   const saves: SavedRoom[] = [];
+  /** The running game's notes, as the storage would have them. */
+  const kept: { game?: { head: GameHead; pieces: GameLog[] } } = {};
+  if (savedGame) {
+    kept.game = { head: savedGame.head, pieces: [] };
+    for (let i = 0; i < savedGame.log.length; i += PIECE) kept.game.pieces.push(savedGame.log.slice(i, i + PIECE));
+  }
+  const savedGameNow = (): SavedGame | undefined => (kept.game ? { head: kept.game.head, log: kept.game.pieces.flat() } : undefined);
   let closed = false;
   /** Play statistics the room reported. */
   const events: StatsEvent[] = [];
   const room = new PartyCore('ABCD', clock, games, () => (closed = true), (event) => events.push(event), {
     saved,
+    savedGame,
+    version,
     onSave: (s) => saves.push(s),
+    onGame: (what) => {
+      if (!what) kept.game = undefined;
+      else if ('head' in what) kept.game = { head: what.head, pieces: [] };
+      else if (kept.game) kept.game.pieces[what.n] = JSON.parse(JSON.stringify(what.notes)) as GameLog;
+    },
   });
   const awake = new Set<FakePhone>();
   const connect = (request: JoinRequest) => {
@@ -99,5 +114,5 @@ export function setup(games: ReadonlyMap<string, GameRules>, saved?: SavedRoom) 
     room.dropped(phone.id!, phone);
   };
   const tv = saved ? new FakePhone() : connect({ role: 'host', language: 'en' });
-  return { saves, clock, room, connect, say, wait, drop, tv, events, isClosed: () => closed };
+  return { savedGameNow, saves, clock, room, connect, say, wait, drop, tv, events, isClosed: () => closed };
 }

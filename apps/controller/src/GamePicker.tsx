@@ -13,6 +13,8 @@ const TEXT = texts(
     back: "Back",
     step: (n: number, of: number) => `${n} of ${of}`,
     pick: "Pick a game",
+    vote: "Vote for the next game",
+    voted: (n: number) => `${n} ${n === 1 ? "vote" : "votes"}`,
     needs: (n: number) => `Needs ${n}+ players`,
     upTo: (n: number) => `Up to ${n} players`,
     players: (min: number, max: number) => (min === max ? `${min} players` : `${min}–${max} players`),
@@ -21,6 +23,8 @@ const TEXT = texts(
     back: "رجوع",
     step: (n, of) => `${n} من ${of}`,
     pick: "اختر لعبة",
+    vote: "صوّت للعبة القادمة",
+    voted: (n) => arCount(n, "صوت واحد", "صوتان", "أصوات", "صوتًا"),
     needs: (n) => `تحتاج ${arCount(n, "لاعبًا واحدًا", "لاعبَين", "لاعبين", "لاعبًا")} على الأقل`,
     upTo: (n) => `حتى ${arCount(n, "لاعب واحد", "لاعبَين", "لاعبين", "لاعبًا")}`,
     players: (min, max) => (min === max ? `${min} لاعبين` : `من ${min} إلى ${max} لاعبين`),
@@ -43,11 +47,17 @@ export function GamePicker({
   connection,
   playerCount,
   language,
+  votes,
+  voter,
 }: {
   connection: PartyConnection;
   playerCount: number;
   /** The room's language: games are played in it, and content names (e.g. categories) are shown in it. */
   language: RoomLanguage;
+  /** Player id -> the game they would like. */
+  votes: Record<string, string>;
+  /** Set for everyone but the leader: tapping a game votes for it (again: takes the vote back). */
+  voter?: string;
 }) {
   const t = useTexts(TEXT);
   const [setup, setSetup] = useState<Setup | null>(null);
@@ -111,24 +121,29 @@ export function GamePicker({
   }
 
   return (
-    <section className="picker" aria-label={t.pick}>
-      <p className="eyebrow">{t.pick}</p>
+    <section className="picker" aria-label={voter ? t.vote : t.pick}>
+      <p className="eyebrow">{voter ? t.vote : t.pick}</p>
       <div className="game-grid">
         {Object.values(PHONE_GAMES).map(({ info, Art }) => {
           const tooFew = playerCount < info.minPlayers;
           const tooMany = playerCount > info.maxPlayers;
+          const count = Object.values(votes).filter((v) => v === info.id).length;
+          const mine = voter !== undefined && votes[voter] === info.id;
           return (
             <button
               key={info.id}
-              className="game-tile sticker"
-              disabled={tooFew || tooMany}
+              className={`game-tile sticker ${mine ? "voted" : ""}`}
+              disabled={!voter && (tooFew || tooMany)}
+              aria-pressed={voter ? mine : undefined}
               onClick={() => {
+                if (voter) return connection.send({ type: "vote", gameId: mine ? "" : info.id });
                 const options = askedOptions(info, playerCount);
                 if (options.length) setSetup({ info, options, chosen: {} });
                 else start(info, {});
               }}
             >
               <Art />
+              {count > 0 && <span className="game-tile-votes" aria-label={t.voted(count)}>👍 {count}</span>}
               <span className="game-tile-text">
                 <span className="game-tile-name">{gameName(info, language)}</span>
                 <span className="game-tile-line">

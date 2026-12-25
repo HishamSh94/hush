@@ -11,17 +11,20 @@ export const SLIDE_MS = 6000;
 const TEXT = texts(
   {
     games: 'Games',
+    votes: 'Votes',
     players: (min: number, max: number) => (min === max ? `${min} players` : `${min}–${max} players`),
     slide: (n: number, of: number) => `Game ${n} of ${of}`,
   },
   {
     games: 'الألعاب',
+    votes: 'التصويت',
     players: (min, max) => (min === max ? `${arCount(min, 'لاعب واحد', 'لاعبان', 'لاعبين', 'لاعبًا')}` : `من ${min} إلى ${max} لاعبين`),
     slide: (n, of) => `اللعبة ${n} من ${of}`,
   },
 );
 
-export function GameShow() {
+/** `votes`: player id -> the game they would like (the leader still chooses). */
+export function GameShow({ votes }: { votes: Record<string, string> }) {
   const t = useTexts(TEXT);
   const language = useLanguage();
   const games = Object.values(TV_GAMES);
@@ -30,6 +33,9 @@ export function GameShow() {
     const timer = setInterval(() => setIndex((i) => (i + 1) % games.length), SLIDE_MS);
     return () => clearInterval(timer);
   }, [games.length]);
+
+  const count = (id: string) => Object.values(votes).filter((v) => v === id).length;
+  const top = games.map((g) => ({ info: g.info, n: count(g.info.id) })).filter((g) => g.n > 0).sort((a, b) => b.n - a.n).slice(0, 3);
 
   const { info, Art } = games[index % games.length]!;
   return (
@@ -45,6 +51,16 @@ export function GameShow() {
           <p className="game-show-players">{t.players(info.minPlayers, info.maxPlayers)}</p>
         </div>
       </div>
+      {top.length > 0 && (
+        <ol className="game-show-votes" aria-label={t.votes}>
+          {top.map((g) => (
+            <li key={g.info.id}>
+              <span>{gameName(g.info, language)}</span>
+              <b>👍 {g.n}</b>
+            </li>
+          ))}
+        </ol>
+      )}
       <ol className="game-show-dots" aria-label={t.slide(index + 1, games.length)}>
         {games.map(({ info: g }, i) => (
           <li key={g.id} className={i === index ? 'on' : ''} />

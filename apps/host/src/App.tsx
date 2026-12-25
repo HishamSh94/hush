@@ -3,6 +3,7 @@ import { APP_NAME, type RoomSnapshot } from '@hush/shared';
 import { LogoFace } from '@hush/theme/logo';
 import { joinBase } from './site.ts';
 import { fetchServerHealth, type ConnectionStatus, type PartyConnection } from '@hush/sdk';
+import { useLeavers } from '@hush/sdk/leavers';
 import { GameScreen } from './GameScreen.tsx';
 import { Lobby, type Presses } from './Lobby.tsx';
 import { Results } from './Results.tsx';
@@ -138,18 +139,34 @@ function TvApp({ onLanguage }: { onLanguage: (language: RoomSnapshot['language']
             {online ? t.lost : t.lostOffline}
           </p>
         )}
+        <Leavers snapshot={snapshot} />
         {snapshot.phase === 'playing' ? (
           <GameScreen snapshot={snapshot} connection={connection} />
         ) : snapshot.phase === 'results' ? (
-          <Results snapshot={snapshot} />
+          <Results snapshot={snapshot} onNewRoom={retry} />
         ) : (
-          <Lobby snapshot={snapshot} joinBase={screen.joinBase} presses={presses} soundLocked={sound === 'locked'} />
+          <Lobby snapshot={snapshot} joinBase={screen.joinBase} presses={presses} soundLocked={sound === 'locked'} onNewRoom={retry} />
         )}
       </>
     );
   }
   if (screen.kind === 'error') return <ErrorScreen message={t.unreachable} onRetry={retry} />;
   return <OpeningScreen />;
+}
+
+/** "Ali left the game page", for a few seconds. */
+function Leavers({ snapshot }: { snapshot: RoomSnapshot }) {
+  const notices = useLeavers(snapshot.players, snapshot.phase === 'playing');
+  return (
+    <div className="notices" role="status">
+      {notices.map((n) => (
+        <p key={n.key} className="notice">
+          <bdi>{n.name}</bdi>
+          {n.text}
+        </p>
+      ))}
+    </div>
+  );
 }
 
 /** How long the server may take to answer before the TV gives up: a sleeping free server needs up to a minute. */

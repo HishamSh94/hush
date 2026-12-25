@@ -321,7 +321,8 @@ export const jakaroo: GameRules = {
       // Only the computer on the winning team: the results say the computer won.
       computerWon = b.seats.every((s) => s.team !== winner || s.id === CPU_ID);
       ctx.setPhase('over', OVER_SECONDS);
-      ctx.setView({ stage: 'over', mode, holes, seats: seatViews(), winner, last } satisfies JakarooView);
+      const teams = [0, 1].map((team) => ({ id: `team-${team + 1}`, members: b.seats.filter((s) => s.team === team).map((s) => ({ id: s.id })), won: team === winner }));
+      ctx.setView({ stage: 'over', mode, holes, seats: seatViews(), winner, last, ...(mode === '2v2' ? { teams } : {}) } satisfies JakarooView);
     }
 
     /** The computer's move, or the one the server makes when a person's time runs out. */

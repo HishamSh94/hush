@@ -470,6 +470,7 @@ Quick Quiz
 - [ ] Show the question on the phones too
 - [ ] Scrolling on the phone must not press an answer
 - [ ] Show who scored in each question
+- [ ] Arabic room: the movies and series questions are about Arabic ones, mostly Egyptian (owner 2026-12-26)
 Act It Out
 - [ ] Arabic room: Arabic titles only, mostly Egyptian; English room: English titles only
 - [ ] Easy 90 seconds, hard 60 seconds

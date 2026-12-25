@@ -13,12 +13,15 @@ import { ACCOUNTS, APP_NAME, PORTS, PlayStats, generateRoomCode, isValidRoomCode
 import { cleanUpAccounts, handleAccounts, isSignedIn, report, type AccountDeps } from './accounts.ts';
 import { CODE_SENDER, codeEmail } from './codeEmail.ts';
 import { isCodeFile, missingFileCheck } from './files.ts';
+import { MAX_NOTES, PIECE, type GameHead, type GameLog, type SavedGame } from './gameRun.ts';
 import { EDGE_GAMES } from './games.ts';
 import { EDGE_CLOSE } from './protocol.ts';
-import { PartyCore, SAVE_VALID_MS, type JoinRequest, type Peer, type SavedRoom } from './room.ts';
+import { PartyCore, SAVE_VALID_MS, type JoinRequest, type Peer, type RoomKeeping, type SavedRoom } from './room.ts';
 import { cors, networkOf, originAllowed, readSmall, withSecurityHeaders, type Watched } from './security.ts';
 
 interface Env {
+  /** Which published version this is. */
+  CF_VERSION_METADATA?: { id: string };
   ASSETS: { fetch(request: Request): Promise<Response> };
   ROOMS: DurableObjectNamespace<PartyRoomObject>;
   STATS: DurableObjectNamespace<StatsObject>;
@@ -68,6 +71,9 @@ function accountDeps(env: Env, url: URL): AccountDeps | null {
     pages: home ? `${url.protocol}//${url.hostname}:${PORTS.controller}` : url.origin,
   };
 }
+
+/** The most pieces one game's notes can take. */
+const PIECES = Math.ceil(MAX_NOTES / PIECE) + 1;
 
 /** Says no to a phone the way a room does, so it can show why. */
 function refuseJoin(reason: 'SIGN_IN'): Response {
@@ -188,7 +194,7 @@ async function answer(request: Request, env: Env, url: URL): Promise<Response> {
 /**
  * One party room. Lives in memory while the TV or a phone is connected (sockets keep it awake).
  * Cloudflare restarts it after every published update: the players and settings are saved, so the screens'
- * automatic reconnect finds the same room (in the lobby: a running game is lost).
+ * automatic reconnect finds the same room. A running game goes on too, unless a new version was published.
  */
 export class PartyRoomObject extends DurableObject<Env> {
   private core: PartyCore | null = null;
@@ -203,13 +209,25 @@ export class PartyRoomObject extends DurableObject<Env> {
         return;
       }
       console.log(`[rooms] ${kept.code} is back after a restart`);
-      this.core = this.makeCore(kept.code, kept.room);
+      const head = await ctx.storage.get<GameHead>('game');
+      const log = head ? [...(await ctx.storage.list<GameLog>({ prefix: 'log:' })).values()].flat() : [];
+      this.core = this.makeCore(kept.code, kept.room, head && log.length ? { head, log } : undefined);
     });
   }
 
-  private makeCore(code: string, saved?: SavedRoom): PartyCore {
+  /** The running game's notes, in the order they come (storage does its work in order). */
+  private async keepGame(what: Parameters<NonNullable<RoomKeeping['onGame']>>[0]) {
+    if (what && 'n' in what) return this.ctx.storage.put(`log:${String(what.n).padStart(4, '0')}`, what.notes);
+    const old = Array.from({ length: PIECES }, (_, n) => `log:${String(n).padStart(4, '0')}`);
+    await Promise.all([this.ctx.storage.delete(['game', ...old]), what ? this.ctx.storage.put('game', what.head) : null]);
+  }
+
+  private makeCore(code: string, saved?: SavedRoom, savedGame?: SavedGame): PartyCore {
     return new PartyCore(code, realClock(), EDGE_GAMES, () => void this.ctx.storage.deleteAll(), this.statsSink(), {
       saved,
+      savedGame,
+      version: this.env.CF_VERSION_METADATA?.id ?? 'dev',
+      onGame: (what) => void this.keepGame(what).catch((error: unknown) => console.error(`[${code}] could not keep the game`, error)),
       onSave: (room) => {
         // Saving must never stop a party.
         Promise.all([

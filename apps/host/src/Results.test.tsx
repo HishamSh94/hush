@@ -10,7 +10,7 @@ const ALL = { stage: 'recap', teams: null };
 function draw(gameId: string, view: unknown, scores: number[]) {
   const players = scores.map((score, i) => ({ id: `p${i}`, name: `Player ${i}`, score, seat: i, connected: true }));
   const snapshot = { code: 'ABCD', phase: 'results', players, leaderId: 'p0', game: { id: gameId, view } } as unknown as RoomSnapshot;
-  return renderToStaticMarkup(<Results snapshot={snapshot} />);
+  return renderToStaticMarkup(<Results snapshot={snapshot} onNewRoom={() => {}} />);
 }
 
 describe('the TV after a game', () => {
@@ -24,6 +24,18 @@ describe('the TV after a game', () => {
     expect(draw(id, view, [3, 1, 3, 1])).toContain('The winning team!');
     expect(draw(id, view, [3, 1, 1])).toContain('The winning team!'); // a teammate left
     expect(draw(id, view, [2, 2, 2, 2])).toContain('It&#x27;s a tie!');
+  });
+
+  it('a team game shows the two teams and their points, not the players one by one', () => {
+    const view = { stage: 'final', teams: [{ id: 'coral', name: null, members: [{ id: 'p0' }, { id: 'p2' }], score: 40 }, { id: 'teal', name: 'Falcons', members: [{ id: 'p1' }], score: 90 }] };
+    const html = draw('line-it-up', view, [40, 90, 40]);
+    expect(html).toContain('<bdi>Falcons</bdi> wins!');
+    expect(html).toContain('Team Coral');
+    expect(html).toContain('>40<');
+    expect(html).not.toContain('podium');
+    expect(html).toContain('Player 2');
+    view.teams[0]!.score = 90;
+    expect(draw('line-it-up', view, [90, 90, 90])).toContain('It&#x27;s a tie!');
   });
 
   it('Act It Out when everyone guesses: one winner, or a tie', () => {

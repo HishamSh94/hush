@@ -74,7 +74,7 @@ export type JakarooView =
       /** The marbles the player is looking at on their phone (highlighted on the TV). */
       preview: { changes: Change[]; knocked: MarbleRef[] } | null;
     }
-  | { stage: 'over'; mode: Mode; holes: number; seats: SeatView[]; winner: 0 | 1; last: LastPlay | null };
+  | { stage: 'over'; mode: Mode; holes: number; seats: SeatView[]; winner: 0 | 1; last: LastPlay | null; /** Two against two only (the results show teams). */ teams?: { id: string; members: { id: string }[]; won: boolean }[] };
 
 export interface MoveOption {
   id: number;

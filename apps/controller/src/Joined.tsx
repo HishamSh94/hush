@@ -2,7 +2,6 @@ import { useState } from 'react';
 import type { AvatarId, RoomSnapshot } from '@hush/shared';
 import { Avatar } from '@hush/theme/avatar';
 import type { ConnectionStatus, PartyConnection } from '@hush/sdk';
-import { ButtonPad } from './ButtonPad.tsx';
 import { GamePicker } from './GamePicker.tsx';
 import { NightToggle } from './NightToggle.tsx';
 import { LanguageToggle } from './LanguageToggle.tsx';
@@ -10,7 +9,9 @@ import { SoundToggle } from './SoundToggle.tsx';
 import { PhoneGame } from './PhoneGame.tsx';
 import { PhoneResults } from './PhoneResults.tsx';
 import { PlayerMenu } from './PlayerMenu.tsx';
+import { useKeepAwake } from './useKeepAwake.ts';
 import { usePresence } from './usePresence.ts';
+import { useLeavers } from '@hush/sdk/leavers';
 import { arCount, texts, useTexts } from '@hush/sdk/language';
 
 const TEXT = texts(
@@ -56,6 +57,8 @@ interface Props {
 /** Everything after joining: the lobby, the game being played, and the results. */
 export function Joined({ snapshot, connection, status, onRename, onAvatar, onLeave }: Props) {
   usePresence(connection, status);
+  useKeepAwake();
+  const notices = useLeavers(snapshot.players, snapshot.phase === 'playing', connection.myId);
   const t = useTexts(TEXT);
   const [menuOpen, setMenuOpen] = useState(false);
   const myId = connection.myId;
@@ -63,6 +66,12 @@ export function Joined({ snapshot, connection, status, onRename, onAvatar, onLea
   const isLeader = snapshot.leaderId === myId;
   const reconnecting = status === 'reconnecting';
 
+  const notice = notices.length > 0 && (
+    <p key={notices.at(-1)!.key} className="notice" role="status">
+      <bdi>{notices.at(-1)!.name}</bdi>
+      {notices.at(-1)!.text}
+    </p>
+  );
   const banner = reconnecting ? (
     <p className="banner" role="status">
       {t.reconnecting}
@@ -73,7 +82,7 @@ export function Joined({ snapshot, connection, status, onRename, onAvatar, onLea
         {t.tvGone}
       </p>
     )
-  );
+  ) || notice;
 
   if (!me) {
     return (
@@ -136,17 +145,17 @@ export function Joined({ snapshot, connection, status, onRename, onAvatar, onLea
         </div>
       )}
       {isLeader ? (
-        <GamePicker connection={connection} playerCount={snapshot.players.length} language={snapshot.language} />
+        <GamePicker connection={connection} playerCount={snapshot.players.length} language={snapshot.language} votes={snapshot.votes ?? {}} />
       ) : (
-        <p className="hint">
-          {t.waitingBefore}
-          <bdi>{leaderName}</bdi>
-          {t.waitingAfter}
-        </p>
+        <>
+          <p className="hint">
+            {t.waitingBefore}
+            <bdi>{leaderName}</bdi>
+            {t.waitingAfter}
+          </p>
+          <GamePicker connection={connection} playerCount={snapshot.players.length} language={snapshot.language} votes={snapshot.votes ?? {}} voter={myId} />
+        </>
       )}
-      {/* Presses while offline would arrive late, so the pad is paused until we're back. */}
-      {/* The A/B test buttons: only for players waiting; the leader's screen is for picking a game. */}
-      {!isLeader && <ButtonPad connection={connection} disabled={reconnecting} />}
       {menuOpen && (
         <PlayerMenu
           snapshot={snapshot}

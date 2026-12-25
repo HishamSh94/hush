@@ -1,6 +1,8 @@
 // After a game: a podium for the top three, everyone else below. Same score = same place.
 import { rankPlayers, type RoomSnapshot } from '@hush/shared';
 import { playedInTeams } from '@hush/sdk/game';
+import { TEAM_LABEL, teamResults } from '@hush/sdk/teams';
+import { NewRoomButton } from './NewRoomButton.tsx';
 import { useSoundCue } from '@hush/sdk/sound';
 import { Avatar } from '@hush/theme/avatar';
 import { TV_GAMES } from './games.ts';
@@ -39,18 +41,21 @@ const TEXT = texts(
 const PODIUM_SLOTS = [1, 0, 2];
 const PODIUM_TONE = ['tone-yellow', 'tone-teal', 'tone-coral'];
 
-export function Results({ snapshot }: { snapshot: RoomSnapshot }) {
+export function Results({ snapshot, onNewRoom }: { snapshot: RoomSnapshot; onNewRoom: () => void }) {
   const t = useTexts(TEXT);
   const language = useLanguage();
   const info = snapshot.game ? TV_GAMES[snapshot.game.id]?.info : undefined;
   const name = info ? (language === 'ar' && info.ar ? info.ar.name : info.name) : t.game;
+  const label = useTexts(TEAM_LABEL);
+  const teams = teamResults(info, snapshot.game?.view);
+  const teamName = (team: { id: string; name: string | null }) => team.name ?? label[team.id] ?? '';
   const ranked = rankPlayers(snapshot.players);
   const winners = ranked.filter((p) => p.place === 1);
   /** One team against the clock: won or lost together, so no places and no points. */
   const together = info?.together === true;
   const won = (snapshot.game?.view as { won?: boolean } | null)?.won === true;
-  const podium = together ? [] : ranked.slice(0, 3);
-  const rest = together ? ranked : ranked.slice(3);
+  const podium = together || teams ? [] : ranked.slice(0, 3);
+  const rest = teams ? [] : together ? ranked : ranked.slice(3);
   useSoundCue('fanfare', together ? null : 'results');
 
   return (
@@ -61,6 +66,15 @@ export function Results({ snapshot }: { snapshot: RoomSnapshot }) {
           won ? t.together : t.notThisTime
         ) : snapshot.game?.computerWon ? (
           t.computerWins
+        ) : teams ? (
+          teams[1]!.place === 1 ? (
+            t.tie
+          ) : (
+            <>
+              <bdi>{teamName(teams[0]!)}</bdi>
+              {t.wins}
+            </>
+          )
         ) : playedInTeams(info, snapshot.game?.view) && winners.length > 0 && winners.length < ranked.length ? (
           t.team
         ) : winners.length === 1 ? (
@@ -74,7 +88,27 @@ export function Results({ snapshot }: { snapshot: RoomSnapshot }) {
           t.over
         )}
       </h1>
-      {!together && <ol className="podium">
+      {teams && (
+        <ol className="team-results">
+          {teams.map((team) => (
+            <li key={team.id} className={`team-result sticker tone-${team.tone} ${team.place === 1 ? 'first' : ''}`}>
+              <span className="team-result-name" dir="auto">{teamName(team)}</span>
+              {team.score !== null && <span className="team-result-points">{team.score.toLocaleString('en')}</span>}
+              <span className="team-result-members">
+                {snapshot.players
+                  .filter((p) => team.members.includes(p.id))
+                  .map((p) => (
+                    <span key={p.id} className="team-result-member">
+                      <Avatar avatar={p.avatar} size="4.6vh" decorative />
+                      <span className="name" dir="auto">{p.name}</span>
+                    </span>
+                  ))}
+              </span>
+            </li>
+          ))}
+        </ol>
+      )}
+      {podium.length > 0 && <ol className="podium">
         {PODIUM_SLOTS.map((index) => {
           const p = podium[index];
           if (!p) return null;
@@ -109,6 +143,7 @@ export function Results({ snapshot }: { snapshot: RoomSnapshot }) {
         </ol>
       )}
       <p className="subtitle">{t.next}</p>
+      <NewRoomButton people={snapshot.players.length} onNewRoom={onNewRoom} />
     </main>
   );
 }
