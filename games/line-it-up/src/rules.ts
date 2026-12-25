@@ -206,12 +206,12 @@ export const lineItUp: GameRules = {
       for (const p of ctx.players()) tell(ctx, p.id);
     }
 
-    /** Everyone sees the ideas (owner, 2026-12-26); only the captain sees what was wrong with an answer. */
+    /** The whole playing team sees the ideas, never the other team (owner, 2026-12-26); only the captain sees what was wrong with an answer. */
     function tell(ctx: GameContext, id: string) {
       const isCaptain = captain[team] === id;
       ctx.setPrivateView(id, {
         turn,
-        ideas: ideas.map(({ id, from, text }) => ({ id, from, text })),
+        ideas: teamOf(id) === team ? ideas.map(({ id, from, text }) => ({ id, from, text })) : [],
         problem: isCaptain ? problem : null,
         nameProblem: nameProblem.get(id) ?? null,
       });

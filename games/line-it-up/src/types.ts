@@ -98,7 +98,7 @@ export interface Idea {
 /** Private view: only this phone sees it. */
 export interface LinePrivate {
   turn: number;
-  /** The playing team's ideas, newest first: every phone sees them. */
+  /** The playing team's ideas, newest first. Only that team's phones get them. */
   ideas: Idea[];
   problem: AnswerProblem | null;
   nameProblem: NameProblem | null;

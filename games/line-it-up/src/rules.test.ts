@@ -170,7 +170,7 @@ describe('Line It Up: a round', () => {
     expect(round(t).outcome).toMatchObject({ kind: 'right', place: 5 });
   });
 
-  it('everyone sees the ideas, but only the playing team sends them', () => {
+  it('the whole playing team sees the ideas; the other team neither sees nor sends them', () => {
     const t = firstTurn();
     const { turn } = round(t);
     for (const idea of ['one', 'two', 'three', 'three', 'shit']) t.input('Omar', { idea, turn });
@@ -178,7 +178,7 @@ describe('Line It Up: a round', () => {
     expect(priv(t, 'Ali').ideas.map((i) => i.text)).toEqual(['three', 'two']);
     expect(priv(t, 'Ali').ideas[0]!.from).toBe('Omar');
     expect(priv(t, 'Omar').ideas).toHaveLength(2);
-    for (const who of ['Sara', 'Lina']) expect(priv(t, who).ideas.map((i) => i.text)).toEqual(['three', 'two']);
+    for (const who of ['Sara', 'Lina']) expect(priv(t, who).ideas).toEqual([]);
     expect(JSON.stringify(round(t))).not.toContain('three');
     t.advance(49_000);
     expect(priv(t, 'Ali').ideas).toEqual([]);

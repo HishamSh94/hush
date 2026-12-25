@@ -91,7 +91,7 @@ function AnswerBox({ turn, ideas, problem, say }: { turn: number; ideas: Idea[];
   );
 }
 
-/** Everyone's ideas, for the players who can't tap them. */
+/** The team's ideas, for the teammates (only the captain can tap them). */
 function IdeaList({ ideas }: { ideas: Idea[] }) {
   const t = useTexts(TEXT);
   return ideas.length === 0 ? null : (
@@ -295,7 +295,6 @@ export function LineItUpPhone({ view, privateView, me, isLeader, send, secondsLe
             <span className="li-small">{t.thinkAhead}</span>
           </div>
         )}
-        {!myTurn && <IdeaList ideas={priv?.ideas ?? []} />}
         {isLeader && <RevealButton say={say} />}
       </div>
     );
