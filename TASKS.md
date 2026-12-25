@@ -444,6 +444,45 @@ The apps wrap the same website, so every game and fix reaches the apps too.
 - [ ] KPIs: join success above 95%, median join time under 20 s, reconnect above 90%
 - [ ] Bug fixes and go/no-go for Phase 2
 
+## Fixes from the owner's game night (played 2026-12-24 with 9-10 players, list sent 2026-12-26)
+Dropping out and leaving
+- [ ] Players dropped out when their phone locked (Act It Out): keep the screen on, keep the seat much longer, let them back in
+- [ ] Stopwatch went back to the lobby after round 1. Cause: Cloudflare restarted the room's server by itself (24 Dec 21:30 UTC), no crash. A running game must survive that
+- [ ] Every game: a small notice when a player leaves the game page or the room
+Every game
+- [ ] The rules screen waits for the leader in every game (Line It Up started by itself)
+- [ ] Team games: the final results show the teams and their points, not the players
+Letter Grab
+- [ ] Solo and teams (was teams only)
+- [ ] The keyboard opens by itself when it is time to type and stays open after a wrong answer (iPhone)
+Behind the Door
+- [ ] A category that mixes all categories
+Quick Fix
+- [ ] More time with more than 4 players
+Stopwatch
+- [ ] Two boards after each round: this round, and the total
+- [ ] All players fit on the boards (9 played, only 7 showed)
+Goal Rush
+- [ ] Solo: everyone for themselves, first to 5 goals wins
+- [ ] Teams side by side, not facing each other
+Quick Quiz
+- [ ] Remove the number beside each name in the results
+- [ ] Show the question on the phones too
+- [ ] Scrolling on the phone must not press an answer
+- [ ] Show who scored in each question
+Act It Out
+- [ ] Arabic room: Arabic titles only, mostly Egyptian; English room: English titles only
+- [ ] Easy 90 seconds, hard 60 seconds
+- [ ] The turn ended right after choosing the second word: check the clock
+- [ ] Remove "تكلّم" (talking) for teams
+Line It Up
+- [ ] Everyone sees the words suggested to the captain, not only the captain
+Fake Facts
+- [ ] All answers fit on the TV with 9-10 players
+General
+- [ ] A button on the TV to close the party and open a new room
+- [ ] All players see the games in the lobby and vote; the leader still chooses
+
 ## Game ideas to choose from (2026-12-24, after the owner asked to look at kilija.net; nothing decided, nothing copied)
 - [ ] Lawyer, with the name "Hush Party": also the game name "Quick Fix" (a web search found no live US trademark for a game)
 - [x] Quick Fix, step 1: the generator, English and Arabic (on the website since 2026-12-24)
