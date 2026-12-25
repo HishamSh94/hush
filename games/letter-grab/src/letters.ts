@@ -1,5 +1,5 @@
 // Letters: which letter an answer starts with, the hint, and the biggest group of touching letters.
-import { COLUMNS, ROWS, type Cell, type TeamId } from './types.ts';
+import { COLUMNS, ROWS, type Cell } from './types.ts';
 
 /** The answer without "the" / "ال" in front and without Arabic vowel marks. */
 export const bare = (text: string) => {
@@ -15,7 +15,7 @@ export const firstLetter = (text: string) => ([...bare(text)][0] ?? '').replace(
 export const hintFor = (answer: string) => [...bare(answer)].map((ch, i) => (ch === ' ' ? ' ' : i < 2 ? ch : ''));
 
 /** How many letters are in the team's biggest group of touching letters (side by side or above each other). */
-export function biggestGroup(cells: readonly Cell[], team: TeamId): number {
+export function biggestGroup(cells: readonly Cell[], team: string): number {
   const seen = new Set<number>();
   let best = 0;
   cells.forEach((_, start) => {

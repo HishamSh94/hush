@@ -35,15 +35,21 @@ export const TEXT = texts(
       'The last player with an open goal wins!',
     ],
     howToRace: (n: number): readonly string[] => [
-      'You play in teams: your team-mate guards the goal opposite yours.',
+      'You play in teams: your team-mate guards the goal next to yours.',
       `Get the ball into the other team's goals. The first team to ${n} goals wins!`,
     ],
+    howToSolo: (n: number): readonly string[] => [
+      'Everyone plays for themselves: the last one to touch the ball gets the goal. An own goal counts for nobody.',
+      `The first player to ${n} goals wins!`,
+    ],
+    raceSolo: (n: number) => `First to ${n} goals`,
     race: (n: number) => `First team to ${n} goals`,
     lives: (n: number) => (n === 1 ? '1 life each' : `${n} lives each`),
     leaderStarts: 'Ready? The party leader starts the game',
     teams: TEAM_NAMES as readonly string[],
     vs: 'vs',
     goal: 'GOAL!',
+    noPoint: 'No point for anyone!',
     scores: (name: string) => `${name} scores!`,
     out: 'Out',
     wins: (name: string) => `${name} wins!`,
@@ -60,15 +66,21 @@ export const TEXT = texts(
       'آخر لاعب يبقى مرماه مفتوحًا يفوز!',
     ],
     howToRace: (n) => [
-      'تلعبون فريقين: زميلك يحمي المرمى المقابل لمرماك.',
+      'تلعبون فريقين: زميلك يحمي المرمى المجاور لمرماك.',
       `أدخِلا الكرة في مرميي الفريق الآخر. أول فريق يسجّل ${arCount(n, 'هدفًا واحدًا', 'هدفين', 'أهداف', 'هدفًا')} يفوز!`,
     ],
+    howToSolo: (n) => [
+      'كل لاعب يلعب لنفسه: الهدف لآخر من لمس الكرة. والهدف في مرماك لا يُحسب لأحد.',
+      `أول لاعب يسجّل ${arCount(n, 'هدفًا واحدًا', 'هدفين', 'أهداف', 'هدفًا')} يفوز!`,
+    ],
+    raceSolo: (n) => `أول لاعب يسجّل ${arCount(n, 'هدفًا واحدًا', 'هدفين', 'أهداف', 'هدفًا')}`,
     race: (n) => `أول فريق يسجّل ${arCount(n, 'هدفًا واحدًا', 'هدفين', 'أهداف', 'هدفًا')}`,
     lives: (n) => arCount(n, 'روح واحدة لكل لاعب', 'روحان لكل لاعب', 'أرواح لكل لاعب', 'روحًا لكل لاعب'),
     leaderStarts: 'جاهزون؟ قائد الحفلة يبدأ اللعبة',
     teams: TEAM_NAMES_AR as readonly string[],
     vs: 'ضد',
     goal: 'جووول!',
+    noPoint: 'لا نقطة لأحد!',
     scores: (name) => `${name} سجّل!`,
     out: 'خرج',
     wins: (name) => `${name} فاز!`,
@@ -97,13 +109,14 @@ export function GoalRushTv({ view, secondsLeft, players }: TvScreenProps<GoalRus
 
   if (view.stage === 'intro') {
     const { race } = view;
+    const solo = view.mode === 'solo';
     // The first three lines (the pad) are the same; how to win differs.
-    const lines = race ? [...t.howToPlay.slice(0, 3), ...t.howToRace(race.to)] : t.howToPlay;
+    const lines = race ? [...t.howToPlay.slice(0, 3), ...(solo ? t.howToSolo : t.howToRace)(race.to)] : t.howToPlay;
     return (
       <main className="gr-tv gr-center">
         <section className="gr-how sticker">
           <span className="tag gr-tag">
-            {t.name} · {race ? t.race(race.to) : t.lives(view.lives)}
+            {t.name} · {race ? (solo ? t.raceSolo : t.race)(race.to) : t.lives(view.lives)}
           </span>
           <h1>{t.how}</h1>
           <ol>
@@ -111,7 +124,7 @@ export function GoalRushTv({ view, secondsLeft, players }: TvScreenProps<GoalRus
               <li key={line}>{line}</li>
             ))}
           </ol>
-          <Teams goals={view.goals} avatarOf={avatarOf} />
+          <Teams mode={view.mode} goals={view.goals} avatarOf={avatarOf} />
           <p className="gr-soon">{t.leaderStarts}</p>
         </section>
       </main>
@@ -119,13 +132,13 @@ export function GoalRushTv({ view, secondsLeft, players }: TvScreenProps<GoalRus
   }
 
   const winnerName =
-    over && (view.mode === '1v1' ? (view.goals.find((g) => g.team === over.winner)?.name ?? '') : t.teams[over.winner]!);
+    over && (view.mode !== '2v2' ? (view.goals.find((g) => g.team === over.winner)?.name ?? '') : t.teams[over.winner]!);
 
   return (
     <main className="gr-tv gr-game">
       <Arena view={view}>
         {play && play.serveAt > 0 && <Countdown serveAt={play.serveAt} t={play.t} />}
-        {goal && !over && <GoalBanner key={goal.n} text={goal.by >= 0 ? t.scores(view.goals.find((g) => g.arm === goal.by)?.name ?? '') : t.goal} />}
+        {goal && !over && <GoalBanner key={goal.n} text={goal.by >= 0 ? t.scores(view.goals.find((g) => g.arm === goal.by)?.name ?? '') : view.mode === 'solo' ? t.noPoint : t.goal} />}
         {over && (
           <div className="gr-banner gr-win sticker">
             <bdi>{t.wins(winnerName ?? '')}</bdi>
@@ -133,21 +146,21 @@ export function GoalRushTv({ view, secondsLeft, players }: TvScreenProps<GoalRus
         )}
       </Arena>
       <aside className="gr-side">
-        <Teams goals={view.goals} avatarOf={avatarOf} race={view.race} showLives />
+        <Teams mode={view.mode} goals={view.goals} avatarOf={avatarOf} race={view.race} showLives />
       </aside>
     </main>
   );
 }
 
-/** Players by team, with their colour and lives. */
-function Teams({ goals, avatarOf, race = null, showLives = false }: { goals: GoalView[]; avatarOf: (id: string) => string | undefined; race?: Race; showLives?: boolean }) {
+/** Players by team, with their colour and lives (or goals, when everyone plays for themselves). */
+function Teams({ mode, goals, avatarOf, race = null, showLives = false }: { mode: GoalRushView['mode']; goals: GoalView[]; avatarOf: (id: string) => string | undefined; race?: Race; showLives?: boolean }) {
   const t = useTexts(TEXT);
-  const teams = [0, 1].map((team) => goals.filter((g) => g.team === team));
+  const teams = mode === 'solo' ? [goals] : [0, 1].map((team) => goals.filter((g) => g.team === team));
   return (
     <div className="gr-teams">
       {teams.map((list, team) => (
         <section key={team} className="gr-team">
-          {goals.length > 2 && (
+          {mode === '2v2' && (
             <p className="gr-team-name">
               {t.teams[team]}
               {race && (
@@ -165,6 +178,13 @@ function Teams({ goals, avatarOf, race = null, showLives = false }: { goals: Goa
               <span className="gr-swatch" style={{ background: tone(g.tone) }} />
               <Avatar avatar={g.cpu && g.id.startsWith('cpu') ? undefined : avatarOf(g.id)} size="4.4vh" decorative />
               <bdi className="name">{g.name}</bdi>
+              {mode === 'solo' && race && (
+                <strong key={race.score[g.team]} className="gr-team-score">
+                  <bdi dir="ltr">
+                    {race.score[g.team]} / {race.to}
+                  </bdi>
+                </strong>
+              )}
               {showLives && !race && (
                 <span className="gr-lives" aria-label={`${g.lives}`}>
                   {g.out ? t.out : Array.from({ length: g.lives }, (_, i) => <i key={i} style={{ background: tone(g.tone) }} />)}
@@ -172,7 +192,7 @@ function Teams({ goals, avatarOf, race = null, showLives = false }: { goals: Goa
               )}
             </div>
           ))}
-          {team === 0 && <p className="gr-vs">{t.vs}</p>}
+          {team === 0 && mode !== 'solo' && <p className="gr-vs">{t.vs}</p>}
         </section>
       ))}
     </div>

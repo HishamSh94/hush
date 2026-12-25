@@ -270,6 +270,10 @@
   border: calc(var(--line) * 0.6) solid var(--ink);
 }
 .players.compact .seat-dot { width: 1.9vh; height: 1.9vh; }
+/* 9 or 10 players: all of them fit. */
+.players.packed { gap: 0.6vh; }
+.players.packed .player { min-height: 0; height: 5.8vh; padding-block: 0; font-size: 2.8vh; }
+.players.packed .seat-avatar { width: 4.8vh; height: 4.8vh; }
 .podium-who { display: flex; align-items: center; gap: 1.2vh; max-width: 100%; min-width: 0; }
 .podium-who .name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* Nothing on the results screen may be squeezed: the avatars made it fuller. */

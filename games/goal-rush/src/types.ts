@@ -1,14 +1,17 @@
 // What Goal Rush's rules send to the TV and the phones, and what phones send back.
 import type { Tone } from '@hush/theme';
 
-/** 1 player: against the computer; 2: one against one; 3 or 4: two against two (the computer fills in). */
-export type Mode = '1v1' | '2v2';
+/**
+ * 1 player: against the computer; 2: one against one; 3 or 4: two against two (the computer fills in), or
+ * everyone for themselves ('solo': then every player is a team of one, and `team` counts 0, 1, 2, 3).
+ */
+export type Mode = '1v1' | '2v2' | 'solo';
 
 /** "3, 2, 1" before the ball comes out, at the start and after the last ball went in. */
 export const SERVE_SECONDS = 2.5;
 /** The winners' screen, before the platform's results. */
 export const OVER_SECONDS = 6;
-/** Two against two: the first team to score this many goals wins (no lives, every goal stays open). */
+/** Two against two, or everyone for themselves: the first to score this many goals wins (no lives, every goal stays open). */
 export const GOALS_TO_WIN = 5;
 /** Ticks per second on the server. */
 export const TICKS = 30;
@@ -19,10 +22,10 @@ export interface GoalView {
   id: string;
   name: string;
   arm: number;
-  team: 0 | 1;
+  team: number;
   tone: Tone;
   cpu: boolean;
-  /** Lives left (one against one only; 0 in two against two). */
+  /** Lives left (one against one only; 0 in a race). */
   lives: number;
   out: boolean;
   /** The paddle's position along the goal (rounded). */
@@ -42,8 +45,8 @@ export interface BallView {
   by: number;
 }
 
-/** Two against two: goals scored by team 1 and team 2, and how many win. Null when playing with lives. */
-export type Race = { to: number; score: [number, number] } | null;
+/** The goals each team (or player, in solo) scored, and how many win. Null when playing with lives. */
+export type Race = { to: number; score: number[] } | null;
 
 /** The last goal scored, for the TV's GOAL! banner. */
 export interface GoalEvent {
@@ -72,14 +75,14 @@ export type GoalRushView =
       hits: number;
       goal: GoalEvent | null;
     }
-  | { stage: 'over'; mode: Mode; lives: number; race: Race; goals: GoalView[]; winner: 0 | 1; goal: GoalEvent | null };
+  | { stage: 'over'; mode: Mode; lives: number; race: Race; goals: GoalView[]; winner: number; goal: GoalEvent | null; /** Two against two only (the results show teams). */ teams?: { id: string; members: { id: string }[]; score: number }[] };
 
 export interface GoalRushPrivate {
   arm: number;
   /** Which buttons: ◀ ▶ (top and bottom goals) or ▲ ▼ (left and right goals). */
   axis: 'x' | 'y';
   tone: Tone;
-  team: 0 | 1;
+  team: number;
   lives: number;
   out: boolean;
   /** Counts up when your paddle touches the ball (the phone buzzes). */

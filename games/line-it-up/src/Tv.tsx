@@ -83,6 +83,7 @@ export function LineItUpTv({ view, secondsLeft, players }: TvScreenProps<LineVie
         </section>
         <h2 className="li-naming">{t.naming}</h2>
         <Scores teams={view.teams} active={null} />
+        <p className="li-note">{t.leaderStarts}</p>
       </main>
     );
   }

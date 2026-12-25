@@ -1,23 +1,23 @@
-// Act It Out: the actor's phone offers two secrets (movies, series, songs): an easy one (1 point) or a hard one (2).
-// They pick one and act it without a sound; the others shout guesses until the time runs out.
-// Two teams: the actor's team guesses, the other team sees the secret and taps "They spoke!" if the actor makes
-// a sound (that secret is lost). Everyone guesses: the actor taps who guessed it, and both get the points.
-// Skipping is free. Titles don't repeat in a room until the whole list has been played.
+// Act It Out: the actor picks an easy round (90 seconds, 1 point a title) or a hard one (60 seconds, 2 points), then
+// acts as many titles (movies, series, songs) as they can without a sound; the others shout guesses.
+// Two teams: the actor's team guesses, the other team sees the secret. Everyone guesses: the actor taps who guessed
+// it, and both get the points. Skipping is free. Titles don't repeat in a room until the whole list has been played.
 import type { GameContext, GameRules } from '@hush/sdk/game';
 import { actItOutInfo } from './info.ts';
 import { TITLE_FILES, type Language, type TitleEntry } from './titles.ts';
 import {
-  EASY_POINTS,
-  HARD_POINTS,
   MIN_FOR_TEAMS,
   MIN_TEAM,
+  POINTS,
   READY_SECONDS,
   RECAP_SECONDS,
+  SECONDS,
   TEAM_IDS,
   TWISTS,
   type ActPrivate,
   type ActView,
   type Dir,
+  type Level,
   type Person,
   type TeamId,
   type TeamInfo,
@@ -26,9 +26,7 @@ import {
   type Twist,
 } from './types.ts';
 
-type Level = TitleEntry['level'];
-
-const asTitle = (e: TitleEntry): Title => ({ text: e.text, kind: e.kind, points: e.level === 'hard' ? HARD_POINTS : EASY_POINTS });
+const asTitle = (e: TitleEntry): Title => ({ text: e.text, kind: e.kind, points: POINTS[e.level] });
 
 function shuffle<T>(ctx: GameContext, items: readonly T[]): T[] {
   const result = [...items];
@@ -47,7 +45,6 @@ export const actItOut: GameRules = {
     const dir: Dir = language === 'ar' ? 'rtl' : 'ltr';
     const all = TITLE_FILES[language].titles;
     const rounds = Number(options.rounds) || 1;
-    const seconds = Number(options.time) || 90;
     const twists = options.twist === 'on';
 
     let teamsMode = options.mode !== 'all';
@@ -64,12 +61,11 @@ export const actItOut: GameRules = {
     let twist: Twist | null = null;
     let twistDeck: Twist[] = [];
     const decks: Record<Level, TitleEntry[]> = { easy: [], hard: [] };
-    /** The two secrets on offer, and the one being acted. */
-    let pair: [TitleEntry, TitleEntry] | null = null;
-    let chosen: TitleEntry | null = null;
+    let level: Level = 'easy';
+    /** The secret being acted. */
+    let title: TitleEntry | null = null;
     let cardNo = 0;
     let played: { entry: TitleEntry; result: TitleResult; by: string | null }[] = [];
-    let spokeBy: string | null = null;
     let last: { name: string; points: number } | null = null;
 
     const person = (id: string): Person => ({ id, name: names.get(id) ?? '?' });
@@ -107,9 +103,6 @@ export const actItOut: GameRules = {
       return decks[level].shift()!;
     }
 
-    /** A title nobody acted goes back, at the end of the list. */
-    const putBack = (e: TitleEntry) => decks[e.level].push(e);
-
     // ---------- Teams (the leader) ----------
 
     const enough = () => TEAM_IDS.every((t) => members[t].length >= MIN_TEAM);
@@ -128,7 +121,7 @@ export const actItOut: GameRules = {
     function intro(ctx: GameContext) {
       total = rounds * (teamsMode ? 2 * Math.max(members.coral.length, members.teal.length) : order.length);
       ctx.setPhase('intro'); // no timer: the leader starts the game
-      ctx.setView({ stage: 'intro', teams: teams(), rounds, seconds, twists } satisfies ActView);
+      ctx.setView({ stage: 'intro', teams: teams(), rounds, twists } satisfies ActView);
     }
 
     // ---------- A turn ----------
@@ -147,7 +140,6 @@ export const actItOut: GameRules = {
       turn++;
       sync(ctx);
       played = [];
-      spokeBy = null;
       last = null;
       if (twists) {
         if (twistDeck.length === 0) twistDeck = shuffle(ctx, TWISTS);
@@ -156,9 +148,9 @@ export const actItOut: GameRules = {
       pickActor(ctx);
     }
 
-    function offer(ctx: GameContext) {
-      pair = [draw(ctx, 'easy'), draw(ctx, 'hard')];
-      chosen = null;
+    function nextTitle(ctx: GameContext) {
+      title = draw(ctx, level);
+      ctx.memory.used = [...usedIds(ctx), title.id];
       cardNo++;
       show(ctx);
     }
@@ -169,10 +161,10 @@ export const actItOut: GameRules = {
       ctx.setView({
         stage: 'turn',
         ...info(),
-        acting: chosen ? { kind: chosen.kind, points: asTitle(chosen).points, words: chosen.text.split(/\s+/).length } : null,
+        level,
+        acting: { kind: title!.kind, words: title!.text.split(/\s+/).length },
         got: count('got'),
         skipped: count('skip'),
-        spoke: count('spoke'),
         last,
       } satisfies ActView);
     }
@@ -185,36 +177,33 @@ export const actItOut: GameRules = {
           role: 'actor',
           card: cardNo,
           dir,
-          options: [asTitle(pair![0]), asTitle(pair![1])],
-          chosen: chosen && asTitle(chosen),
-          spokeBy,
+          title: asTitle(title!),
           guessers: teamsMode ? null : ctx.players().filter((p) => p.id !== actorId).map((p) => ({ id: p.id, name: p.name })),
         };
       } else if (teamsMode && teamOf(id) !== playing()) {
-        view = { turn: turn + 1, role: 'watch', card: cardNo, dir, chosen: chosen && asTitle(chosen) };
+        view = { turn: turn + 1, role: 'watch', dir, title: asTitle(title!) };
       } else {
         view = { turn: turn + 1, role: 'guess' };
       }
       ctx.setPrivateView(id, view);
     }
 
-    function startTurn(ctx: GameContext) {
+    function startTurn(ctx: GameContext, picked: Level) {
       sync(ctx);
-      ctx.setPhase('turn', seconds);
-      offer(ctx);
+      level = picked;
+      ctx.setPhase('turn', SECONDS[level]);
+      nextTitle(ctx);
     }
 
-    /** The secret being acted is done: guessed, skipped or lost. Two new ones come up. */
+    /** The secret being acted is done, and the next one comes at once: the clock is running. */
     function finish(ctx: GameContext, result: TitleResult, by: string | null = null) {
-      played.push({ entry: chosen!, result, by });
-      offer(ctx);
+      played.push({ entry: title!, result, by });
+      nextTitle(ctx);
     }
 
     function recap(ctx: GameContext) {
-      if (chosen) played.push({ entry: chosen, result: 'open', by: null });
-      else if (pair) pair.forEach(putBack);
-      pair = null;
-      chosen = null;
+      if (title) played.push({ entry: title, result: 'open', by: null });
+      title = null;
       for (const p of ctx.players()) ctx.setPrivateView(p.id, null);
       ctx.setPhase('recap', RECAP_SECONDS);
       ctx.setView({
@@ -228,7 +217,7 @@ export const actItOut: GameRules = {
 
     function advance(ctx: GameContext, phase: string) {
       if (phase === 'intro') nextTurn(ctx);
-      else if (phase === 'ready') startTurn(ctx);
+      else if (phase === 'ready') startTurn(ctx, 'easy'); // they didn't pick
       else if (phase === 'turn') recap(ctx);
       else if (phase === 'recap') {
         if (turn + 1 >= total) ctx.endGame();
@@ -254,15 +243,8 @@ export const actItOut: GameRules = {
     }
 
     function actorTap(ctx: GameContext, data: Record<string, unknown>) {
-      if (data.choose === 0 || data.choose === 1) {
-        if (chosen || data.card !== cardNo) return;
-        chosen = pair![data.choose];
-        putBack(pair![data.choose === 0 ? 1 : 0]);
-        ctx.memory.used = [...usedIds(ctx), chosen.id];
-        spokeBy = null;
-        show(ctx);
-      } else if (chosen && data.got === cardNo) {
-        const { points } = asTitle(chosen);
+      if (data.got === cardNo) {
+        const { points } = asTitle(title!);
         if (teamsMode) {
           const team = playing()!;
           teamScore[team] += points;
@@ -277,13 +259,7 @@ export const actItOut: GameRules = {
         ctx.addScore(actorId, points);
         last = { name: guesser.name, points };
         finish(ctx, 'got', guesser.name);
-      } else if (data.skip === cardNo) {
-        // Two secrets they don't like can be changed too.
-        if (chosen) return finish(ctx, 'skip');
-        pair!.forEach(putBack);
-        spokeBy = null;
-        offer(ctx);
-      }
+      } else if (data.skip === cardNo) finish(ctx, 'skip');
     }
 
     return {
@@ -315,14 +291,8 @@ export const actItOut: GameRules = {
           if (leader) sortTeams(ctx, data);
         } else if (data.next === true) {
           if (leader && (phase === 'intro' || phase === 'recap')) advance(ctx, phase);
-        } else if (data.start === true) {
-          if (phase === 'ready' && playerId === actorId) startTurn(ctx);
-        } else if (phase === 'turn' && 'spoke' in data) {
-          // Only the other team, and only for the secret being acted now.
-          const team = teamOf(playerId);
-          if (!teamsMode || !chosen || data.spoke !== cardNo || !team || team === playing()) return;
-          spokeBy = names.get(playerId) ?? null;
-          finish(ctx, 'spoke');
+        } else if (data.start === 'easy' || data.start === 'hard') {
+          if (phase === 'ready' && playerId === actorId) startTurn(ctx, data.start);
         } else if (phase === 'turn' && playerId === actorId) {
           actorTap(ctx, data);
         }

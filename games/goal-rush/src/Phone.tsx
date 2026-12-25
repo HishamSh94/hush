@@ -151,7 +151,7 @@ export function GoalRushPhone({ view, privateView: me, isLeader, send }: PhoneSc
 
   if (view.stage === 'over') {
     const won = view.winner === me.team;
-    const winnerName = view.mode === '1v1' ? (view.goals.find((g) => g.team === view.winner)?.name ?? '') : t.team[view.winner]!;
+    const winnerName = view.mode !== '2v2' ? (view.goals.find((g) => g.team === view.winner)?.name ?? '') : t.team[view.winner]!;
     return (
       <div className="gr-phone">
         <p className="gr-result">{won ? t.won : t.lost}</p>
@@ -182,7 +182,7 @@ export function GoalRushPhone({ view, privateView: me, isLeader, send }: PhoneSc
     );
   }
 
-  return <Pad me={me} send={send_} out={me.out} solo={view.mode === '1v1'} race={view.race} />;
+  return <Pad me={me} send={send_} out={me.out} solo={view.mode !== '2v2'} race={view.race} />;
 }
 
 /** The game pad: two hold-to-move buttons and SHOOT. */
@@ -219,6 +219,8 @@ function Pad({ me, send, out, solo, race }: { me: GoalRushPrivate; send: (input:
   // Stop moving if the pad goes away (game over, out).
   useEffect(() => () => send({ move: 0 }), []);
 
+  // The best of the others: the other team, or the player closest to winning.
+  const rival = race ? Math.max(...race.score.filter((_, team) => team !== me.team)) : 0;
   const x = me.axis === 'x';
   const arrows = x ? (['◀', '▶'] as const) : (['▲', '▼'] as const);
   const names = x ? [t.left, t.right] : [t.up, t.down];
@@ -246,8 +248,8 @@ function Pad({ me, send, out, solo, race }: { me: GoalRushPrivate; send: (input:
         <span className="gr-me-swatch big" style={{ background: tone(me.tone) }} />
         {race ? (
           // Your team's goals first.
-          <p className="gr-pad-score" aria-label={`${t.goals}: ${race.score[me.team]} - ${race.score[1 - me.team]}`}>
-            <strong>{race.score[me.team]}</strong> – {race.score[1 - me.team]}
+          <p className="gr-pad-score" aria-label={`${t.goals}: ${race.score[me.team]} - ${rival}`}>
+            <strong>{race.score[me.team]}</strong> – {rival}
           </p>
         ) : out ? (
           <p className="gr-out" dir="auto">

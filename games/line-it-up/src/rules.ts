@@ -15,7 +15,6 @@ import {
   FINAL_SECONDS,
   IDEAS_EACH,
   MIN_TEAM,
-  NAMES_SECONDS,
   PLACES,
   QUESTION_SECONDS,
   RESULT_SECONDS,
@@ -133,7 +132,7 @@ export const lineItUp: GameRules = {
         TEAM_IDS.forEach((t, k) => (members[t] = ids.filter((_, i) => i % 2 === k)));
       } else {
         if (data.go === true && enough()) {
-          ctx.setPhase('names', NAMES_SECONDS);
+          ctx.setPhase('names'); // no timer: the leader starts the game
           showNames(ctx);
         }
         return;
@@ -207,12 +206,12 @@ export const lineItUp: GameRules = {
       for (const p of ctx.players()) tell(ctx, p.id);
     }
 
-    /** What only this phone sees: ideas never reach the other team. */
+    /** Everyone sees the ideas (owner, 2026-12-26); only the captain sees what was wrong with an answer. */
     function tell(ctx: GameContext, id: string) {
       const isCaptain = captain[team] === id;
       ctx.setPrivateView(id, {
         turn,
-        ideas: ideas.filter((i) => isCaptain || i.player === id).map(({ id, from, text }) => ({ id, from, text })),
+        ideas: ideas.map(({ id, from, text }) => ({ id, from, text })),
         problem: isCaptain ? problem : null,
         nameProblem: nameProblem.get(id) ?? null,
       });
@@ -365,8 +364,7 @@ export const lineItUp: GameRules = {
       },
 
       onPhaseEnd(ctx, phase) {
-        if (phase === 'names') flipCoin(ctx);
-        else if (phase === 'coin') nextRound(ctx);
+        if (phase === 'coin') nextRound(ctx);
         else if (phase === 'question') startTurn(ctx);
         else if (phase === 'turn' || phase === 'extra') timeUp(ctx, phase);
         else if (phase === 'result') afterResult(ctx);
@@ -404,8 +402,7 @@ export const lineItUp: GameRules = {
             const mine = ideas.filter((i) => i.player === playerId).slice(0, IDEAS_EACH - 1);
             const others = ideas.filter((i) => i.player !== playerId);
             ideas = [{ id: ++ideaNo, player: playerId, from: names.get(playerId) ?? '', text }, ...mine, ...others].sort((a, b) => b.id - a.id);
-            tell(ctx, playerId);
-            tell(ctx, captain[team]);
+            for (const p of ctx.players()) tell(ctx, p.id);
           }
         }
       },

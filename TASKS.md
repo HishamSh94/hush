@@ -446,43 +446,48 @@ The apps wrap the same website, so every game and fix reaches the apps too.
 
 ## Fixes from the owner's game night (played 2026-12-24 with 9-10 players, list sent 2026-12-26)
 Dropping out and leaving
-- [ ] Players dropped out when their phone locked (Act It Out): keep the screen on, keep the seat much longer, let them back in
-- [ ] Stopwatch went back to the lobby after round 1. Cause: Cloudflare restarted the room's server by itself (24 Dec 21:30 UTC), no crash. A running game must survive that
-- [ ] Every game: a small notice when a player leaves the game page or the room
+- [x] Players dropped out when their phone locked (Act It Out): keep the screen on, keep the seat much longer, let them back in
+- [x] Stopwatch went back to the lobby after round 1. Cause: Cloudflare restarted the room's server by itself (24 Dec 21:30 UTC), no crash. A running game must survive that
+- [x] Every game: a small notice when a player leaves the game page or the room
 Every game
-- [ ] The rules screen waits for the leader in every game (Line It Up started by itself)
-- [ ] Team games: the final results show the teams and their points, not the players
+- [x] The rules screen waits for the leader in every game (Line It Up started by itself)
+- [x] Team games: the final results show the teams and their points, not the players
 Letter Grab
-- [ ] Solo and teams (was teams only)
-- [ ] The keyboard opens by itself when it is time to type and stays open after a wrong answer (iPhone)
+- [x] Solo and teams (was teams only)
+- [x] The keyboard opens by itself when it is time to type and stays open after a wrong answer (iPhone)
 Behind the Door
-- [ ] A category that mixes all categories
+- [x] A category that mixes all categories
 Quick Fix
-- [ ] More time with more than 4 players
+- [x] More time with more than 4 players
 Stopwatch
-- [ ] Two boards after each round: this round, and the total
-- [ ] All players fit on the boards (9 played, only 7 showed)
+- [x] Two boards after each round: this round, and the total
+- [x] All players fit on the boards (9 played, only 7 showed)
 Goal Rush
-- [ ] Solo: everyone for themselves, first to 5 goals wins
-- [ ] Teams side by side, not facing each other
+- [x] Solo: everyone for themselves, first to 5 goals wins
+- [x] Teams side by side, not facing each other
 Quick Quiz
-- [ ] Remove the number beside each name in the results
-- [ ] Show the question on the phones too
-- [ ] Scrolling on the phone must not press an answer
-- [ ] Show who scored in each question
-- [ ] Arabic room: the movies and series questions are about Arabic ones, mostly Egyptian (owner 2026-12-26)
+- [x] Remove the number beside each name in the results
+- [x] Show the question on the phones too
+- [x] Scrolling on the phone must not press an answer
+- [x] Show who scored in each question
+- [x] Arabic room: the movies and series questions are about Arabic ones, mostly Egyptian (owner 2026-12-26)
 Act It Out
-- [ ] Arabic room: Arabic titles only, mostly Egyptian; English room: English titles only
-- [ ] Easy 90 seconds, hard 60 seconds
-- [ ] The turn ended right after choosing the second word: check the clock
-- [ ] Remove "تكلّم" (talking) for teams
+- [x] Arabic room: Arabic titles only, mostly Egyptian; English room: English titles only
+- [x] Easy 90 seconds, hard 60 seconds
+- [x] The turn ended right after choosing the second word: check the clock
+- [x] Remove "تكلّم" (talking) for teams
 Line It Up
-- [ ] Everyone sees the words suggested to the captain, not only the captain
+- [x] Everyone sees the words suggested to the captain, not only the captain
 Fake Facts
-- [ ] All answers fit on the TV with 9-10 players
+- [x] All answers fit on the TV with 9-10 players
 General
-- [ ] A button on the TV to close the party and open a new room
-- [ ] All players see the games in the lobby and vote; the leader still chooses
+- [x] A button on the TV to close the party and open a new room
+- [x] All players see the games in the lobby and vote; the leader still chooses
+- [x] Also fixed on the way: the scoreboards of Quick Quiz and Fake Facts and the player list in the lobby cut off the 9th and 10th player
+Owner to check
+- [ ] Play again with friends at hushparty.app: iPhone keyboard in Letter Grab, phones that lock, 9-10 players on every board
+- [ ] Read the new Arabic: 96 movie and series questions (content/ar/quick-quiz/movies.json) and the titles of Act It Out (content/ar/act-it-out/titles.json)
+- [ ] Line It Up: the other team also sees the suggested words. Right, or only the own team?
 
 ## Game ideas to choose from (2026-12-24, after the owner asked to look at kilija.net; nothing decided, nothing copied)
 - [ ] Lawyer, with the name "Hush Party": also the game name "Quick Fix" (a web search found no live US trademark for a game)

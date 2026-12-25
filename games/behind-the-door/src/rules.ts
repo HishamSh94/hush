@@ -44,7 +44,7 @@ export const behindTheDoor: GameRules = {
     const dir: Dir = language === 'ar' ? 'rtl' : 'ltr';
     const all = MYSTERY_FILES[language].categories;
     const chosen = all.filter((c) => c.id === options.category);
-    const categories: Category[] = chosen.length > 0 ? chosen : [all[0]!];
+    const categories: Category[] = options.category === 'mix' ? all : chosen.length > 0 ? chosen : [all[0]!];
     const total = Number(options.rounds) || 5;
     const hard = options.level === 'hard';
     const clueCount = hard ? 3 : 5;
@@ -126,6 +126,9 @@ export const behindTheDoor: GameRules = {
         used = used.filter((id) => !ids.has(id));
         fresh = pool.filter((x) => x.m.id !== mystery.id);
       }
+      // Mix: never the same category twice in a row.
+      const others = fresh.filter((x) => round === 1 || x.c !== category);
+      if (others.length > 0) fresh = others;
       const pick = fresh[Math.min(fresh.length - 1, Math.floor(ctx.random() * fresh.length))]!;
       ctx.memory.used = [...used, pick.m.id];
       category = pick.c;

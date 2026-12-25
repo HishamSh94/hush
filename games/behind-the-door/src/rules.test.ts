@@ -248,4 +248,21 @@ describe('Behind the Door', () => {
       expect(t.crash).toBeUndefined();
     });
   });
+
+  it('mix: doors from every category, never the same category twice in a row', () => {
+    const t = play(['Ali', 'Sara'], { category: 'mix', rounds: '15' });
+    const seen: string[] = [];
+    let round = 0;
+    for (let i = 0; i < 4000 && !t.ended(); i++) {
+      const v = t.view();
+      if (v.round > round) {
+        round = v.round;
+        seen.push(v.category);
+      }
+      t.advance(1000);
+    }
+    expect(seen).toHaveLength(15);
+    expect(seen.some((c, i) => c === seen[i - 1])).toBe(false);
+    expect(new Set(seen).size).toBeGreaterThan(2);
+  });
 });

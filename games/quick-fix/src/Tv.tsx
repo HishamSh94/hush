@@ -123,7 +123,7 @@ export function QuickFixTv({ view, secondsLeft }: TvScreenProps<QuickFixView | n
           <span className="tag">{t.name}</span>
           <h1>{t.how}</h1>
           <ol>
-            {t.lines.map((line) => (
+            {[...t.lines, t.goal(clock(view.seconds))].map((line) => (
               <li key={line}>{line}</li>
             ))}
           </ol>

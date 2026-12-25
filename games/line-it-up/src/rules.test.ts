@@ -65,6 +65,16 @@ describe('Line It Up: teams, captains, names', () => {
     expect(priv(t, 'Sara').nameProblem).toBe(null);
   });
 
+  it('the rules stay on the TV until the leader starts, however long it takes', () => {
+    const t = begin();
+    t.advance(600_000);
+    expect(t.view().stage).toBe('names');
+    t.input('Sara', { next: true });
+    expect(t.view().stage).toBe('names');
+    t.input('Ali', { next: true });
+    expect(t.view().stage).toBe('coin');
+  });
+
   it('the coin decides who starts; round 2 starts with the other team; round 3 with the team behind', () => {
     for (const [random, first, second] of [[0.1, 'coral', 'teal'], [0.9, 'teal', 'coral']] as const) {
       const t = begin(NAMES, [random]);
@@ -160,7 +170,7 @@ describe('Line It Up: a round', () => {
     expect(round(t).outcome).toMatchObject({ kind: 'right', place: 5 });
   });
 
-  it('ideas reach only the captain of the same team', () => {
+  it('everyone sees the ideas, but only the playing team sends them', () => {
     const t = firstTurn();
     const { turn } = round(t);
     for (const idea of ['one', 'two', 'three', 'three', 'shit']) t.input('Omar', { idea, turn });
@@ -168,8 +178,7 @@ describe('Line It Up: a round', () => {
     expect(priv(t, 'Ali').ideas.map((i) => i.text)).toEqual(['three', 'two']);
     expect(priv(t, 'Ali').ideas[0]!.from).toBe('Omar');
     expect(priv(t, 'Omar').ideas).toHaveLength(2);
-    expect(priv(t, 'Sara').ideas).toEqual([]);
-    expect(priv(t, 'Lina').ideas).toEqual([]);
+    for (const who of ['Sara', 'Lina']) expect(priv(t, who).ideas.map((i) => i.text)).toEqual(['three', 'two']);
     expect(JSON.stringify(round(t))).not.toContain('three');
     t.advance(49_000);
     expect(priv(t, 'Ali').ideas).toEqual([]);

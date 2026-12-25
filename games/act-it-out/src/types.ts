@@ -1,11 +1,16 @@
 // What the Act It Out rules show to the screens, and what phones send.
 
 /** Seconds: "get ready" (the actor taps Start, or it starts by itself),
- *  the list after a turn (the leader can skip it). Turn time is the leader's choice. */
+ *  the list after a turn (the leader can skip it). */
 export const READY_SECONDS = 25;
 export const RECAP_SECONDS = 12;
-export const EASY_POINTS = 1;
-export const HARD_POINTS = 2;
+/**
+ * The actor picks an easy or a hard round. The clock is for the whole round: as many titles as they can
+ * (owner, 2026-12-26).
+ */
+export type Level = 'easy' | 'hard';
+export const POINTS: Record<Level, number> = { easy: 1, hard: 2 };
+export const SECONDS: Record<Level, number> = { easy: 90, hard: 60 };
 /** With fewer players than this there are no teams: everyone guesses. */
 export const MIN_FOR_TEAMS = 4;
 /** Each team needs an actor and at least one guesser. */
@@ -38,8 +43,8 @@ export interface Title {
   points: number;
 }
 
-/** 'spoke' = the actor spoke, the title is thrown away. 'open' = time ran out on it. */
-export type TitleResult = 'got' | 'skip' | 'spoke' | 'open';
+/** 'open' = time ran out on it. */
+export type TitleResult = 'got' | 'skip' | 'open';
 
 interface TurnInfo {
   /** 1-based turn number, and how many turns this game has. */
@@ -55,15 +60,15 @@ interface TurnInfo {
 /** Shared view: the TV and every phone see this. It never contains the secret. */
 export type ActView =
   | { stage: 'teams'; teams: TeamInfo[]; ready: boolean }
-  | { stage: 'intro'; teams: TeamInfo[] | null; rounds: number; seconds: number; twists: boolean }
+  | { stage: 'intro'; teams: TeamInfo[] | null; rounds: number; twists: boolean }
   | ({ stage: 'ready' } & TurnInfo)
-  /** `acting`: null while the actor chooses between the two secrets. `last`: the latest right guess. */
+  /** `last`: the latest right guess. */
   | ({
       stage: 'turn';
-      acting: { kind: Kind; points: number; words: number } | null;
+      level: Level;
+      acting: { kind: Kind; words: number };
       got: number;
       skipped: number;
-      spoke: number;
       last: { name: string; points: number } | null;
     } & TurnInfo)
   | ({ stage: 'recap'; dir: Dir; titles: (Title & { result: TitleResult; by: string | null })[]; gained: number } & TurnInfo);
@@ -75,13 +80,11 @@ export type ActPrivate =
       role: 'actor';
       card: number;
       dir: Dir;
-      options: [Title, Title];
-      chosen: Title | null;
-      spokeBy: string | null;
+      title: Title;
       /** Everyone guesses: who to tap. Null in teams. */
       guessers: Person[] | null;
     }
-  | { turn: number; role: 'watch'; card: number; dir: Dir; chosen: Title | null }
+  | { turn: number; role: 'watch'; dir: Dir; title: Title }
   | { turn: number; role: 'guess' };
 
 export type ActInput =
@@ -90,11 +93,8 @@ export type ActInput =
   | { mix: true }
   | { go: true }
   /** The actor. `by`: who guessed it (only when everyone guesses). */
-  | { start: true }
-  | { choose: 0 | 1; card: number }
+  | { start: Level }
   | { got: number; by?: string }
   | { skip: number }
-  /** The other team: the actor spoke. */
-  | { spoke: number }
   /** The leader: go on. */
   | { next: true };

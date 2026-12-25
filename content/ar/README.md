@@ -86,8 +86,8 @@ translated: check that a clue about a name's meaning doesn't give the answer awa
 
 ## Act It Out (مثّلها): act-it-out/titles.json
 
-Same format and rules as content/en/README.md, ids `ar-act-<number>`. Its own list: Arabic movies, series and songs,
-plus famous foreign ones under the name people use in Arabic.
+Same format and rules as content/en/README.md, ids `ar-act-<number>`. Only Arabic movies, series and songs, most of
+them Egyptian (owner 2026-12-26). The same goes for quick-quiz/movies.json. The English list has only English-language titles.
 
 ## Line It Up: line-it-up/questions.json
 

@@ -4,7 +4,7 @@ import { ALL_ORDERS, FUSES, isTrue, type Clue, type Fuse } from './generator.ts'
 import type { Colour, LightClue } from './lights.ts';
 import { COLOURS } from './lights.ts';
 import { quickFix } from './rules.ts';
-import { PARTY, PARTY_SECONDS, WRONG_SECONDS, clock, starsFor } from './types.ts';
+import { PARTY, PARTY_SECONDS, WRONG_SECONDS, clock, partySeconds, starsFor } from './types.ts';
 
 const RANDOM = Array.from({ length: 5000 }, (_, i) => (i * 0.6180339887) % 1);
 
@@ -161,6 +161,15 @@ describe('Quick Fix', () => {
     expect(t.privateView('Sara').clues.length).toBeGreaterThan(0);
   });
 
+  it('more than 4 players get more time', () => {
+    expect([2, 4, 5, 10].map(partySeconds)).toEqual([360, 360, 405, 630]);
+    const t = testGame(quickFix, ['A', 'B', 'C', 'D', 'E', 'F']);
+    t.start();
+    expect(t.view()).toEqual({ stage: 'intro', seconds: 450 });
+    t.letsPlay();
+    expect(left(t)).toBe(450);
+  });
+
   it('a player who leaves gives everything away; with one left the game ends', () => {
     const t = play();
     const answer = solution(t);
@@ -234,7 +243,7 @@ describe('Quick Fix', () => {
   });
 
   it('stars and the clock', () => {
-    expect([121, 120, 61, 60, 0].map(starsFor)).toEqual([3, 2, 2, 1, 1]);
+    expect([121, 120, 61, 60, 0].map((s) => starsFor(s))).toEqual([3, 2, 2, 1, 1]);
     expect([0, 9, 60, 102].map(clock)).toEqual(['0:00', '0:09', '1:00', '1:42']);
   });
 });

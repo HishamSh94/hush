@@ -5,7 +5,7 @@ import { EDGE_GAMES } from './games.ts';
 
 const GAMES_EACH = 60;
 /** Steps with no timer: the leader starts when the teams are right. */
-const LEADER_STEPS = ['teams', 'setup'];
+const LEADER_STEPS = ['teams', 'setup', 'names'];
 
 describe('careless players', () => {
   it.each([...EDGE_GAMES])('%s never crashes or gets stuck', (_id, rules) => {

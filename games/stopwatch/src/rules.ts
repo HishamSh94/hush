@@ -91,6 +91,10 @@ export const stopwatch: GameRules = {
         target,
         results,
         perfect: results.filter((r) => r.perfect).map((r) => r.name),
+        board: ctx
+          .players()
+          .map((p) => ({ id: p.id, name: p.name, score: ctx.score(p.id) }))
+          .sort((a, b) => b.score - a.score),
       } satisfies StopwatchView);
     }
 

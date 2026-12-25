@@ -1,3 +1,5 @@
+import type { Tone } from '@hush/theme';
+
 // What the Letter Grab rules show to the screens, and what phones send. The rules in words: docs/games/letter-grab-design.md
 
 export const COLUMNS = 5;
@@ -27,15 +29,19 @@ export const ANSWER_MAX = 40;
 
 export type TeamId = 'coral' | 'teal';
 export const TEAM_IDS: readonly TeamId[] = ['coral', 'teal'];
-export const otherTeam = (id: TeamId): TeamId => (id === 'coral' ? 'teal' : 'coral');
+export const otherTeam = (id: string): TeamId => (id === 'coral' ? 'teal' : 'coral');
+/** Everyone for themselves: at least this many. */
+export const MIN_SOLO = 2;
 
 export interface Person {
   id: string;
   name: string;
 }
 
+/** Who can own letters: a team, or a player when everyone plays for themselves (then `id` is the player's). */
 export interface TeamInfo {
-  id: TeamId;
+  id: string;
+  tone: Tone;
   members: Person[];
   score: number;
   /** Letters in its biggest group of touching letters (0: no two letters touch). */
@@ -44,13 +50,14 @@ export interface TeamInfo {
 
 export interface Cell {
   letter: string;
-  state: 'open' | 'closed' | TeamId;
+  /** 'open', 'closed', or the id of the team (or player) that has it. */
+  state: string;
   gold: boolean;
 }
 
 /** `team` null: nobody knew it. */
 export interface Outcome {
-  team: TeamId | null;
+  team: string | null;
   by: string;
   answer: string;
   /** What the team's score grew by. */
@@ -61,17 +68,19 @@ export interface Outcome {
 
 /** Shared view: the TV and every phone see this. The answer is only in it once the question is over. */
 export type GrabView =
-  | { stage: 'teams'; teams: TeamInfo[]; ready: boolean }
-  | { stage: 'coin'; teams: TeamInfo[]; starter: TeamId }
+  /** Solo: only the rules, until the leader starts. */
+  | { stage: 'teams'; solo: boolean; teams: TeamInfo[]; ready: boolean }
+  | { stage: 'coin'; solo: boolean; teams: TeamInfo[]; starter: string }
   | {
       stage: 'play';
+      solo: boolean;
       step: 'pick' | 'ask' | 'result';
       /** Counts every letter played: phones send it back, so a late tap never lands in the next question. */
       turn: number;
       cells: Cell[];
       teams: TeamInfo[];
       /** Who picks (or picked) the letter. */
-      team: TeamId;
+      team: string;
       picker: Person;
       /** The letter being played: its place on the board. */
       at: number | null;
@@ -79,11 +88,11 @@ export type GrabView =
       /** One entry per letter of the answer: the first two, then '' for each hidden one (' ' = a space). */
       hint: string[] | null;
       /** The last wrong tries: who, never what. */
-      tried: { id: number; name: string; team: TeamId }[];
+      tried: { id: number; name: string; team: string }[];
       outcome: Outcome | null;
     }
   /** winner: null = a tie. */
-  | { stage: 'final'; cells: Cell[]; teams: TeamInfo[]; winner: TeamId | null };
+  | { stage: 'final'; solo: boolean; cells: Cell[]; teams: TeamInfo[]; winner: string | null };
 
 /** Private view: what this phone's last answer was. LETTER: right thing, but that name starts with another letter. */
 export interface GrabPrivate {

@@ -6,8 +6,8 @@ import { GOALS_TO_WIN, type GoalRushPrivate, type GoalRushView } from './types.t
 
 const RANDOM = Array.from({ length: 997 }, (_, i) => ((i * 7919) % 997) / 997);
 
-function start(names: string[], lives = '3') {
-  const t = testGame(goalRush, names, { options: { lives }, random: RANDOM });
+function start(names: string[], lives = '3', mode = 'teams') {
+  const t = testGame(goalRush, names, { options: { lives, mode }, random: RANDOM });
   t.start();
   return t;
 }
@@ -27,11 +27,11 @@ describe('Goal Rush setup', () => {
     expect(view(start(['Ali', 'Sara']))).toMatchObject({ mode: '1v1', goals: [{ arm: 0, team: 0 }, { arm: 2, team: 1 }] });
     const three = view(start(['Ali', 'Sara', 'Omar']));
     expect(three.mode).toBe('2v2');
-    // Teammates sit opposite: bottom + top, left + right; the computer fills the 4th goal.
+    // Teammates are neighbours: bottom + left, top + right; the computer fills the 4th goal.
     expect(three.goals.map((g) => [g.arm, g.team, g.cpu])).toEqual([
       [0, 0, false],
-      [1, 1, false],
-      [2, 0, false],
+      [2, 1, false],
+      [1, 0, false],
       [3, 1, true],
     ]);
     expect(new Set(three.goals.map((g) => g.tone)).size).toBe(4);
@@ -41,7 +41,8 @@ describe('Goal Rush setup', () => {
     const t = start(['Ali', 'Sara', 'Omar', 'Lina']);
     expect(t.privateView<GoalRushPrivate>('Ali')).toMatchObject({ arm: 0, axis: 'x', lives: 0, out: false });
     expect(start(['Ali', 'Sara']).privateView<GoalRushPrivate>('Ali')).toMatchObject({ arm: 0, lives: 3 });
-    expect(t.privateView<GoalRushPrivate>('Sara')).toMatchObject({ arm: 1, axis: 'y' });
+    expect(t.privateView<GoalRushPrivate>('Sara')).toMatchObject({ arm: 2, axis: 'x' });
+    expect(t.privateView<GoalRushPrivate>('Omar')).toMatchObject({ arm: 1, axis: 'y', team: 0 });
   });
 
   it('the leader can skip the how-to-play (not by a ghost tap at once)', () => {
@@ -145,16 +146,16 @@ describe('Goal Rush two against two: first team to 5 goals', () => {
     const t = start(['Ali', 'Sara', 'Omar', 'Lina']);
     expect(view(t)).toMatchObject({ race: { to: GOALS_TO_WIN, score: [0, 0] } });
     t.letsPlay();
-    const want: [number, number] = [0, 0];
+    const want = [0, 0];
     let seen = 0;
     run(t, 20 * 60_000, () => {
       const v = view(t);
       if (v.stage === 'intro' || !v.goal || v.goal.n === seen) return;
       // Two balls can go in at the same moment: then only the total is checked.
-      if (v.goal.n === seen + 1) want[v.goal.arm % 2 === 0 ? 1 : 0]++;
-      else [want[0], want[1]] = v.race!.score;
+      if (v.goal.n === seen + 1) want[v.goal.arm <= 1 ? 1 : 0]!++;
+      else want.splice(0, 2, ...v.race!.score);
       seen = v.goal.n;
-      expect(v.race!.score[0] + v.race!.score[1]).toBe(v.goal.n);
+      expect(v.race!.score[0]! + v.race!.score[1]!).toBe(v.goal.n);
       expect(v.race!.score).toEqual(want);
       expect(v.goals.every((g) => !g.out)).toBe(true);
     });
@@ -162,12 +163,46 @@ describe('Goal Rush two against two: first team to 5 goals', () => {
     if (v.stage !== 'over') throw new Error('not over');
     expect(v.race!.score[v.winner]).toBe(GOALS_TO_WIN);
     expect(v.race!.score[1 - v.winner]).toBeLessThan(GOALS_TO_WIN);
+    expect(v.teams).toEqual([
+      { id: 'team-1', members: [{ id: 'Ali' }, { id: 'Omar' }], score: v.race!.score[0] },
+      { id: 'team-2', members: [{ id: 'Sara' }, { id: 'Lina' }], score: v.race!.score[1] },
+    ]);
     // One win bonus each, also when two balls go in at the very end.
     const all = v.goals.reduce((sum, g) => sum + t.score(g.id), 0);
-    expect(all).toBeLessThanOrEqual(2 * 500 + 100 * (v.race!.score[0] + v.race!.score[1]));
+    expect(all).toBeLessThanOrEqual(2 * 500 + 100 * (v.race!.score[0]! + v.race!.score[1]!));
     // The winning team is on top of the results, whoever scored.
     const points = (team: number) => v.goals.filter((g) => g.team === team).map((g) => t.score(g.id));
     expect(Math.min(...points(v.winner))).toBeGreaterThan(Math.max(...points(1 - v.winner)));
+  });
+
+  it('everyone for themselves: the last one to touch the ball gets the goal, first to 5 wins', () => {
+    for (const names of [['Ali', 'Sara', 'Omar'], ['Ali', 'Sara', 'Omar', 'Lina']]) {
+      const t = start(names, '3', 'solo');
+      expect(view(t)).toMatchObject({ mode: 'solo', race: { to: GOALS_TO_WIN, score: names.map(() => 0) } });
+      expect(view(t).goals.map((g) => g.team)).toEqual(names.map((_, i) => i));
+      expect(view(t).goals.some((g) => g.cpu)).toBe(false);
+      // The computer plays every goal, so the ball gets touched.
+      for (const p of t.players) p.connected = false;
+      t.letsPlay();
+      const want = names.map(() => 0);
+      let seen = 0;
+      run(t, 60 * 60_000, () => {
+        const v = view(t);
+        if (v.stage === 'intro' || !v.goal || v.goal.n === seen) return;
+        const by = v.goals.find((g) => g.arm === v.goal!.by);
+        if (v.goal.n > seen + 1) want.splice(0, want.length, ...v.race!.score);
+        else if (by) want[by.team]!++;
+        seen = v.goal.n;
+        expect(v.race!.score).toEqual(want);
+      });
+      const v = view(t);
+      if (v.stage !== 'over') throw new Error('not over');
+      expect(v.race!.score[v.winner]).toBe(GOALS_TO_WIN);
+      expect(v.teams).toBeUndefined();
+      const points = v.goals.map((g) => t.score(g.id));
+      expect(Math.max(...points)).toBe(points[v.winner]);
+      expect(t.crash).toBeUndefined();
+    }
   });
 
   it('one against one still plays with lives', () => {

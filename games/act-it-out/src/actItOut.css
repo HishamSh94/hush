@@ -109,7 +109,6 @@ h2.ai-ask { font-size: 22px; font-weight: 800; }
 .ai-option:active, .ai-guesser:active { transform: translate(2px, 2px); }
 .ai-button { width: 100%; min-height: 68px; font-size: 24px; }
 .button.ai-got { background: var(--teal); color: var(--on-tone); }
-.button.ai-spoke { background: var(--coral); color: var(--on-tone); }
 .ai-tips { margin: 0; padding-inline-start: 20px; display: grid; gap: 6px; text-align: start; font-size: 17px; font-weight: 600; line-height: 1.35; }
 .ai-phone-twist { margin: 0; width: 100%; padding: 10px 14px; border: 3px solid var(--ink); border-radius: 18px; background: var(--yellow); color: var(--on-tone); text-align: center; font-size: 17px; }
 .ai-guessers { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }

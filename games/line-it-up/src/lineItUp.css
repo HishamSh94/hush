@@ -116,3 +116,6 @@
 .li-star { flex: none; width: 44px; font-size: 20px; color: var(--ink-faint); }
 .li-star.on { background: var(--yellow); color: var(--on-tone); }
 .li-idea, .li-sort-player, .li-star { cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+
+p.li-idea { margin: 0; cursor: default; }
+.button[aria-disabled='true'] { opacity: 0.5; }

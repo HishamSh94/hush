@@ -39,16 +39,6 @@ export const actItOutInfo: GameInfo = {
       ],
     },
     {
-      id: 'time',
-      label: 'How long is each turn?',
-      labelAr: 'كم مدة كل دور؟',
-      choices: [
-        { id: '90', label: '90 seconds', byLanguage: { ar: { label: '90 ثانية' } } },
-        { id: '60', label: '60 seconds', hint: 'Fast', byLanguage: { ar: { label: '60 ثانية', hint: 'سريع' } } },
-        { id: '120', label: '2 minutes', hint: 'Relaxed', byLanguage: { ar: { label: 'دقيقتان', hint: 'على مهل' } } },
-      ],
-    },
-    {
       id: 'twist',
       label: 'Silly rules?',
       labelAr: 'قواعد مضحكة؟',

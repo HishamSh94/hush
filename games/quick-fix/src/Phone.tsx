@@ -26,7 +26,7 @@ export function QuickFixPhone({ view, privateView, isLeader, secondsLeft, send }
         <section className="qf-phone-how sticker">
           <h2>{t.how}</h2>
           <ol>
-            {t.lines.map((line) => (
+            {[...t.lines, t.goal(clock(view.seconds))].map((line) => (
               <li key={line}>{line}</li>
             ))}
           </ol>

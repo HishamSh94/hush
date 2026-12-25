@@ -3,8 +3,9 @@ import type { Fuse } from './generator.ts';
 import type { Hand } from './hands.ts';
 import type { Colour, Shape } from './lights.ts';
 
-/** One clock for the whole party. */
+/** One clock for the whole party; longer with more than 4 players: more people to listen to. */
 export const PARTY_SECONDS = 360;
+export const partySeconds = (players: number) => PARTY_SECONDS + 45 * Math.max(0, players - 4);
 export type MachineKind = 'generator' | 'lights';
 /** The machines of a party, in order, each kind harder the second time (the sound system comes later). */
 export const PARTY: readonly { kind: MachineKind; level: number }[] = [
@@ -23,8 +24,8 @@ export const OFFLINE_MS = 10_000;
 /** The light that has just come on, tapped again this soon, is a double tap and not a mistake. */
 export const DOUBLE_TAP_MS = 1000;
 
-/** Stars for the seconds left on the clock. */
-export const starsFor = (left: number): 1 | 2 | 3 => (left > 120 ? 3 : left > 60 ? 2 : 1);
+/** Stars for the seconds left on the clock: more than a third of it, more than a sixth, or less. */
+export const starsFor = (left: number, total = PARTY_SECONDS): 1 | 2 | 3 => (left > total / 3 ? 3 : left > total / 6 ? 2 : 1);
 
 /** 102 -> "1:42" */
 export const clock = (seconds: number) => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
@@ -51,7 +52,7 @@ interface At {
 
 /** Shared view: the TV and every phone see this. Never the answer while playing. `won` is for the results screen. */
 export type QuickFixView =
-  | { stage: 'intro' }
+  | { stage: 'intro'; seconds: number }
   | ({ stage: 'play'; news: News | null } & At)
   /** Fixed, and there is another one. The clock stands still. */
   | ({ stage: 'fixed'; left: number } & At)

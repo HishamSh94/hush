@@ -6,7 +6,7 @@ import { emptyHand, handOver, type Hand } from './hands.ts';
 import { quickFixInfo } from './info.ts';
 import { dealLights, makeLights, type Colour, type Lights } from './lights.ts';
 import {
-  DOUBLE_TAP_MS, END_SECONDS, FIXED_SECONDS, OFFLINE_MS, PARTY, PARTY_SECONDS, WRONG_SECONDS, starsFor,
+  DOUBLE_TAP_MS, END_SECONDS, FIXED_SECONDS, OFFLINE_MS, PARTY, PARTY_SECONDS, WRONG_SECONDS, partySeconds, starsFor,
   type MachineFace, type News, type QuickFixPrivate, type QuickFixView,
 } from './types.ts';
 
@@ -27,7 +27,8 @@ export const quickFix: GameRules = {
     let news: News | null = null;
     /** Game time when the clock runs out (while playing), and what is left of it (between machines). */
     let endsAt = 0;
-    let left = PARTY_SECONDS * 1000;
+    let total = PARTY_SECONDS;
+    let left = total * 1000;
     /** Taps before this do nothing: the screen has just changed. */
     let quietUntil = 0;
     const offlineSince = new Map<string, number>();
@@ -94,7 +95,7 @@ export const quickFix: GameRules = {
       const before = typeof ctx.memory.best === 'number' ? ctx.memory.best : null;
       const best = Math.max(before ?? 0, seconds);
       ctx.memory.best = best;
-      show(ctx, { stage: 'won', won: true, left: seconds, stars: starsFor(seconds), best, newBest: before !== null && seconds > before });
+      show(ctx, { stage: 'won', won: true, left: seconds, stars: starsFor(seconds, total), best, newBest: before !== null && seconds > before });
       quietUntil = ctx.now() + TAP_GUARD_MS;
       ctx.setPhase('end', END_SECONDS);
     }
@@ -165,7 +166,9 @@ export const quickFix: GameRules = {
 
     return {
       start(ctx) {
-        show(ctx, { stage: 'intro' });
+        total = partySeconds(ctx.players().length);
+        left = total * 1000;
+        show(ctx, { stage: 'intro', seconds: total });
         quietUntil = ctx.now() + TAP_GUARD_MS;
         ctx.setPhase('intro'); // no timer: the leader starts the game
         ctx.every(1000, () => watchPhones(ctx));

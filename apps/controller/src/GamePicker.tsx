@@ -39,9 +39,9 @@ interface Setup {
   chosen: Record<string, string>;
 }
 
-/** The questions to ask for a game: not the language (the room's is used), nor those for fewer players. */
+/** The questions to ask for a game: not the language (the room's is used), nor those for fewer or more players. */
 const askedOptions = (info: GameInfo, playerCount: number) =>
-  (info.options ?? []).filter((o) => o.id !== LANGUAGE_OPTION && playerCount <= (o.maxPlayers ?? Infinity));
+  (info.options ?? []).filter((o) => o.id !== LANGUAGE_OPTION && playerCount <= (o.maxPlayers ?? Infinity) && playerCount >= (o.minPlayers ?? 0));
 
 export function GamePicker({
   connection,

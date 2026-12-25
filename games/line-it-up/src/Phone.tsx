@@ -14,15 +14,18 @@ type Say = (input: LineInput) => void;
 function TextForm(props: { value: string; onChange(text: string): void; onSend(text: string): void; label: string; placeholder: string; button: string; max: number; focus?: boolean }) {
   const length = visibleLength(props.value.trim());
   const bad = length === 0 || length > props.max;
+  const input = useRef<HTMLInputElement>(null);
   return (
     <form
       className="li-form"
       onSubmit={(e) => {
         e.preventDefault();
+        input.current?.focus(); // the keyboard stays open (iPhone)
         if (!bad) props.onSend(props.value);
       }}
     >
       <input
+        ref={input}
         className="input li-input"
         value={props.value}
         onChange={(e) => props.onChange(e.target.value)}
@@ -36,7 +39,7 @@ function TextForm(props: { value: string; onChange(text: string): void; onSend(t
         maxLength={props.max * 3}
         autoFocus={props.focus}
       />
-      <button className="button" type="submit" disabled={bad}>
+      <button className="button" type="submit" aria-disabled={bad} onMouseDown={(e) => e.preventDefault()}>
         {props.button}
       </button>
     </form>
@@ -88,6 +91,22 @@ function AnswerBox({ turn, ideas, problem, say }: { turn: number; ideas: Idea[];
   );
 }
 
+/** Everyone's ideas, for the players who can't tap them. */
+function IdeaList({ ideas }: { ideas: Idea[] }) {
+  const t = useTexts(TEXT);
+  return ideas.length === 0 ? null : (
+    <section className="li-ideas">
+      <span className="li-small">{t.ideas}</span>
+      {ideas.map((idea) => (
+        <p key={idea.id} className="li-idea">
+          <bdi className="li-idea-text">{idea.text}</bdi>
+          <bdi className="li-idea-from">{idea.from}</bdi>
+        </p>
+      ))}
+    </section>
+  );
+}
+
 function IdeaBox({ turn, ideas, say }: { turn: number; ideas: Idea[]; say: Say }) {
   const t = useTexts(TEXT);
   const [text, setText] = useState('');
@@ -106,12 +125,7 @@ function IdeaBox({ turn, ideas, say }: { turn: number; ideas: Idea[]; say: Say }
         button={t.send}
         max={ANSWER_MAX}
       />
-      <p className="hint li-mid">{t.onlyCaptain}</p>
-      {ideas.map((idea) => (
-        <p key={idea.id} className="li-sent">
-          ✓ {t.sentIdeas}: <bdi>{idea.text}</bdi>
-        </p>
-      ))}
+      <IdeaList ideas={ideas} />
     </>
   );
 }
@@ -281,6 +295,7 @@ export function LineItUpPhone({ view, privateView, me, isLeader, send, secondsLe
             <span className="li-small">{t.thinkAhead}</span>
           </div>
         )}
+        {!myTurn && <IdeaList ideas={priv?.ideas ?? []} />}
         {isLeader && <RevealButton say={say} />}
       </div>
     );

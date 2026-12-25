@@ -4,8 +4,7 @@ export const ROUNDS = 3;
 export const PLACES = 6;
 /** Place 1 gives 10 points, place 6 gives 60. */
 export const pointsFor = (place: number) => place * 10;
-/** Seconds. Names and results can be skipped by the leader. */
-export const NAMES_SECONDS = 60;
+/** Seconds. The leader can skip the results. */
 export const COIN_SECONDS = 6;
 export const QUESTION_SECONDS = 5;
 export const TURN_SECONDS = 45;
@@ -20,7 +19,7 @@ export const MIN_TEAM = 2;
 /** In visible characters. */
 export const ANSWER_MAX = 40;
 export const TEAM_NAME_MAX = 14;
-/** Ideas the captain sees from each teammate (the newest ones). */
+/** Ideas shown from each teammate (the newest ones). */
 export const IDEAS_EACH = 2;
 
 export type TeamId = 'coral' | 'teal';
@@ -99,7 +98,7 @@ export interface Idea {
 /** Private view: only this phone sees it. */
 export interface LinePrivate {
   turn: number;
-  /** For the captain: the team's ideas, newest first. For teammates: only their own. */
+  /** The playing team's ideas, newest first: every phone sees them. */
   ideas: Idea[];
   problem: AnswerProblem | null;
   nameProblem: NameProblem | null;

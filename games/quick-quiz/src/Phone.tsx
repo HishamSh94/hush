@@ -73,6 +73,11 @@ export function QuickQuizPhone({ view, privateView, me, isLeader, send, secondsL
       {view.stage === 'answer' && <span className="qq-phone-timer">{secondsLeft}</span>}
     </header>
   );
+  const question = (
+    <p className="qq-phone-asked" dir={view.dir}>
+      {view.question}
+    </p>
+  );
   const mine = privateView?.number === view.number ? privateView : null;
 
   if (view.stage === 'read') {
@@ -93,6 +98,7 @@ export function QuickQuizPhone({ view, privateView, me, isLeader, send, secondsL
     return (
       <div className="qq-phone qq-phone-center">
         {header}
+        {question}
         <div className={`qq-result sticker ${right ? 'tone-teal' : 'tone-coral'}`}>
           <span className="qq-result-big">{right ? t.correct : answered ? t.wrong : t.timesUp}</span>
           {right ? (
@@ -104,6 +110,14 @@ export function QuickQuizPhone({ view, privateView, me, isLeader, send, secondsL
             </span>
           )}
         </div>
+        <p className="qq-phone-scorers">
+          {view.scorers.length === 0 ? t.nobodyScored : t.whoScored}
+          {view.scorers.map((p) => (
+            <span key={p.id}>
+              <bdi>{p.name}</bdi> <b dir="ltr">+{p.gained}</b>
+            </span>
+          ))}
+        </p>
         {next(view.number >= view.total ? t.final : t.showScores)}
       </div>
     );
@@ -114,6 +128,7 @@ export function QuickQuizPhone({ view, privateView, me, isLeader, send, secondsL
     return (
       <div className="qq-phone qq-phone-center">
         {header}
+        {question}
         <div className={`qq-result sticker ${toneClass(TONES[mine.choice]!)}`}>
           <span className="qq-result-big">{LETTERS[mine.choice]}</span>
           <span className="qq-result-small">{t.locked}</span>
@@ -130,22 +145,14 @@ export function QuickQuizPhone({ view, privateView, me, isLeader, send, secondsL
   return (
     <div className="qq-phone">
       {header}
+      {question}
       <div className="qq-buttons">
         {view.answers.map((text, i) => (
           <button
             key={i}
             className={`qq-button sticker ${toneClass(TONES[i]!)}`}
-            // pointerdown: counts the moment the finger touches (speed matters for points).
-            onPointerDown={(e) => {
-              e.preventDefault();
-              answer(i);
-            }}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                answer(i);
-              }
-            }}
+            // A real tap, not the first touch: scrolling the page must never answer (owner's game night, 2026-12-24).
+            onClick={() => answer(i)}
           >
             <span className="qq-letter">{LETTERS[i]}</span>
             <span className="qq-button-text" dir={view.dir}>

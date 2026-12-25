@@ -8,7 +8,7 @@ e.g. "The largest planets". Place 1 is worth 10 points, place 6 is worth 60 (the
 3. A coin flip decides who starts round 1. The other team starts round 2; the team that is behind starts round 3
    (level: whoever started round 1).
 4. A turn is 45 seconds. The team talks, the captain types ONE answer.
-   - Teammates send ideas from their phones; only the captain sees them, and taps one to put it in the box.
+   - Teammates send ideas from their phones; everyone sees them (owner, 2026-12-26), and the captain taps one to put it in the box.
    - Time is up while the captain was typing: 5 extra seconds, once per turn. Then whatever is typed is sent.
    - An answer that is already open, or was already tried: the captain can type another one in the time left.
 5. Right: the place opens and the team gets its points. Wrong, or nothing: no points; the TV keeps the wrong answers.
@@ -23,5 +23,5 @@ another real answer (Iraq for Iran) is never treated as a typo.
 
 Phones: a captain who is offline for 15 seconds hands over to a teammate.
 
-Ours, not a copy: Jawwakk's رتّبها is also two teams and a top six. In ours every phone plays (private ideas), all six
+Ours, not a copy: Jawwakk's رتّبها is also two teams and a top six. In ours every phone plays (ideas from every phone), all six
 places are played for in turns, and near misses are shown. Owner: get their OK in writing if they are a partner.

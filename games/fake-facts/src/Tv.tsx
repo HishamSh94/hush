@@ -187,7 +187,6 @@ export function FakeFactsTv({ view, secondsLeft, players }: TvScreenProps<FactsV
   useSoundCue('start', view?.stage === 'vote' ? view.number : null);
   useSoundCue('reveal', view?.stage === 'reveal' ? view.number : null);
   if (!view) return <main className="ff-tv" />;
-  const seatOf = (id: string) => players.find((p) => p.id === id)?.seat ?? 1;
   const avatarOf = (id: string) => players.find((p) => p.id === id)?.avatar;
 
   if (view.stage === 'intro') {
@@ -241,7 +240,7 @@ export function FakeFactsTv({ view, secondsLeft, players }: TvScreenProps<FactsV
   }
 
   if (view.stage === 'vote') {
-    const many = view.choices.length > 6;
+    const many = view.choices.length > 8 ? 'many crowd' : view.choices.length > 6 ? 'many' : '';
     return (
       <main className="ff-tv">
         <Header
@@ -258,7 +257,7 @@ export function FakeFactsTv({ view, secondsLeft, players }: TvScreenProps<FactsV
         <section className="ff-card sticker">
           <Fact text={view.prompt} dir={view.dir} />
         </section>
-        <ol className={`ff-choices ${many ? 'many' : ''}`}>
+        <ol className={`ff-choices ${many}`}>
           {view.choices.map((text, i) => (
             <li key={i} className={`ff-choice sticker ${toneClass(TONES[i % TONES.length]!)}`} dir={view.dir}>
               {text}
@@ -271,14 +270,14 @@ export function FakeFactsTv({ view, secondsLeft, players }: TvScreenProps<FactsV
   }
 
   if (view.stage === 'reveal') {
-    const many = view.items.length > 6;
+    const many = view.items.length > 8 ? 'many crowd' : view.items.length > 6 ? 'many' : '';
     return (
       <main className="ff-tv">
         <Header view={view} />
         <section className="ff-card sticker">
           <Fact text={view.prompt} dir={view.dir} fill={view.items.find((item) => item.truth)?.text} />
         </section>
-        <ol className={`ff-choices ff-results ${many ? 'many' : ''}`}>
+        <ol className={`ff-choices ff-results ${many}`}>
           {view.items.map((item, i) => (
             <li key={i} className={`ff-choice ff-result-card sticker ${toneClass(TONES[i % TONES.length]!)} ${item.truth ? 'truth' : 'fake'}`}>
               {item.truth && <span className="ff-badge">{t.real}</span>}
@@ -324,11 +323,10 @@ export function FakeFactsTv({ view, secondsLeft, players }: TvScreenProps<FactsV
     <main className="ff-tv">
       <Header view={view} />
       <h1 className="ff-board-title">{t.scoreboard}</h1>
-      <ol className={`ff-board ${view.board.length > 6 ? 'compact' : ''}`}>
+      <ol className={`ff-board ${view.board.length > 7 ? 'compact packed' : view.board.length > 6 ? 'compact' : ''}`}>
         {view.board.map((row, i) => (
           <li key={row.id} className={i === 0 ? 'first' : ''}>
             <span className="ff-place">{placeOf(view.board, row.score)}</span>
-            <span className={`ff-seat ${toneClass(seatTone(seatOf(row.id)))}`}>{seatOf(row.id)}</span>
             <Avatar avatar={avatarOf(row.id)} size="5vh" decorative />
             <span className="name" dir="auto">
               {row.name}

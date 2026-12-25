@@ -7,10 +7,22 @@ export const goalRushInfo: GameInfo = {
   ar: { name: 'جوول رش', tagline: 'احمِ مرماك وسجّل على الآخرين! هاتفك هو يد التحكم.' },
   minPlayers: 1,
   maxPlayers: 4,
+  // Two against two; then the last view has the teams.
+  teams: (view) => !!(view as { teams?: unknown } | null)?.teams,
   options: [
     {
+      id: 'mode',
+      minPlayers: 3,
+      label: 'Who plays against whom?',
+      labelAr: 'من ضد من؟',
+      choices: [
+        { id: 'teams', label: 'Two teams', hint: 'First team to 5 goals', byLanguage: { ar: { label: 'فريقان', hint: 'أول فريق يسجّل 5 أهداف' } } },
+        { id: 'solo', label: 'Everyone for themselves', hint: 'First player to 5 goals', byLanguage: { ar: { label: 'كل لاعب لنفسه', hint: 'أول لاعب يسجّل 5 أهداف' } } },
+      ],
+    },
+    {
       id: 'lives',
-      // Two against two is a race to 5 goals: no lives.
+      // With more players it is a race to 5 goals: no lives.
       maxPlayers: 2,
       label: 'How many lives?',
       labelAr: 'كم روحًا لكل لاعب؟',

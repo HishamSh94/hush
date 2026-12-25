@@ -1,8 +1,9 @@
-// Letter Grab: a board of 20 letters, two teams. Someone picks a letter, a question appears, and the answer starts
+// Letter Grab: a board of 20 letters, two teams (or everyone for themselves: then each player is a "team" of one). Someone picks a letter, a question appears, and the answer starts
 // with that letter. Everyone types at once; the first right answer grabs the letter for their team.
 // The rules in words: docs/games/letter-grab-design.md
 import { visibleLength } from '@hush/shared';
 import { TAP_GUARD_MS, type GameContext, type GameRules } from '@hush/sdk/game';
+import { seatTone } from '@hush/theme';
 import { letterGrabInfo } from './info.ts';
 import { biggestGroup, hintFor } from './letters.ts';
 import { QUESTION_FILES, check, knownThings, type Language, type Question } from './questions.ts';
@@ -19,6 +20,7 @@ import {
   LETTERS,
   LETTER_POINTS,
   LOCK_SECONDS,
+  MIN_SOLO,
   MIN_TEAM,
   PICK_SECONDS,
   RESULT_SECONDS,
@@ -28,7 +30,6 @@ import {
   type GrabPrivate,
   type GrabView,
   type Outcome,
-  type TeamId,
   type TeamInfo,
 } from './types.ts';
 
@@ -53,14 +54,17 @@ export const letterGrab: GameRules = {
     const questions = file.questions.filter((q) => (options.level !== 'medium' && options.level !== 'hard') || q.level === options.level);
 
     const names = new Map<string, string>();
-    const members: Record<TeamId, string[]> = { coral: [], teal: [] };
+    const solo = options.mode === 'solo';
+    /** Who plays against whom: the two teams, or every player. */
+    let sides: string[] = solo ? [] : [...TEAM_IDS];
+    const members: Record<string, string[]> = { coral: [], teal: [] };
     /** How often each player picked a letter: the one with the fewest is next. */
     const picks = new Map<string, number>();
     let cells: Cell[] = [];
     /** Questions nobody knew, for each place on the board. */
     const missed = new Map<number, number>();
-    let starter: TeamId = 'coral';
-    let team: TeamId = 'coral';
+    let starter = 'coral';
+    let team = 'coral';
     let picker = '';
     let turn = 0;
     let at: number | null = null;
@@ -74,19 +78,27 @@ export const letterGrab: GameRules = {
     const tries = new Map<string, { count: number; verdict: GrabPrivate['verdict']; until: number }>();
     let finalAt = 0;
 
-    const teamOf = (id: string): TeamId | null => TEAM_IDS.find((t) => members[t].includes(id)) ?? null;
-    const enough = () => TEAM_IDS.every((t) => members[t].length >= MIN_TEAM);
+    const teamOf = (id: string): string | null => sides.find((t) => members[t]!.includes(id)) ?? null;
+    const enough = () => (solo ? sides.length >= MIN_SOLO : sides.every((t) => members[t]!.length >= MIN_TEAM));
+    const nextSide = () => sides[(sides.indexOf(team) + 1) % sides.length]!;
     const open = () => cells.flatMap((c, i) => (c.state === 'open' ? [i] : []));
-    const scoreOf = (t: TeamId) =>
+    const scoreOf = (t: string) =>
       cells.reduce((sum, c) => sum + (c.state === t ? (c.gold ? GOLD_POINTS : LETTER_POINTS) : 0), 0) + biggestGroup(cells, t) * GROUP_POINTS;
     const teams = (): TeamInfo[] =>
-      TEAM_IDS.map((id) => ({ id, members: members[id].map((p) => ({ id: p, name: names.get(p) ?? '?' })), score: scoreOf(id), group: biggestGroup(cells, id) }));
+      sides.map((id, i) => ({ id, tone: seatTone(i + 1), members: members[id]!.map((p) => ({ id: p, name: names.get(p) ?? '?' })), score: scoreOf(id), group: biggestGroup(cells, id) }));
+
+    function join(id: string) {
+      if (solo) {
+        sides.push(id);
+        members[id] = [id];
+      } else members[members.coral!.length <= members.teal!.length ? 'coral' : 'teal']!.push(id);
+    }
 
     /** Names, a place for anyone who joined late, and everyone's score equal to their team's. */
     function sync(ctx: GameContext) {
       for (const p of ctx.players()) {
         names.set(p.id, p.name);
-        if (!teamOf(p.id)) members[members.coral.length <= members.teal.length ? 'coral' : 'teal'].push(p.id);
+        if (!teamOf(p.id)) join(p.id);
         const missing = scoreOf(teamOf(p.id)!) - ctx.score(p.id);
         if (missing) ctx.addScore(p.id, missing);
       }
@@ -96,15 +108,19 @@ export const letterGrab: GameRules = {
 
     function showTeams(ctx: GameContext) {
       sync(ctx);
-      ctx.setView({ stage: 'teams', teams: teams(), ready: enough() } satisfies GrabView);
+      ctx.setView({ stage: 'teams', solo, teams: teams(), ready: enough() } satisfies GrabView);
     }
 
     function sortTeams(ctx: GameContext, data: Record<string, unknown>) {
+      if (solo) {
+        if (data.go === true && enough()) begin(ctx);
+        return;
+      }
       if (typeof data.move === 'string') {
         const from = teamOf(data.move);
         if (!from) return;
-        members[from] = members[from].filter((id) => id !== data.move);
-        members[otherTeam(from)].push(data.move);
+        members[from] = members[from]!.filter((id) => id !== data.move);
+        members[otherTeam(from)]!.push(data.move);
       } else if (data.mix === true) {
         const ids = shuffle(ctx, ctx.players().map((p) => p.id));
         TEAM_IDS.forEach((t, k) => (members[t] = ids.filter((_, i) => i % 2 === k)));
@@ -118,9 +134,9 @@ export const letterGrab: GameRules = {
     function begin(ctx: GameContext) {
       const letters = shuffle(ctx, [...new Set(questions.map((q) => q.letter))]).slice(0, LETTERS);
       cells = letters.map((letter) => ({ letter, state: 'open', gold: false }));
-      starter = team = ctx.random() < 0.5 ? 'coral' : 'teal';
+      starter = team = sides[Math.min(sides.length - 1, Math.floor(ctx.random() * sides.length))]!;
       ctx.setPhase('coin', COIN_SECONDS, { hideTimer: true });
-      ctx.setView({ stage: 'coin', teams: teams(), starter } satisfies GrabView);
+      ctx.setView({ stage: 'coin', solo, teams: teams(), starter } satisfies GrabView);
     }
 
     // ---------- A letter ----------
@@ -128,6 +144,7 @@ export const letterGrab: GameRules = {
     function show(ctx: GameContext) {
       ctx.setView({
         stage: 'play',
+        solo,
         step: ctx.phase().name as Play['step'],
         turn,
         cells,
@@ -150,7 +167,7 @@ export const letterGrab: GameRules = {
     /** The teammate who picked the least, with a phone that is on if possible. */
     function choosePicker(ctx: GameContext) {
       const online = new Set(ctx.players().filter((p) => p.connected).map((p) => p.id));
-      const order = [...members[team]].sort(
+      const order = [...(members[team] ?? [])].sort(
         (a, b) => Number(online.has(b)) - Number(online.has(a)) || (picks.get(a) ?? 0) - (picks.get(b) ?? 0),
       );
       picker = order[0] ?? '';
@@ -212,7 +229,7 @@ export const letterGrab: GameRules = {
       show(ctx);
     }
 
-    function grab(ctx: GameContext, id: string, by: TeamId) {
+    function grab(ctx: GameContext, id: string, by: string) {
       const before = scoreOf(by);
       cells = cells.map((c, i) => (i === at ? { ...c, state: by } : c));
       showResult(ctx, { team: by, by: names.get(id) ?? '', answer: question!.answer, points: scoreOf(by) - before, closed: false });
@@ -225,7 +242,7 @@ export const letterGrab: GameRules = {
       const closed = times >= CHANCES;
       if (closed) cells = cells.map((c, i) => (i === at ? { ...c, state: 'closed' } : c));
       showResult(ctx, { team: null, by: '', answer: question!.answer, points: 0, closed });
-      team = otherTeam(team);
+      team = nextSide();
     }
 
     function showResult(ctx: GameContext, result: Outcome) {
@@ -240,15 +257,16 @@ export const letterGrab: GameRules = {
 
     function finish(ctx: GameContext) {
       sync(ctx);
-      const [coral, teal] = [scoreOf('coral'), scoreOf('teal')];
+      const best = Math.max(...sides.map(scoreOf));
+      const winners = sides.filter((s) => scoreOf(s) === best);
       finalAt = ctx.now();
       ctx.setPhase('final', FINAL_SECONDS, { hideTimer: true });
-      ctx.setView({ stage: 'final', cells, teams: teams(), winner: coral === teal ? null : coral > teal ? 'coral' : 'teal' } satisfies GrabView);
+      ctx.setView({ stage: 'final', solo, cells, teams: teams(), winner: winners.length === 1 ? winners[0]! : null } satisfies GrabView);
     }
 
     return {
       start(ctx) {
-        ctx.players().forEach((p, i) => members[TEAM_IDS[i % 2]!].push(p.id));
+        if (!solo) ctx.players().forEach((p, i) => members[TEAM_IDS[i % 2]!]!.push(p.id));
         ctx.every(250, () => {
           if (ctx.phase().name !== 'ask' || hint || ctx.now() - askedAt < HINT_SECONDS * 1000) return;
           hint = hintFor(question!.answer);
@@ -285,12 +303,19 @@ export const letterGrab: GameRules = {
       },
 
       onPlayerLeft(ctx, playerId) {
-        for (const t of TEAM_IDS) members[t] = members[t].filter((id) => id !== playerId);
+        if (solo) {
+          // Their letters close, and the next player picks.
+          const after = team === playerId ? nextSide() : team;
+          sides = sides.filter((id) => id !== playerId);
+          team = after;
+          if (starter === playerId) starter = team;
+          cells = cells.map((c) => (c.state === playerId ? { ...c, state: 'closed' } : c));
+        } else for (const t of sides) members[t] = members[t]!.filter((id) => id !== playerId);
         const phase = ctx.phase().name;
         if (phase === 'teams') return showTeams(ctx);
         // A whole team is gone: nobody to play against.
-        if (TEAM_IDS.some((t) => members[t].length === 0)) return ctx.endGame();
-        if (phase === 'coin') return ctx.setView({ stage: 'coin', teams: teams(), starter } satisfies GrabView);
+        if (solo ? sides.length < MIN_SOLO : sides.some((t) => members[t]!.length === 0)) return ctx.endGame();
+        if (phase === 'coin') return ctx.setView({ stage: 'coin', solo, teams: teams(), starter } satisfies GrabView);
         if (phase === 'final') return;
         if (phase === 'pick' && playerId === picker) choosePicker(ctx);
         show(ctx);

@@ -13,7 +13,7 @@ describe('Behind the Door content', () => {
       const all = file.categories.flatMap((c) => c.mysteries);
 
       it('every category the leader can pick is there, with enough for the longest game', () => {
-        const picks = behindTheDoorInfo.options!.find((o) => o.id === 'category')!.choices.map((c) => c.id);
+        const picks = behindTheDoorInfo.options!.find((o) => o.id === 'category')!.choices.map((c) => c.id).filter((id) => id !== 'mix');
         expect(file.categories.map((c) => c.id).sort()).toEqual([...picks].sort());
         for (const c of file.categories) {
           expect(c.mysteries.length, c.id).toBeGreaterThanOrEqual(15);

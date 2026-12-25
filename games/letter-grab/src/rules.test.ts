@@ -185,4 +185,45 @@ describe('Letter Grab: a game', () => {
     t.leave('Omar');
     expect(t.ended()).toBe(true);
   });
+
+  it('everyone for themselves: own letters, own points; the grabber picks next', () => {
+    const t = testGame(letterGrab, ['Ali', 'Sara', 'Omar'], { random: [0.1], options: { mode: 'solo' } });
+    t.start();
+    expect(t.view()).toMatchObject({ stage: 'teams', solo: true, ready: true });
+    t.advance(600_000);
+    t.input('Sara', { go: true });
+    expect(t.view().stage).toBe('teams');
+    t.input('Ali', { go: true });
+    expect(t.view()).toMatchObject({ stage: 'coin', starter: 'Ali' });
+    t.advance(5000);
+    expect(play(t).picker.id).toBe('Ali');
+    pick(t);
+    say(t, 'Omar', asked(t).answer);
+    expect(['Ali', 'Sara', 'Omar'].map((n) => t.score(n))).toEqual([0, 0, 10]);
+    t.advance(5000);
+    expect(play(t).picker.id).toBe('Omar');
+    pick(t);
+    t.advance(30_000); // nobody knew it: the next player picks
+    expect(play(t).picker.id).toBe('Ali');
+    t.leave('Omar');
+    expect(play(t).cells.filter((c) => c.state === 'closed')).toHaveLength(1);
+    while (t.view().stage === 'play') {
+      pick(t);
+      say(t, 'Sara', asked(t).answer);
+      t.advance(5000);
+    }
+    expect(t.view()).toMatchObject({ stage: 'final', solo: true, winner: 'Sara' });
+    expect(t.crash).toBeUndefined();
+  });
+
+  it('everyone for themselves: the picker leaves, the next one picks; alone, the game ends', () => {
+    const t = testGame(letterGrab, ['Ali', 'Sara', 'Omar'], { random: [0.1], options: { mode: 'solo' } });
+    t.start();
+    t.input('Ali', { go: true });
+    t.advance(5000);
+    t.leave('Ali');
+    expect(play(t).picker.id).toBe('Sara');
+    t.leave('Sara');
+    expect(t.ended()).toBe(true);
+  });
 });

@@ -3,7 +3,7 @@
 import { Avatar } from '@hush/theme/avatar';
 import type { TvScreenProps } from '@hush/sdk';
 import { useSoundCue } from '@hush/sdk/sound';
-import { TONES, seatTone, toneClass } from '@hush/theme';
+import { TONES, toneClass } from '@hush/theme';
 import { BASE_POINTS, SPEED_POINTS, placeOf, type QuizView } from './types.ts';
 import './quickQuiz.css';
 import { arCount, texts, useTexts } from '@hush/sdk/language';
@@ -30,6 +30,8 @@ export const TEXT = texts(
     answered: (n: number, of: number) => `${n} / ${of} answered`,
     secondsLeft: (s: number) => `${s} seconds left`,
     getReady: 'Get ready…',
+    whoScored: 'Got it:',
+    nobodyScored: 'Nobody got it this time',
     picked: (n: number) => `${n} picked this`,
     letsPlay: "Let's play",
     coming: 'The party leader starts when everyone is ready',
@@ -68,6 +70,8 @@ export const TEXT = texts(
     answered: (n, of) => `أجاب ${n} من ${of}`,
     secondsLeft: (s) => `باقي ${arCount(s, 'ثانية واحدة', 'ثانيتان', 'ثوانٍ', 'ثانية')}`,
     getReady: 'استعد…',
+    whoScored: 'أجاب صح:',
+    nobodyScored: 'لم يعرفها أحد هذه المرة',
     picked: (n) => `اختارها ${n}`,
     letsPlay: 'لنلعب',
     coming: 'يبدأ قائد الحفلة عندما يجهز الجميع',
@@ -115,7 +119,6 @@ export function QuickQuizTv({ view, secondsLeft, players }: TvScreenProps<QuizVi
   }
 
   if (view.stage === 'scores') {
-    const seatOf = (id: string) => players.find((p) => p.id === id)?.seat ?? 1;
     const avatarOf = (id: string) => players.find((p) => p.id === id)?.avatar;
     return (
       <main className="qq-tv">
@@ -125,11 +128,10 @@ export function QuickQuizTv({ view, secondsLeft, players }: TvScreenProps<QuizVi
           </span>
         </header>
         <h1 className="qq-board-title">{t.scoreboard}</h1>
-        <ol className={`qq-board ${view.board.length > 6 ? 'compact' : ''}`}>
+        <ol className={`qq-board ${view.board.length > 7 ? 'compact packed' : view.board.length > 6 ? 'compact' : ''}`}>
           {view.board.map((row, i) => (
             <li key={row.id} className={i === 0 ? 'first' : ''}>
               <span className="qq-place">{placeOf(view.board, row.score)}</span>
-              <span className={`qq-seat ${toneClass(seatTone(seatOf(row.id)))}`}>{seatOf(row.id)}</span>
               <Avatar avatar={avatarOf(row.id)} size="5vh" decorative />
               <span className="name" dir="auto">
                 {row.name}
@@ -193,6 +195,18 @@ export function QuickQuizTv({ view, secondsLeft, players }: TvScreenProps<QuizVi
             );
           })}
         </ol>
+      )}
+      {view.stage === 'reveal' && (
+        <p className="qq-scorers">
+          {view.scorers.length === 0 ? t.nobodyScored : t.whoScored}
+          {view.scorers.map((p) => (
+            <span key={p.id} className="qq-scorer">
+              <Avatar avatar={players.find((q) => q.id === p.id)?.avatar} size="4vh" decorative />
+              <bdi className="name">{p.name}</bdi>
+              <b dir="ltr">+{p.gained.toLocaleString('en')}</b>
+            </span>
+          ))}
+        </p>
       )}
     </main>
   );

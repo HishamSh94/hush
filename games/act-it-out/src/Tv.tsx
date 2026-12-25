@@ -6,10 +6,10 @@ import type { TvScreenProps } from '@hush/sdk';
 import { useSoundCue } from '@hush/sdk/sound';
 import { useTexts } from '@hush/sdk/language';
 import { KIND_ICON, TEXT } from './texts.ts';
-import type { ActView, TeamInfo, TitleResult } from './types.ts';
+import { POINTS, type ActView, type TeamInfo, type TitleResult } from './types.ts';
 import './actItOut.css';
 
-const RESULT_ICON: Record<TitleResult, string> = { got: '✓', skip: '→', spoke: '✗', open: '⏱' };
+const RESULT_ICON: Record<TitleResult, string> = { got: '✓', skip: '→', open: '⏱' };
 
 function TeamPanels({ teams, players }: { teams: TeamInfo[]; players: PlayerInfo[] }) {
   const t = useTexts(TEXT);
@@ -66,7 +66,6 @@ export function ActItOutTv({ view, secondsLeft, players }: TvScreenProps<ActView
   useSoundCue('start', turn ? turn.turn : null);
   useSoundCue('ding', turn && turn.got > 0 ? `${turn.turn}-${turn.got}` : null);
   useSoundCue('whoosh', turn && turn.skipped > 0 ? `${turn.turn}-${turn.skipped}` : null);
-  useSoundCue('buzz', turn && turn.spoke > 0 ? `${turn.turn}-${turn.spoke}` : null);
   useSoundCue('timeUp', view?.stage === 'recap' ? view.turn : null);
   if (!view) return <main className="ai-tv" />;
 
@@ -93,7 +92,7 @@ export function ActItOutTv({ view, secondsLeft, players }: TvScreenProps<ActView
               <li key={line}>{line}</li>
             ))}
           </ol>
-          <p className="ai-note">{t.length(view.rounds, view.seconds)}</p>
+          <p className="ai-note">{t.length(view.rounds)}</p>
           <p className="ai-note">{t.leaderStarts}</p>
         </section>
       </main>
@@ -140,25 +139,19 @@ export function ActItOutTv({ view, secondsLeft, players }: TvScreenProps<ActView
           <span className="ai-who">
             <Avatar avatar={actorAvatar} size="8vh" decorative />
             <span>
-              <bdi>{view.actor.name}</bdi> {view.acting ? t.acting : t.choosingTitle}
+              <bdi>{view.actor.name}</bdi> {t.acting}
             </span>
           </span>
-          {view.acting ? (
-            <>
-              <span className="ai-kind">
-                <span aria-hidden="true">{KIND_ICON[view.acting.kind]}</span> {t.kind[view.acting.kind]}
-              </span>
-              <span className="ai-pills">
-                <span className="ai-pill">{t.words(view.acting.words)}</span>
-                <span className="ai-pill">{t.points(view.acting.points)}</span>
-              </span>
-              <span className="ai-line">{t.guessLoud}</span>
-            </>
-          ) : (
-            <span className="ai-kind" aria-hidden="true">
-              🎬 📺 🎵
+          <span className="ai-kind">
+            <span aria-hidden="true">{KIND_ICON[view.acting.kind]}</span> {t.kind[view.acting.kind]}
+          </span>
+          <span className="ai-pills">
+            <span className="ai-pill">{t.words(view.acting.words)}</span>
+            <span className="ai-pill">
+              {t.level[view.level]} · {t.points(POINTS[view.level])}
             </span>
-          )}
+          </span>
+          <span className="ai-line">{t.guessLoud}</span>
         </section>
         <Scores view={view} players={players} />
         {view.last && (

@@ -33,6 +33,8 @@ export const TEXT = texts(
     and: ' & ',
     exactly: (time: string) => ` stopped at exactly ${time}`,
     target: 'Target: ',
+    thisRound: 'This round',
+    totalScore: 'Total score',
     // Phone
     letsPlay: "Let's play",
     coming: 'The party leader starts when everyone is ready',
@@ -76,6 +78,8 @@ export const TEXT = texts(
     and: ' و',
     exactly: (time) => ` توقّف عند ${time} بالضبط`,
     target: 'الهدف: ',
+    thisRound: 'هذه الجولة',
+    totalScore: 'مجموع النقاط',
     letsPlay: 'لنلعب',
     coming: 'يبدأ قائد الحفلة عندما يجهز الجميع',
     points: (n) => arCount(n, 'نقطة واحدة', 'نقطتان', 'نقاط', 'نقطة'),
@@ -143,13 +147,13 @@ function ResultRow({ result, place, seat, avatar }: { result: RoundResult; place
   return (
     <li className={`sw-row sticker ${result.perfect ? 'perfect' : ''} ${result.timedOut ? 'late' : ''}`}>
       <span className={`sw-place ${toneClass(seatTone(seat))}`}>{place}</span>
-      <Avatar avatar={avatar} size="5vh" decorative />
+      <Avatar avatar={avatar} size="4.2vh" decorative />
       <bdi className="name sw-row-name">{result.name}</bdi>
       <span className="sw-row-time">{result.missed ? t.didNotStart : time(t, result.cs)}</span>
       <span className="sw-row-off">
         {result.timedOut ? (result.missed ? '' : t.tooLate) : offText(t, result.offCs)}
       </span>
-      <span className="sw-row-points">+{result.points}</span>
+      <span className="sw-row-points"><bdi dir="ltr">+{result.points}</bdi></span>
     </li>
   );
 }
@@ -240,11 +244,29 @@ export function StopwatchTv({ view, secondsLeft, players }: TvScreenProps<Stopwa
           </p>
         )}
       </section>
-      <ol className="sw-results">
-        {rows.map(({ result, place }) => (
-          <ResultRow key={result.id} result={result} place={place} seat={seatOf(result.id)} avatar={avatarOf(result.id)} />
-        ))}
-      </ol>
+      <div className="sw-boards">
+        <section className="sw-board">
+          <h2>{t.thisRound}</h2>
+          <ol className="sw-results">
+            {rows.map(({ result, place }) => (
+              <ResultRow key={result.id} result={result} place={place} seat={seatOf(result.id)} avatar={avatarOf(result.id)} />
+            ))}
+          </ol>
+        </section>
+        <section className="sw-board">
+          <h2>{t.totalScore}</h2>
+          <ol className="sw-results">
+            {view.board.map((row, i) => (
+              <li key={row.id} className={`sw-row sw-total sticker ${i === 0 && row.score > 0 ? 'leading' : ''}`}>
+                <span className={`sw-place ${toneClass(seatTone(seatOf(row.id)))}`}>{1 + view.board.filter((b) => b.score > row.score).length}</span>
+                <Avatar avatar={avatarOf(row.id)} size="4.2vh" decorative />
+                <bdi className="name sw-row-name">{row.name}</bdi>
+                <span className="sw-row-points">{row.score.toLocaleString('en')}</span>
+              </li>
+            ))}
+          </ol>
+        </section>
+      </div>
     </main>
   );
 }

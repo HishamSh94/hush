@@ -65,7 +65,7 @@ export type StopwatchView =
   /** A round: the target time and who has started (never who stopped, never their times). */
   | ({ stage: 'play'; target: number; players: { id: string; name: string; state: TvState }[] } & Counter)
   /** The results, closest first. `perfect` = names of players who hit it exactly. */
-  | ({ stage: 'reveal'; target: number; results: RoundResult[]; perfect: string[] } & Counter);
+  | ({ stage: 'reveal'; target: number; results: RoundResult[]; perfect: string[]; /** Everyone's points so far, best first. */ board: { id: string; name: string; score: number }[] } & Counter);
 
 /** Private view: this phone's stopwatch (so a reloaded phone shows the right button). */
 export interface StopwatchPrivate {

@@ -5,7 +5,7 @@ export const QUESTIONS_PER_GAME = 10;
 /** Seconds: title card, reading the question, answering, showing the right answer. */
 export const READ_SECONDS = 4;
 export const ANSWER_SECONDS = 20;
-export const REVEAL_SECONDS = 3;
+export const REVEAL_SECONDS = 7;
 /**
  * The scoreboard stays until the leader taps "Next question".
  * If they don't (phone asleep…), the game moves on by itself after this long.
@@ -33,7 +33,7 @@ export type QuizView =
   /** Answers are open. `answered` of `players` have answered. */
   | ({ stage: 'answer'; question: string; answers: string[]; dir: Dir; answered: number; players: number } & QuestionCounter)
   /** The right answer, and how many picked each answer. */
-  | ({ stage: 'reveal'; question: string; answers: string[]; dir: Dir; correct: number; counts: number[] } & QuestionCounter)
+  | ({ stage: 'reveal'; question: string; answers: string[]; dir: Dir; correct: number; counts: number[]; /** Who was right, most points first. */ scorers: { id: string; name: string; gained: number }[] } & QuestionCounter)
   /** Scoreboard between questions: everyone, best first, with the points they just won. */
   | ({ stage: 'scores'; board: { id: string; name: string; score: number; gained: number }[] } & QuestionCounter);
 

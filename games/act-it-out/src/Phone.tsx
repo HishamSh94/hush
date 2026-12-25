@@ -1,11 +1,11 @@
 // Act It Out on the phone. During a turn:
-//   the actor: two secrets to choose from, then "Guessed!" (or who guessed it) and "Skip";
-//   the other team: the secret and "They spoke!";
+//   the actor: one secret after another, "Guessed!" (or who guessed it) and "Skip";
+//   the other team: the secret;
 //   everyone else: no secret, just shout.
 import type { PhoneScreenProps } from '@hush/sdk';
 import { useTexts } from '@hush/sdk/language';
 import { KIND_ICON, TEXT } from './texts.ts';
-import type { ActInput, ActPrivate, ActView, Title } from './types.ts';
+import { POINTS, SECONDS, type ActInput, type ActPrivate, type ActView, type Title } from './types.ts';
 import './actItOut.css';
 
 function Secret({ title, dir }: { title: Title; dir: 'ltr' | 'rtl' }) {
@@ -113,9 +113,13 @@ export function ActItOutPhone({ view, privateView, me, isLeader, send, secondsLe
               </ul>
             </div>
             {twist}
-            <button className="button ai-button" onClick={() => say({ start: true })}>
-              {t.go}
-            </button>
+            <h2 className="ai-ask">{t.pickRound}</h2>
+            {(['easy', 'hard'] as const).map((level) => (
+              <button key={level} className={`ai-option sticker ${level === 'easy' ? 'tone-teal' : 'tone-coral'}`} onClick={() => say({ start: level })}>
+                <strong>{t.level[level]}</strong>
+                <span className="ai-small">{t.roundInfo(SECONDS[level], POINTS[level])}</span>
+              </button>
+            ))}
           </>
         ) : (
           <div className={`ai-panel sticker ${tone}`}>
@@ -131,41 +135,13 @@ export function ActItOutPhone({ view, privateView, me, isLeader, send, secondsLe
   if (view.stage === 'turn') {
     const mine = privateView?.turn === view.turn ? privateView : null;
 
-    if (mine?.role === 'actor' && !mine.chosen) {
-      return (
-        <div className="ai-phone">
-          {header}
-          {mine.spokeBy && (
-            <p className="alert ai-ask" role="alert">
-              <bdi>{mine.spokeBy}</bdi>
-              {t.spokeBy}
-            </p>
-          )}
-          <h2 className="ai-ask">{t.chooseOne}</h2>
-          {mine.options.map((title, i) => (
-            <button
-              key={`${mine.card}-${i}`}
-              className={`ai-option sticker ${i === 0 ? 'tone-teal' : 'tone-coral'}`}
-              onClick={() => say({ choose: i as 0 | 1, card: mine.card })}
-            >
-              <strong>{i === 0 ? t.easy : t.hard}</strong>
-              <Secret title={title} dir={mine.dir} />
-            </button>
-          ))}
-          <button className="button secondary" onClick={() => say({ skip: mine.card })}>
-            {t.other}
-          </button>
-        </div>
-      );
-    }
-
-    if (mine?.role === 'actor' && mine.chosen) {
+    if (mine?.role === 'actor') {
       return (
         <div className="ai-phone">
           {header}
           <div className={`ai-card sticker ${tone}`}>
             <span className="ai-small">{t.actIt}</span>
-            <Secret title={mine.chosen} dir={mine.dir} />
+            <Secret title={mine.title} dir={mine.dir} />
           </div>
           {twist}
           {mine.guessers ? (
@@ -209,20 +185,9 @@ export function ActItOutPhone({ view, privateView, me, isLeader, send, secondsLe
         <div className="ai-phone">
           {header}
           <div className={`ai-card sticker ${tone}`}>
-            {mine.chosen ? <Secret title={mine.chosen} dir={mine.dir} /> : <span className="ai-big">{t.waitChoice}</span>}
+            <Secret title={mine.title} dir={mine.dir} />
             <span className="ai-small">{t.shh}</span>
           </div>
-          <button
-            className="button ai-button ai-spoke"
-            disabled={!mine.chosen}
-            onClick={() => {
-              say({ spoke: mine.card });
-              navigator.vibrate?.([30, 40, 30]);
-            }}
-          >
-            {t.spokeButton}
-          </button>
-          <p className="hint ai-ask">{t.spokeHint}</p>
         </div>
       );
     }
@@ -231,12 +196,10 @@ export function ActItOutPhone({ view, privateView, me, isLeader, send, secondsLe
       <div className="ai-phone ai-middle">
         {header}
         <div className={`ai-panel sticker ${tone}`}>
-          <span className="ai-big">{view.acting ? t.guessLoud : t.waitChoice}</span>
-          {view.acting && (
-            <span className="ai-small">
-              {KIND_ICON[view.acting.kind]} {t.kind[view.acting.kind]} · {t.words(view.acting.words)}
-            </span>
-          )}
+          <span className="ai-big">{t.guessLoud}</span>
+          <span className="ai-small">
+            {KIND_ICON[view.acting.kind]} {t.kind[view.acting.kind]} · {t.words(view.acting.words)}
+          </span>
           <span className="ai-small">{t.guessed(view.got)}</span>
         </div>
       </div>

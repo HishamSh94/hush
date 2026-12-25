@@ -3,11 +3,12 @@ import type { GameInfo } from '@hush/sdk/game';
 export const letterGrabInfo: GameInfo = {
   id: 'letter-grab',
   name: 'Letter Grab',
-  tagline: 'Two teams race: the answer starts with the letter. First right answer grabs it.',
-  ar: { name: 'اخطف الحرف', tagline: 'فريقان يتسابقان: الجواب يبدأ بالحرف، وأول جواب صحيح يخطفه.' },
+  tagline: 'A race: the answer starts with the letter. The first right answer grabs it.',
+  ar: { name: 'اخطف الحرف', tagline: 'سباق: الجواب يبدأ بالحرف، وأول جواب صحيح يخطفه.' },
   minPlayers: 2,
   maxPlayers: 10,
-  teams: true,
+  // Not when everyone plays for themselves.
+  teams: (view) => (view as { solo?: unknown } | null)?.solo !== true,
   options: [
     {
       // The room's language (set by the platform, never asked).
@@ -16,6 +17,15 @@ export const letterGrabInfo: GameInfo = {
       choices: [
         { id: 'en', label: 'English' },
         { id: 'ar', label: 'العربية', hint: 'Arabic' },
+      ],
+    },
+    {
+      id: 'mode',
+      label: 'Who plays against whom?',
+      labelAr: 'من ضد من؟',
+      choices: [
+        { id: 'teams', label: 'Two teams', byLanguage: { ar: { label: 'فريقان' } } },
+        { id: 'solo', label: 'Everyone for themselves', byLanguage: { ar: { label: 'كل لاعب لنفسه' } } },
       ],
     },
     {

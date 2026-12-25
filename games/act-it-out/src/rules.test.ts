@@ -17,8 +17,7 @@ function play(options: Record<string, string> = {}, names = FOUR, memory: Record
 type Game = ReturnType<typeof play>;
 const actor = (t: Game): string => t.view().actor.id;
 const mine = (t: Game) => t.privateView(actor(t));
-const begin = (t: Game) => t.input(actor(t), { start: true });
-const choose = (t: Game, n: 0 | 1) => t.input(actor(t), { choose: n, card: mine(t).card });
+const begin = (t: Game, level: 'easy' | 'hard' = 'hard') => t.input(actor(t), { start: level });
 
 describe('Act It Out', () => {
   it('teams first: the leader sorts them, both need 2 players', () => {
@@ -33,80 +32,62 @@ describe('Act It Out', () => {
     expect(t.view().stage).toBe('teams');
     t.input('Ali', { mix: true });
     t.input('Ali', { go: true });
-    expect(t.view()).toMatchObject({ stage: 'intro', rounds: 1, seconds: 90 });
+    expect(t.view()).toMatchObject({ stage: 'intro', rounds: 1 });
   });
 
-  it('the actor picks between an easy and a hard secret; only the other team sees it too', () => {
+  it('the actor picks an easy or a hard round; only the other team sees the secret too', () => {
     const t = play();
     expect(t.view()).toMatchObject({ stage: 'ready', turn: 1, total: 4, team: 'coral', actor: { id: 'Ali' }, twist: null });
-    t.input('Omar', { start: true }); // not the actor
+    t.input('Omar', { start: 'hard' }); // not the actor
+    t.input('Ali', { start: 'huge' });
     expect(t.view().stage).toBe('ready');
     begin(t);
-    expect(mine(t).options.map((o: { points: number }) => o.points)).toEqual([1, 2]);
-    expect(t.view().acting).toBeNull();
-    expect(t.privateView('Sara')).toMatchObject({ role: 'watch', chosen: null });
-    choose(t, 1);
-    const secret = mine(t).chosen;
+    const secret = mine(t).title;
     expect(secret.points).toBe(2);
-    expect(t.privateView('Sara').chosen).toEqual(secret);
+    expect(t.privateView('Sara')).toMatchObject({ role: 'watch', title: secret });
     expect(t.privateView('Omar')).toEqual({ turn: 1, role: 'guess' });
     expect(JSON.stringify(t.view())).not.toContain(`"${secret.text}"`);
-    expect(t.view().acting).toMatchObject({ points: 2, kind: secret.kind });
+    expect(t.view()).toMatchObject({ level: 'hard', acting: { kind: secret.kind } });
   });
 
-  it('got it: the whole team scores; a double tap counts once; skipping is free', () => {
+  it('got it: the whole team scores, a double tap counts once, and the next title comes at once', () => {
     const t = play();
     begin(t);
-    t.input('Ali', { got: mine(t).card }); // nothing chosen yet
-    expect(t.score('Ali')).toBe(0);
-    choose(t, 1);
-    const { card } = mine(t);
+    const { card, title } = mine(t);
     t.input('Ali', { got: card });
     t.input('Ali', { got: card });
     expect([t.score('Ali'), t.score('Omar'), t.score('Sara')]).toEqual([2, 2, 0]);
-    expect(t.view()).toMatchObject({ got: 1, acting: null });
-    choose(t, 0);
+    expect(t.view()).toMatchObject({ got: 1, stage: 'turn' });
+    expect(mine(t).title.text).not.toBe(title.text);
+    expect(mine(t).title.points).toBe(2);
     t.input('Ali', { skip: mine(t).card });
     expect(t.view()).toMatchObject({ got: 1, skipped: 1 });
     expect(t.score('Ali')).toBe(2);
   });
 
-  it('two secrets nobody likes can be changed', () => {
-    const t = play();
-    begin(t);
-    const before = mine(t).options;
-    t.input('Ali', { skip: mine(t).card });
-    expect(mine(t).options).not.toEqual(before);
-    expect(t.view().skipped).toBe(0);
+  it('the clock is for the whole round: 90 seconds easy, 60 hard, whatever happens in it', () => {
+    for (const [level, seconds] of [['easy', 90], ['hard', 60]] as const) {
+      const t = play();
+      begin(t, level);
+      t.advance(30_000);
+      t.input('Ali', { got: mine(t).card });
+      t.advance(20_000);
+      t.input('Ali', { got: mine(t).card });
+      t.advance((seconds - 51) * 1000);
+      expect(t.view().stage).toBe('turn');
+      t.advance(1000);
+      expect(t.view()).toMatchObject({ stage: 'recap', gained: level === 'easy' ? 2 : 4 });
+      expect(t.view().titles.map((x: { result: string }) => x.result)).toEqual(['got', 'got', 'open']);
+      expect(t.privateView('Ali')).toBeNull();
+      t.advance(RECAP_SECONDS * 1000);
+      expect(t.view()).toMatchObject({ stage: 'ready', turn: 2, team: 'teal', actor: { id: 'Sara' } });
+    }
   });
 
-  it('"They spoke!" from the other team throws the secret away', () => {
+  it('an actor who picks nothing gets an easy round', () => {
     const t = play();
-    begin(t);
-    choose(t, 0);
-    const { card } = mine(t);
-    t.input('Omar', { spoke: card }); // the actor's own team can't
-    expect(t.view().spoke).toBe(0);
-    t.input('Sara', { spoke: card });
-    t.input('Lina', { spoke: card }); // too late: the next secret is safe
-    expect(t.view()).toMatchObject({ spoke: 1, acting: null });
-    expect(mine(t).spokeBy).toBe('Sara');
-    t.input('Ali', { got: card });
-    expect(t.score('Ali')).toBe(0);
-  });
-
-  it('after the time: the list for everyone, then the other team', () => {
-    const t = play({ time: '60' });
-    begin(t);
-    choose(t, 1);
-    t.input('Ali', { got: mine(t).card });
-    choose(t, 0);
-    t.advance(60_000);
-    expect(t.view()).toMatchObject({ stage: 'recap', gained: 2 });
-    expect(t.view().titles.map((x: { result: string }) => x.result)).toEqual(['got', 'open']);
-    expect(t.privateView('Ali')).toBeNull();
-    t.advance(RECAP_SECONDS * 1000);
-    expect(t.view()).toMatchObject({ stage: 'ready', turn: 2, team: 'teal', actor: { id: 'Sara' } });
+    t.advance(READY_SECONDS * 1000);
+    expect(t.view()).toMatchObject({ stage: 'turn', level: 'easy' });
   });
 
   it('everyone guesses: the actor taps who got it, and both score', () => {
@@ -114,11 +95,9 @@ describe('Act It Out', () => {
     expect(t.view()).toMatchObject({ stage: 'ready', team: null, teams: null, total: 4 });
     begin(t);
     expect(mine(t).guessers.map((p: { id: string }) => p.id)).toEqual(['Sara', 'Omar', 'Lina']);
-    choose(t, 1);
     const { card } = mine(t);
     t.input('Ali', { got: card }); // nobody named
     t.input('Ali', { got: card, by: 'Ali' }); // not themselves
-    t.input('Sara', { spoke: card }); // teams only
     expect(t.view().got).toBe(0);
     t.input('Ali', { got: card, by: 'Lina' });
     expect([t.score('Ali'), t.score('Lina'), t.score('Sara')]).toEqual([2, 2, 0]);
@@ -143,17 +122,15 @@ describe('Act It Out', () => {
 
   it('no title comes back in a room until all of its level are used up', () => {
     const easy = TITLE_FILES.en.titles.filter((x) => x.level === 'easy').length;
-    const t = play({ time: '120' });
-    begin(t);
+    const t = play();
+    begin(t, 'easy');
     const acted: string[] = [];
     for (let i = 0; i < easy; i++) {
-      choose(t, 0);
-      acted.push(mine(t).chosen.text);
+      acted.push(mine(t).title.text);
       t.input('Ali', { got: mine(t).card });
     }
     expect(new Set(acted).size).toBe(easy);
-    choose(t, 0); // starts over
-    expect(acted).toContain(mine(t).chosen.text);
+    expect(acted).toContain(mine(t).title.text); // starts over
   });
 
   it('the actor leaves: before the turn a teammate takes over, during it the turn ends', () => {
@@ -179,7 +156,7 @@ describe('Act It Out', () => {
   it('strange input never breaks it', () => {
     const t = play();
     begin(t);
-    for (const bad of [null, 5, 'x', [], { choose: 7, card: 1 }, { choose: 0 }, { got: 'x' }, { skip: {} }, { spoke: 99 }, { move: 'Nobody' }]) {
+    for (const bad of [null, 5, 'x', [], { start: 1 }, { start: 'easy' }, { got: 'x' }, { skip: {} }, { move: 'Nobody' }]) {
       for (const who of FOUR) t.input(who, bad);
     }
     expect(t.crash).toBeUndefined();

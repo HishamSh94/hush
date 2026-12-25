@@ -133,7 +133,7 @@ export function Lobby({ snapshot, joinBase, presses, soundLocked, onNewRoom }: P
         {players.length === 0 ? (
           <p className="waiting">{t.waiting}</p>
         ) : (
-          <ol className={players.length > 6 ? 'players compact' : 'players'}>
+          <ol className={players.length > 8 ? 'players compact packed' : players.length > 6 ? 'players compact' : 'players'}>
             {players.map((p) => {
               const classes = ['player'];
               if (p.id === leaderId) classes.push('leader');

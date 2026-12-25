@@ -126,8 +126,13 @@ export const quickQuiz: GameRules = {
           gained: points,
         });
       }
+      const scorers = ctx
+        .players()
+        .map((p) => ({ id: p.id, name: p.name, gained: gained.get(p.id) ?? 0 }))
+        .filter((p) => p.gained > 0)
+        .sort((a, b) => b.gained - a.gained);
       ctx.setPhase('reveal', REVEAL_SECONDS);
-      ctx.setView({ stage: 'reveal', ...counter(), question: q.question, answers: q.answers, dir, correct: q.correct, counts } satisfies QuizView);
+      ctx.setView({ stage: 'reveal', ...counter(), question: q.question, answers: q.answers, dir, correct: q.correct, counts, scorers } satisfies QuizView);
     }
 
     function showScores(ctx: GameContext) {

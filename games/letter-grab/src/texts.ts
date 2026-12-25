@@ -1,6 +1,6 @@
 // Every word on the Letter Grab screens, TV and phone, in both languages.
 import { texts } from '@hush/sdk/language';
-import type { TeamId } from './types.ts';
+import type { TeamId, TeamInfo } from './types.ts';
 
 export const TEXT = texts(
   {
@@ -21,6 +21,9 @@ export const TEXT = texts(
       '10 points for a letter, and 10 more for each letter in your biggest group',
       'The last 5 letters are golden: 20 points',
     ],
+    solo: 'Everyone for themselves',
+    needSolo: 'At least 2 players',
+    leaderStarts: 'Ready? The party leader starts the game',
     coin: 'Who picks first?',
     starts: 'First to pick:',
     // Playing
@@ -45,6 +48,8 @@ export const TEXT = texts(
     group: (n: number) => `Group of ${n}`,
     lookTv: 'Look at the TV',
     // The end
+    keepOpen: 'Tap here to open your keyboard',
+    winsSolo: 'The winner:',
     wins: 'The winners:',
     tie: "It's a tie!",
     finish: 'Finish',
@@ -66,6 +71,9 @@ export const TEXT = texts(
       'لكل حرف 10 نقاط، و10 إضافية لكل حرف في أكبر مجموعة متلاصقة لكم',
       'آخر 5 أحرف ذهبية: 20 نقطة',
     ],
+    solo: 'كل لاعب لنفسه',
+    needSolo: 'لاعبان على الأقل',
+    leaderStarts: 'جاهزون؟ قائد الحفلة يبدأ اللعبة',
     coin: 'من يختار أولًا؟',
     starts: 'يبدأ بالاختيار:',
     picking: 'يختار الحرف:',
@@ -88,8 +96,14 @@ export const TEXT = texts(
     answerWas: 'الجواب:',
     group: (n) => `مجموعة من ${n}`,
     lookTv: 'انظر إلى التلفاز',
+    keepOpen: 'اضغط هنا لتفتح لوحة المفاتيح',
+    winsSolo: 'الفائز:',
     wins: 'الفائز:',
     tie: 'تعادل!',
     finish: 'إنهاء',
   },
 );
+
+/** The team's name, or the player's when everyone plays for themselves. */
+export const sideName = (t: (typeof TEXT)['en'], side: TeamInfo | undefined, solo: boolean) =>
+  side ? (solo ? (side.members[0]?.name ?? '') : t.team[side.id as TeamId]) : '';

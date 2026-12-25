@@ -43,6 +43,8 @@
 .lg-cell.gold { background: var(--yellow); color: var(--on-tone); }
 .lg-cell.coral { background: var(--coral); color: var(--on-tone); }
 .lg-cell.teal { background: var(--teal); color: var(--on-tone); }
+.lg-cell.yellow { background: var(--butter); color: var(--text); }
+.lg-cell.lavender { background: var(--lavender); color: var(--on-tone); }
 .lg-cell.closed { background: var(--mist); color: var(--ink-faint); box-shadow: none; }
 .lg-cell.now { z-index: 1; animation: lg-now 1s ease-in-out infinite alternate; }
 @keyframes lg-now { to { transform: scale(1.1) rotate(-3deg); } }
@@ -70,6 +72,18 @@
 .lg-final-scores { display: flex; flex-direction: column; justify-content: center; gap: 4vh; }
 .lg-final-scores .lg-score { flex-direction: column; gap: 0.6vh; padding: 2vh 3vh; border-radius: 4vh; font-size: 4vh; }
 .lg-final-scores strong { font-size: 9vh; line-height: 1; }
+
+/* Everyone for themselves. */
+.lg-cell { position: relative; }
+.lg-owner { position: absolute; bottom: 0.5vh; inset-inline-end: 0.5vh; line-height: 0; }
+.lg-solo { flex: 1; min-width: 0; display: flex; gap: 1vh; margin-inline-end: 2vh; }
+.lg-solo-player { flex: 1 1 0; min-width: 0; max-width: 26vh; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 0.8vh; padding: 0.6vh 1vh; border-radius: 2vh; color: var(--on-tone); font-weight: 800; }
+.lg-solo-player .name { grid-column: 1 / -1; grid-row: 2; font-size: 2.2vh; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lg-solo-player strong { grid-row: 1; font-size: 3.6vh; line-height: 1; font-variant-numeric: tabular-nums; }
+.lg-solo-player.now { transform: translateY(-0.6vh) scale(1.04); }
+.lg-solo-list { min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 1vh; }
+.lg-solo-list .lg-solo-player { flex: 0 1 7vh; max-width: none; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 1.6vh; padding: 0 2.4vh; }
+.lg-solo-list .name { grid-column: 2; grid-row: 1; font-size: 3.2vh; }
 
 /* ---------- Phone ---------- */
 .lg-phone { flex: 1; width: 100%; max-width: 420px; margin-inline: auto; display: flex; flex-direction: column; gap: 14px; }
@@ -99,6 +113,8 @@
 .lg-pick-cell.gold { background: var(--yellow); color: var(--on-tone); }
 .lg-pick-cell.coral { background: var(--coral); color: var(--on-tone); }
 .lg-pick-cell.teal { background: var(--teal); color: var(--on-tone); }
+.lg-pick-cell.yellow { background: var(--butter); }
+.lg-pick-cell.lavender { background: var(--lavender); color: var(--on-tone); }
 .lg-pick-cell:disabled { opacity: 0.55; }
 .lg-pick-cell.closed { background: var(--mist); color: var(--ink-faint); }
 .lg-sort { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -110,3 +126,9 @@
   .lg-coin-side, .lg-coin-result, .lg-cell.now, .lg-result { animation: none; }
   .lg-cell.now { transform: scale(1.1); }
 }
+
+.lg-form .button[aria-disabled='true'] { opacity: 0.5; }
+/* Between the questions the box waits, so an iPhone keyboard never closes. */
+.lg-form.waiting { opacity: 0.7; margin-top: auto; }
+.lg-form.waiting .button { display: none; }
+.lg-body { display: flex; flex-direction: column; gap: 14px; }
