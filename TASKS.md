@@ -436,7 +436,12 @@ The apps wrap the same website, so every game and fix reaches the apps too.
 - [ ] Store pages: name, icon, screenshots, description, age rating, privacy details
 - [x] Google Play developer account: personal, created and paid by the owner (2026-12-20)
   - [ ] Google has checked the owner's identity (and phone, if asked)
-  - [ ] 12+ testers with Android phones and Google accounts, 14 days in a row, before the first app can be published
+  - [ ] Google's rule for new personal accounts (checked 2026-12-26, support.google.com/googleplay/android-developer/answer/14151465):
+        a CLOSED test with 12+ testers who stay in for 14 days in a row, then ask Google for production access. Google also asks
+        whether the testers really used the app. An internal test does not count. Google's page does not say if a TV app's testers
+        need a TV; ours only installs on a TV (leanback required), so assume yes
+  - Company account: the rule names only personal accounts. It needs the registered company, a D-U-N-S number (free, up to 30 days),
+    a website and a new $25 account; apps can be moved there later, closed-test groups cannot. HushGames is not registered yet
 - [ ] Owner sets up (I give click-by-click steps): Apple Developer account (about $99/year, the same one as Sign in with Apple)
 
 ## Step 6 - Closed beta (weeks 23-26)
