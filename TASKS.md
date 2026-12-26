@@ -429,6 +429,10 @@ The apps wrap the same website, so every game and fix reaches the apps too.
   - [ ] Then: signed release build, Google Play upload (internal test) - owner: not before Friday 2026-12-25, more app changes may come first
 - [ ] Google TV app: test on the owner's TCL TV, then publish on Google Play (Android TV / Google TV section)
 - [ ] Phone app for Android, together with the TV app as one Google Play app: plan in docs/android-app-plan.md (2026-12-26), waiting for the owner's OK
+- [ ] LG TV app (webOS), later, before Samsung. LG's pages, read 2026-12-26 (webostv.developer.lge.com): a "hosted" app that opens
+      our live website is an official app type (the pages don't say if the store review treats it differently), and a person
+      without a company can be a seller. Not found: fees, whether Jordan is accepted. Needs: Back on the first page asks
+      "exit?" (webOS 6+), every button shows its focus, LG's checklist filled in. webOS 24+ has Chromium 108+; webOS 23 has 94
 - [ ] Samsung TV app (Tizen), later. Samsung's pages, read 2026-12-26 (developer.samsung.com/smarttv, /tv-seller-office):
       an app that only loads a live website is "not allowed to submit" (exceptions through a Samsung contact), so our TV
       page would be packed into the app and every new game needs an app update; a public seller publishes only in the USA,
