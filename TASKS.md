@@ -422,7 +422,7 @@ The apps wrap the same website, so every game and fix reaches the apps too.
         (2026-12-23; tested on the Google TV emulator; the owner checked both on the TV 2026-12-24)
   - [ ] Then: signed release build, Google Play upload (internal test) - owner: not before Friday 2026-12-25, more app changes may come first
 - [ ] Google TV app: test on the owner's TCL TV, then publish on Google Play (Android TV / Google TV section)
-- [ ] Phone app for Android: Capacitor wrapper around the player page; Google login; publish on Google Play
+- [ ] Phone app for Android, together with the TV app as one Google Play app: plan in docs/android-app-plan.md (2026-12-26), waiting for the owner's OK
 - [ ] Phone app for iPhone: Capacitor wrapper; Sign in with Apple; publish on the App Store
       Building iPhone apps needs a Mac (Xcode), or a cloud build service; decide before starting
 - [ ] Hush Pro plan inside the apps: Google Play Billing (Android) and Apple in-app purchase (iPhone), as the stores require
