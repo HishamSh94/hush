@@ -10,6 +10,8 @@ import { quickQuizInfo } from '@hush/game-quick-quiz/info';
 import { QuickQuizArt } from '@hush/game-quick-quiz/art';
 import { tapRushInfo } from '@hush/game-tap-rush/info';
 import { TapRushArt } from '@hush/game-tap-rush/art';
+import { gettingWarmerInfo } from '@hush/game-getting-warmer/info';
+import { GettingWarmerArt } from '@hush/game-getting-warmer/art';
 import { floatCountInfo } from '@hush/game-float-count/info';
 import { FloatCountArt } from '@hush/game-float-count/art';
 import { stopwatchInfo } from '@hush/game-stopwatch/info';
@@ -44,6 +46,7 @@ export interface TvGame {
 export const TV_GAMES: Record<string, TvGame> = {
   [quickQuizInfo.id]: { info: quickQuizInfo, Tv: lazyScreen(() => import('@hush/game-quick-quiz/tv').then((m) => m.QuickQuizTv)), Art: QuickQuizArt },
   [actItOutInfo.id]: { info: actItOutInfo, Tv: lazyScreen(() => import('@hush/game-act-it-out/tv').then((m) => m.ActItOutTv)), Art: ActItOutArt },
+  [gettingWarmerInfo.id]: { info: gettingWarmerInfo, Tv: lazyScreen(() => import('@hush/game-getting-warmer/tv').then((m) => m.GettingWarmerTv)), Art: GettingWarmerArt },
   [lineItUpInfo.id]: { info: lineItUpInfo, Tv: lazyScreen(() => import('@hush/game-line-it-up/tv').then((m) => m.LineItUpTv)), Art: LineItUpArt },
   [letterGrabInfo.id]: { info: letterGrabInfo, Tv: lazyScreen(() => import('@hush/game-letter-grab/tv').then((m) => m.LetterGrabTv)), Art: LetterGrabArt },
   [quickFixInfo.id]: { info: quickFixInfo, Tv: lazyScreen(() => import('@hush/game-quick-fix/tv').then((m) => m.QuickFixTv)), Art: QuickFixArt },

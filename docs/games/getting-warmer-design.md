@@ -1,7 +1,7 @@
 # Getting Warmer / قرّبت (working name, not checked yet)
 
-Status 2026-12-27: rules agreed with the owner step by step, word test good in both languages, playable design demo made
-(docs/games/getting-warmer-demo.html). The game itself is not built yet.
+Status 2026-12-27: built (games/getting-warmer). Still to do: the owner tries it with friends and reads the Arabic secret words
+(scripts/word-closeness/secrets.mjs); the name goes on the lawyer's list. docs/games/getting-warmer-demo.html is the first design demo.
 Same family as Contexto (find a secret word by closeness of meaning). Our own name, look, rules and word data.
 
 ## The owner's wishes (2026-12-27)
@@ -31,11 +31,12 @@ Same family as Contexto (find a secret word by closeness of meaning). Our own na
 - Use the Web Animations API as in Don't Blink; check the heat fill on the real TV (it is a large moving area).
 
 ## Word data (made once, on the owner's computer; the live game only reads the finished files)
-- So far 2,990 Arabic and 4,359 English words, each with the 7 words most linked to it (scripts/word-closeness/links-*.json).
-  Goal: about 7,000 per language, and 300 secret words per language. More Arabic first.
-- How: a language model lists common words by topic and their links; three embedding models compare the words and their links;
+- 5,301 Arabic and 8,992 English words; 331 Arabic and 334 English secret words (easy: rounds 1 and 2, hard: round 3).
+  About 55 games before a room sees a secret word again. Finished files: games/getting-warmer/src/data/<language>.json.
+- How: a language model lists common words by topic and their links; two embedding models (bge-m3, Qwen3; EmbeddingGemma left out, its licence was not confirmed) compare the words and their links;
   direct links count extra. Scripts: scripts/word-closeness (needs `npx wrangler login`).
 - Test 2026-12-27, first words: مطر > هطول رذاذ مطرة سيل سحاب غيمة; coffee > espresso caffeine brew cappuccino morning.
-- Same word: ال and spelling (أ/ا, ة/ه, ى/ي) are handled; plurals still to do (بحار, أمواج count as separate words now).
-- Before release: remove odd words, moderate the list, the owner reads the Arabic secret words, check the models' licences.
+- Same word: ال and spelling (أ/ا, ة/ه, ى/ي), English plurals and ـات / ـين / ـون count as the word. Broken plurals (بحار) are their own word.
+- To change it: edit secrets.mjs or drop.json, then run addsecrets, links, embed and build (the header of each script says what it does).
+- Religious and unsuitable words are left out (drop.json); bad words are refused by the usual filter.
 - Cost: stay inside the free 10,000 neurons a day (about 6,700 used on 2026-12-26 UTC, plus the embeddings).

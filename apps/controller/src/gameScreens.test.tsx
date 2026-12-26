@@ -11,6 +11,7 @@ import { EDGE_GAMES } from '../../edge/src/games.ts';
 const SCREENS: Record<string, () => Promise<Record<string, unknown>[]>> = {
   'quick-quiz': () => Promise.all([import('@hush/game-quick-quiz/tv'), import('@hush/game-quick-quiz/phone')]),
   'act-it-out': () => Promise.all([import('@hush/game-act-it-out/tv'), import('@hush/game-act-it-out/phone')]),
+  'getting-warmer': () => Promise.all([import('@hush/game-getting-warmer/tv'), import('@hush/game-getting-warmer/phone')]),
   'line-it-up': () => Promise.all([import('@hush/game-line-it-up/tv'), import('@hush/game-line-it-up/phone')]),
   'letter-grab': () => Promise.all([import('@hush/game-letter-grab/tv'), import('@hush/game-letter-grab/phone')]),
   'quick-fix': () => Promise.all([import('@hush/game-quick-fix/tv'), import('@hush/game-quick-fix/phone')]),

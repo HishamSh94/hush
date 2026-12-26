@@ -1,0 +1,6 @@
+neurons.json
+vocab-*.json
+words-*.json
+*.bin
+show-*.txt
+.wrangler/

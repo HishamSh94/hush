@@ -435,6 +435,10 @@ The apps wrap the same website, so every game and fix reaches the apps too.
 - [x] Don't Blink made harder and funnier (owner: "boring", 2026-12-26): objects jump up and drop back, 3-4 together; five surprises
       (lights out, clouds, upside down, tiny, all at once); crossed-out fakes, ×2, double jumps; 3 rounds by default (warm-up,
       tricks, chaos with a SWITCH of objects); the room counts up together at the end. Idea kept for later: attack a friend
+- [x] New game **Getting Warmer** (قرّبت; 2026-12-27, the owner's idea; docs/games/getting-warmer-design.md): split screen, two teams each hunt
+      a secret word at the same time; every word typed gets a number for how close its meaning is. 3 rounds, hints, team names, guesses shown
+- [ ] Owner: play Getting Warmer with friends (are 3 minutes right? are the words too hard? the sounds? smooth on the TV?), read its Arabic
+      texts and the secret words (scripts/word-closeness/secrets.mjs); add the name to the lawyer's list
 - [ ] Owner: play Don't Blink with friends: is the end too fast or too slow? Read its Arabic texts
 - [ ] LG TV app (webOS), later, before Samsung. LG's pages, read 2026-12-26 (webostv.developer.lge.com): a "hosted" app that opens
       our live website is an official app type (the pages don't say if the store review treats it differently), and a person

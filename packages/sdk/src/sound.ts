@@ -178,6 +178,21 @@ export function playSound(name: SoundName) {
   }
 }
 
+/** Getting Warmer: a low drop for a cold word, more and higher rising notes the hotter it is. heat: 0..1. */
+export function playHeat(heat: number) {
+  if (!on) return;
+  const ctx = audio();
+  if (!ctx || !master || ctx.state !== 'running') return;
+  try {
+    const base = 170 * 2 ** (heat * 3);
+    if (heat < 0.35) return tone(ctx, master, base, 0, 0.24, 'sine', 0.3, base * 0.6);
+    const notes = [1, 1.25, 1.5, 2].slice(0, heat > 0.8 ? 4 : heat > 0.6 ? 3 : 2);
+    notes.forEach((step, i) => tone(ctx, master!, base * step, i * 0.075, 0.2, 'triangle', 0.26));
+  } catch {
+    /* a sound must never break the game */
+  }
+}
+
 /**
  * Plays `name` each time `key` changes to a new value that isn't null/undefined.
  * E.g. useSoundCue('reveal', view.stage === 'reveal' ? view.number : null): once per reveal.

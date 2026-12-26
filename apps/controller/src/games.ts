@@ -10,6 +10,8 @@ import { quickQuizInfo } from '@hush/game-quick-quiz/info';
 import { QuickQuizArt } from '@hush/game-quick-quiz/art';
 import { tapRushInfo } from '@hush/game-tap-rush/info';
 import { TapRushArt } from '@hush/game-tap-rush/art';
+import { gettingWarmerInfo } from '@hush/game-getting-warmer/info';
+import { GettingWarmerArt } from '@hush/game-getting-warmer/art';
 import { floatCountInfo } from '@hush/game-float-count/info';
 import { FloatCountArt } from '@hush/game-float-count/art';
 import { stopwatchInfo } from '@hush/game-stopwatch/info';
@@ -44,6 +46,7 @@ export interface PhoneGame {
 export const PHONE_GAMES: Record<string, PhoneGame> = {
   [quickQuizInfo.id]: { info: quickQuizInfo, Phone: lazyScreen(() => import('@hush/game-quick-quiz/phone').then((m) => m.QuickQuizPhone)), Art: QuickQuizArt },
   [actItOutInfo.id]: { info: actItOutInfo, Phone: lazyScreen(() => import('@hush/game-act-it-out/phone').then((m) => m.ActItOutPhone)), Art: ActItOutArt },
+  [gettingWarmerInfo.id]: { info: gettingWarmerInfo, Phone: lazyScreen(() => import('@hush/game-getting-warmer/phone').then((m) => m.GettingWarmerPhone)), Art: GettingWarmerArt },
   [lineItUpInfo.id]: { info: lineItUpInfo, Phone: lazyScreen(() => import('@hush/game-line-it-up/phone').then((m) => m.LineItUpPhone)), Art: LineItUpArt },
   [letterGrabInfo.id]: { info: letterGrabInfo, Phone: lazyScreen(() => import('@hush/game-letter-grab/phone').then((m) => m.LetterGrabPhone)), Art: LetterGrabArt },
   [quickFixInfo.id]: { info: quickFixInfo, Phone: lazyScreen(() => import('@hush/game-quick-fix/phone').then((m) => m.QuickFixPhone)), Art: QuickFixArt },
