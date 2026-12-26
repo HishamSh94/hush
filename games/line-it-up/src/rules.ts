@@ -229,6 +229,8 @@ export const lineItUp: GameRules = {
       else if (teamScore.coral !== teamScore.teal) team = teamScore.coral < teamScore.teal ? 'coral' : 'teal';
       else team = starter;
       newTurn();
+      ctx.newRound();
+      ctx.setItem({ id: question().id, text: question().question, answer: question().answers.map((a) => a.text).join(' / ') });
       ctx.setPhase('question', QUESTION_SECONDS, { hideTimer: true });
       show(ctx);
     }

@@ -522,3 +522,10 @@ button.me:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--i
 .game-tile { position: relative; }
 .game-tile.voted { outline: 4px solid var(--coral); outline-offset: 2px; }
 .game-tile-votes { position: absolute; top: 8px; inset-inline-end: 8px; padding: 2px 10px; border: 2px solid var(--ink); border-radius: 99px; background: var(--yellow); color: var(--on-tone); font-size: 15px; font-weight: 800; }
+
+/* "Report a question" under a game and its results. */
+.report-link { min-height: 44px; padding: 0 16px; border: 0; background: none; color: var(--ink-soft); font-size: 15px; font-weight: 700; text-decoration: underline; cursor: pointer; }
+.report-which { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.report-which button { min-height: 52px; border: var(--line) solid var(--ink); border-radius: 18px; background: var(--paper); font-weight: 700; cursor: pointer; }
+.report-which button.on { background: var(--yellow); color: var(--on-tone); }
+.report-thanks { margin: 0; padding: 18px 0 10px; font-size: 21px; font-weight: 700; text-align: center; }

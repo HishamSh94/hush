@@ -206,6 +206,7 @@ export const goalRush: GameRules = {
     }
 
     function startPlay(ctx: GameContext) {
+      ctx.newRound();
       ctx.setPhase('play');
       playStart = ctx.now();
       lastSecondBall = playStart;

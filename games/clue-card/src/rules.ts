@@ -212,6 +212,7 @@ export const clueCard: GameRules = {
 
     function nextCard(ctx: GameContext) {
       played.push({ card: draw(ctx), result: 'open' });
+      ctx.setItem({ id: current().card.id, text: current().card.word });
       cardNo++;
       tellRoles(ctx);
       showTurn(ctx);
@@ -219,6 +220,7 @@ export const clueCard: GameRules = {
 
     function startTurn(ctx: GameContext) {
       sync(ctx);
+      ctx.newRound();
       ctx.setPhase('turn', seconds);
       nextCard(ctx);
     }

@@ -155,6 +155,8 @@ export const imposter: GameRules = {
       turnIndex = 0;
       stage = 'word';
       stageAt = ctx.now();
+      ctx.newRound();
+      ctx.setItem({ id: pair.id, text: mode === 'close' ? `${pair.word} / ${pair.close}` : pair.word });
       ctx.setPhase('word', WORD_SECONDS);
       ctx.setView({ stage: 'word', ...base(), first: nameOf(ctx, order[0]!) } satisfies ImposterView);
       tellAll(ctx);

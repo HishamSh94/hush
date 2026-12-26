@@ -64,6 +64,7 @@ export const stopwatch: GameRules = {
       const [min, max] = place === longRound ? [SHORT_MAX_CS + 1, MAX_TARGET_CS] : [MIN_TARGET_CS, SHORT_MAX_CS];
       target = min + Math.floor(ctx.random() * (max - min + 1));
       // No countdown on screen: the only clock is in each player's head.
+      ctx.newRound();
       ctx.setPhase('play', ROUND_SECONDS, { hideTimer: true });
       for (const p of ctx.players()) tell(ctx, p.id);
       showPlay(ctx);

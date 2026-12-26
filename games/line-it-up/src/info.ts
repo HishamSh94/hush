@@ -7,6 +7,7 @@ export const lineItUpInfo: GameInfo = {
   ar: { name: 'وين مكاني؟', tagline: 'فريقان وستة أجوبة مخفية. كلما صعب المكان زادت نقاطه.' },
   minPlayers: 4,
   maxPlayers: 10,
+  reports: 'question',
   teams: true,
   options: [
     {

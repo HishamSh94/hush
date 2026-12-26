@@ -1,6 +1,6 @@
 // Hush Party on Cloudflare (test, 2026-12-17): the website plus the game rooms, in one Worker.
 //   /rooms/health           is the server awake? (always: Durable Objects start instantly)
-//   /rooms/stats            play statistics page (counts only), /rooms/stats.json the same as data
+//   /auth/admin?days=7      the owner's dashboard as data (the page is /admin); POST: a reported question is done
 //   /rooms/busy             how many rooms and phones are connected now (look before publishing an update)
 //   /rooms/stats/join       phones report how joining went (POST, once per page visit)
 //   /rooms/new?language=en  the TV opens a WebSocket here: a new room with a fresh 4-letter code
@@ -9,9 +9,10 @@
 // Each room is one Durable Object, named by its code, running PartyCore (room.ts).
 // Everything else is the website (apps/controller/dist), served as before.
 import { DurableObject } from 'cloudflare:workers';
-import { ACCOUNTS, APP_NAME, PORTS, PlayStats, generateRoomCode, isValidRoomCode, normalizeRoomCode, statsPage, type PlayStatsData, type ServerHealth, type StatsEvent } from '@hush/shared';
-import { cleanUpAccounts, handleAccounts, isSignedIn, report, type AccountDeps } from './accounts.ts';
+import { ACCOUNTS, APP_NAME, PORTS, PlayStats, generateRoomCode, isValidRoomCode, normalizeRoomCode, parseJoinReport, type DashboardData, type PlayStatsData, type QuestionReport, type ServerHealth, type StatsEvent } from '@hush/shared';
+import { cleanUpAccounts, countAccounts, handleAccounts, isSignedIn, ownerCheck, report, type AccountDeps } from './accounts.ts';
 import { CODE_SENDER, codeEmail } from './codeEmail.ts';
+import { Dashboard, periodOf } from './dashboard.ts';
 import { isCodeFile, missingFileCheck } from './files.ts';
 import { MAX_NOTES, PIECE, type GameHead, type GameLog, type SavedGame } from './gameRun.ts';
 import { EDGE_GAMES } from './games.ts';
@@ -37,6 +38,8 @@ interface Env {
   LIMIT_AUTH?: RateLimit;
   LIMIT_ROOMS?: RateLimit;
   LIMIT_NEW_ROOMS?: RateLimit;
+  /** Fingerprints of the owner's email address (emailFingerprint): who may open the dashboard. */
+  OWNERS?: string;
   /** At home only: 'on' with npm run dev:accounts, 'off' with npm run dev. */
   DEV_ACCOUNTS?: string;
 }
@@ -138,7 +141,41 @@ export default {
   },
 } satisfies ExportedHandler<Env>;
 
+/** The owner's dashboard. At home without accounts (npm run dev) it is open. */
+async function admin(request: Request, env: Env, url: URL): Promise<Response> {
+  const reply = (body: unknown, status = 200) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
+  const deps = accountsMode(env) === 'off' ? null : accountDeps(env, url);
+  if (env.DEV_ACCOUNTS !== 'off') {
+    const who = deps ? await ownerCheck(request, deps, env.OWNERS ?? '') : 'NOT_OWNER';
+    if (who !== 'ok') return reply({ error: who }, who === 'SIGN_IN' ? 401 : 403);
+  }
+  if (request.method === 'POST') {
+    // Browsers always say where a POST comes from; originAllowed checked it.
+    if (!request.headers.get('Origin')) return reply({ error: 'BAD_REQUEST' }, 403);
+    let asked: Partial<QuestionReport> | null = null;
+    try {
+      asked = JSON.parse((await readSmall(request, 500)) ?? '') as Partial<QuestionReport> | null;
+    } catch {
+      /* not a question */
+    }
+    const { game, language, item, status } = asked ?? {};
+    if (typeof game !== 'string' || typeof language !== 'string' || typeof item !== 'string' || (status !== 'open' && status !== 'done')) return reply({ error: 'BAD_REQUEST' }, 400);
+    return reply({ ok: await statsOf(env).markReport(game, language, item, status) });
+  }
+  const days = periodOf(url.searchParams.get('days'));
+  const [data, accounts] = await Promise.all([
+    statsOf(env).dashboard(days),
+    deps ? countAccounts(deps.db, days ? Date.now() - days * 86_400_000 : 0) : null,
+  ]);
+  return reply({ ...data, accounts } satisfies DashboardData);
+}
+
 async function answer(request: Request, env: Env, url: URL): Promise<Response> {
+  if (url.pathname === '/auth/admin') {
+    const response = cors(request, await admin(request, env, url));
+    if (request.headers.get('Origin')) response.headers.set('Access-Control-Allow-Credentials', 'true');
+    return response;
+  }
   if (url.pathname.startsWith('/auth/')) {
     const deps = accountsMode(env) === 'off' ? null : accountDeps(env, url);
     if (!deps) return new Response('Not found', { status: 404 });
@@ -153,11 +190,8 @@ async function answer(request: Request, env: Env, url: URL): Promise<Response> {
     return cors(request, Response.json(body));
   }
   if (part === 'busy') return cors(request, Response.json(await statsOf(env).busyNow()));
-  if (part === 'stats' || part === 'stats.json') {
-    const snapshot = await statsOf(env).snapshot();
-    if (part === 'stats.json') return cors(request, Response.json(snapshot));
-    return new Response(statsPage(snapshot, 'Counting since'), { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
-  }
+  // The open statistics page of before: private now.
+  if (part === 'stats' || part === 'stats.json') return new Response(null, { status: 302, headers: { Location: '/admin' } });
   if (part === 'stats/join' && request.method === 'POST') {
     // Plain text JSON (no "may I?" request first); sendBeacon delivers it even while the page closes.
     let report: unknown = null;
@@ -326,6 +360,7 @@ const REPORTS_PER_HOUR = 2000;
  */
 export class StatsObject extends DurableObject<Env> {
   private stats: PlayStats | null = null;
+  private readonly details = new Dashboard(this.ctx.storage.sql, Date.now());
   private reportWindow = { start: 0, count: 0 };
 
   private async load(): Promise<PlayStats> {
@@ -340,6 +375,11 @@ export class StatsObject extends DurableObject<Env> {
     const stats = await this.load();
     for (const event of events.slice(0, 100)) {
       stats.apply(event);
+      try {
+        this.details.record(event, Date.now());
+      } catch (error) {
+        console.error('[stats] not kept:', error instanceof Error ? error.message : 'failed');
+      }
       if (Array.isArray(event) && event[0] === 'roomClosed') console.log(`[stats] room ${JSON.stringify(event[1])}`);
     }
     await this.ctx.storage.put('stats', stats.toData());
@@ -349,7 +389,8 @@ export class StatsObject extends DurableObject<Env> {
     const now = Date.now();
     if (now - this.reportWindow.start > 3_600_000) this.reportWindow = { start: now, count: 0 };
     if (++this.reportWindow.count > REPORTS_PER_HOUR) return;
-    await this.record([['joinReport', report]]);
+    const checked = parseJoinReport(report);
+    if (checked) await this.record([['joinReport', checked]]);
   }
 
   /** Rooms with people in them (memory only; every such room reports about once a minute). */
@@ -365,8 +406,12 @@ export class StatsObject extends DurableObject<Env> {
     return { rooms: rooms.length, playing: rooms.filter((r) => r.playing).length, players: rooms.reduce((sum, r) => sum + r.players, 0) };
   }
 
-  async snapshot() {
-    return (await this.load()).snapshot();
+  async dashboard(days: number) {
+    return this.details.data(days, Date.now(), (await this.load()).snapshot());
+  }
+
+  async markReport(game: string, language: string, item: string, status: QuestionReport['status']) {
+    return this.details.mark(game, language, item, status);
   }
 }
 

@@ -149,6 +149,8 @@ export const behindTheDoor: GameRules = {
       }
       stage = 'secret';
       stageAt = ctx.now();
+      ctx.newRound();
+      ctx.setItem({ id: mystery.id, text: mystery.clues.join(' / '), answer: mystery.answer });
       ctx.setPhase('secret', SECRET_SECONDS);
       showSecret(ctx);
       tellAll(ctx);

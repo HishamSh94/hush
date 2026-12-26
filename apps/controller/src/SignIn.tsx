@@ -192,13 +192,15 @@ type Step = 'start' | 'create' | 'signin' | 'reset' | 'code';
 interface Props {
   /** The room from the QR code, or ''. */
   roomCode: string;
+  /** The page to come back to from Google, when it is not the room's (the owner's dashboard). */
+  back?: string;
   ways: Pick<AccountStatus, 'google' | 'email'>;
   /** Why we are here again, e.g. the session ended. */
   failure: AccountFailure | null;
   onSignedIn: (me: AccountInfo) => void;
 }
 
-export function SignIn({ roomCode, ways, failure: firstFailure, onSignedIn }: Props) {
+export function SignIn({ roomCode, back, ways, failure: firstFailure, onSignedIn }: Props) {
   const t = useTexts(TEXT);
   const failureText = useTexts(ACCOUNT_TEXT).failure;
   const language = useLanguage();
@@ -312,7 +314,7 @@ export function SignIn({ roomCode, ways, failure: firstFailure, onSignedIn }: Pr
         <form className="join-form" onSubmit={(e) => void submit(e)} noValidate>
           {top(title, step === 'reset' ? 'signin' : 'start')}
           {google && (
-            <a className="button secondary google-button" href={googleUrl(roomCode)}>
+            <a className="button secondary google-button" href={googleUrl(roomCode, back)}>
               <GoogleMark />
               {t.google}
             </a>

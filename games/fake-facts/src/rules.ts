@@ -136,6 +136,8 @@ export const fakeFacts: GameRules = {
       choices = [];
       remember(ctx);
       for (const p of ctx.players()) tell(ctx, p.id, {});
+      ctx.newRound();
+      ctx.setItem({ id: current().id, text: current().prompt, answer: current().answer });
       ctx.setPhase('write', writeSeconds);
       showWriting(ctx);
     }

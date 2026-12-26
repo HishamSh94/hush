@@ -80,9 +80,9 @@ export const signOut = () => ask<object>('signout', {});
 export const deleteAccount = () => ask<object>('delete', {});
 
 /** A link (not a request): the whole page goes to Google and comes back. */
-export function googleUrl(roomCode: string): string {
+export function googleUrl(roomCode: string, back = roomCode ? `/j/${roomCode}` : '/join'): string {
   const url = new URL('/auth/google', edgeServerUrl());
-  url.searchParams.set('back', roomCode ? `/j/${roomCode}` : '/join');
+  url.searchParams.set('back', back);
   return url.toString();
 }
 

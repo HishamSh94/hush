@@ -7,6 +7,7 @@ export const clueCardInfo: GameInfo = {
   ar: { name: 'كلمة السر', tagline: 'فريقان. صِف الكلمة السرية الظاهرة على هاتفك، دون أن تقولها.' },
   minPlayers: 4,
   maxPlayers: 10,
+  reports: 'card',
   teams: true,
   options: [
     {

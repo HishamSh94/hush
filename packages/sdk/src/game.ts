@@ -58,6 +58,8 @@ export interface GameInfo {
   teams?: boolean | ((lastView: unknown) => boolean);
   /** Everyone is one team against the clock: the results show won or lost (the last view's `won`), no places or points. */
   together?: boolean;
+  /** It asks questions or shows secret cards that players can report (see GameContext.setItem). */
+  reports?: 'question' | 'card';
   /** Choices the leader makes, in order, before the game starts. */
   options?: readonly GameOption[];
 }
@@ -95,6 +97,13 @@ export interface GamePlayer {
   connected: boolean;
 }
 
+/** A question or secret card from the content files, as the owner reads it in a player's report. */
+export interface ContentItem {
+  id: string;
+  text: string;
+  answer?: string;
+}
+
 /** What game rules can do. Provided by the platform; the same in real rooms and in tests. */
 export interface GameContext {
   /** Players in the room right now, by seat. */
@@ -125,6 +134,13 @@ export interface GameContext {
   setView(view: unknown): void;
   /** What only one player's phone sees (secret clues, "too early!"). */
   setPrivateView(playerId: string, view: unknown): void;
+  /** A new round (question, turn or match) begins: counted in the play statistics. */
+  newRound(): void;
+  /**
+   * The question or card being played now, so a player can report it. Only the server knows it: phones just
+   * learn that there is one. Games that call this have `reports` in their info.
+   */
+  setItem(item: ContentItem): void;
   /** Give (or with a negative number, take) points. */
   addScore(playerId: string, points: number): void;
   score(playerId: string): number;
@@ -177,6 +193,8 @@ export interface GameHost {
   onView(view: unknown): void;
   onPrivateView(playerId: string, view: unknown): void;
   onScore(playerId: string, total: number): void;
+  onRound?(): void;
+  onItem?(item: ContentItem): void;
   onEnd(result: GameEndResult): void;
   /** Game code threw an error. The engine stops the game; the host should log this. */
   onCrash(error: unknown): void;
@@ -346,6 +364,12 @@ export class GameSession {
         if (!this.running) return;
         this.privateViews.set(playerId, view);
         this.host.onPrivateView(playerId, view);
+      },
+      newRound: () => {
+        if (this.running) this.host.onRound?.();
+      },
+      setItem: ({ id, text, answer }) => {
+        if (this.running) this.host.onItem?.({ id, text, ...(answer ? { answer } : {}) });
       },
       addScore: (playerId, points) => {
         if (!this.running || !Number.isFinite(points)) return;

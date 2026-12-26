@@ -115,6 +115,7 @@ export const tapRush: GameRules = {
       lastTap.clear();
       target = challenge === 'count' ? 5 + Math.floor(ctx.random() * 8) : 0; // 5 to 12
       tellAll(ctx);
+      ctx.newRound();
       ctx.setPhase('announce', ANNOUNCE_SECONDS);
       ctx.setView({ stage: 'announce', ...counter(), ...(target ? { target } : {}) } satisfies TapRushView);
     }

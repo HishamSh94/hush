@@ -278,6 +278,23 @@ export async function isSignedIn(request: Request, deps: AccountDeps): Promise<b
   return (await findSession(request, deps)) !== null;
 }
 
+/** The fingerprint of an email address, to name the owner's account in wrangler.jsonc without writing the address there. */
+export const emailFingerprint = (email: string) => sha256(`owner ${email.toLowerCase()}`);
+
+/** May this browser see the owner's dashboard? The address is proven: an account needs the emailed code or Google. */
+export async function ownerCheck(request: Request, deps: AccountDeps, owners: string): Promise<'ok' | 'SIGN_IN' | 'NOT_OWNER'> {
+  const session = await findSession(request, deps);
+  if (!session) return 'SIGN_IN';
+  return owners.split(' ').includes(await emailFingerprint(session.account.email)) ? 'ok' : 'NOT_OWNER';
+}
+
+/** For the dashboard: how many accounts there are, and how many are new since `from`. */
+export async function countAccounts(db: AccountDb, from: number): Promise<{ total: number; fresh: number }> {
+  await ready(db);
+  const row = await db.prepare('SELECT COUNT(*) AS total, COUNT(CASE WHEN created_at >= ?1 THEN 1 END) AS fresh FROM accounts').bind(from).first<{ total: number; fresh: number }>();
+  return { total: row?.total ?? 0, fresh: row?.fresh ?? 0 };
+}
+
 /** Signs the phone in: returns the cookie. */
 async function startSession(url: URL, deps: AccountDeps, accountId: string): Promise<string> {
   const now = deps.now();

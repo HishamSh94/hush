@@ -255,6 +255,7 @@ export const jakaroo: GameRules = {
 
     function startTurn(ctx: GameContext) {
       const hand = hands[turnSeat]!;
+      ctx.newRound();
       turnId++;
       selected = null;
       if (skipped.has(turnSeat)) {

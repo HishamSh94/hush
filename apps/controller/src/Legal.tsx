@@ -14,8 +14,8 @@ import { useLanguage } from '@hush/sdk/language';
 import { PrivacyPolicyAr, TermsOfUseAr } from './LegalAr.tsx';
 import { accountsWanted } from './account.ts';
 import { CONTACT_EMAIL } from './site.ts';
-export const PRIVACY_UPDATED = '20 December 2026';
-export const PRIVACY_UPDATED_AR = '20 ديسمبر 2026';
+export const PRIVACY_UPDATED = '26 December 2026';
+export const PRIVACY_UPDATED_AR = '26 ديسمبر 2026';
 /** The terms of use. */
 export const LAST_UPDATED = '20 December 2026';
 export const LAST_UPDATED_AR = '20 ديسمبر 2026';
@@ -186,11 +186,15 @@ function PrivacyPolicyEn({ withAccounts }: Version) {
 
       <h3>Play statistics</h3>
       <p>
-        To check the game works well, our server counts things like rooms opened, games played, how many players
-        were in a room, and whether phones got back in after losing the connection. After you join a room, your
+        To check the game works well, our server counts things like rooms opened, games played, when and how long,
+        with which settings and how many players, and whether phones got back in after losing the connection. After you join a room, your
         phone also tells our server how long joining took and how many tries it needed (or, if you gave up, the
         last problem it showed). These are counts only: no name, no answers, no room code, no IP address, nothing
         that identifies you or your phone. They stay on our game server and are not shared with anyone.
+      </p>
+      <p>
+        If you report a question, our server keeps the question and the reason you chose, so we can correct it. It does
+        not keep who reported it.
       </p>
 
       <h3>Visitor statistics</h3>

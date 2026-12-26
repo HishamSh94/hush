@@ -75,6 +75,7 @@ export const quickFix: GameRules = {
       quietUntil = ctx.now() + TAP_GUARD_MS;
       showHands(ctx);
       showPlay(ctx);
+      ctx.newRound();
       ctx.setPhase('play', left / 1000);
     }
 

@@ -257,6 +257,7 @@ export const hushDeals: GameRules = {
       again = false;
       offer = null;
       turnFrom = eventId;
+      ctx.newRound();
       turns++;
       setStep(ctx, 'roll');
     }

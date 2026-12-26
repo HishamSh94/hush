@@ -66,7 +66,7 @@ During the work, the new page rules stopped Cloudflare's visitor statistics for 
 | DONE 2026-12-20: close the second address of the site (workers.dev) and the preview addresses | They bypass the domain's settings | Low |
 | DONE 2026-12-20: oldest allowed encryption: TLS 1.0 → 1.2 | Very old devices could no longer open the site | Low |
 | DNSSEC on (switched on 2026-12-20, active since 2026-12-22) | Protects the domain name against forged answers | Low |
-| /rooms/stats is open to everyone | Counts only, no names; could be made private | Low |
+| /rooms/stats is open to everyone | Fixed 2026-12-26: private dashboard at /admin, only the owner's account | Done |
 | Delete the old Colyseus server | Less code to look after; its tests must move first | Low |
 
 Known limit: someone could lock a player's password sign-in for a day with 100 wrong tries. "Forgot your password?"

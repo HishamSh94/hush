@@ -4,6 +4,7 @@ import type { PartyConnection } from '@hush/sdk';
 import { playedInTeams } from '@hush/sdk/game';
 import { teamResults } from '@hush/sdk/teams';
 import { PHONE_GAMES } from './games.ts';
+import { ReportQuestion } from './ReportQuestion.tsx';
 
 import { arCount, texts, useLanguage, useTexts } from '@hush/sdk/language';
 import { gameName as nameOf } from './gameText.ts';
@@ -107,6 +108,7 @@ export function PhoneResults({ snapshot, connection, me, isLeader }: Props) {
           {t.waitingAfter}
         </p>
       )}
+      {snapshot.game && <ReportQuestion game={snapshot.game} connection={connection} />}
     </section>
   );
 }

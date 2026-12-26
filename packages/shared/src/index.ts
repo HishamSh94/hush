@@ -11,6 +11,7 @@ export * from './avatar.ts';
 export * from './account.ts';
 export * from './stats.ts';
 export * from './statsPage.ts';
+export * from './dashboard.ts';
 
 export const APP_NAME = 'Hush Party';
 

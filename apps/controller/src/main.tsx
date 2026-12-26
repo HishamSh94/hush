@@ -1,6 +1,6 @@
 // The shared look loads first, so app and game styles can build on it.
 import '@hush/theme/pop.css';
-import { StrictMode, type ReactNode } from 'react';
+import { StrictMode, Suspense, lazy, type ReactNode } from 'react';
 import { configureEdgeServer, edgeServerWanted, reportProblem, startErrorReporting } from '@hush/sdk';
 import { CrashGuard } from '@hush/sdk/crash-guard';
 import { preloadScreens } from '@hush/sdk/lazy-screen';
@@ -18,10 +18,14 @@ if (import.meta.env.PROD || edgeServerWanted()) configureEdgeServer(edgeServerUr
 // Crashes on the real website go to Sentry (never at home).
 startErrorReporting('phone', import.meta.env.PROD);
 
+/** Downloaded only by whoever opens it. */
+const Admin = lazy(() => import('./admin/Admin.tsx').then((m) => ({ default: m.Admin })));
+
 /**
  * Which page to show:
  *   /privacy, /terms   the legal pages
  *   /about             the landing page
+ *   /admin             the owner's dashboard
  *   /                  online on a TV: straight to the TV page; on a computer or tablet: the landing page
  *                      on a phone (and always at home on port 5174): the join form
  *   anything else      the phone app (/j/ABCD from the QR code, …)
@@ -30,6 +34,7 @@ function page(): ReactNode {
   const path = location.pathname.replace(/\/+$/, '') || '/';
   if (path === '/privacy') return <InDeviceLanguage><PrivacyPolicy /></InDeviceLanguage>;
   if (path === '/terms') return <InDeviceLanguage><TermsOfUse /></InDeviceLanguage>;
+  if (path === '/admin') return <Suspense><Admin /></Suspense>;
   if (path === '/about') return <InDeviceLanguage><Landing /></InDeviceLanguage>;
   if (path === '/' && import.meta.env.PROD && !isPhoneLike()) return <InDeviceLanguage><Landing /></InDeviceLanguage>;
   return <App />;

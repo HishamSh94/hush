@@ -20,6 +20,7 @@ import {
 
 /** A question as played: answers in shuffled order, and where the right one ended up. */
 interface PlayedQuestion {
+  id: string;
   question: string;
   answers: string[];
   correct: number;
@@ -37,7 +38,7 @@ function shuffle<T>(ctx: GameContext, items: readonly T[]): T[] {
 
 function prepare(ctx: GameContext, q: Question): PlayedQuestion {
   const order = shuffle(ctx, [0, 1, 2, 3]);
-  return { question: q.question, answers: order.map((i) => q.answers[i]!), correct: order.indexOf(0) };
+  return { id: q.id, question: q.question, answers: order.map((i) => q.answers[i]!), correct: order.indexOf(0) };
 }
 
 /**
@@ -99,6 +100,8 @@ export const quickQuiz: GameRules = {
       index++;
       answers.clear();
       for (const p of ctx.players()) tellPhone(ctx, p.id, { number: index + 1, choice: null });
+      ctx.newRound();
+      ctx.setItem({ id: current().id, text: current().question, answer: current().answers[current().correct] });
       ctx.setPhase('read', READ_SECONDS);
       ctx.setView({ stage: 'read', ...counter(), question: current().question, dir } satisfies QuizView);
     }

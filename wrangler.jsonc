@@ -30,7 +30,10 @@
   "version_metadata": { "binding": "CF_VERSION_METADATA" },
   // Google sign-in: the ID is public (it is in every sign-in link). Its secret, GOOGLE_CLIENT_SECRET, is only in
   // the Cloudflare dashboard (hushparty > Settings > Variables and Secrets).
-  "vars": { "GOOGLE_CLIENT_ID": "741797133778-94o224dal5qtimjfoc5guulo9n4r334l.apps.googleusercontent.com" },
+  "vars": { "GOOGLE_CLIENT_ID": "741797133778-94o224dal5qtimjfoc5guulo9n4r334l.apps.googleusercontent.com",
+    // Whose account may open the dashboard (hushparty.app/admin): the fingerprint of the owner's email address.
+    "OWNERS": "bab95f45ae2189ad3f3ac921c040ed2b03e5ed3e9151460aba900d93cd8dbce0"
+  },
   // Sends the sign-in codes (Cloudflare Email Sending), only ever as hello@hushparty.app. Reaching everyone needs
   // the $5/month Workers Paid plan (bought 2026-12-19); it starts at 200 emails a day, and Cloudflare can raise that.
   "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["hello@hushparty.app"] }],

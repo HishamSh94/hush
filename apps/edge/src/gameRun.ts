@@ -2,7 +2,7 @@
 // now and then by itself: on 2026-12-24 that ended a game in the middle of a party).
 // Everything that reaches the game is written down with its time: timers, moves, who is here, pauses. After a restart
 // the same game is played again from those notes, in an instant, and goes on from there.
-import { GameSession, type GameEndResult, type GameOptions, type GamePlayer, type GameRules } from '@hush/sdk/game';
+import { GameSession, type ContentItem, type GameEndResult, type GameOptions, type GamePlayer, type GameRules } from '@hush/sdk/game';
 import type { PhaseInfo } from '@hush/shared';
 import type { RoomClock } from './room.ts';
 
@@ -49,6 +49,9 @@ export interface GameRunOutput {
   onView(view: unknown): void;
   onPrivateView(playerId: string, view: unknown): void;
   onScore(playerId: string, total: number): void;
+  /** `at`: when it began (also right while the notes are played again). */
+  onRound(at: number): void;
+  onItem(item: ContentItem): void;
   onEnd(result: GameEndResult): void;
   onCrash(error: unknown): void;
   /** Keep these notes (piece number n), or null: forget the game. */
@@ -95,6 +98,8 @@ export class GameRun {
         onView: (view) => out.onView(view),
         onPrivateView: (id, view) => out.onPrivateView(id, view),
         onScore: (id, total) => out.onScore(id, total),
+        onRound: () => out.onRound(this.past?.now ?? clock.now()),
+        onItem: (item) => out.onItem(item),
         onEnd: (result) => {
           this.forget();
           out.onEnd(result);

@@ -12,16 +12,18 @@ import {
   freeAvatar,
   isAvatarId,
   isButtonId,
+  isReportReason,
   isRoomLanguage,
   type AvatarId,
   type JoinError,
+  type PlayRecord,
   type PlayerInfo,
   type RoomLanguage,
   type RoomPhase,
   type RoomSnapshot,
   type StatsEvent,
 } from '@hush/shared';
-import { resolveOptions, type GameOptions, type GameRules } from '@hush/sdk/game';
+import { resolveOptions, type ContentItem, type GameOptions, type GameRules } from '@hush/sdk/game';
 import { GameRun, type GameHead, type GameLog, type SavedGame } from './gameRun.ts';
 import { EDGE_CLOSE, HEARTBEAT_TIMEOUT_MS, type EdgeServerMessage } from './protocol.ts';
 
@@ -110,6 +112,9 @@ export const LEADER_AWAY_MS = 45_000;
 /** After a restart a game waits for everyone this long at most (from when the TV is back). */
 export const COMEBACK_MS = 15_000;
 
+/** Most reported questions one room can send. */
+export const MAX_REPORTS = 40;
+
 /** Far longer than anything our own pages send. */
 export const MAX_MESSAGE_LENGTH = 16_000;
 
@@ -158,6 +163,11 @@ export class PartyCore {
   private readonly gamesPlayed: string[] = [];
   /** A game is being played (not yet at its results). */
   private gameRunning = false;
+  /** The game being played, for the dashboard (from: when its first round began, 0 = not yet). */
+  private play = { from: 0, rounds: 0, players: 0, options: {} as GameOptions };
+  /** The last two questions or cards of this game, which players can report, and who reported what already. */
+  private items: ContentItem[] = [];
+  private readonly reported = new Set<string>();
   /** Players who lost connection and haven't come back yet. */
   private readonly droppedIds = new Set<string>();
 
@@ -527,6 +537,16 @@ export class PartyCore {
       case 'input':
         this.session?.input(id, m.data);
         return;
+      case 'report': {
+        const item = this.items.at(m.back === 1 ? -2 : -1);
+        if (!player || !item || !isReportReason(m.reason)) return;
+        const key = `${id} ${this.gameId} ${item.id}`;
+        if (this.reported.has(key) || this.reported.size >= MAX_REPORTS) return;
+        this.reported.add(key);
+        const language = this.play.options[LANGUAGE_OPTION] ?? this.language;
+        this.stat(['report', { game: this.gameId, language, item: item.id, text: item.text, ...(item.answer ? { answer: item.answer } : {}), reason: m.reason }]);
+        return;
+      }
       case 'press': {
         if (!player || !isButtonId(m.button)) return;
         this.host?.peer?.send({ t: 'pressed', playerId: id, button: m.button, at: this.clock.now() });
@@ -552,7 +572,7 @@ export class PartyCore {
       sound: this.sound,
       votes: this.votes,
       game: this.gameId
-        ? { id: this.gameId, phase: { ...this.gamePhase }, paused: this.paused, view: this.gameView, computerWon: this.computerWon }
+        ? { id: this.gameId, phase: { ...this.gamePhase }, paused: this.paused, view: this.gameView, computerWon: this.computerWon, reportable: this.items.length }
         : null,
     };
   }
@@ -600,6 +620,14 @@ export class PartyCore {
 
   // ---------- Games ----------
 
+  /** A game ended, one way or another: its details for the dashboard. */
+  private playEnded(outcome: PlayRecord['outcome']) {
+    const { from, rounds, players, options } = this.play;
+    const { [LANGUAGE_OPTION]: language = this.language, ...choices } = options;
+    const seconds = from ? Math.max(0, Math.round((this.clock.now() - from) / 1000)) : 0;
+    this.stat(['gamePlayed', { game: this.gameId, outcome, seconds, rounds, players, language, options: choices }]);
+  }
+
   private startGame(rules: GameRules, options: GameOptions) {
     for (const p of this.players.values()) p.score = 0;
     this.gameId = rules.info.id;
@@ -630,6 +658,8 @@ export class PartyCore {
   }
 
   private makeRun(rules: GameRules, head: GameHead, memory: Record<string, unknown>): GameRun {
+    this.play = { from: 0, rounds: 0, players: this.players.size, options: head.options };
+    this.items = [];
     const session: GameRun = new GameRun(
       rules,
       head,
@@ -645,9 +675,15 @@ export class PartyCore {
           const player = this.players.get(playerId);
           if (player) this.set(() => (player.score = total));
         },
+        onRound: (at) => {
+          this.play.from ||= at;
+          this.play.rounds++;
+        },
+        onItem: (item) => this.set(() => (this.items = [...this.items, item].slice(-2))),
         onEnd: (result) =>
           this.set(() => {
             this.stat(['gameFinished', rules.info.id]);
+            this.playEnded('finished');
             this.gameRunning = false;
             this.computerWon = result.computerWon === true;
             this.paused = false;
@@ -657,6 +693,7 @@ export class PartyCore {
         onCrash: (error) => {
           console.error(`[${this.code}] game "${rules.info.id}" crashed:`, error);
           this.stat(['gameCrashed', rules.info.id]);
+          this.playEnded('crashed');
           this.gameRunning = false;
           if (this.session === session) this.backToLobby();
         },
@@ -701,8 +738,12 @@ export class PartyCore {
 
   private backToLobby() {
     // The leader stopped a game before its end.
-    if (this.gameRunning) this.stat(['gameStopped', this.gameId]);
+    if (this.gameRunning) {
+      this.stat(['gameStopped', this.gameId]);
+      this.playEnded('stopped');
+    }
     this.gameRunning = false;
+    this.items = [];
     this.session?.stop();
     this.session = null;
     this.gameId = '';
@@ -788,7 +829,10 @@ export class PartyCore {
   private close() {
     if (this.closed) return;
     this.closed = true;
-    if (this.gameRunning) this.stat(['gameStopped', this.gameId]);
+    if (this.gameRunning) {
+      this.stat(['gameStopped', this.gameId]);
+      this.playEnded('stopped');
+    }
     this.gameRunning = false;
     const minutes = Math.round((this.clock.now() - this.openedAt) / 6000) / 10;
     this.stat(['roomClosed', { minutes, maxPlayers: this.mostPlayers, games: this.gamesPlayed }]);

@@ -7,7 +7,7 @@
 //   expect(t.score('Ali')).toBe(100);
 
 import type { PhaseInfo } from '@hush/shared';
-import { GameSession, TAP_GUARD_MS, resolveOptions, type GameEndResult, type GamePlayer, type GameRules } from './game.ts';
+import { GameSession, TAP_GUARD_MS, resolveOptions, type ContentItem, type GameEndResult, type GamePlayer, type GameRules } from './game.ts';
 
 interface Timer {
   at: number;
@@ -35,6 +35,9 @@ export interface TestGame {
   ended(): boolean;
   /** How the game ended (null while it runs). */
   endResult(): GameEndResult | null;
+  /** Rounds begun, and the questions or cards that could be reported, for the statistics. */
+  rounds: number;
+  items: ContentItem[];
   /** Error thrown by game code, if any. */
   crash: unknown;
 }
@@ -68,6 +71,8 @@ export function testGame(
   const result: TestGame = {
     players,
     crash: undefined,
+    rounds: 0,
+    items: [],
     session: undefined as unknown as GameSession,
     start: () => result.session.start(),
     input: (playerId, data) => result.session.input(playerId, data),
@@ -103,6 +108,8 @@ export function testGame(
   };
 
   result.session = new GameSession(rules, {
+    onRound: () => result.rounds++,
+    onItem: (item) => result.items.push(item),
     now: () => clock,
     random: () => (randoms.length > 1 ? randoms.shift()! : randoms[0]!),
     setTimer(ms, fn) {

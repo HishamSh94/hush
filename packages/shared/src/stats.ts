@@ -2,6 +2,8 @@
 // join success above 95%, median join time under 20 s, reconnect above 90%.
 // The server keeps one PlayStats; phones send a JoinReport after they join (or give up).
 
+import type { PlayRecord, ReportRecord } from './dashboard.ts';
+
 /** What a phone tells the server about joining (once per page visit). */
 export interface JoinReport {
   /** true: the phone got into a room. false: it tried and gave up (closed the page). */
@@ -84,6 +86,9 @@ export type StatsEvent =
   | ['roomOpened']
   | ['roomClosed', RoomSummary]
   | ['gameStarted' | 'gameFinished' | 'gameStopped' | 'gameCrashed', string]
+  /** For the owner's dashboard only (apps/edge/src/dashboard.ts): a game with its details, and a reported question. */
+  | ['gamePlayed', PlayRecord]
+  | ['report', ReportRecord]
   | ['joinAccepted']
   | ['joinRefused', string]
   | ['joinReport', JoinReport]

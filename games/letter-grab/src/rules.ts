@@ -209,6 +209,8 @@ export const letterGrab: GameRules = {
       at = place;
       question = nextQuestion(ctx, cells[place]!.letter);
       askedAt = ctx.now();
+      ctx.newRound();
+      ctx.setItem({ id: question.id, text: question.question, answer: question.answer });
       ctx.setPhase('ask', ASK_SECONDS);
       show(ctx);
     }

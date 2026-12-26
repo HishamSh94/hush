@@ -3,6 +3,7 @@ import { Suspense, useEffect, useState } from 'react';
 import type { PlayerInfo, RoomSnapshot } from '@hush/shared';
 import type { PartyConnection } from '@hush/sdk';
 import { PHONE_GAMES } from './games.ts';
+import { ReportQuestion } from './ReportQuestion.tsx';
 import { useSecondsLeft } from './useSecondsLeft.ts';
 import { texts, useTexts } from '@hush/sdk/language';
 
@@ -85,6 +86,7 @@ export function PhoneGame({ snapshot, connection, me, isLeader, disabled }: Prop
           <EndGameButton onEnd={() => connection.send({ type: 'lobby' })} />
         </div>
       )}
+      <ReportQuestion game={game} connection={connection} />
     </>
   );
 }

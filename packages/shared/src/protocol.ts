@@ -5,6 +5,7 @@
 // Phones and the TV only send inputs and draw what the server tells them.
 
 import type { AvatarId } from './avatar.ts';
+import type { ReportReason } from './dashboard.ts';
 import type { PlayerNameProblem } from './playerName.ts';
 
 /** Players per room in the prototype. Games can ask for less later. */
@@ -72,6 +73,8 @@ export interface GameSnapshot {
   view: unknown;
   /** The game ended with the computer beating the players: the results don't name a player as winner. */
   computerWon?: boolean;
+  /** How many of the last questions or cards can be reported now (0 to 2). */
+  reportable?: number;
 }
 
 export interface RoomSnapshot {
@@ -152,6 +155,8 @@ export type ControllerMessage =
   | { type: 'makeLeader'; playerId: string }
   /** In the lobby: the game you would like to play ('' = none). */
   | { type: 'vote'; gameId: string }
+  /** Something is wrong with the last question or card (back: 0), or the one before it (1). The server knows which it was. */
+  | { type: 'report'; reason: ReportReason; back: 0 | 1 }
   /** Leader only: night mode on or off for the whole room. */
   | { type: 'night'; on: boolean }
   /** Leader only: the language every game is played in. */
@@ -196,6 +201,7 @@ export const MSG = {
   start: 'start',
   kick: 'kick',
   presence: 'presence',
+  report: 'report',
   lobby: 'lobby',
   night: 'night',
   language: 'language',

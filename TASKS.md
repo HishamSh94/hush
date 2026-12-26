@@ -12,7 +12,13 @@ Security review (2026-12-20, done and live; docs/SECURITY-REPORT.md):
 - [x] (Owner 2026-12-20: done) Lawyer: check the additions to the privacy page (Visitor statistics; codes for two-step sign-in), both languages
 - [x] workers.dev and preview addresses closed, TLS 1.2 or newer required (owner 2026-12-20; checked live)
 - [x] DNSSEC: switched on 2026-12-20, active and checked 2026-12-22 (Cloudflare and Google DNS both confirm signed answers)
-- [ ] Decide: private statistics page, delete the old Colyseus server
+- [x] Private statistics page (owner 2026-12-26): the dashboard at hushparty.app/admin, only for the owner's account (its email
+      fingerprint: OWNERS in wrangler.jsonc). All games together and each game: games, rounds, play time, players, languages,
+      settings, days, hours; joining; accounts. The open page /rooms/stats now leads there. Details kept since 2026-12-26
+- [x] Players can report a question or card from the phone (during the game and on its results); the reports are in the dashboard,
+      nothing is emailed and it is not kept who reported. No blocking of players (owner: friends sitting together)
+- [ ] Lawyer: check the two small additions to the privacy page (play statistics; reporting a question), both languages
+- [ ] Decide: delete the old Colyseus server
 - [ ] Try the two-step switch in My account with your own account
 - [ ] Before charging money or opening store pages: a lawyer checks the name "Hush Party" (US application 97780613 for HUSH PARTY,
       filed 2023-02-03 for organizing social events; DEAD: abandoned 2024-02-05 after an objection, owner checked 2026-12-20) and "Hush Pro".
@@ -409,7 +415,7 @@ A private page at hushparty.app/admin, only for the owner.
 - [ ] Locked: only the owner's own Google/Apple login gets in (everyone else sees "not allowed"); no password in the code
 - [ ] Players and logins: new sign-ups, daily/monthly active players, Google vs Apple, search a player
 - [ ] Money: Hush Pro sales by plan (day / month / year), revenue after store and Stripe fees, active subscriptions, cancellations
-- [ ] Play statistics: rooms opened, games played per game, players per room, join success, average party length
+- [x] Play statistics: rooms opened, games played per game, players per room, join success, party length (dashboard, 2026-12-26)
 - [ ] Give Hush Pro to a player (search by name or email): an on/off toggle per player, optional end date, for testing and gifts
 - [ ] A list of every Hush Pro given by hand (who, when, until when), so gifts are never mixed up with real sales
 

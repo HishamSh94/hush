@@ -7,6 +7,7 @@ export const imposterInfo: GameInfo = {
   ar: { name: 'برا السالفة', tagline: 'الكل عنده نفس الكلمة السرية إلا واحد. لمّحوا، ثم اكتشفوا الدخيل!' },
   minPlayers: 4,
   maxPlayers: 10,
+  reports: 'card',
   options: [
     {
       // The room's language (set by the platform, never asked).

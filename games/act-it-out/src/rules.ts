@@ -150,6 +150,7 @@ export const actItOut: GameRules = {
 
     function nextTitle(ctx: GameContext) {
       title = draw(ctx, level);
+      ctx.setItem({ id: title.id, text: title.text });
       ctx.memory.used = [...usedIds(ctx), title.id];
       cardNo++;
       show(ctx);
@@ -191,6 +192,7 @@ export const actItOut: GameRules = {
     function startTurn(ctx: GameContext, picked: Level) {
       sync(ctx);
       level = picked;
+      ctx.newRound();
       ctx.setPhase('turn', SECONDS[level]);
       nextTitle(ctx);
     }

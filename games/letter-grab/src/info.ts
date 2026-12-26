@@ -7,6 +7,7 @@ export const letterGrabInfo: GameInfo = {
   ar: { name: 'اخطف الحرف', tagline: 'سباق: الجواب يبدأ بالحرف، وأول جواب صحيح يخطفه.' },
   minPlayers: 2,
   maxPlayers: 10,
+  reports: 'question',
   // Not when everyone plays for themselves.
   teams: (view) => (view as { solo?: unknown } | null)?.solo !== true,
   options: [
