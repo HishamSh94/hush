@@ -3,8 +3,8 @@ import type { GameInfo } from '@hush/sdk/game';
 export const floatCountInfo: GameInfo = {
   id: 'float-count',
   name: 'Float Count',
-  tagline: 'Your own object floats up the TV, slowly, then faster and faster. Tap once for each one. Who counts perfectly?',
-  ar: { name: 'عُدّها!', tagline: 'شيء خاص بك يطير على التلفاز، ببطء ثم أسرع فأسرع. اضغط مرة لكل واحد. من يعدّ بلا خطأ؟' },
+  tagline: 'Count your own object as it floats up the TV, faster and faster!',
+  ar: { name: 'عُدّها!', tagline: 'عُدّ الشيء الخاص بك وهو يطير على التلفاز، أسرع فأسرع!' },
   minPlayers: 1,
   maxPlayers: 10,
   options: [
