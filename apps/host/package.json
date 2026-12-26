@@ -28,6 +28,7 @@
     "uqr": "^0.1.3",
     "@hush/game-hush-deals": "*",
     "@hush/game-jakaroo": "*",
+    "@hush/game-float-count": "*",
     "@hush/game-goal-rush": "*",
     "@hush/game-imposter": "*"
   }

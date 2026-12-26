@@ -24,7 +24,7 @@ const REASONS: Record<ReportReason, string> = {
 /** What one round is, where it is not simply a round. */
 const ROUND: Record<string, string> = {
   'quick-quiz': 'questions', 'letter-grab': 'questions', 'line-it-up': 'questions', 'fake-facts': 'questions', 'behind-the-door': 'mysteries',
-  'act-it-out': 'turns', 'clue-card': 'turns', jakaroo: 'turns', 'hush-deals': 'turns', 'goal-rush': 'matches', 'quick-fix': 'machines',
+  'act-it-out': 'turns', 'clue-card': 'turns', jakaroo: 'turns', 'hush-deals': 'turns', 'goal-rush': 'matches', 'float-count': 'rounds', 'quick-fix': 'machines',
 };
 const LANGUAGES: Record<string, string> = { en: 'English', ar: 'Arabic' };
 const PROBLEMS: Record<string, string> = {

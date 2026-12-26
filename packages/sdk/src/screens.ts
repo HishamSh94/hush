@@ -9,6 +9,8 @@ export interface TvScreenProps<View = unknown> {
   secondsLeft: number | null;
   /** Everyone in the room, by seat, with scores. */
   players: PlayerInfo[];
+  /** The leader paused the game (the TV shows a cover): only needed by screens that keep moving by themselves. */
+  paused?: boolean;
 }
 
 export interface PhoneScreenProps<View = unknown, Private = unknown> extends TvScreenProps<View> {

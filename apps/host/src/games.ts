@@ -10,6 +10,8 @@ import { quickQuizInfo } from '@hush/game-quick-quiz/info';
 import { QuickQuizArt } from '@hush/game-quick-quiz/art';
 import { tapRushInfo } from '@hush/game-tap-rush/info';
 import { TapRushArt } from '@hush/game-tap-rush/art';
+import { floatCountInfo } from '@hush/game-float-count/info';
+import { FloatCountArt } from '@hush/game-float-count/art';
 import { stopwatchInfo } from '@hush/game-stopwatch/info';
 import { StopwatchArt } from '@hush/game-stopwatch/art';
 import { jakarooInfo } from '@hush/game-jakaroo/info';
@@ -49,6 +51,7 @@ export const TV_GAMES: Record<string, TvGame> = {
   [fakeFactsInfo.id]: { info: fakeFactsInfo, Tv: lazyScreen(() => import('@hush/game-fake-facts/tv').then((m) => m.FakeFactsTv)), Art: FakeFactsArt },
   [clueCardInfo.id]: { info: clueCardInfo, Tv: lazyScreen(() => import('@hush/game-clue-card/tv').then((m) => m.ClueCardTv)), Art: ClueCardArt },
   [imposterInfo.id]: { info: imposterInfo, Tv: lazyScreen(() => import('@hush/game-imposter/tv').then((m) => m.ImposterTv)), Art: ImposterArt },
+  [floatCountInfo.id]: { info: floatCountInfo, Tv: lazyScreen(() => import('@hush/game-float-count/tv').then((m) => m.FloatCountTv)), Art: FloatCountArt },
   [stopwatchInfo.id]: { info: stopwatchInfo, Tv: lazyScreen(() => import('@hush/game-stopwatch/tv').then((m) => m.StopwatchTv)), Art: StopwatchArt },
   [jakarooInfo.id]: { info: jakarooInfo, Tv: lazyScreen(() => import('@hush/game-jakaroo/tv').then((m) => m.JakarooTv)), Art: JakarooArt },
   [hushDealsInfo.id]: { info: hushDealsInfo, Tv: lazyScreen(() => import('@hush/game-hush-deals/tv').then((m) => m.HushDealsTv)), Art: HushDealsArt },

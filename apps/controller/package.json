@@ -27,6 +27,7 @@
     "react-dom": "^19.3.1",
     "@hush/game-hush-deals": "*",
     "@hush/game-jakaroo": "*",
+    "@hush/game-float-count": "*",
     "@hush/game-goal-rush": "*",
     "@hush/game-imposter": "*"
   }

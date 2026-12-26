@@ -18,6 +18,7 @@ const SCREENS: Record<string, () => Promise<Record<string, unknown>[]>> = {
   'fake-facts': () => Promise.all([import('@hush/game-fake-facts/tv'), import('@hush/game-fake-facts/phone')]),
   'clue-card': () => Promise.all([import('@hush/game-clue-card/tv'), import('@hush/game-clue-card/phone')]),
   'imposter': () => Promise.all([import('@hush/game-imposter/tv'), import('@hush/game-imposter/phone')]),
+  'float-count': () => Promise.all([import('@hush/game-float-count/tv'), import('@hush/game-float-count/phone')]),
   'stopwatch': () => Promise.all([import('@hush/game-stopwatch/tv'), import('@hush/game-stopwatch/phone')]),
   'jakaroo': () => Promise.all([import('@hush/game-jakaroo/tv'), import('@hush/game-jakaroo/phone')]),
   'hush-deals': () => Promise.all([import('@hush/game-hush-deals/tv'), import('@hush/game-hush-deals/phone')]),

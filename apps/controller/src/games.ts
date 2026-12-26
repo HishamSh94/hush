@@ -10,6 +10,8 @@ import { quickQuizInfo } from '@hush/game-quick-quiz/info';
 import { QuickQuizArt } from '@hush/game-quick-quiz/art';
 import { tapRushInfo } from '@hush/game-tap-rush/info';
 import { TapRushArt } from '@hush/game-tap-rush/art';
+import { floatCountInfo } from '@hush/game-float-count/info';
+import { FloatCountArt } from '@hush/game-float-count/art';
 import { stopwatchInfo } from '@hush/game-stopwatch/info';
 import { StopwatchArt } from '@hush/game-stopwatch/art';
 import { jakarooInfo } from '@hush/game-jakaroo/info';
@@ -49,6 +51,7 @@ export const PHONE_GAMES: Record<string, PhoneGame> = {
   [fakeFactsInfo.id]: { info: fakeFactsInfo, Phone: lazyScreen(() => import('@hush/game-fake-facts/phone').then((m) => m.FakeFactsPhone)), Art: FakeFactsArt },
   [clueCardInfo.id]: { info: clueCardInfo, Phone: lazyScreen(() => import('@hush/game-clue-card/phone').then((m) => m.ClueCardPhone)), Art: ClueCardArt },
   [imposterInfo.id]: { info: imposterInfo, Phone: lazyScreen(() => import('@hush/game-imposter/phone').then((m) => m.ImposterPhone)), Art: ImposterArt },
+  [floatCountInfo.id]: { info: floatCountInfo, Phone: lazyScreen(() => import('@hush/game-float-count/phone').then((m) => m.FloatCountPhone)), Art: FloatCountArt },
   [stopwatchInfo.id]: { info: stopwatchInfo, Phone: lazyScreen(() => import('@hush/game-stopwatch/phone').then((m) => m.StopwatchPhone)), Art: StopwatchArt },
   [jakarooInfo.id]: { info: jakarooInfo, Phone: lazyScreen(() => import('@hush/game-jakaroo/phone').then((m) => m.JakarooPhone)), Art: JakarooArt },
   [hushDealsInfo.id]: { info: hushDealsInfo, Phone: lazyScreen(() => import('@hush/game-hush-deals/phone').then((m) => m.HushDealsPhone)), Art: HushDealsArt },

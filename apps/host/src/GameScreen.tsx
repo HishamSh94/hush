@@ -34,7 +34,7 @@ export function GameScreen({ snapshot, connection }: { snapshot: RoomSnapshot; c
   return (
     <>
       <Suspense fallback={<main className="center"><p className="subtitle">{t.loading}</p></main>}>
-        <Tv view={game.view} phase={game.phase} secondsLeft={secondsLeft} players={snapshot.players} />
+        <Tv view={game.view} phase={game.phase} secondsLeft={secondsLeft} players={snapshot.players} paused={game.paused === true} />
       </Suspense>
       {game.paused && (
         <div className="pause-cover" role="status">

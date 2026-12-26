@@ -1,0 +1,83 @@
+/* Float Count screens. Class names start with fc- so they never clash with other games.
+   Colours and the "sticker" outline come from @hush/theme (pop.css), loaded by the app. */
+
+/* ---------- TV ---------- */
+.fc-tv { position: relative; height: 100%; padding: 5vh 5vw; display: flex; flex-direction: column; gap: 3vh; overflow: hidden; }
+.fc-center { justify-content: center; align-items: center; }
+.fc-bar { display: flex; justify-content: space-between; align-items: center; gap: 2vh; }
+.fc-tag { font-size: 2.8vh; padding: 0.3vh 2.2vh; text-transform: none; letter-spacing: 0; }
+.fc-level-2 { background: var(--yellow); color: var(--on-tone); }
+.fc-level-3 { background: var(--coral); color: var(--on-tone); }
+.fc-title { margin: 0; font-size: 5.6vh; line-height: 1.15; display: flex; flex-wrap: wrap; gap: 0 3vh; align-items: baseline; }
+.fc-perfects { font-size: 3.6vh; color: var(--ink-soft); }
+
+.fc-how { max-width: 84vw; padding: 4vh 5vh; border-radius: 4vh; }
+.fc-how h1 { margin: 2vh 0 1.5vh; font-size: 6vh; line-height: 1.1; }
+.fc-how ul { margin: 0; padding-inline-start: 4vh; display: grid; gap: 1vh; font-size: 3.4vh; font-weight: 700; }
+.fc-soon { margin: 2.5vh 0 0; font-size: 3vh; font-weight: 700; color: var(--ink-soft); }
+
+.fc-who { display: flex; align-items: center; gap: 1.2vh; min-width: 0; }
+.fc-owners { list-style: none; margin: auto 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 2.4vh; }
+.fc-owner { width: 16vw; padding: 2vh 1.6vh; border-radius: 3vh; display: flex; flex-direction: column; align-items: center; gap: 1.2vh; font-size: 3.2vh; font-weight: 800; }
+.fc-owner .fc-who { max-width: 100%; }
+.fc-owner-picture { width: 17vh; height: 17vh; }
+
+.fc-air { position: absolute; inset: 0; overflow: hidden; }
+.fc-flyer { position: absolute; top: 101vh; width: 21vh; height: 21vh; margin-left: -10.5vh; will-change: transform; }
+.fc-flyer svg { display: block; width: 100%; height: 100%; }
+
+.fc-results { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.8vh 2.4vh; }
+.fc-results.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.fc-row { display: grid; grid-template-columns: 8vh minmax(0, 1fr) auto auto 17vh; align-items: center; gap: 2vh; padding: 1vh 2.4vh; border-radius: 3vh; font-size: 3.4vh; font-weight: 700; }
+.fc-row.perfect { background: var(--yellow); color: var(--on-tone); }
+.fc-row-picture { width: 8vh; height: 8vh; }
+.fc-number { display: grid; justify-items: center; font-size: 4vh; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.fc-number small { font-size: 2.2vh; font-weight: 700; }
+.fc-verdict { display: grid; justify-items: end; line-height: 1.2; white-space: nowrap; }
+.fc-verdict b { font-size: 3vh; font-weight: 800; }
+.fc-results.two .fc-row { gap: 1.4vh; padding: 1vh 1.8vh; font-size: 3vh; grid-template-columns: 7vh minmax(0, 1fr) auto auto 14vh; }
+.fc-results.two .fc-row-picture { width: 7vh; height: 7vh; }
+.fc-results.two .fc-verdict b { font-size: 2.6vh; }
+
+/* ---------- Phone ---------- */
+.fc-phone { width: 100%; min-height: 100%; display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 16px; text-align: center; }
+.fc-phone-title { margin: 8px 0 0; font-size: 28px; }
+.fc-phone-how { padding: 16px 18px; border-radius: 22px; text-align: start; }
+.fc-phone-how h2 { margin: 0 0 8px; font-size: 20px; }
+.fc-phone-how ul { margin: 0; padding-inline-start: 20px; display: grid; gap: 6px; font-weight: 600; }
+.fc-phone-note { margin: 0; font-size: 18px; font-weight: 700; color: var(--ink-soft); }
+.fc-phone-card { width: 100%; max-width: 360px; padding: 22px 18px; border-radius: 22px; display: grid; justify-items: center; gap: 8px; }
+.fc-phone-card p { margin: 0; }
+.fc-phone-line { font-size: 19px; font-weight: 700; }
+.fc-phone-big { font-size: 38px; font-weight: 800; line-height: 1.1; }
+.fc-phone-points { font-size: 24px; font-weight: 800; }
+.fc-phone-picture { width: 170px; height: 170px; }
+.fc-phone-small { width: 96px; height: 96px; }
+
+/* The big button: most of the screen. */
+.fc-tap {
+  width: 100%;
+  max-width: 420px;
+  flex: 1;
+  min-height: 52vh;
+  min-height: 62svh; /* of what the browser bars leave free */
+  border-radius: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: transform 50ms;
+}
+.fc-tap:active { transform: scale(0.97); }
+.fc-tap:focus-visible { outline: 4px solid var(--ink); outline-offset: 4px; }
+.fc-tap-picture { width: min(56vw, 30vh); height: min(56vw, 30vh); pointer-events: none; }
+.fc-tap-count { font-size: 64px; line-height: 1.05; font-variant-numeric: tabular-nums; animation: fc-pop 140ms ease-out; }
+.fc-tap-word { font-size: 24px; }
+@keyframes fc-pop { from { transform: scale(1.25); } to { transform: scale(1); } }

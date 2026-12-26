@@ -15,6 +15,7 @@
     "@hush/game-behind-the-door": "*",
     "@hush/game-clue-card": "*",
     "@hush/game-fake-facts": "*",
+    "@hush/game-float-count": "*",
     "@hush/game-goal-rush": "*",
     "@hush/game-imposter": "*",
     "@hush/game-hush-deals": "*",
