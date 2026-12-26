@@ -425,6 +425,14 @@ The apps wrap the same website, so every game and fix reaches the apps too.
 - [ ] Phone app for Android, together with the TV app as one Google Play app: plan in docs/android-app-plan.md (2026-12-26), waiting for the owner's OK
 - [ ] Phone app for iPhone: Capacitor wrapper; Sign in with Apple; publish on the App Store
       Building iPhone apps needs a Mac (Xcode), or a cloud build service; decide before starting
+      Apple's rules, read 2026-12-26 (developer.apple.com/app-store/review/guidelines, version of 2026-10-16):
+      - 4.2: must be more than "a repackaged website" (the biggest risk); web games are allowed under 4.7, with conditions:
+        filter, report button, block players, a list of all games with links, an age check
+      - 4.8: Google sign-in needs an equal option that can hide the email: plan on Sign in with Apple
+      - 5.1.1(v): delete the account inside the app; 2.1: a test account for Apple's reviewers
+      - 3.1: Hush Pro must also be sold as Apple in-app purchase, and the app may not point to the website price
+      - $99 a year; a personal account needs no D-U-N-S number; the pages name no minimum number of testers
+      - Recommended order: Android first, iPhone after it (iPhone players use the website meanwhile)
 - [ ] Hush Pro plan inside the apps: Google Play Billing (Android) and Apple in-app purchase (iPhone), as the stores require
 - [ ] Google Play rules to follow (read 2026-12-20: Console terms, Distribution Agreement of 2025-09-15, payments policy):
   - Decide what is free BEFORE the Android app is published: what starts free must stay free (3.7), so the 2-player limit
