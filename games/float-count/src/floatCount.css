@@ -23,8 +23,26 @@
 .fc-owner-picture { width: 17vh; height: 17vh; }
 
 .fc-air { position: absolute; inset: 0; overflow: hidden; }
-.fc-flyer { position: absolute; top: 101vh; width: 21vh; height: 21vh; margin-left: -10.5vh; will-change: transform; }
+.fc-flyer { position: absolute; top: 101vh; width: 20vh; height: 20vh; margin-left: -10vh; will-change: transform; }
 .fc-flyer svg { display: block; width: 100%; height: 100%; }
+
+.fc-flyer.drop { top: -21vh; }
+.fc-flyer svg.fc-fake { position: absolute; inset: 0; }
+.fc-fake path { fill: none; stroke-linecap: round; stroke: var(--card-ink); stroke-width: 20; }
+.fc-fake path + path { stroke: var(--danger); stroke-width: 11; }
+.fc-gold { position: absolute; inset-inline-end: -3vh; bottom: -1vh; padding: 0 1.4vh; border: 0.5vh solid var(--card-ink); border-radius: 3vh; background: var(--yellow); color: var(--on-tone); font-size: 6vh; line-height: 1.2; font-weight: 800; }
+
+/* Surprises. The colours are the same in day and night. */
+.fc-sky .fc-bar { position: relative; z-index: 3; }
+.fc-banner { position: absolute; z-index: 4; inset: 0; margin: auto; width: fit-content; height: fit-content; padding: 3vh 7vh; border-radius: 5vh; background: var(--yellow); color: var(--on-tone); font-size: 11vh; line-height: 1.2; }
+.is-dark { background: var(--card-ink); }
+.is-dark .fc-flyer > svg:not(.fc-fake) { filter: brightness(0) invert(1); }
+.fc-clouds { position: absolute; z-index: 2; inset-inline: 0; bottom: 0; width: 100%; height: 54vh; }
+.fc-clouds path { fill: var(--card-face); stroke: var(--card-ink); stroke-width: 0.6vh; vector-effect: non-scaling-stroke; }
+.fc-switch { background: var(--yellow); }
+.fc-switch .fc-title, .fc-switch .fc-perfects { color: var(--on-tone); }
+.fc-step { font-size: 8vh; line-height: 1; font-variant-numeric: tabular-nums; }
+.fc-row.stopped { opacity: 0.75; }
 
 .fc-results { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.8vh 2.4vh; }
 .fc-results.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }

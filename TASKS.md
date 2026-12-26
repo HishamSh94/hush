@@ -432,6 +432,9 @@ The apps wrap the same website, so every game and fix reaches the apps too.
 - [x] New game **Don't Blink** (لا ترمش; first called Float Count, so its folder and id stay float-count), the owner's idea (2026-12-26): ten objects, one kind per player, float up the TV, slow to
       fastest, sometimes two together; one tap = one counted; results show each count, the real number and who was perfect.
       1 round (about a minute) or 3. Each object comes 5 to 9 times; kinds nobody owns float by too
+- [x] Don't Blink made harder and funnier (owner: "boring", 2026-12-26): objects jump up and drop back, 3-4 together; five surprises
+      (lights out, clouds, upside down, tiny, all at once); crossed-out fakes, ×2, double jumps; 3 rounds by default (warm-up,
+      tricks, chaos with a SWITCH of objects); the room counts up together at the end. Idea kept for later: attack a friend
 - [ ] Owner: play Don't Blink with friends: is the end too fast or too slow? Read its Arabic texts
 - [ ] LG TV app (webOS), later, before Samsung. LG's pages, read 2026-12-26 (webostv.developer.lge.com): a "hosted" app that opens
       our live website is an official app type (the pages don't say if the store review treats it differently), and a person

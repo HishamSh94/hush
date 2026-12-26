@@ -19,6 +19,11 @@ export function FloatCountPhone({ view, privateView, me, isLeader, send: sendRaw
   useEffect(() => setTapped(0), [round]);
   const count = Math.max(tapped, known);
   // The Next button appears where the big button was: ignore the finger still lifting from it.
+  // A buzz in the hand when the object changes: eyes are on the TV.
+  const swapping = view?.stage === 'switch';
+  useEffect(() => {
+    if (swapping) navigator.vibrate?.([80, 60, 80]);
+  }, [swapping]);
   const nextReady = useTapGuard(view?.stage === 'result' ? round : null);
 
   if (!view) return <div className="fc-phone" />;
@@ -90,6 +95,35 @@ export function FloatCountPhone({ view, privateView, me, isLeader, send: sendRaw
     );
   }
 
+  if (view.stage === 'count') {
+    return (
+      <div className="fc-phone">
+        {eyebrow}
+        <section className="fc-phone-card sticker">
+          <ObjectPicture kind={kind} className="fc-phone-small" />
+          <p className="fc-phone-line">{t.youSay}</p>
+          <p className="fc-phone-big">{count}</p>
+        </section>
+        <p className="fc-phone-note">{t.eyes}</p>
+      </div>
+    );
+  }
+
+  if (view.stage === 'switch') {
+    return (
+      <div className="fc-phone">
+        {eyebrow}
+        <section className="fc-phone-card sticker tone-yellow">
+          <p className="fc-phone-big">{t.switch}</p>
+          <p className="fc-phone-line">{t.newOne}</p>
+          <ObjectPicture kind={kind} className="fc-phone-picture" />
+          <p className="fc-phone-big">{t.kind[kind]}</p>
+          <p className="fc-phone-line">{t.goOnFrom(count)}</p>
+        </section>
+      </div>
+    );
+  }
+
   if (view.stage === 'ready') {
     return (
       <div className="fc-phone">
@@ -99,6 +133,7 @@ export function FloatCountPhone({ view, privateView, me, isLeader, send: sendRaw
           <ObjectPicture kind={kind} className="fc-phone-picture" />
           <p className="fc-phone-big">{t.kind[kind]}</p>
           <p className="fc-phone-line">{t.tapEach}</p>
+          {view.mode > 1 && <p className="fc-phone-line">{t.marks}</p>}
         </section>
         <p className="fc-phone-note">{t.eyes}</p>
       </div>
@@ -135,7 +170,7 @@ export function FloatCountPhone({ view, privateView, me, isLeader, send: sendRaw
         </span>
         <span className="fc-tap-word">{t.tap}</span>
       </button>
-      <p className="fc-phone-note">{t.eyes}</p>
+      <p className="fc-phone-note">{view.mode > 1 ? t.marks : t.eyes}</p>
     </div>
   );
 }
