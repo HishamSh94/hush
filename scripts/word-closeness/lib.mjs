@@ -1,0 +1,10 @@
+import fs from 'fs';
+export const ai=async(model,body,tries=4)=>{for(let i=0;;i++){try{const r=await fetch('http://127.0.0.1:8799',{method:'POST',body:JSON.stringify({model,body}),signal:AbortSignal.timeout(90000)});const j=await r.json();if(j.error)throw new Error(j.error);return j}catch(e){if(i>=tries)throw e;await new Promise(r=>setTimeout(r,1500*(i+1)))}}};
+export const pool=async(items,n,fn)=>{let i=0;await Promise.all(Array.from({length:n},async()=>{while(i<items.length){const k=i++;await fn(items[k],k)}}))};
+export const load=(f,d)=>fs.existsSync(f)?JSON.parse(fs.readFileSync(f,'utf8')):d;
+export const save=(f,x)=>fs.writeFileSync(f,JSON.stringify(x));
+export const GEMMA='@cf/google/gemma-4-26b-a4b-it';
+let used=load('neurons.json',0);const CAP=8000;
+export const neurons=()=>Math.round(used);
+export const ask=async(prompt,max)=>{if(used>CAP)throw new Error('STOP: daily cap');const j=await ai(GEMMA,{messages:[{role:'user',content:prompt}],max_tokens:max,temperature:0.3,chat_template_kwargs:{enable_thinking:false}});const u=j.usage||{};used+=(u.prompt_tokens||0)*9091/1e6+(u.completion_tokens||0)*27273/1e6;save('neurons.json',used);return j.response??j.choices?.[0]?.message?.content??''};
+export const cleanAr=w=>w.replace(/[\u064B-\u0652\u0640]/g,'').trim();
