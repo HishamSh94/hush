@@ -45,7 +45,7 @@ function watch(t: TestGame, error: Record<string, number> = {}) {
   return [...seen.values()];
 }
 
-describe('Float Count', () => {
+describe("Don't Blink", () => {
   it('rules, then your object, then the objects, then the results and the end', () => {
     const t = testGame(floatCount, ['Ali', 'Sara']);
     t.start();

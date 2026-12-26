@@ -1,4 +1,4 @@
-// Float Count on the phone: your object on one big button. One tap = one counted.
+// Don't Blink on the phone: your object on one big button. One tap = one counted.
 import { useEffect, useRef, useState } from 'react';
 import type { PhoneScreenProps } from '@hush/sdk';
 import { useTapGuard } from '@hush/sdk/tap-guard';

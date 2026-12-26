@@ -1,4 +1,4 @@
-// Float Count: what the rules show to the screens, the pace and the scoring.
+// Don't Blink: what the rules show to the screens, the pace and the scoring.
 // Ten kinds of objects float up the TV. Each player owns one kind and taps once for each one that goes by.
 
 export const KINDS = ['balloon', 'rocket', 'butterfly', 'fish', 'umbrella', 'star', 'duck', 'icecream', 'ghost', 'cactus'] as const;

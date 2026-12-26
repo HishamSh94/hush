@@ -2,9 +2,9 @@ import type { GameInfo } from '@hush/sdk/game';
 
 export const floatCountInfo: GameInfo = {
   id: 'float-count',
-  name: 'Float Count',
+  name: "Don't Blink",
   tagline: 'Count your own object as it floats up the TV, faster and faster!',
-  ar: { name: 'عُدّها!', tagline: 'عُدّ الشيء الخاص بك وهو يطير على التلفاز، أسرع فأسرع!' },
+  ar: { name: 'لا ترمش', tagline: 'عُدّ الشيء الخاص بك وهو يطير على التلفاز، أسرع فأسرع!' },
   minPlayers: 1,
   maxPlayers: 10,
   options: [

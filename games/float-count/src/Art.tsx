@@ -1,4 +1,4 @@
-// Float Count's picture: a balloon, a duck and a star on their way up.
+// Don't Blink's picture: a balloon, a duck and a star on their way up.
 import { GameArtFrame, LINE } from '@hush/theme/art';
 import { ObjectPicture } from './Objects.tsx';
 import type { Kind } from './types.ts';

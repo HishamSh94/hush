@@ -1,4 +1,4 @@
-// Float Count: everyone gets their own object. All ten kinds float up the TV, first slowly, then faster and faster.
+// Don't Blink: everyone gets their own object. All ten kinds float up the TV, first slowly, then faster and faster.
 // One tap = one counted. At the end: who counted right?
 import { TAP_GUARD_MS, type GameContext, type GameRules } from '@hush/sdk/game';
 import { floatCountInfo } from './info.ts';

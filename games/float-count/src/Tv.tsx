@@ -1,4 +1,4 @@
-// Float Count on the TV: the objects float up here. The phones only have the button.
+// Don't Blink on the TV: the objects float up here. The phones only have the button.
 import { useEffect, useRef, useState } from 'react';
 import { Avatar } from '@hush/theme/avatar';
 import type { TvScreenProps } from '@hush/sdk';
@@ -10,7 +10,7 @@ import './floatCount.css';
 
 export const TEXT = texts(
   {
-    name: 'Float Count',
+    name: "Don't Blink",
     kind: {
       balloon: 'Balloon', rocket: 'Rocket', butterfly: 'Butterfly', fish: 'Fish', umbrella: 'Umbrella',
       star: 'Star', duck: 'Duck', icecream: 'Ice cream', ghost: 'Ghost', cactus: 'Cactus',
@@ -51,7 +51,7 @@ export const TEXT = texts(
     points: (n: number) => (n === 0 ? 'No points' : `+${n} points`),
   },
   {
-    name: 'عُدّها!',
+    name: 'لا ترمش',
     kind: {
       balloon: 'بالون', rocket: 'صاروخ', butterfly: 'فراشة', fish: 'سمكة', umbrella: 'مظلة',
       star: 'نجمة', duck: 'بطة', icecream: 'آيس كريم', ghost: 'شبح', cactus: 'صبّار',
