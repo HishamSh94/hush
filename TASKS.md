@@ -429,6 +429,11 @@ The apps wrap the same website, so every game and fix reaches the apps too.
   - [ ] Then: signed release build, Google Play upload (internal test) - owner: not before Friday 2026-12-25, more app changes may come first
 - [ ] Google TV app: test on the owner's TCL TV, then publish on Google Play (Android TV / Google TV section)
 - [ ] Phone app for Android, together with the TV app as one Google Play app: plan in docs/android-app-plan.md (2026-12-26), waiting for the owner's OK
+- [ ] Samsung TV app (Tizen), later. Samsung's pages, read 2026-12-26 (developer.samsung.com/smarttv, /tv-seller-office):
+      an app that only loads a live website is "not allowed to submit" (exceptions through a Samsung contact), so our TV
+      page would be packed into the app and every new game needs an app update; a public seller publishes only in the USA,
+      other countries need a signed partner contract (company first). Our TV page needs about a 2024 or newer model
+      (Chromium 108+; older ones miss CSS we use). Until then: hushparty.app in the TV's own browser; test it on a real Samsung
 - [ ] Phone app for iPhone: Capacitor wrapper; Sign in with Apple; publish on the App Store
       Building iPhone apps needs a Mac (Xcode), or a cloud build service; decide before starting
       Apple's rules, read 2026-12-26 (developer.apple.com/app-store/review/guidelines, version of 2026-10-16):
