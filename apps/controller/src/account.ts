@@ -72,6 +72,8 @@ export const verifyCode = async (ticket: string, code: string) => (await ask<{ m
 /** Signed in ("me"), or a ticket: this account also wants the code we just emailed. */
 export const signInWith = (email: string, password: string, language: RoomLanguage) =>
   ask<{ me: AccountInfo; ticket?: undefined } | { ticket: string; me?: undefined }>('signin', { email, password, language });
+/** Somebody new with Google: their birthday makes the account (AccountStatus.newcomer). */
+export const finishGoogle = async (birthday: string) => (await ask<{ me: AccountInfo }>('birthday', { birthday })).me;
 export const accountSecurity = () => ask<AccountSecurity>('security');
 export const setTwoStep = (twoStep: boolean) => ask<AccountSecurity>('security', { twoStep });
 export const saveProfile = async (change: { name?: string; avatar?: AvatarId }) =>

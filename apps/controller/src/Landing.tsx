@@ -7,17 +7,14 @@ import { LogoFace } from '@hush/theme/logo';
 import { PHONE_GAMES } from './games.ts';
 import { SiteFooter } from './SiteFooter.tsx';
 import { isPhoneLike, tvUrl } from './site.ts';
-import { arCount, texts, useLanguage, useTexts } from '@hush/sdk/language';
-import { gameName, gameTagline } from './gameText.ts';
+import { arCount, texts, useTexts } from '@hush/sdk/language';
+import { GameCards } from './Games.tsx';
 
-const ENTRIES = Object.values(PHONE_GAMES);
-const GAMES = ENTRIES.map((g) => g.info);
-const MAX_PLAYERS = Math.max(...GAMES.map((g) => g.maxPlayers));
+const MAX_PLAYERS = Math.max(...Object.values(PHONE_GAMES).map((g) => g.info.maxPlayers));
 
 const TEXT = texts(
   {
     title: `${APP_NAME}: party games on your TV, played with your phones`,
-    players: (min: number, max: number) => (min === max ? `${min} players` : `${min}–${max} players`),
     headline: 'Party games on your TV. Phones are the controllers.',
     lead: "No app to install. Open Hush Party on a TV or computer, friends join with their phones and a free account, and you're ready to play. Ages 13 and up.",
     join: 'Join a game',
@@ -44,10 +41,6 @@ const TEXT = texts(
   },
   {
     title: 'هش بارتي: ألعاب جماعية على التلفاز، تلعبها بهاتفك',
-    players: (min, max) =>
-      min === max
-        ? arCount(min, 'لاعب واحد', 'لاعبان', 'لاعبين', 'لاعبًا')
-        : `من ${min} إلى ${max} ${max <= 10 ? 'لاعبين' : 'لاعبًا'}`,
     headline: 'ألعاب جماعية على التلفاز، والهواتف هي أجهزة التحكم.',
     lead: 'بلا تطبيق تنزّله. افتح هش بارتي على التلفاز أو الكمبيوتر، ينضم أصدقاؤك بهواتفهم وبحساب مجاني، وتبدأون اللعب. لعمر 13 عامًا فما فوق.',
     join: 'ادخل لعبة',
@@ -96,7 +89,6 @@ function useArrowFocus() {
 
 export function Landing() {
   const t = useTexts(TEXT);
-  const language = useLanguage();
   const phone = isPhoneLike();
   const main = useRef<HTMLAnchorElement>(null);
   useArrowFocus();
@@ -159,18 +151,7 @@ export function Landing() {
 
       <section className="landing-section" aria-labelledby="games">
         <h2 id="games">{t.games}</h2>
-        <ul className="landing-games">
-          {ENTRIES.map(({ info: game, Art }) => (
-            <li key={game.id} className="sticker">
-              <Art />
-              <div className="landing-game-text">
-                <strong>{gameName(game, language)}</strong>
-                <span>{gameTagline(game, language)}</span>
-                <span className="tag">{t.players(game.minPlayers, game.maxPlayers)}</span>
-              </div>
-            </li>
-          ))}
-        </ul>
+        <GameCards />
       </section>
 
       <section className="landing-section" aria-labelledby="why">

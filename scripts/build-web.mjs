@@ -86,4 +86,12 @@ writeFileSync(
     ...['/files/*', '/tv/files/*'].map((path) => `${path}\n  Cache-Control: public, max-age=31536000, immutable\n`),
   ].join('\n'),
 );
+// For search engines: the pages worth finding, with one for every game (apps/controller/src/Games.tsx).
+const games = readdirSync('games').map((folder) => /\bid: '([\w-]+)'/.exec(readFileSync(`games/${folder}/src/info.ts`, 'utf8'))[1]);
+const pages = ['', 'about', 'games', ...games.map((id) => `games/${id}`), 'privacy', 'terms', 'delete-account'];
+writeFileSync(
+  `${site}/sitemap.xml`,
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map((page) => `  <url><loc>https://hushparty.app/${page}</loc></url>\n`).join('')}</urlset>\n`,
+);
+writeFileSync(`${site}/robots.txt`, 'User-agent: *\nDisallow: /j/\nDisallow: /admin\n\nSitemap: https://hushparty.app/sitemap.xml\n');
 console.log(`\nWebsite ready in ${site} (TV page in ${tv}).`);

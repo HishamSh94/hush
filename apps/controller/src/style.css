@@ -466,6 +466,10 @@ button.me:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--i
 .landing-games .tag { align-self: flex-start; margin-top: auto; }
 /* Each game card on the about page: its picture on top, then the text (the same pictures as the leader's game grid). */
 .landing-games li { padding: 0; overflow: hidden; }
+.landing-games li > a { flex: 1; display: flex; flex-direction: column; color: inherit; text-decoration: none; }
+.landing-games li:hover, .landing-games li:focus-within { background: var(--butter); }
+.landing-games li:has(a:focus-visible) { outline: 5px solid var(--yellow); outline-offset: 4px; }
+.landing-games li > a:focus-visible { outline: none; }
 .landing-games .game-art { display: block; width: 100%; aspect-ratio: 4 / 3; height: auto; border-bottom: var(--line) solid var(--ink); }
 .landing-game-text { flex: 1; display: flex; flex-direction: column; gap: 8px; padding: 18px 22px 22px; }
 .landing-points { list-style: none; margin: 0 auto; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; max-width: 900px; }
@@ -481,8 +485,14 @@ button.me:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--i
 .legal-body h2 { margin: 28px 0 8px; font-size: 24px; }
 .legal-body h3 { margin: 18px 0 4px; font-size: 19px; }
 .legal-body p, .legal-body li { font-size: 17px; line-height: 1.55; font-weight: 500; }
-.legal-body ul { padding-inline-start: 22px; }
+.legal-body ul, .legal-body ol { padding-inline-start: 22px; }
 .legal-body a { color: inherit; font-weight: 700; }
+/* A button in the text of a page: a link that looks like one. */
+.page-button, .legal-body a.page-button { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+.legal-body a.button.danger { color: #fff; }
+.game-page-art { margin: 18px 0; }
+.game-page-art .game-art { display: block; width: 100%; max-width: 460px; aspect-ratio: 4 / 3; height: auto; border: var(--line) solid var(--ink); border-radius: 22px; }
+.legal-body .game-page-line { font-size: 21px; font-weight: 700; }
 
 /* ---------- Avatars ---------- */
 .avatar-picker { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }

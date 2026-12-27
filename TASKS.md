@@ -449,6 +449,15 @@ The apps wrap the same website, so every game and fix reaches the apps too.
       page would be packed into the app and every new game needs an app update; a public seller publishes only in the USA,
       other countries need a signed partner contract (company first). Our TV page needs about a 2024 or newer model
       (Chromium 108+; older ones miss CSS we use). Until then: hushparty.app in the TV's own browser; test it on a real Samsung
+- [x] Three small things both stores ask for (2026-12-27, owner's yes):
+      - Age: somebody new with Google gives their date of birth before the account is made (13+; too young = nothing kept).
+        Accounts made with Google before this day have no date of birth and are not asked. Hush Pro needs to know who is an
+        adult, so ask them then
+      - hushparty.app/delete-account: how it works, what goes, and a button that does it
+      - hushparty.app/games: every game with its own page (/games/tap-rush), in both languages; sitemap.xml and robots.txt for Google
+- [ ] Owner: sign up once with a Google account that has never played (the question about the birthday can't be tried without one)
+- [ ] Lawyer: small changes in the privacy policy, both languages: the date of birth is now asked with Google too, the link to
+      /delete-account, and the earlier line about reported questions
 - [ ] Phone app for iPhone: Capacitor wrapper; Sign in with Apple; publish on the App Store
       Building iPhone apps needs a Mac (Xcode), or a cloud build service; decide before starting
       Apple's rules, read 2026-12-26 (developer.apple.com/app-store/review/guidelines, version of 2026-10-16):
@@ -464,7 +473,8 @@ The apps wrap the same website, so every game and fix reaches the apps too.
   - Decide what is free BEFORE the Android app is published: what starts free must stay free (3.7), so the 2-player limit
     must not arrive as a surprise later. Ask the lawyer how Hush Pro should be introduced
   - If the app sells Hush Pro, it uses Google Play billing and never mentions or links to the Stripe price (email and website may)
-  - A public web page on how to delete an account, with a link that works without the app (needed in the Data safety form)
+  - [x] A public web page on how to delete an account, with a link that works without the app (2026-12-27): for the Data
+        safety form, use https://hushparty.app/delete-account (keep this address)
   - Answer support mail about paid things within 3 business days, within 24 hours when Google calls it urgent (4.7)
   - Only names, songs, film titles and pictures we may use (11.2): ask the lawyer about the titles in Act It Out
 - [ ] Store pages: name, icon, screenshots, description, age rating, privacy details

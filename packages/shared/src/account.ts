@@ -20,6 +20,8 @@ export interface AccountStatus {
   google: boolean;
   email: boolean;
   me: AccountInfo | null;
+  /** New here with Google, and not asked for a birthday yet: their Google email address. No account until then. */
+  newcomer?: string;
 }
 
 /** GET /auth/security: how the account is protected. */
@@ -42,6 +44,7 @@ export type AccountError =
   | 'CODE_EXPIRED' // too old, used, or too many wrong tries
   | 'TOO_MANY' // asked too often
   | 'SEND_FAILED'
+  | 'GOOGLE_AGAIN' // the birthday came too late after Google: start over
   | 'NOT_SET_UP'
   | 'SIGN_IN' // not signed in (any more)
   | 'SERVER';

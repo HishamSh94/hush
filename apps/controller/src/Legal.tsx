@@ -6,6 +6,8 @@
 // Update both pages (and LAST_UPDATED) BEFORE adding the Hush Pro plan, analytics or anything else that collects data.
 // A lawyer checked the version with accounts in both languages (owner, 2026-12-20), also what was added
 // that day: "Visitor statistics" and codes for two-step sign-in. Change both languages together.
+// Not checked by the lawyer yet: "If you report a question" (2026-12-26); the date of birth is now asked with Google
+// too, and the link to /delete-account (2026-12-27).
 import { useEffect, useState, type ReactNode } from 'react';
 import { ACCOUNT_AGE, APP_NAME, PASSWORD_MIN, SITE } from '@hush/shared';
 import { LogoFace } from '@hush/theme/logo';
@@ -14,8 +16,8 @@ import { useLanguage } from '@hush/sdk/language';
 import { PrivacyPolicyAr, TermsOfUseAr } from './LegalAr.tsx';
 import { accountsWanted } from './account.ts';
 import { CONTACT_EMAIL } from './site.ts';
-export const PRIVACY_UPDATED = '26 December 2026';
-export const PRIVACY_UPDATED_AR = '26 ديسمبر 2026';
+export const PRIVACY_UPDATED = '27 December 2026';
+export const PRIVACY_UPDATED_AR = '27 ديسمبر 2026';
 /** The terms of use. */
 export const LAST_UPDATED = '20 December 2026';
 export const LAST_UPDATED_AR = '20 ديسمبر 2026';
@@ -25,7 +27,7 @@ export const MIN_AGE = 7;
 export const mail = <a href={`mailto:${CONTACT_EMAIL}`} dir="ltr">{CONTACT_EMAIL}</a>;
 
 /** One legal page. `draft`: a note above the text (the Arabic version without accounts was never checked by a lawyer). */
-export function Page({ title, date, draft, children }: { title: string; date: string; draft?: ReactNode; children: ReactNode }) {
+export function Page({ title, date, draft, children }: { title: string; date?: string; draft?: ReactNode; children: ReactNode }) {
   useEffect(() => {
     document.title = `${title} · ${APP_NAME}`;
   }, [title]);
@@ -40,7 +42,7 @@ export function Page({ title, date, draft, children }: { title: string; date: st
       <article className="legal-body sticker">
         {draft && <p className="legal-draft">{draft}</p>}
         <h1>{title}</h1>
-        <p className="legal-date">{date}</p>
+        {date && <p className="legal-date">{date}</p>}
         {children}
       </article>
       <SiteFooter about />
@@ -107,7 +109,7 @@ function PrivacyPolicyEn({ withAccounts }: Version) {
               advertising.
             </li>
             <li>
-              <strong>Your date of birth</strong> (when you sign up with your email), to check that you are{' '}
+              <strong>Your date of birth</strong>, to check that you are{' '}
               {ACCOUNT_AGE} or older, and later to check that someone buying a paid plan is an adult. Other players never
               see it. If you are too young we refuse the sign-up and don't keep what you typed.
             </li>
@@ -129,7 +131,8 @@ function PrivacyPolicyEn({ withAccounts }: Version) {
             can't see anything else in your Google account.
           </p>
           <p>
-            We keep your account until you delete it: "My account" on the join page, then "Delete my account". That
+            We keep your account until you delete it: "My account" on the join page, then "Delete my account", or on the
+            page <a href="/delete-account">Delete your account</a>. That
             removes all of the above from our database at once. Our database provider also keeps automatic safety copies,
             from which it disappears within 30 days. A sign-up you don't finish expires after 10 minutes and is then
             cleared out.
@@ -229,7 +232,7 @@ function PrivacyPolicyEn({ withAccounts }: Version) {
       {withAccounts ? (
         <p>
           {APP_NAME} is for players aged {ACCOUNT_AGE} and over. Children under {ACCOUNT_AGE} may not create an account
-          or play. We ask for your date of birth when you sign up with your email, and everyone who signs up confirms that
+          or play. We ask for your date of birth when you sign up, and everyone who signs up confirms that
           they are {ACCOUNT_AGE} or older. If we learn that a younger child has an account, we delete it. If you think
           that has happened, write to {mail} and we will help.
         </p>

@@ -90,33 +90,7 @@ export function MyAccount({ me, onChanged, onGone, onClose }: Props) {
     </p>
   );
 
-  if (deleting) {
-    return (
-      <main className="screen">
-        <div className="join-form">
-          <h1 className="signin-title">{t.removeTitle}</h1>
-          <p className="sent-to">{t.removeNote}</p>
-          {alert}
-          <button type="button" className="button" onClick={() => setDeleting(false)} disabled={busy} autoFocus>
-            {t.keep}
-          </button>
-          <button
-            type="button"
-            className="button danger"
-            disabled={busy}
-            onClick={() =>
-              void run(async () => {
-                await deleteAccount();
-                onGone();
-              })
-            }
-          >
-            {t.removeYes}
-          </button>
-        </div>
-      </main>
-    );
-  }
+  if (deleting) return <DeleteConfirm email={me.email} onKeep={() => setDeleting(false)} onDeleted={onGone} onSignedOut={onGone} />;
 
   return (
     <main className="screen">
@@ -192,6 +166,63 @@ export function MyAccount({ me, onChanged, onGone, onClose }: Props) {
           {t.remove}
         </button>
       </form>
+    </main>
+  );
+}
+
+/** The last question before an account is deleted (also on the public page /delete-account). */
+export function DeleteConfirm({
+  email,
+  onKeep,
+  onDeleted,
+  onSignedOut,
+}: {
+  email: string;
+  onKeep: () => void;
+  onDeleted: () => void;
+  /** The session ended meanwhile (signed out or deleted from another phone). */
+  onSignedOut: () => void;
+}) {
+  const t = useTexts(TEXT);
+  const failureText = useTexts(ACCOUNT_TEXT).failure;
+  const [busy, setBusy] = useState(false);
+  const [failure, setFailure] = useState<AccountFailure | null>(null);
+
+  async function remove() {
+    setBusy(true);
+    setFailure(null);
+    try {
+      await deleteAccount();
+    } catch (error) {
+      const reason = failureOf(error);
+      if (reason === 'SIGN_IN') return onSignedOut();
+      setFailure(reason);
+      setBusy(false);
+      return;
+    }
+    onDeleted();
+  }
+
+  return (
+    <main className="screen">
+      <div className="join-form">
+        <h1 className="signin-title">{t.removeTitle}</h1>
+        <p className="sent-to">
+          <bdi dir="ltr">{email}</bdi>
+        </p>
+        <p className="sent-to">{t.removeNote}</p>
+        {failure && (
+          <p className="alert" role="alert">
+            {failureText[failure]}
+          </p>
+        )}
+        <button type="button" className="button" onClick={onKeep} disabled={busy} autoFocus>
+          {t.keep}
+        </button>
+        <button type="button" className="button danger" disabled={busy} onClick={() => void remove()}>
+          {t.removeYes}
+        </button>
+      </div>
     </main>
   );
 }

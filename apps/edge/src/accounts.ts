@@ -1,6 +1,6 @@
 // Player accounts (owner decisions #35, #36, #37): sign in with an email address and password, or with Google.
 // A new account and a new password both need a code we email, so nobody can use somebody else's address.
-//   GET  /auth/me                who am I? { google, email, me }
+//   GET  /auth/me                who am I? { google, email, me, newcomer? }
 //   POST /auth/create            { name, birthday, email, password, language }   emails a code; answers { ticket }
 //   POST /auth/reset             { email, password, language }   a new password: emails a code; answers { ticket }
 //   POST /auth/again             { ticket, language }            one more code
@@ -12,6 +12,9 @@
 //   POST /auth/signout           this phone only
 //   POST /auth/delete            deletes the account and everything we keep about it
 //   GET  /auth/google?back=/j/…  to Google and back (/auth/google/callback)
+//   POST /auth/birthday          { birthday }                    new with Google: account made, signed in
+// Somebody new with Google has no account until we know they are old enough: who they are waits in google_waiting for
+// ten minutes, under a ticket in the same short cookie that the trip to Google used.
 // The phone holds a random session token in a cookie that page scripts cannot read; the database only keeps
 // its fingerprint (SHA-256), so a copy of the database signs nobody in. Passwords are kept as scrypt hashes.
 // The ticket ties a code to the phone that asked for it: without it, somebody could ask for an account with your
@@ -98,6 +101,10 @@ const TABLES = [
     code_hash TEXT NOT NULL, salt TEXT NOT NULL, tries INTEGER NOT NULL, sent_at INTEGER NOT NULL, expires_at INTEGER NOT NULL)`,
   'CREATE INDEX IF NOT EXISTS requests_email ON requests (email)',
   'DROP TABLE IF EXISTS codes', // the first version (a code and no password)
+  // New with Google, still to give their birthday.
+  `CREATE TABLE IF NOT EXISTS google_waiting (
+    ticket_hash TEXT PRIMARY KEY, google_id TEXT NOT NULL, email TEXT NOT NULL, name TEXT, owns_mailbox INTEGER NOT NULL,
+    expires_at INTEGER NOT NULL)`,
   // Accounts that want a code by email at every password sign-in.
   'CREATE TABLE IF NOT EXISTS two_step (account_id TEXT PRIMARY KEY)',
   'CREATE TABLE IF NOT EXISTS limits (key TEXT PRIMARY KEY, count INTEGER NOT NULL, reset_at INTEGER NOT NULL)',
@@ -118,6 +125,7 @@ export async function cleanUpAccounts(db: AccountDb, now: number): Promise<void>
   await ready(db);
   await db.batch([
     db.prepare('DELETE FROM requests WHERE expires_at <= ?1').bind(now),
+    db.prepare('DELETE FROM google_waiting WHERE expires_at <= ?1').bind(now),
     db.prepare('DELETE FROM sessions WHERE expires_at <= ?1').bind(now),
     db.prepare('DELETE FROM limits WHERE reset_at <= ?1').bind(now),
   ]);
@@ -357,10 +365,12 @@ export async function handleAccounts(request: Request, deps: AccountDeps): Promi
             .run();
           cookies.push(cookie(url, sessionCookieName(url), session.token, SESSION_MS / 1000));
         }
+        const newcomer = session ? null : await findNewcomer(request, url, deps);
         const status: AccountStatus = {
           google: deps.google !== null,
           email: deps.sendCode !== null,
           me: session ? info(session.account) : null,
+          ...(newcomer ? { newcomer: newcomer.email } : {}),
         };
         return answer(status);
       }
@@ -401,11 +411,25 @@ export async function handleAccounts(request: Request, deps: AccountDeps): Promi
       cookies.push(await startSession(url, deps, account.id));
       return answer({ me: info(account) });
     }
+    if (part === 'birthday') {
+      const forget = cookie(url, googleCookieName(url), '', 0);
+      try {
+        const account = await finishGoogle(request, url, deps, body);
+        cookies.push(forget, await startSession(url, deps, account.id));
+        return answer({ me: info(account) });
+      } catch (error) {
+        // A date that can't be right may be corrected; anything else ends here.
+        if (error instanceof Refused && error.reason !== 'BAD_BIRTHDAY') cookies.push(forget);
+        throw error;
+      }
+    }
 
     const session = await findSession(request, deps);
     if (part === 'signout') {
       if (session) await deps.db.prepare('DELETE FROM sessions WHERE token_hash = ?1').bind(session.tokenHash).run();
       cookies.push(cookie(url, sessionCookieName(url), '', 0));
+      // "Back" at the birthday question: forget who Google said they are.
+      if (await dropNewcomer(request, url, deps)) cookies.push(cookie(url, googleCookieName(url), '', 0));
       return answer({ ok: true });
     }
     if (!session) throw new Refused('SIGN_IN');
@@ -491,17 +515,21 @@ async function newCode() {
 /** In `requests.password`: this code changes nothing, it only finishes a sign-in. */
 const SIGN_IN_ONLY = '';
 
+/** The birthday in the form, if they are old enough for an account. */
+function oldEnough(deps: AccountDeps, body: Body): string {
+  const birthday = readBirthday(textOf(body.birthday));
+  const age = birthday ? ageOn(birthday, deps.now()) : -1;
+  if (!birthday || age < 0) throw new Refused('BAD_BIRTHDAY');
+  if (age < ACCOUNT_AGE) throw new Refused('TOO_YOUNG'); // and we keep nothing about them
+  return birthday;
+}
+
 /** A new account (the whole form) or a new password (email and password). Nothing is made or changed before the code. */
 async function askForCode(request: Request, deps: AccountDeps, body: Body, create: boolean): Promise<string> {
   if (!deps.sendCode) throw new Refused('NOT_SET_UP');
   const name = create ? usableName(body.name) : null;
   if (create && !name) throw new Refused('BAD_NAME');
-  const birthday = create ? readBirthday(textOf(body.birthday)) : null;
-  if (create) {
-    const age = birthday ? ageOn(birthday, deps.now()) : -1;
-    if (age < 0) throw new Refused('BAD_BIRTHDAY');
-    if (age < ACCOUNT_AGE) throw new Refused('TOO_YOUNG'); // and we keep nothing about them
-  }
+  const birthday = create ? oldEnough(deps, body) : null;
   const email = cleanEmail(body.email);
   if (!email) throw new Refused('BAD_EMAIL');
   const password = textOf(body.password);
@@ -711,9 +739,11 @@ async function fromGoogle(request: Request, url: URL, deps: AccountDeps): Promis
     if (!response.ok) throw new Error(`Google answered ${response.status}`);
     const { id_token } = (await response.json()) as { id_token?: string };
     const who = readIdToken(id_token ?? '', deps.google.clientId, deps.now());
-    const account = await accountForGoogle(deps, who);
-    if (!account) return failed('email');
-    return redirect(`${deps.pages}${path}`, [forget, await startSession(url, deps, account.id)]);
+    const found = await accountForGoogle(deps, who);
+    if (found === 'taken') return failed('email');
+    // Somebody new: the page they come back to asks for their birthday first (GET /auth/me tells it to).
+    if (found === 'new') return redirect(`${deps.pages}${path}`, [await waitForBirthday(url, deps, who)]);
+    return redirect(`${deps.pages}${path}`, [forget, await startSession(url, deps, found.id)]);
   } catch (error) {
     console.error('[accounts] Google sign-in failed:', error instanceof Error ? error.message : 'failed');
     return failed('failed');
@@ -750,20 +780,86 @@ function readIdToken(token: string, clientId: string, now: number): GoogleUser {
 }
 
 /**
- * Known Google user: their account. New: an account with that email address, or the one that already has it.
- * Null: the address has an account but Google doesn't run that mailbox, so a code by email must prove it first.
+ * Known Google user: their account; or the account that already has this email address.
+ * 'new': there is none yet. 'taken': the address has an account but Google doesn't run that mailbox, so the
+ * password must prove it first.
  */
-async function accountForGoogle(deps: AccountDeps, who: GoogleUser): Promise<AccountRow | null> {
-  const byId = () =>
-    deps.db.prepare(`SELECT ${ACCOUNT_COLUMNS} FROM accounts WHERE google_id = ?1`).bind(who.id).first<AccountRow>();
-  const known = await byId();
+async function accountForGoogle(deps: AccountDeps, who: GoogleUser): Promise<AccountRow | 'new' | 'taken'> {
+  const known = await googleAccount(deps, who.id);
   if (known) return known;
-  const taken = await deps.db
+  const same = await deps.db
     .prepare(`SELECT ${ACCOUNT_COLUMNS} FROM accounts WHERE email = ?1`)
     .bind(who.email)
     .first<AccountRow>();
-  if (taken && (!who.ownsMailbox || taken.google_id)) return null;
-  const account = taken ?? (await accountForEmail(deps, who.email, who.name));
-  await deps.db.prepare('UPDATE accounts SET google_id = ?1 WHERE id = ?2 AND google_id IS NULL').bind(who.id, account.id).run();
-  return byId();
+  if (!same) return 'new';
+  if (!who.ownsMailbox || same.google_id) return 'taken';
+  await linkGoogle(deps, same.id, who.id).run();
+  return (await googleAccount(deps, who.id)) ?? 'taken';
+}
+
+const googleAccount = (deps: AccountDeps, googleId: string) =>
+  deps.db.prepare(`SELECT ${ACCOUNT_COLUMNS} FROM accounts WHERE google_id = ?1`).bind(googleId).first<AccountRow>();
+const linkGoogle = (deps: AccountDeps, accountId: string, googleId: string) =>
+  deps.db.prepare('UPDATE accounts SET google_id = ?1 WHERE id = ?2 AND google_id IS NULL').bind(googleId, accountId);
+
+/** Remembers for ten minutes who Google said this is. Returns the cookie with the ticket. */
+async function waitForBirthday(url: URL, deps: AccountDeps, who: GoogleUser): Promise<string> {
+  const ticket = randomToken();
+  await deps.db.batch([
+    deps.db.prepare('DELETE FROM google_waiting WHERE expires_at <= ?1 OR google_id = ?2').bind(deps.now(), who.id),
+    deps.db
+      .prepare('INSERT INTO google_waiting (ticket_hash, google_id, email, name, owns_mailbox, expires_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6)')
+      .bind(await sha256(ticket), who.id, who.email, who.name, who.ownsMailbox ? 1 : 0, deps.now() + CODE_VALID_MS),
+  ]);
+  return cookie(url, googleCookieName(url), ticket, CODE_VALID_MS / 1000);
+}
+
+/** The fingerprint of this phone's ticket. On the way to Google the same cookie holds something else (with dots). */
+async function newcomerTicket(request: Request, url: URL): Promise<string | null> {
+  const ticket = readCookie(request, googleCookieName(url));
+  return ticket && /^[\w-]{43}$/.test(ticket) ? sha256(ticket) : null;
+}
+
+async function findNewcomer(request: Request, url: URL, deps: AccountDeps): Promise<GoogleUser | null> {
+  const ticketHash = await newcomerTicket(request, url);
+  if (!ticketHash) return null;
+  const row = await deps.db
+    .prepare('SELECT google_id, email, name, owns_mailbox FROM google_waiting WHERE ticket_hash = ?1 AND expires_at > ?2')
+    .bind(ticketHash, deps.now())
+    .first<{ google_id: string; email: string; name: string | null; owns_mailbox: number }>();
+  return row && { id: row.google_id, email: row.email, name: row.name, ownsMailbox: row.owns_mailbox === 1 };
+}
+
+async function dropNewcomer(request: Request, url: URL, deps: AccountDeps): Promise<boolean> {
+  const ticketHash = await newcomerTicket(request, url);
+  if (ticketHash) await deps.db.prepare('DELETE FROM google_waiting WHERE ticket_hash = ?1').bind(ticketHash).run();
+  return ticketHash !== null;
+}
+
+/** The birthday of somebody new with Google: old enough, and the account is made. Too young: we forget them. */
+async function finishGoogle(request: Request, url: URL, deps: AccountDeps, body: Body): Promise<AccountRow> {
+  const who = await findNewcomer(request, url, deps);
+  if (!who) throw new Refused('GOOGLE_AGAIN');
+  let birthday: string;
+  try {
+    birthday = oldEnough(deps, body);
+  } catch (error) {
+    if (error instanceof Refused && error.reason === 'TOO_YOUNG') await dropNewcomer(request, url, deps);
+    throw error;
+  }
+  // Meanwhile, on another phone, they may have made the account already.
+  const found = await accountForGoogle(deps, who);
+  if (found === 'taken') throw new Refused('GOOGLE_AGAIN'); // Google then sends them to the password form
+  const account = found === 'new' ? await accountForEmail(deps, who.email, who.name) : found;
+  await deps.db.batch([
+    linkGoogle(deps, account.id, who.id),
+    deps.db
+      .prepare(
+        `INSERT INTO account_secrets (account_id, password, birthday) VALUES (?1, NULL, ?2)
+         ON CONFLICT (account_id) DO UPDATE SET birthday = COALESCE(account_secrets.birthday, excluded.birthday)`,
+      )
+      .bind(account.id, birthday),
+    deps.db.prepare('DELETE FROM google_waiting WHERE google_id = ?1').bind(who.id),
+  ]);
+  return account;
 }

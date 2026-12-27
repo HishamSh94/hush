@@ -21,6 +21,7 @@ import { texts, useLanguage, useTexts } from '@hush/sdk/language';
 import {
   createAccount,
   failureOf,
+  finishGoogle,
   googleProblem,
   googleUrl,
   loadWaiting,
@@ -28,6 +29,7 @@ import {
   saveWaiting,
   sendAgain,
   signInWith,
+  signOut,
   verifyCode,
   type AccountFailure,
   type Waiting,
@@ -53,6 +55,7 @@ export const ACCOUNT_TEXT = texts(
       CODE_EXPIRED: 'This code no longer works. Ask for a new one.',
       TOO_MANY: 'Too many tries. Wait a little, then try again.',
       SEND_FAILED: "We couldn't send the email. Try again.",
+      GOOGLE_AGAIN: 'That took too long. Continue with Google again.',
       NOT_SET_UP: "This way to sign in isn't available right now.",
       SIGN_IN: 'You were signed out. Sign in again.',
       SERVER: 'Something went wrong. Try again.',
@@ -72,6 +75,7 @@ export const ACCOUNT_TEXT = texts(
       CODE_EXPIRED: 'لم يعد هذا الرمز صالحًا. اطلب رمزًا جديدًا.',
       TOO_MANY: 'محاولات كثيرة. انتظر قليلًا ثم حاول مجددًا.',
       SEND_FAILED: 'تعذّر إرسال الرسالة. حاول مجددًا.',
+      GOOGLE_AGAIN: 'انتهت المهلة. تابع باستخدام Google مرة أخرى.',
       NOT_SET_UP: 'طريقة الدخول هذه غير متاحة الآن.',
       SIGN_IN: 'تم تسجيل خروجك. سجّل الدخول مجددًا.',
       SERVER: 'حدث خطأ ما. حاول مجددًا.',
@@ -97,6 +101,8 @@ const TEXT = texts(
     emailHelp: 'Other players never see it',
     birthday: 'Date of birth',
     birthdayHelp: 'Other players never see it',
+    lastStep: 'One last question',
+    lastStepNote: 'You are creating an account with',
     day: 'Day',
     month: 'Month',
     year: 'Year',
@@ -149,6 +155,8 @@ const TEXT = texts(
     emailHelp: 'لا يراه اللاعبون الآخرون أبدًا',
     birthday: 'تاريخ الميلاد',
     birthdayHelp: 'لا يراه اللاعبون الآخرون أبدًا',
+    lastStep: 'سؤال أخير',
+    lastStepNote: 'أنت تنشئ حسابًا بالبريد',
     day: 'اليوم',
     month: 'الشهر',
     year: 'السنة',
@@ -187,26 +195,28 @@ const TEXT = texts(
   },
 );
 
-type Step = 'start' | 'create' | 'signin' | 'reset' | 'code';
+type Step = 'start' | 'create' | 'signin' | 'reset' | 'code' | 'birthday';
 
 interface Props {
   /** The room from the QR code, or ''. */
   roomCode: string;
   /** The page to come back to from Google, when it is not the room's (the owner's dashboard). */
   back?: string;
-  ways: Pick<AccountStatus, 'google' | 'email'>;
+  /** Where to begin: 'signin' where only somebody with an account has something to do. */
+  first?: 'start' | 'signin';
+  ways: Pick<AccountStatus, 'google' | 'email' | 'newcomer'>;
   /** Why we are here again, e.g. the session ended. */
   failure: AccountFailure | null;
   onSignedIn: (me: AccountInfo) => void;
 }
 
-export function SignIn({ roomCode, back, ways, failure: firstFailure, onSignedIn }: Props) {
+export function SignIn({ roomCode, back, first = 'start', ways, failure: firstFailure, onSignedIn }: Props) {
   const t = useTexts(TEXT);
   const failureText = useTexts(ACCOUNT_TEXT).failure;
   const language = useLanguage();
   const [google] = useState(googleProblem);
   const [waiting, setWaiting] = useState<Waiting | null>(loadWaiting);
-  const [step, setStep] = useState<Step>(() => (google ? 'signin' : waiting ? 'code' : 'start'));
+  const [step, setStep] = useState<Step>(() => (google ? 'signin' : ways.newcomer ? 'birthday' : waiting ? 'code' : first));
   const [name, setName] = useState('');
   const [born, setBorn] = useState<Born>({ day: '', month: '', year: '' });
   const birthday = born.day && born.month && born.year ? `${born.day}/${born.month}/${born.year}` : '';
@@ -267,14 +277,43 @@ export function SignIn({ roomCode, back, ways, failure: firstFailure, onSignedIn
     }
   }
 
+  async function sendBirthday(event: FormEvent) {
+    event.preventDefault();
+    if (busy) return;
+    setProblem(null);
+    setBusy(true);
+    try {
+      onSignedIn(await finishGoogle(birthday));
+    } catch (error) {
+      const reason = failureOf(error);
+      // The server has forgotten who Google said this is: back to the first screen, which says why.
+      if (reason === 'TOO_YOUNG' || reason === 'GOOGLE_AGAIN') goTo('start');
+      setProblem(failureText[reason]);
+      setBusy(false);
+    }
+  }
+
   const alert = problem && (
     <p className="alert" role="alert">
       {problem}
     </p>
   );
-  const top = (title: string, to: Step) => (
+  const agree = (
+    <p className="help agree">
+      {t.agreeBefore}
+      <a href="/terms" target="_blank" rel="noreferrer">
+        {t.terms}
+      </a>
+      {t.and}
+      <a href="/privacy" target="_blank" rel="noreferrer">
+        {t.privacy}
+      </a>
+      {t.agreeAfter}
+    </p>
+  );
+  const top = (title: string, to: Step, onBack = () => goTo(to)) => (
     <div className="signin-head">
-      <button type="button" className="setup-back" onClick={() => goTo(to)} aria-label={t.back}>
+      <button type="button" className="setup-back" onClick={onBack} aria-label={t.back}>
         <span aria-hidden="true">{language === 'ar' ? '›' : '‹'}</span>
       </button>
       <h1>{title}</h1>
@@ -298,6 +337,30 @@ export function SignIn({ roomCode, back, ways, failure: firstFailure, onSignedIn
           onSignedIn(me);
         }}
       />
+    );
+  }
+
+  if (step === 'birthday') {
+    // "Back": the server forgets who Google said this is. If it can't be reached, it forgets by itself in ten minutes.
+    const goBack = () => {
+      void signOut().catch(() => undefined);
+      goTo('start');
+    };
+    return (
+      <main className="screen">
+        <form className="join-form" onSubmit={(e) => void sendBirthday(e)} noValidate>
+          {top(t.lastStep, 'start', goBack)}
+          <p className="sent-to">
+            {t.lastStepNote} <bdi dir="ltr">{ways.newcomer}</bdi>
+          </p>
+          <BirthdayLists value={born} onChange={setBorn} />
+          {alert}
+          <button className="button" type="submit" disabled={birthday === '' || busy}>
+            {busy ? t.sending : t.go}
+          </button>
+          {agree}
+        </form>
+      </main>
     );
   }
 
@@ -387,17 +450,7 @@ export function SignIn({ roomCode, back, ways, failure: firstFailure, onSignedIn
             </button>
           )}
           {!ways.email && !ways.google && <p className="alert">{failureText.NOT_SET_UP}</p>}
-          <p className="help agree">
-            {t.agreeBefore}
-            <a href="/terms" target="_blank" rel="noreferrer">
-              {t.terms}
-            </a>
-            {t.and}
-            <a href="/privacy" target="_blank" rel="noreferrer">
-              {t.privacy}
-            </a>
-            {t.agreeAfter}
-          </p>
+          {agree}
         </form>
       </main>
     );

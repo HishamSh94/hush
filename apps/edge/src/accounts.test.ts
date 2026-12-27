@@ -106,7 +106,7 @@ async function signIn(p: ReturnType<typeof phone>, email = 'sara@example.com', n
   return result;
 }
 
-const TABLES = ['accounts', 'account_secrets', 'two_step', 'sessions', 'requests', 'limits'];
+const TABLES = ['google_waiting', 'accounts', 'account_secrets', 'two_step', 'sessions', 'requests', 'limits'];
 const everything = () => JSON.stringify(TABLES.map((t) => store.sqlite.prepare(`SELECT * FROM ${t}`).all()));
 const wrong = (code: string) => (code === '000000' ? '000001' : '000000');
 
@@ -452,18 +452,88 @@ describe('Google', () => {
     return (await p.get(home.pathname + home.search)).headers.get('Location');
   }
 
-  it('signs in and comes back to the room', async () => {
+  const birthday = (p: ReturnType<typeof phone>, text = '05/03/2000') => p.post('/auth/birthday', { birthday: text });
+  const status = async (p: ReturnType<typeof phone>) => (await p.get('/auth/me')).json();
+
+  it('comes back to the room, and makes the account after the birthday', async () => {
     const p = phone(deps);
     expect(await trip(p)).toBe(`${SITE}/j/ABCD`);
+    expect(await status(p)).toMatchObject({ me: null, newcomer: 'sara@gmail.com' });
+    expect(await isSignedIn(p.request('/rooms/ABCD'), deps)).toBe(false);
+    expect(store.count('accounts')).toBe(0);
+    expect((await birthday(p, '31/02/2000')).body).toEqual({ error: 'BAD_BIRTHDAY' }); // may be corrected
+    expect((await birthday(p)).body).toEqual({ me: { email: 'sara@gmail.com', name: 'سارة', avatar: null } });
+    expect(store.sqlite.prepare('SELECT password, birthday FROM account_secrets').get()).toEqual({ password: null, birthday: '2000-03-05' });
+    expect(store.count('google_waiting')).toBe(0);
+    expect(await status(p)).not.toHaveProperty('newcomer');
     expect(await p.me()).toEqual({ email: 'sara@gmail.com', name: 'سارة', avatar: null });
     expect(asked?.get('code_verifier')).toMatch(/^[\w-]{43}$/);
     expect(asked?.get('client_secret')).toBe('secret');
   });
 
+  it('is for 13 and up, and keeps nothing about younger children', async () => {
+    const p = phone(deps);
+    await trip(p);
+    expect((await birthday(p, '01/01/2020')).body).toEqual({ error: 'TOO_YOUNG' });
+    expect(everything()).not.toContain('sara');
+    expect(await status(p)).not.toHaveProperty('newcomer');
+    expect((await birthday(p)).body).toEqual({ error: 'GOOGLE_AGAIN' }); // no second guess without starting over
+    expect(store.count('accounts')).toBe(0);
+  });
+
+  it('waits ten minutes for the birthday, and "back" forgets at once', async () => {
+    const [late, back] = [phone(deps), phone(deps)];
+    await trip(late);
+    now += CODE_VALID_MS + 1;
+    expect(await status(late)).not.toHaveProperty('newcomer');
+    expect((await birthday(late)).body).toEqual({ error: 'GOOGLE_AGAIN' });
+    await cleanUpAccounts(store.db, now);
+    expect(store.count('google_waiting')).toBe(0);
+    claims.exp = now / 1000 + 3600;
+    await trip(back);
+    await back.post('/auth/signout');
+    expect(store.count('google_waiting')).toBe(0);
+    expect([...back.jar.keys()]).toEqual([]);
+  });
+
+  it('a birthday without a trip to Google makes no account', async () => {
+    expect((await birthday(phone(deps))).body).toEqual({ error: 'GOOGLE_AGAIN' });
+    await trip(phone(deps));
+    const other = phone(deps);
+    other.jar.set('__Host-hush-google', 'x'.repeat(43));
+    expect((await birthday(other)).body).toEqual({ error: 'GOOGLE_AGAIN' });
+  });
+
+  it('the account was made elsewhere meanwhile: the same one, or the password first', async () => {
+    const [a, b] = [phone(deps), phone(deps)];
+    await trip(a);
+    await signIn(b, 'sara@gmail.com', 'Sara');
+    expect((await birthday(a)).body).toMatchObject({ me: { name: 'Sara' } });
+    expect(store.count('accounts')).toBe(1);
+    Object.assign(claims, { sub: 'g-2', email: 'omar@company.com' });
+    await trip(a);
+    await signIn(b, 'omar@company.com', 'Omar');
+    expect((await birthday(a)).body).toEqual({ error: 'GOOGLE_AGAIN' });
+  });
+
+  it('never asks somebody who has an account, also one from before the question', async () => {
+    const p = phone(deps);
+    await trip(p);
+    await birthday(p);
+    store.sqlite.exec('DELETE FROM account_secrets');
+    const again = phone(deps);
+    await trip(again);
+    expect(await again.me()).toMatchObject({ email: 'sara@gmail.com' });
+  });
+
   it('finds the same account again, even after the Google email changed', async () => {
-    await trip(phone(deps));
+    const p = phone(deps);
+    await trip(p);
+    await birthday(p);
     claims.email = 'new@gmail.com';
-    await trip(phone(deps));
+    const again = phone(deps);
+    await trip(again);
+    expect(await again.me()).toMatchObject({ email: 'sara@gmail.com' });
     expect(store.count('accounts')).toBe(1);
   });
 

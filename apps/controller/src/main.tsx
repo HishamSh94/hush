@@ -6,7 +6,9 @@ import { CrashGuard } from '@hush/sdk/crash-guard';
 import { preloadScreens } from '@hush/sdk/lazy-screen';
 import { createRoot } from 'react-dom/client';
 import { App } from './App.tsx';
+import { DELETE_NOW, DeleteAccount, DeleteAccountNow } from './DeleteAccount.tsx';
 import { InDeviceLanguage } from './deviceLanguage.tsx';
+import { Games } from './Games.tsx';
 import { Landing } from './Landing.tsx';
 import { PrivacyPolicy, TermsOfUse } from './Legal.tsx';
 import './style.css';
@@ -24,6 +26,8 @@ const Admin = lazy(() => import('./admin/Admin.tsx').then((m) => ({ default: m.A
 /**
  * Which page to show:
  *   /privacy, /terms   the legal pages
+ *   /delete-account    how to delete an account (and /delete-account/now: do it)
+ *   /games             the list of games; /games/tap-rush: one game
  *   /about             the landing page
  *   /admin             the owner's dashboard
  *   /                  online on a TV: straight to the TV page; on a computer or tablet: the landing page
@@ -34,6 +38,9 @@ function page(): ReactNode {
   const path = location.pathname.replace(/\/+$/, '') || '/';
   if (path === '/privacy') return <InDeviceLanguage><PrivacyPolicy /></InDeviceLanguage>;
   if (path === '/terms') return <InDeviceLanguage><TermsOfUse /></InDeviceLanguage>;
+  if (path === '/delete-account') return <InDeviceLanguage><DeleteAccount /></InDeviceLanguage>;
+  if (path === DELETE_NOW) return <InDeviceLanguage><DeleteAccountNow /></InDeviceLanguage>;
+  if (path === '/games' || path.startsWith('/games/')) return <InDeviceLanguage><Games id={path.slice('/games/'.length)} /></InDeviceLanguage>;
   if (path === '/admin') return <Suspense><Admin /></Suspense>;
   if (path === '/about') return <InDeviceLanguage><Landing /></InDeviceLanguage>;
   if (path === '/' && import.meta.env.PROD && !isPhoneLike()) return <InDeviceLanguage><Landing /></InDeviceLanguage>;

@@ -33,6 +33,16 @@ import { useNightMode } from './useNightMode.ts';
 const NAME_KEY = 'hush.name';
 const AVATAR_KEY = 'hush.avatar';
 
+/** Signed out or deleted on purpose: the next person on this phone starts fresh. */
+export function forgetPlayer() {
+  try {
+    localStorage.removeItem(NAME_KEY);
+    localStorage.removeItem(AVATAR_KEY);
+  } catch {
+    /* private browsing */
+  }
+}
+
 /** The QR code opens /j/ABCD. Anything else starts with an empty code. */
 function codeFromUrl(): string {
   const match = location.pathname.match(/^\/j\/([^/]+)/i);
@@ -155,21 +165,16 @@ function PhoneApp({ onRoomLanguage }: { onRoomLanguage: (language: RoomSnapshot[
     if (info.name) setName(info.name);
     if (info.avatar) setAvatar(info.avatar);
     setAccountFailure(null);
-    setAccount((a) => (typeof a === 'object' ? { ...a, me: info } : a));
+    // Without "newcomer": the question about their birthday is answered.
+    setAccount((a) => (typeof a === 'object' ? { google: a.google, email: a.email, me: info } : a));
   }, []);
   const signedOut = useCallback((why: AccountFailure | null) => {
     setAccountFailure(why);
     setShowAccount(false);
     if (!why) {
-      // Signed out or deleted on purpose: the next person on this phone starts fresh.
       setName('');
       setAvatar(null);
-      try {
-        localStorage.removeItem(NAME_KEY);
-        localStorage.removeItem(AVATAR_KEY);
-      } catch {
-        /* private browsing */
-      }
+      forgetPlayer();
     }
     setAccount((a) => (typeof a === 'object' ? { ...a, me: null } : a));
   }, []);

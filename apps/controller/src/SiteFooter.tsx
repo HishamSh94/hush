@@ -5,8 +5,8 @@ import { setDeviceLanguage } from './deviceLanguage.tsx';
 import { CONTACT_EMAIL } from './site.ts';
 
 const TEXT = texts(
-  { nav: 'About Hush Party', about: 'What is Hush Party?', privacy: 'Privacy', terms: 'Terms' },
-  { nav: 'عن هش بارتي', about: 'ما هي هش بارتي؟', privacy: 'الخصوصية', terms: 'الشروط' },
+  { nav: 'About Hush Party', about: 'What is Hush Party?', games: 'The games', privacy: 'Privacy', terms: 'Terms', remove: 'Delete my account' },
+  { nav: 'عن هش بارتي', about: 'ما هي هش بارتي؟', games: 'الألعاب', privacy: 'الخصوصية', terms: 'الشروط', remove: 'احذف حسابي' },
 );
 
 export function SiteFooter({ about = false }: { about?: boolean }) {
@@ -16,8 +16,10 @@ export function SiteFooter({ about = false }: { about?: boolean }) {
     <footer className="site-footer">
       <nav aria-label={t.nav}>
         {about && <a href="/about">{t.about}</a>}
+        <a href="/games">{t.games}</a>
         <a href="/privacy">{t.privacy}</a>
         <a href="/terms">{t.terms}</a>
+        <a href="/delete-account">{t.remove}</a>
         <a href={`mailto:${CONTACT_EMAIL}`} dir="ltr">
           {CONTACT_EMAIL}
         </a>
