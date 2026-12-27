@@ -2,6 +2,15 @@
 
 Paste one prompt at a time. Wait until it works, try the checks under it, then paste the next.
 
+## Before prompt 1: add the design skill
+
+In the Replit chat: **+** > **Use a skill** > paste this address in "Add from GitHub" > **Preview skills** > tick only
+**ui-ux-pro-max** > **Import**. Then choose it with **+** > **Use a skill** for every message about screens.
+
+    https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/main/.claude/skills/ui-ux-pro-max
+
+Checked on 2026-12-27: MIT licence, free, the main scripts only read their own lists and write design files.
+
 ## Prompt 1: rooms, phones and the big screen
 
 ```text
@@ -66,7 +75,7 @@ Phone
   nobody depends on colour alone.
 - Every tap reacts at once (colour, small press movement, short vibration where the phone allows it).
 - The player always knows what to do now. Short texts such as "دورك!", "وصل جوابك" and "استنّى الباقي".
-- The on-screen keyboard never covers the text box or the button. No zooming. Works on a small old Android phone and
+- The on-screen keyboard never covers the text box or the button. Text is large enough without zooming. Works on a small old Android phone and
   an iPhone.
 
 Feeling
@@ -74,6 +83,15 @@ Feeling
   short (under half a second) and smooth on a weak TV. Respect the "reduce motion" setting.
 - Clear screens for: loading, wrong room code, room full, connection lost ("عم نرجّعك..."), and waiting for others.
 - Fast: the phone page opens in under 3 seconds on mobile data.
+
+Design skill
+- Use the installed skill "ui-ux-pro-max" for this work. Search it for: playful party game design, big screen (TV)
+  layout, touch and feedback, animation, accessibility, and React. Use its right-to-left (--rtl) option.
+- My design rules above win over the skill: keep my colours, my fonts, the embroidery idea, and the emoji that players
+  pick as their picture. Take from the skill what my rules do not cover: spacing, sizes, button states, movement,
+  contrast and accessibility.
+- Save the result as one design file in the project and follow it for every later screen and game.
+- Before you show me screens, check them with the skill's checklist and tell me what you fixed.
 
 Before you build all screens, make the big screen waiting room, the phone joining page and one question screen (phone
 and big screen). Show me these and wait for my OK.
