@@ -39,13 +39,44 @@ ROOMS
 - Delete a room 30 minutes after everyone left.
 
 LANGUAGE AND DESIGN
-- The whole interface is Arabic, right to left (dir="rtl"). Use an Arabic font with an open licence that reads well
-  from far away. Room codes and the logo stay left to right.
-- Friendly, bright and original, with a Jordanian feeling (for example patterns inspired by cross-stitch embroidery).
-  Do not use logos, characters, photos or music from anyone else. No flags or political symbols.
-- Big screen: very large text, readable from 3 metres, nothing cut off with 50 players. Also works with only a
-  keyboard. Phones: large buttons, no zooming, works on an old Android phone and an iPhone.
-- Fast: the phone page should open in under 3 seconds on mobile data.
+- The whole interface is Arabic, right to left (dir="rtl"). Room codes and the logo stay left to right.
+
+Look
+- The idea: a Jordanian family living room. Warm, playful, modern. It must not look like a generic AI-made website:
+  no purple gradients, no glass effects, no plain white cards in a row.
+- Signature: cross-stitch embroidery patterns drawn in code (SVG), our own shapes, used as borders, dividers, the
+  timer and the background of the podium. Keep them at the edges, never behind text.
+- Colours: sand background #F6EAD7, dark brown text #2B1A17, embroidery red #B3202C (main buttons, white text),
+  olive #5E6B2F (white text), Aqaba blue #14637A (white text), Petra rose #E39A83 and mustard #E8B23A (dark text).
+  Keep them in one file and use nothing else.
+- Fonts: Lalezar for titles and big numbers, Cairo for everything else. Host the files in the project.
+- Draw a simple logo of our own: the words "Hush Party" with a small embroidery star.
+- Do not use logos, characters, photos or music from anyone else. No flags or political symbols.
+
+Big screen (/tv)
+- Readable from 3 metres: questions at least 5% of the screen height, nothing smaller than 2.5%. Keep 5% empty at
+  every edge. Never scroll. Nothing cut off with 50 players or long names.
+- One main thing at a time. The QR code and room code are huge while waiting, and small in a corner during a game so
+  late guests can still join.
+- Works with a mouse and with only a keyboard; the selected button is very clear.
+
+Phone
+- One task per screen, used with one thumb. Buttons at least 56 px high, main button at the bottom.
+- The four answers always have the same four colours AND a different shape each, on the phone and the big screen, so
+  nobody depends on colour alone.
+- Every tap reacts at once (colour, small press movement, short vibration where the phone allows it).
+- The player always knows what to do now. Short texts such as "دورك!", "وصل جوابك" and "استنّى الباقي".
+- The on-screen keyboard never covers the text box or the button. No zooming. Works on a small old Android phone and
+  an iPhone.
+
+Feeling
+- Players drop in with a bounce when they join, scores count up, the winner gets embroidery confetti. Movements are
+  short (under half a second) and smooth on a weak TV. Respect the "reduce motion" setting.
+- Clear screens for: loading, wrong room code, room full, connection lost ("عم نرجّعك..."), and waiting for others.
+- Fast: the phone page opens in under 3 seconds on mobile data.
+
+Before you build all screens, make the big screen waiting room, the phone joining page and one question screen (phone
+and big screen). Show me these and wait for my OK.
 
 NUMBERS PAGE
 - "/numbers", protected by a password that I will save in Replit Secrets as NUMBERS_PASSWORD. It shows, per day and
