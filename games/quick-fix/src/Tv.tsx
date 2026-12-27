@@ -2,9 +2,10 @@
 import { useEffect, useState } from 'react';
 import type { TvScreenProps } from '@hush/sdk';
 import { useTexts } from '@hush/sdk/language';
-import { useSoundCue } from '@hush/sdk/sound';
+import { useNotesCue, useSoundCue } from '@hush/sdk/sound';
 import type { Fuse } from './generator.ts';
 import { FuseIcon, StarIcon } from './FuseIcon.tsx';
+import { FIXED, HURRY, HURRY_SECONDS, LOST, SWAP, TOCK, WRONG, litNotes, wonNotes } from './sounds.ts';
 import { TEXT, type T } from './texts.ts';
 import type { Colour, Shape } from './lights.ts';
 import { WRONG_SECONDS, clock, type MachineFace, type News, type QuickFixView } from './types.ts';
@@ -104,16 +105,29 @@ function NewsLine({ news, face, t }: { news: News | null; face: MachineFace; t: 
   );
 }
 
+/** Every sound of the game: what just happened, and the end of the clock. */
+function useSounds(view: QuickFixView | null, secondsLeft: number | null) {
+  const news = view?.stage === 'play' ? view.news : null;
+  const kind = view && 'face' in view ? view.face.kind : 'generator';
+  const machine = view && 'machine' in view ? view.machine : 0;
+  // While a machine is being celebrated the clock stands still, but it is still the same clock.
+  const left = view?.stage === 'play' ? secondsLeft : view?.stage === 'fixed' ? view.left : null;
+  const hurry = left !== null && left > 0 && left <= HURRY_SECONDS;
+  const happened = news ? `${machine} ${news.no}` : null;
+
+  useSoundCue('start', view?.stage === 'play' ? machine : null);
+  useNotesCue(news?.kind === 'swap' ? SWAP : news?.kind === 'lit' ? litNotes(news.bulb) : news ? WRONG[kind] : null, happened);
+  useNotesCue(FIXED[kind], view?.stage === 'fixed' ? machine : null);
+  useNotesCue(HURRY, hurry ? 'hurry' : null);
+  // Every second second; the last 5 have the tick of every game.
+  useNotesCue(TOCK, hurry && view?.stage === 'play' && left > 5 && left < HURRY_SECONDS && left % 2 === 0 ? left : null);
+  useNotesCue(view?.stage === 'won' ? wonNotes(view.stars, view.newBest) : null, view?.stage === 'won' ? 'won' : null);
+  useNotesCue(LOST, view?.stage === 'lost' ? 'lost' : null);
+}
+
 export function QuickFixTv({ view, secondsLeft }: TvScreenProps<QuickFixView | null>) {
   const t = useTexts(TEXT);
-  const news = view?.stage === 'play' ? view.news : null;
-  const stage = view?.stage;
-  useSoundCue('buzz', news?.kind === 'wrong' ? news.no : null);
-  useSoundCue('reveal', news?.kind === 'lit' ? news.no : null);
-  useSoundCue('bonk', news?.kind === 'swap' ? news.no : null);
-  useSoundCue('ding', stage === 'fixed' ? `fixed ${view && 'machine' in view ? view.machine : 0}` : null);
-  useSoundCue('fanfare', stage === 'won' ? 'won' : null);
-  useSoundCue('timeUp', stage === 'lost' ? 'lost' : null);
+  useSounds(view, secondsLeft);
   if (!view) return <main className="qf-tv" />;
 
   if (view.stage === 'intro') {
@@ -171,7 +185,7 @@ export function QuickFixTv({ view, secondsLeft }: TvScreenProps<QuickFixView | n
     <main className="qf-tv">
       <header className="qf-bar">
         <span className="tag qf-tag">{t.machine(view.machine, view.machines)} · {t.kind[view.face.kind]}</span>
-        <span className={`qf-clock sticker ${view.stage === 'play' && left <= 30 ? 'hurry' : ''}`}>{clock(left)}</span>
+        <span className={`qf-clock sticker ${view.stage === 'play' && left <= HURRY_SECONDS ? 'hurry' : ''}`}>{clock(left)}</span>
         <span className="qf-pips" aria-hidden="true">
           {Array.from({ length: view.machines }, (_, i) => (
             <i key={i} className={i + 1 < view.machine || (i + 1 === view.machine && view.stage === 'fixed') ? 'done' : ''} />

@@ -40,7 +40,10 @@
 .qf-big { margin: 0; font-size: 11vh; font-weight: 800; line-height: 1.15; }
 .qf-stars { display: flex; gap: 3vh; }
 .qf-star { width: 24vh; height: 24vh; }
-.qf-star.on { animation: qf-in 0.5s ease-out; }
+/* One star after another, each with its bell (the times are in sounds.ts too). */
+.qf-star.on { animation: qf-in 0.4s ease-out 0.3s backwards; }
+.qf-star.on:nth-child(2) { animation-delay: 0.75s; }
+.qf-star.on:nth-child(3) { animation-delay: 1.2s; }
 .qf-left { margin: 0; font-size: 6vh; font-weight: 800; }
 
 /* The party lights. The button colours, on bulbs, chips and phone buttons. */

@@ -193,6 +193,28 @@ export function playHeat(heat: number) {
   }
 }
 
+/** One note of a game's own sound. `at` and `length` in seconds, `level` 0..1, `slideTo`: ends on this pitch (Hz). */
+export interface Note {
+  freq: number;
+  at: number;
+  length: number;
+  wave: OscillatorType;
+  level: number;
+  slideTo?: number;
+}
+
+/** A sound that belongs to one game, written as notes in that game's folder. */
+export function playNotes(notes: readonly Note[]) {
+  if (!on) return;
+  const ctx = audio();
+  if (!ctx || !master || ctx.state !== 'running') return;
+  try {
+    for (const n of notes) tone(ctx, master, n.freq, n.at, n.length, n.wave, n.level, n.slideTo);
+  } catch {
+    /* a sound must never break the game */
+  }
+}
+
 /**
  * Plays `name` each time `key` changes to a new value that isn't null/undefined.
  * E.g. useSoundCue('reveal', view.stage === 'reveal' ? view.number : null): once per reveal.
@@ -203,4 +225,14 @@ export function useSoundCue(name: SoundName, key: string | number | null | undef
     if (key !== null && key !== undefined && key !== last.current) playSound(name);
     last.current = key;
   }, [name, key]);
+}
+
+/** The same for a game's own sound. `notes` may be null while there is nothing to play. */
+export function useNotesCue(notes: readonly Note[] | null, key: string | number | null | undefined) {
+  const last = useRef<string | number | null | undefined>(undefined);
+  useEffect(() => {
+    if (notes && key !== null && key !== undefined && key !== last.current) playNotes(notes);
+    last.current = key;
+    // Only a new key plays: the notes may be a new list on every render.
+  }, [key]);
 }
