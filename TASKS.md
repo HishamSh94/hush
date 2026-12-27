@@ -5,7 +5,8 @@ Legend: [ ] todo, [x] done. Update this file at the end of every session.
 ## Replit sprint, 27 Dec 2026 to 10 Jan 2027 (plan and prompts: docs/replit-sprint/; built on Replit, never in this repo)
 - [ ] Owner: email Team@productfolks.co about the name and the old game ideas
 - [ ] Owner: prompt 1 in Replit (rooms, phones, big screen), then prompt 2 (سؤال سريع)
-- [ ] Claude: checked Jordanian questions with sources for سؤال سريع; the owner checks every dialect word
+- [x] Prompts 1 and 2 done in Replit (28 Dec, Free mode); the eight games' content packed, prompts 3 to 10 written
+- [ ] Owner: prompt 3 in Replit with hush-content.zip, then one game at a time
 - [ ] First game night with 10+ people on 2 Jan; proof ready 8 Jan; submit 10 Jan 11:59 pm; demo 16 Jan
 
 ## Owner to-do (Hisham; tidied 2026-12-17: everything waiting for you, in one list)

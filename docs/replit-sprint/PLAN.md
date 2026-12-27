@@ -4,7 +4,8 @@ Track 3, Build a game. Chosen by the owner on 2026-12-27: eight games, same name
 
 ## Rules we follow
 - Everything is built between 27 Dec and 10 Jan, by Replit, in a new Replit project.
-- No code, questions, sounds or pictures from the hushparty.app project. Only the ideas are old.
+- No code, sounds or pictures from the hushparty.app project. The game ideas and the written content (questions, titles,
+  cards, word data) are ours and are reused (owner, 2026-12-28). Say so openly to the organisers.
 - Never connect Replit to the GitHub project of hushparty.app: its main branch goes straight to the live website.
 - One project, one track. Real numbers only in the proof. No personal data of players.
 
@@ -13,7 +14,7 @@ Track 3, Build a game. Chosen by the owner on 2026-12-27: eight games, same name
 - No accounts and no login.
 - A big screen shows the game, phones are the controllers (QR code or 4-letter code).
 - "Play alone" on one phone: Quick Quiz, Behind the Door and Stopwatch. A judge may open the link alone.
-- Every fact is checked against a source, and the owner checks every dialect word.
+- Same questions and rules as our games. Packed by scripts/replit-content.mjs into hush-content.zip (not in git).
 
 ## The order (each game is finished and published before the next one starts)
 | Dates | What | Jordanian twist |
