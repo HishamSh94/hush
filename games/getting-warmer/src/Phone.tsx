@@ -247,9 +247,10 @@ export function GettingWarmerPhone({ view, privateView, me, isLeader, send, seco
       ) : (
         <>
           {view.lastChance && <p className="gw-hurry">{t.lastChance}</p>}
-          <TextForm key={view.round} onSend={(guess) => say({ guess, round: view.round })} label={t.wordLabel} placeholder={t.wordPlaceholder} button={t.send} wait={wait} max={WORD_MAX} focus />
+          {/* Neighbours need different keys: round 1 and answer 1 must not look the same to React. */}
+          <TextForm key={`box-${view.round}`} onSend={(guess) => say({ guess, round: view.round })} label={t.wordLabel} placeholder={t.wordPlaceholder} button={t.send} wait={wait} max={WORD_MAX} focus />
           <div
-            key={mineNow?.no ?? 0}
+            key={`answer-${mineNow?.no ?? 0}`}
             className={`gw-answer-card sticker ${mineNow ? (mineNow.problem ? 'bad' : `tone-${TONE[level]} good`) : ''}`}
             role="status"
           >

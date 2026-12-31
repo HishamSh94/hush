@@ -2,11 +2,43 @@
 // A phone gets its secret view and the shared view one after the other, so mixes of old and new are drawn too.
 import { createElement, type ComponentType } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { PlayerInfo, RoomLanguage } from '@hush/shared';
 import { LanguageProvider } from '@hush/sdk/language';
 import { playCarelessly } from '../../edge/src/careless.ts';
 import { EDGE_GAMES } from '../../edge/src/games.ts';
+
+// Two neighbours with the same key: React then leaves copies of them on the screen. It happened in Getting Warmer: the
+// typing box of round 1 and the card of answer 1, so a new box opened every second (owner 2026-12-31).
+const { sameKeys, watchKeys } = vi.hoisted(() => {
+  const sameKeys = new Set<string>();
+  const check = (children: unknown) => {
+    if (!Array.isArray(children)) return;
+    const seen = new Set<string>();
+    for (const child of children) {
+      if (Array.isArray(child)) check(child);
+      const key = (child as { key?: string | null } | null)?.key;
+      if (key == null) continue;
+      if (seen.has(key)) sameKeys.add(key);
+      seen.add(key);
+    }
+  };
+  const watchKeys = (runtime: Record<string, unknown>) => {
+    const watched = { ...runtime };
+    for (const name of ['jsx', 'jsxs', 'jsxDEV']) {
+      const make = runtime[name];
+      if (typeof make !== 'function') continue;
+      watched[name] = (type: unknown, props: { children?: unknown }, ...rest: unknown[]) => {
+        check(props?.children);
+        return make(type, props, ...rest);
+      };
+    }
+    return watched;
+  };
+  return { sameKeys, watchKeys };
+});
+vi.mock('react/jsx-dev-runtime', async (original) => watchKeys(await original()));
+vi.mock('react/jsx-runtime', async (original) => watchKeys(await original()));
 
 const SCREENS: Record<string, () => Promise<Record<string, unknown>[]>> = {
   'quick-quiz': () => Promise.all([import('@hush/game-quick-quiz/tv'), import('@hush/game-quick-quiz/phone')]),
@@ -35,6 +67,7 @@ describe('game screens', () => {
     const Tv = find(tv!, 'Tv');
     const Phone = find(phone!, 'Phone');
     let drawn = 0;
+    sameKeys.clear();
     for (let seed = 1; seed <= 12; seed++) {
       let oldView: unknown = null;
       const oldPrivate = new Map<string, unknown>();
@@ -50,6 +83,7 @@ describe('game screens', () => {
             const page = { phase: t.phase(), secondsLeft: 5, players, ...props };
             renderToStaticMarkup(createElement(LanguageProvider, { value: options.language as RoomLanguage }, createElement(Screen, page)));
             drawn++;
+            if (sameKeys.size) throw new Error(`neighbours with the same key: ${[...sameKeys].join(', ')}`);
           } catch (error) {
             throw new Error(`${where}, ${what}: ${(error as Error).stack}`);
           }

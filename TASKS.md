@@ -550,6 +550,8 @@ Owner to check
 - [x] Quick Fix, step 1: the generator, English and Arabic (on the website since 2026-12-24)
 - [x] Quick Fix, step 2: the party lights; a game is now 4 machines in 6 minutes
 - [x] Quick Fix: its own sounds on the TV (swap, bulbs, mistakes, repaired, last 30 seconds, stars, out of time), 2026-12-27
+- [x] Getting Warmer: the typing box no longer opens again every second (owner 2026-12-31; it hit whoever gave the first answer of a game).
+      The screen test now checks all 16 games for this mistake
 - [x] Arabic rooms: only Arab movies, series, music and singers in Quick Quiz and Behind the Door (owner; 2026-12-31). About 35 foreign quiz
       questions and 130 foreign mysteries out; 36 new titles, 15 new singers and 32 new questions in
 - [ ] Owner: read the new Arabic items (Behind the Door ar-bd-716 and up, Quick Quiz ar-mu-102 and up)
