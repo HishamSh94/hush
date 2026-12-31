@@ -17,8 +17,8 @@ export interface TeamResult {
 }
 
 export const TEAM_LABEL = texts<Record<string, string>>(
-  { coral: 'Team Coral', teal: 'Team Teal', 'team-1': 'Team 1', 'team-2': 'Team 2' },
-  { coral: 'الفريق المرجاني', teal: 'الفريق الفيروزي', 'team-1': 'الفريق 1', 'team-2': 'الفريق 2' },
+  { coral: 'Team Coral', teal: 'Team Green', 'team-1': 'Team 1', 'team-2': 'Team 2' },
+  { coral: 'الفريق المرجاني', teal: 'الفريق الأخضر', 'team-1': 'الفريق 1', 'team-2': 'الفريق 2' },
 );
 
 /** The two teams, winner first; null when this game was not played in teams. */

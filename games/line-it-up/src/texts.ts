@@ -5,7 +5,7 @@ import type { AnswerProblem, NameProblem, TeamId, TeamInfo } from './types.ts';
 export const TEXT = texts(
   {
     name: 'Line It Up',
-    team: { coral: 'Team Coral', teal: 'Team Teal' } as Record<TeamId, string>,
+    team: { coral: 'Team Coral', teal: 'Team Green' } as Record<TeamId, string>,
     captain: 'Captain',
     roundOf: (n: number, of: number) => `Round ${n} of ${of}`,
     year: (y: number) => `Numbers from ${y}`,
@@ -86,7 +86,7 @@ export const TEXT = texts(
   },
   {
     name: 'وين مكاني؟',
-    team: { coral: 'الفريق المرجاني', teal: 'الفريق الفيروزي' },
+    team: { coral: 'الفريق المرجاني', teal: 'الفريق الأخضر' },
     captain: 'الكابتن',
     roundOf: (n, of) => `الجولة ${n} من ${of}`,
     year: (y) => `أرقام عام ${y}`,

@@ -39,7 +39,7 @@
     timers on the server, keeps scores, refuses late or invalid inputs, and ends a crashed game instead of the room.
     Screens show countdowns from the server's clock. The leader picks and starts games on their phone;
     after a game, the leader chooses 'Play again' or 'Back to the lobby'. 'Quick Tap' is the test game.
-13. Visual style (2026-12-15): **'Pop Party'** (look B of the mockups). Cream background, dark-purple ink
+13. (Replaced by 45 on 2026-12-31.) Visual style (2026-12-15): **'Pop Party'** (look B of the mockups). Cream background, dark-purple ink
     outlines with hard shadows, four bright tones (coral, teal, yellow, lavender) for answers, seats and
     the room code. One font for English and Arabic: Baloo Bhaijaan 2 (free, SIL Open Font License).
     Lives in packages/theme. The font loads from Google Fonts for now; before launch we bundle the font
@@ -145,6 +145,13 @@
     Name: **Hush Deals**, the same Latin name in Arabic too (not translated; owner 2026-12-22). Money: JOD (دينار),
     play money only. Places, groups and card names: the draft from 2026-12-22 for now (Amman neighbourhoods, Downtown,
     Traffic jam, Speed camera, Coffee break, Wasta and Souq cards, Trips, Floors and a Tower); the owner may rename them later.
+
+45. **Visual style: "Toy box" (owner 2026-12-31, look 3 of the three samples; replaces 13)**: a cobalt-blue page, chunky rounded
+    toys without outlines that stand on a darker edge, the four bright tones, night mode in dark blue. Teal became green, so
+    "Team Teal" is now "Team Green" / الفريق الأخضر (inside the code the team is still called teal). Fonts: Marhey for titles
+    and buttons, Rubik for reading (both free, SIL Open Font License, English and Arabic), served from our own site.
+    A test (packages/theme/src/surfaces.test.ts) checks that every text colour reads well on its background, day and night.
+    The old look is kept: git tag design-pop-party, and the folder E:\Hush\backup-2026-12-31-pop-party on the owner's PC.
 
 ## Open questions
 - None right now.

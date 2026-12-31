@@ -343,7 +343,7 @@ const Field = memo(function Field({ goals }: { goals: GoalView[] }) {
       <polygon points={pts(CORNERS.map((c) => ({ x: c.x + 10, y: c.y + 12 })))} fill="var(--ink)" />
       <polygon points={pts(CORNERS)} fill="var(--butter)" stroke="var(--ink)" strokeWidth={10} strokeLinejoin="round" />
       <circle cx={500} cy={500} r={90} fill="none" stroke="var(--ink-faint)" strokeWidth={5} strokeDasharray="14 12" />
-      <circle cx={500} cy={500} r={10} fill="var(--ink-faint)" />
+      <circle cx={500} cy={500} r={10} fill="var(--on-card-faint)" />
       {[0, 1, 2, 3].map((arm) => {
         const g = byArm.get(arm);
         const open = g && !g.out;

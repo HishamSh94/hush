@@ -4,9 +4,9 @@
 /* ---------- TV ---------- */
 .gr-tv { position: relative; height: 100%; overflow: hidden; padding: 3vh 4vw; }
 .gr-center { display: flex; align-items: center; justify-content: center; }
-.gr-tag { font-size: 2.8vh; padding: 0.3vh 2.2vh; text-transform: none; letter-spacing: 0; background: var(--ink); color: var(--yellow); }
-.gr-how { max-width: 84vw; padding: 4vh 5vh; border-radius: 4vh; background: var(--paper); }
-.gr-how h1 { margin: 2vh 0 1.5vh; font-size: 6vh; line-height: 1.1; }
+.gr-tag { font-size: 2.8vh; padding: 0.3vh 2.2vh; text-transform: none; letter-spacing: 0; background: var(--chip); color: var(--on-card); }
+.gr-how { max-width: 84vw; padding: 4vh 5vh; border-radius: 4vh; background: var(--paper); --text: var(--on-card); --ink-soft: var(--on-card-soft); --ink-faint: var(--on-card-faint); --danger-text: var(--on-card-danger); --edge: var(--paper-edge); color: var(--text); }
+.gr-how h1 { margin: 1.2vh 0 0.8vh; font-size: 6vh; line-height: 1.35; }
 .gr-how ol { margin: 0 0 3vh; padding-inline-start: 4vh; display: grid; gap: 1vh; font-size: 3.2vh; font-weight: 700; }
 .gr-soon { margin: 2.5vh 0 0; font-size: 3vh; font-weight: 700; color: var(--ink-soft); }
 
@@ -21,12 +21,13 @@
 .gr-how .gr-team { flex-direction: row; flex-wrap: wrap; align-items: center; }
 .gr-team-name { margin: 0; font-size: 2.6vh; font-weight: 800; color: var(--ink-soft); }
 .gr-team-name:has(.gr-team-score) { display: flex; align-items: center; justify-content: space-between; gap: 2vh; font-size: 3.4vh; color: var(--text); }
-.gr-team-score { padding: 0 2vh; border-radius: 99px; background: var(--yellow); color: var(--on-tone); border: calc(var(--line) * 0.6) solid var(--ink); font-size: 4.4vh; line-height: 1.3; font-variant-numeric: tabular-nums; animation: gr-pop 0.4s ease-out both; }
+.gr-team-score { padding: 0 2vh; border-radius: 99px; background: var(--yellow); color: var(--on-tone); border: calc(var(--line) * 0.6) solid var(--edge); font-size: 4.4vh; line-height: 1.3; font-variant-numeric: tabular-nums; animation: gr-pop 0.4s ease-out both; --text: var(--on-tone); --ink-soft: var(--on-tone); --ink-faint: var(--on-tone); --danger-text: var(--on-tone); --edge: var(--yellow-edge); }
 .gr-ball-skin { fill: var(--card-face); }
 .gr-vs { margin: 0.4vh 0 0; font-size: 3vh; font-weight: 800; color: var(--ink-soft); text-align: center; }
 .gr-player {
   display: flex; align-items: center; gap: 1.2vh; padding: 1vh 1.8vh; border-radius: 99px;
   background: var(--paper); font-size: 3vh; font-weight: 700; min-width: 0;
+  --text: var(--on-card); --ink-soft: var(--on-card-soft); --ink-faint: var(--on-card-faint); --danger-text: var(--on-card-danger); --edge: var(--paper-edge); color: var(--text);
 }
 .gr-player .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .gr-player.out { opacity: 0.5; }
@@ -35,6 +36,7 @@
 .gr-lives i { width: 1.8vh; height: 1.8vh; border-radius: 50%; border: 0.4vh solid var(--ink); }
 
 .gr-count {
+  color: var(--on-card);
   position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none;
   font-size: 22vh; font-weight: 800; color: var(--text); text-shadow: 0.6vh 0.8vh 0 var(--paper);
   animation: gr-pop 0.9s ease-out both;
@@ -43,9 +45,10 @@
   position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 2vh 5vh; border-radius: 4vh;
   font-size: 9vh; font-weight: 800; white-space: nowrap; max-width: 90vw; overflow: hidden; text-overflow: ellipsis;
   background: var(--yellow); color: var(--on-tone); pointer-events: none;
+  --text: var(--on-tone); --ink-soft: var(--on-tone); --ink-faint: var(--on-tone); --danger-text: var(--on-tone); --edge: var(--yellow-edge);
 }
 .gr-goal { animation: gr-banner-pop 0.5s cubic-bezier(.2, 1.6, .4, 1) both; }
-.gr-win { background: var(--teal); animation: gr-banner-pop 0.6s cubic-bezier(.2, 1.6, .4, 1) both; }
+.gr-win { background: var(--teal); animation: gr-banner-pop 0.6s cubic-bezier(.2, 1.6, .4, 1) both; --text: var(--on-tone); --ink-soft: var(--on-tone); --ink-faint: var(--on-tone); --danger-text: var(--on-tone); --edge: var(--teal-edge); color: var(--text); }
 .gr-kick { fill: none; stroke-width: 10; animation: gr-kick 0.35s ease-out forwards; }
 
 /* transform, not the newer translate/scale properties: TV web views from before 2022 ignore those (the banner then sat off-centre). */
@@ -70,7 +73,7 @@
 
 /* The pad covers the whole screen; the leader's Pause / End game and the pause card float above it. */
 .gr-pad {
-  position: fixed; inset: 0; z-index: 20; background: var(--cream);
+  position: fixed; inset: 0; z-index: 20; background: var(--page);
   display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px;
   padding: max(14px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));
   touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
@@ -78,16 +81,17 @@
 .gr-pad-dirs { display: flex; gap: 14px; height: 100%; max-height: 300px; }
 .gr-pad.axis-y .gr-pad-dirs { flex-direction: column; }
 .gr-dir, .gr-shoot {
-  border: 5px solid var(--ink); box-shadow: 5px 6px 0 var(--ink); color: var(--on-tone); font: inherit; font-weight: 800;
+  border: 5px solid var(--edge); box-shadow: 0 6px 0 var(--edge); color: var(--on-tone); font: inherit; font-weight: 800;
   cursor: pointer; touch-action: none; -webkit-tap-highlight-color: transparent; user-select: none;
 }
-.gr-dir { flex: 1; min-width: 0; border-radius: 28px; background: var(--me, var(--lavender)); font-size: 48px; }
-.gr-dir.held { transform: translate(3px, 4px); box-shadow: 2px 2px 0 var(--ink); filter: brightness(0.92); }
+.gr-dir { flex: 1; min-width: 0; border-radius: 28px; background: var(--me, var(--lavender)); font-size: 48px; --edge: rgba(16, 33, 79, 0.75); }
+.gr-dir.held { transform: translateY(4px); box-shadow: 0 2px 0 var(--edge); filter: brightness(0.92); }
 .gr-shoot {
   justify-self: center; width: min(100%, 300px); aspect-ratio: 1; max-height: 100%; border-radius: 50%;
   background: var(--coral); font-size: 34px;
+  --text: var(--on-tone); --ink-soft: var(--on-tone); --ink-faint: var(--on-tone); --danger-text: var(--on-tone); --edge: var(--coral-edge); color: var(--text);
 }
-.gr-shoot:active:not(:disabled) { transform: translate(3px, 4px) scale(0.97); box-shadow: 2px 2px 0 var(--ink); }
+.gr-shoot:active:not(:disabled) { transform: translateY(4px) scale(0.97); box-shadow: 0 2px 0 var(--edge); }
 .gr-dir:disabled, .gr-shoot:disabled { opacity: 0.35; box-shadow: none; }
 .gr-pad-info { display: flex; flex-direction: column; align-items: center; gap: 10px; max-width: 160px; text-align: center; }
 .gr-pad-lives { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 0; }

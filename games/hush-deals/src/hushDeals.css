@@ -2,22 +2,22 @@
    Colours come from @hush/theme (pop.css) only. The 8 neighbourhoods use the 4 tones twice:
    plain for groups 1-4, striped with ink for groups 5-8. */
 
-.hd-g1 { background: var(--lavender); }
-.hd-g2 { background: var(--teal); }
-.hd-g3 { background: var(--coral); }
-.hd-g4 { background: var(--yellow); }
+.hd-g1 { background: var(--lavender); --text: var(--on-tone); --ink-soft: var(--on-tone); --ink-faint: var(--on-tone); --danger-text: var(--on-tone); --edge: var(--lavender-edge); color: var(--text); }
+.hd-g2 { background: var(--teal); --text: var(--on-tone); --ink-soft: var(--on-tone); --ink-faint: var(--on-tone); --danger-text: var(--on-tone); --edge: var(--teal-edge); color: var(--text); }
+.hd-g3 { background: var(--coral); --text: var(--on-tone); --ink-soft: var(--on-tone); --ink-faint: var(--on-tone); --danger-text: var(--on-tone); --edge: var(--coral-edge); color: var(--text); }
+.hd-g4 { background: var(--yellow); --text: var(--on-tone); --ink-soft: var(--on-tone); --ink-faint: var(--on-tone); --danger-text: var(--on-tone); --edge: var(--yellow-edge); color: var(--text); }
 .hd-g5 { background: repeating-linear-gradient(135deg, var(--lavender) 0 0.7vh, var(--ink) 0.7vh 1vh); }
 .hd-g6 { background: repeating-linear-gradient(135deg, var(--teal) 0 0.7vh, var(--ink) 0.7vh 1vh); }
 .hd-g7 { background: repeating-linear-gradient(135deg, var(--coral) 0 0.7vh, var(--ink) 0.7vh 1vh); }
 .hd-g8 { background: repeating-linear-gradient(135deg, var(--yellow) 0 0.7vh, var(--ink) 0.7vh 1vh); }
 
 /* ---------- How to play ---------- */
-.hd-how { max-width: 88vw; padding: 4vh 5vh; border-radius: 4vh; background: var(--paper); text-align: start; }
+.hd-how { max-width: 88vw; padding: 4vh 5vh; border-radius: 4vh; background: var(--paper); text-align: start; --text: var(--on-card); --ink-soft: var(--on-card-soft); --ink-faint: var(--on-card-faint); --danger-text: var(--on-card-danger); --edge: var(--paper-edge); color: var(--text); }
 .hd-how .tag { font-size: 2.8vh; padding: 0.8vh 2.4vh; }
-.hd-how h1 { margin: 2vh 0 1.5vh; font-size: 6vh; line-height: 1.1; }
+.hd-how h1 { margin: 1.2vh 0 0.8vh; font-size: 6vh; line-height: 1.35; }
 .hd-how ol { margin: 0 0 2vh; padding-inline-start: 4vh; display: grid; gap: 1.2vh; font-size: 3.4vh; font-weight: 700; }
 .hd-how p { margin: 0; font-size: 3.4vh; font-weight: 700; color: var(--ink-soft); }
-.hd-phone-how { padding: 16px 18px; border-radius: 22px; background: var(--paper); text-align: start; }
+.hd-phone-how { padding: 16px 18px; border-radius: 22px; background: var(--paper); text-align: start; --text: var(--on-card); --ink-soft: var(--on-card-soft); --ink-faint: var(--on-card-faint); --danger-text: var(--on-card-danger); --edge: var(--paper-edge); color: var(--text); }
 .hd-phone-how h2 { margin: 0 0 8px; font-size: 20px; }
 .hd-phone-how ol { margin: 0; padding-inline-start: 20px; display: grid; gap: 6px; font-weight: 600; }
 
@@ -37,7 +37,7 @@
   padding: 0.3vh;
   background: var(--ink);
   border-radius: 1.6vh;
-  box-shadow: var(--lift) var(--lift) 0 var(--ink);
+  box-shadow: 0 var(--lift) 0 var(--edge);
 }
 .hd-cell {
   position: relative;
@@ -53,8 +53,9 @@
   gap: 0.25vh;
   padding: 0.4vh 0.5vh;
   text-align: center;
+  --text: var(--on-card); --ink-soft: var(--on-card-soft); --ink-faint: var(--on-card-faint); --danger-text: var(--on-card-danger); --edge: var(--paper-edge);
 }
-.hd-cell.corner { background: var(--butter); }
+.hd-cell.corner { background: var(--butter); --text: var(--on-card); --ink-soft: var(--on-card-soft); --ink-faint: var(--on-card-faint); --danger-text: var(--on-card-danger); --edge: var(--butter-edge); color: var(--text); }
 .hd-cell.bottom { padding-top: 2vh; }
 .hd-cell.top { padding-bottom: 2vh; }
 .hd-cell.left { padding-inline-end: 2.2vh; }
@@ -74,10 +75,10 @@
 .hd-cell.corner .hd-cell-icon { width: 4.4vh; height: 4.4vh; }
 [dir="rtl"] .hd-cell.start .hd-cell-icon { transform: scaleX(-1); }
 .hd-cell-deck { font-size: 2.2vh; font-weight: 800; line-height: 1; width: 3vh; height: 3vh; border-radius: 0.6vh; border: 0.3vh solid var(--ink); display: grid; place-items: center; }
-.hd-cell-deck.wasta { background: var(--lavender); color: var(--on-tone); }
-.hd-cell-deck.souq { background: var(--teal); color: var(--on-tone); }
+.hd-cell-deck.wasta { background: var(--lavender); color: var(--on-tone); --text: var(--on-tone); --ink-soft: var(--on-tone); --ink-faint: var(--on-tone); --danger-text: var(--on-tone); --edge: var(--lavender-edge); }
+.hd-cell-deck.souq { background: var(--teal); color: var(--on-tone); --text: var(--on-tone); --ink-soft: var(--on-tone); --ink-faint: var(--on-tone); --danger-text: var(--on-tone); --edge: var(--teal-edge); }
 .hd-owner { display: flex; align-items: center; gap: 0.3vh; }
-.hd-floor { width: 1.2vh; height: 1.2vh; border-radius: 0.2vh; background: var(--teal); border: 0.2vh solid var(--ink); }
+.hd-floor { width: 1.2vh; height: 1.2vh; border-radius: 0.2vh; background: var(--teal); border: 0.2vh solid var(--ink); --text: var(--on-tone); --ink-soft: var(--on-tone); --ink-faint: var(--on-tone); --danger-text: var(--on-tone); --edge: var(--teal-edge); color: var(--text); }
 .hd-tower { font-size: 2vh; line-height: 1; color: var(--coral); -webkit-text-stroke: 0.15vh var(--ink); }
 .hd-loan { font-size: 1.3vh; font-weight: 800; text-transform: uppercase; color: var(--ink-soft); }
 /* Seat number in the seat colour (players may share a face, never a seat). */
@@ -113,8 +114,8 @@
   padding-block: 0.2vh;
   padding-inline: 0.2vh 0.9vh;
   border-radius: 99px;
-  border: 0.3vh solid var(--ink);
-  box-shadow: 0.35vh 0.35vh 0 var(--ink);
+  border: 0.3vh solid var(--edge);
+  box-shadow: 0 0.35vh 0 var(--edge);
   font-size: 1.8vh;
   font-weight: 800;
   line-height: 1;
@@ -131,7 +132,7 @@
   position: relative;
   grid-row: 2 / 11;
   grid-column: 2 / 11;
-  background: var(--cream);
+  background: var(--page);
   display: flex;
   flex-direction: column;
   gap: 1.4vh;
@@ -145,9 +146,9 @@
 .hd-clock { flex-shrink: 0; font-size: 2vh; padding: 0.4vh 1.4vh; }
 .hd-players { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 1vh; justify-content: center; }
 .hd-player { display: flex; align-items: center; gap: 1vh; padding: 0.7vh 1.2vh; border-radius: 1.8vh; min-width: 0; max-width: 24vw; }
-.hd-player.turn { background: var(--butter); outline: 0.45vh solid var(--ink); outline-offset: 0.25vh; }
-.hd-player.won { background: var(--yellow); color: var(--on-tone); }
-.hd-player.out { background: var(--mist); color: var(--ink-faint); box-shadow: none; }
+.hd-player.turn { background: var(--butter); outline: 0.45vh solid var(--ink); outline-offset: 0.25vh; --text: var(--on-card); --ink-soft: var(--on-card-soft); --ink-faint: var(--on-card-faint); --danger-text: var(--on-card-danger); --edge: var(--butter-edge); color: var(--text); }
+.hd-player.won { background: var(--yellow); color: var(--on-tone); --text: var(--on-tone); --ink-soft: var(--on-tone); --ink-faint: var(--on-tone); --danger-text: var(--on-tone); --edge: var(--yellow-edge); }
+.hd-player.out { background: var(--mist); color: var(--ink-faint); box-shadow: none; --text: var(--on-card); --ink-soft: var(--on-card-soft); --ink-faint: var(--on-card-faint); --danger-text: var(--on-card-danger); --edge: var(--mist-edge); }
 .hd-player.away { opacity: 0.7; }
 .hd-player-face { position: relative; display: inline-flex; flex-shrink: 0; }
 .hd-player-text { min-width: 0; display: flex; flex-direction: column; line-height: 1.15; text-align: start; }
@@ -174,7 +175,8 @@
   background: var(--paper);
   border: var(--line) solid var(--ink);
   border-radius: 1.8vh;
-  box-shadow: 0.6vh 0.6vh 0 var(--ink);
+  box-shadow: 0 0.6vh 0 var(--edge);
+  --text: var(--on-card); --ink-soft: var(--on-card-soft); --ink-faint: var(--on-card-faint); --danger-text: var(--on-card-danger); --edge: var(--paper-edge); color: var(--text);
 }
 .hd-die .pip { width: 1.8vh; height: 1.8vh; border-radius: 50%; background: var(--ink); }
 /* A new roll swaps spin-0 / spin-1, which restarts the tumble (two names for the same motion). */
@@ -182,7 +184,7 @@
 .hd-dice.spin-1 .hd-die:first-child { animation: hd-tumble-b 1s cubic-bezier(0.2, 0.7, 0.3, 1) both; }
 .hd-dice.spin-0 .hd-die:last-child { animation: hd-tumble-c 1s cubic-bezier(0.2, 0.7, 0.3, 1) both; }
 .hd-dice.spin-1 .hd-die:last-child { animation: hd-tumble-d 1s cubic-bezier(0.2, 0.7, 0.3, 1) both; }
-.hd-dice:not(.rolling) .hd-die { box-shadow: 0.6vh 0.6vh 0 var(--ink), 0 0 0 0.6vh var(--yellow); }
+.hd-dice:not(.rolling) .hd-die { box-shadow: 0 0.6vh 0 var(--edge), 0 0 0 0.6vh var(--yellow); }
 .hd-auction, .hd-trade, .hd-card { border-radius: 2.4vh; padding: 2vh 3vh; max-width: 64vh; }
 .hd-auction { display: flex; flex-direction: column; gap: 0.6vh; }
 .hd-auction-place { font-size: 3.6vh; font-weight: 800; }
@@ -193,26 +195,26 @@
 .hd-card { display: flex; flex-direction: column; gap: 0.8vh; min-width: 40vh; }
 .hd-card.flip-0 { animation: hd-flip-a 0.45s ease-out; }
 .hd-card.flip-1 { animation: hd-flip-b 0.45s ease-out; }
-.hd-card.wasta { background: var(--lavender); color: var(--on-tone); }
-.hd-card.souq { background: var(--teal); color: var(--on-tone); }
+.hd-card.wasta { background: var(--lavender); color: var(--on-tone); --text: var(--on-tone); --ink-soft: var(--on-tone); --ink-faint: var(--on-tone); --danger-text: var(--on-tone); --edge: var(--lavender-edge); }
+.hd-card.souq { background: var(--teal); color: var(--on-tone); --text: var(--on-tone); --ink-soft: var(--on-tone); --ink-faint: var(--on-tone); --danger-text: var(--on-tone); --edge: var(--teal-edge); }
 .hd-card-deck { font-size: 2.2vh; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; }
 .hd-card-text { font-size: 3.2vh; font-weight: 800; line-height: 1.25; }
 /* This turn's news: the newest in big letters, stays until the turn ends. */
 .hd-news { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 0.9vh; }
 .hd-news li { padding: 1vh 2.4vh; border-radius: 1.8vh; font-size: 2.2vh; font-weight: 800; color: var(--ink-soft); }
-.hd-news li:first-child { background: var(--butter); color: var(--text); font-size: 3vh; padding: 1.4vh 3vh; animation: hd-pop 0.35s ease-out; }
-.hd-win { margin: 0; padding: 2vh 4vh; border-radius: 3vh; font-size: 6vh; font-weight: 800; background: var(--yellow); color: var(--on-tone); }
-.hd-title { margin: 0; font-size: 6vh; line-height: 1; transform: rotate(-3deg); }
+.hd-news li:first-child { background: var(--butter); color: var(--text); font-size: 3vh; padding: 1.4vh 3vh; animation: hd-pop 0.35s ease-out; --text: var(--on-card); --ink-soft: var(--on-card-soft); --ink-faint: var(--on-card-faint); --danger-text: var(--on-card-danger); --edge: var(--butter-edge); }
+.hd-win { margin: 0; padding: 2vh 4vh; border-radius: 3vh; font-size: 6vh; font-weight: 800; background: var(--yellow); color: var(--on-tone); --text: var(--on-tone); --ink-soft: var(--on-tone); --ink-faint: var(--on-tone); --danger-text: var(--on-tone); --edge: var(--yellow-edge); }
+.hd-title { margin: 0; font-size: 6vh; line-height: 1.35; transform: rotate(-3deg); }
 
 /* The two card piles. */
 .hd-decks { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5vh; }
 .hd-pile { position: relative; width: min(100%, 19vh); aspect-ratio: 3 / 2; }
-.hd-pile-card { position: absolute; inset: 0; border-radius: 1.4vh; border: 0.35vh solid var(--ink); background: var(--paper); }
+.hd-pile-card { position: absolute; inset: 0; border-radius: 1.4vh; border: 0.35vh solid var(--edge); background: var(--paper); --text: var(--on-card); --ink-soft: var(--on-card-soft); --ink-faint: var(--on-card-faint); --danger-text: var(--on-card-danger); --edge: var(--paper-edge); color: var(--text); }
 .hd-pile-card:nth-child(1) { translate: 1.2vh 1.2vh; }
 .hd-pile-card:nth-child(2) { translate: 0.6vh 0.6vh; }
 .hd-pile-card.top { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.4vh; color: var(--on-tone); transition: transform 0.3s; }
-.hd-pile.wasta .hd-pile-card { background: var(--lavender); }
-.hd-pile.souq .hd-pile-card { background: var(--teal); }
+.hd-pile.wasta .hd-pile-card { background: var(--lavender); --text: var(--on-tone); --ink-soft: var(--on-tone); --ink-faint: var(--on-tone); --danger-text: var(--on-tone); --edge: var(--lavender-edge); color: var(--text); }
+.hd-pile.souq .hd-pile-card { background: var(--teal); --text: var(--on-tone); --ink-soft: var(--on-tone); --ink-faint: var(--on-tone); --danger-text: var(--on-tone); --edge: var(--teal-edge); color: var(--text); }
 .hd-pile .hd-pile-card:not(.top) { filter: brightness(0.85); }
 .hd-pile { rotate: -4deg; }
 .hd-pile.souq { rotate: 4deg; }
@@ -244,7 +246,7 @@
 .hd-log li:first-child { font-weight: 800; }
 .hd-log li:not(:first-child) { color: var(--ink-soft); }
 .hd-log-dot { width: 1.4vh; height: 1.4vh; margin-top: 0.25vh; border-radius: 50%; border: 0.2vh solid var(--ink); flex-shrink: 0; }
-.hd-log-dot.none { background: var(--mist); }
+.hd-log-dot.none { background: var(--mist); --text: var(--on-card); --ink-soft: var(--on-card-soft); --ink-faint: var(--on-card-faint); --danger-text: var(--on-card-danger); --edge: var(--mist-edge); color: var(--text); }
 
 @keyframes hd-here { from { outline-color: var(--coral); } to { outline-color: var(--yellow); } }
 @keyframes hd-bounce { from { transform: translateY(0) scale(1.08); } to { transform: translateY(-0.7vh) scale(1.08); } }
@@ -284,34 +286,34 @@
 .hd-small { font-size: 14px; }
 /* You: seat colour, face, name, where you stand, money. */
 .hd-me { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 18px; text-align: start; }
-.hd-me-face { display: inline-flex; padding: 2px; border-radius: 50%; background: var(--paper); border: 2px solid var(--ink); flex-shrink: 0; }
+.hd-me-face { display: inline-flex; padding: 2px; border-radius: 50%; background: var(--paper); border: 2px solid var(--edge); flex-shrink: 0; --text: var(--on-card); --ink-soft: var(--on-card-soft); --ink-faint: var(--on-card-faint); --danger-text: var(--on-card-danger); --edge: var(--paper-edge); color: var(--text); }
 .hd-me-text { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.15; }
 .hd-me-name { font-size: 18px; font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .hd-me-where { font-size: 13px; font-weight: 700; opacity: 0.85; }
 .hd-me-cash { font-size: 26px; font-weight: 800; white-space: nowrap; }
 /* Whose turn. */
-.hd-banner { margin: 0; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 8px 12px; border-radius: 14px; font-size: 17px; font-weight: 800; color: var(--ink-soft); background: var(--mist); }
-.hd-banner.mine { background: var(--yellow); color: var(--on-tone); font-size: 22px; border: var(--line) solid var(--ink); }
-.hd-banner-time { font-size: 14px; padding: 2px 8px; border-radius: 99px; background: var(--paper); color: var(--text); border: 2px solid var(--ink); }
+.hd-banner { margin: 0; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 8px 12px; border-radius: 14px; font-size: 17px; font-weight: 800; color: var(--ink-soft); background: var(--mist); --text: var(--on-card); --ink-soft: var(--on-card-soft); --ink-faint: var(--on-card-faint); --danger-text: var(--on-card-danger); --edge: var(--mist-edge); }
+.hd-banner.mine { background: var(--yellow); color: var(--on-tone); font-size: 22px; border: var(--line) solid var(--edge); --text: var(--on-tone); --ink-soft: var(--on-tone); --ink-faint: var(--on-tone); --danger-text: var(--on-tone); --edge: var(--yellow-edge); }
+.hd-banner-time { font-size: 14px; padding: 2px 8px; border-radius: 99px; background: var(--paper); color: var(--text); border: 2px solid var(--edge); --text: var(--on-card); --ink-soft: var(--on-card-soft); --ink-faint: var(--on-card-faint); --danger-text: var(--on-card-danger); --edge: var(--paper-edge); }
 .hd-dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--ink); }
 /* Tabs. */
-.hd-tabs { display: flex; padding: 4px; gap: 4px; border-radius: 16px; background: var(--mist); }
+.hd-tabs { display: flex; padding: 4px; gap: 4px; border-radius: 16px; background: var(--mist); --text: var(--on-card); --ink-soft: var(--on-card-soft); --ink-faint: var(--on-card-faint); --danger-text: var(--on-card-danger); --edge: var(--mist-edge); color: var(--text); }
 .hd-tab { flex: 1; min-height: 46px; border: 0; border-radius: 12px; background: transparent; color: var(--ink-soft); font: inherit; font-size: 15px; font-weight: 800; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 5px; cursor: pointer; }
-.hd-tab.on { background: var(--paper); color: var(--text); box-shadow: 0 0 0 2px var(--ink); }
-.hd-count { min-width: 22px; height: 22px; padding: 0 6px; border-radius: 99px; background: var(--coral); color: var(--on-tone); font-size: 13px; display: inline-grid; place-items: center; }
+.hd-tab.on { background: var(--paper); color: var(--text); box-shadow: 0 0 0 2px var(--ink); --text: var(--on-card); --ink-soft: var(--on-card-soft); --ink-faint: var(--on-card-faint); --danger-text: var(--on-card-danger); --edge: var(--paper-edge); }
+.hd-count { min-width: 22px; height: 22px; padding: 0 6px; border-radius: 99px; background: var(--coral); color: var(--on-tone); font-size: 13px; display: inline-grid; place-items: center; --text: var(--on-tone); --ink-soft: var(--on-tone); --ink-faint: var(--on-tone); --danger-text: var(--on-tone); --edge: var(--coral-edge); }
 .hd-actions { display: grid; gap: 10px; }
 .hd-main-btn { font-size: 20px; min-height: 60px; }
 .hd-row { display: flex; gap: 10px; }
 .hd-row > * { flex: 1; }
 .hd-row > .button { font-size: 16px; padding-inline: 8px; white-space: nowrap; }
 /* The big Roll button. */
-.hd-roll { justify-self: center; width: 180px; height: 180px; border-radius: 50%; border: var(--line) solid var(--ink); background: var(--coral); color: var(--on-tone); box-shadow: var(--lift) var(--lift) 0 var(--ink); font: inherit; font-size: 26px; font-weight: 800; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; cursor: pointer; animation: hd-breathe 1.2s ease-in-out infinite alternate; }
+.hd-roll { justify-self: center; width: 180px; height: 180px; border-radius: 50%; border: var(--line) solid var(--edge); background: var(--coral); color: var(--on-tone); box-shadow: 0 var(--lift) 0 var(--edge); font: inherit; font-size: 26px; font-weight: 800; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; cursor: pointer; animation: hd-breathe 1.2s ease-in-out infinite alternate; --text: var(--on-tone); --ink-soft: var(--on-tone); --ink-faint: var(--on-tone); --danger-text: var(--on-tone); --edge: var(--coral-edge); }
 .hd-roll:active { transform: translate(var(--lift), var(--lift)); box-shadow: none; }
 /* A place, trip or bill as a card. */
 .hd-deedcard { border-radius: 18px; overflow: hidden; text-align: start; }
 .hd-deedcard-head { padding: 8px 12px; border-bottom: var(--line) solid var(--ink); display: flex; flex-direction: column; align-items: center; text-align: center; }
-.hd-deedcard-kind { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; padding: 1px 8px; border-radius: 99px; background: var(--paper); color: var(--text); }
-.hd-deedcard-name { margin-top: 3px; font-size: 21px; font-weight: 800; padding: 0 8px; border-radius: 8px; background: var(--paper); color: var(--text); }
+.hd-deedcard-kind { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; padding: 1px 8px; border-radius: 99px; background: var(--paper); color: var(--text); --text: var(--on-card); --ink-soft: var(--on-card-soft); --ink-faint: var(--on-card-faint); --danger-text: var(--on-card-danger); --edge: var(--paper-edge); }
+.hd-deedcard-name { margin-top: 3px; font-size: 21px; font-weight: 800; padding: 0 8px; border-radius: 8px; background: var(--paper); color: var(--text); --text: var(--on-card); --ink-soft: var(--on-card-soft); --ink-faint: var(--on-card-faint); --danger-text: var(--on-card-danger); --edge: var(--paper-edge); }
 .hd-deedcard-price { display: flex; justify-content: space-between; align-items: baseline; padding: 6px 12px 2px; font-size: 15px; font-weight: 700; }
 .hd-deedcard-price strong { font-size: 22px; }
 .hd-deedcard-rows { margin: 0; padding: 0 12px 4px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 14px; }
@@ -321,18 +323,18 @@
 .hd-deedcard-owner { margin: 0; padding: 4px 12px 8px; font-size: 14px; font-weight: 800; text-align: center; }
 /* The Wasta or Souq card you drew. */
 .hd-drawn { display: flex; flex-direction: column; gap: 8px; padding: 18px; border-radius: 18px; animation: hd-flip-a 0.45s ease-out; }
-.hd-drawn.wasta { background: var(--lavender); color: var(--on-tone); }
-.hd-drawn.souq { background: var(--teal); color: var(--on-tone); }
+.hd-drawn.wasta { background: var(--lavender); color: var(--on-tone); --text: var(--on-tone); --ink-soft: var(--on-tone); --ink-faint: var(--on-tone); --danger-text: var(--on-tone); --edge: var(--lavender-edge); }
+.hd-drawn.souq { background: var(--teal); color: var(--on-tone); --text: var(--on-tone); --ink-soft: var(--on-tone); --ink-faint: var(--on-tone); --danger-text: var(--on-tone); --edge: var(--teal-edge); }
 .hd-drawn-deck { font-size: 14px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; }
 .hd-drawn-text { font-size: 21px; font-weight: 800; line-height: 1.3; }
-.hd-tile { margin: 0; padding: 18px; border-radius: 18px; background: var(--butter); font-size: 22px; font-weight: 800; }
-.hd-owe { margin: 0; padding: 14px; border-radius: 16px; background: var(--butter); font-size: 20px; font-weight: 800; }
+.hd-tile { margin: 0; padding: 18px; border-radius: 18px; background: var(--butter); font-size: 22px; font-weight: 800; --text: var(--on-card); --ink-soft: var(--on-card-soft); --ink-faint: var(--on-card-faint); --danger-text: var(--on-card-danger); --edge: var(--butter-edge); color: var(--text); }
+.hd-owe { margin: 0; padding: 14px; border-radius: 16px; background: var(--butter); font-size: 20px; font-weight: 800; --text: var(--on-card); --ink-soft: var(--on-card-soft); --ink-faint: var(--on-card-faint); --danger-text: var(--on-card-danger); --edge: var(--butter-edge); color: var(--text); }
 .hd-mynews { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-.hd-mynews li { padding: 8px 12px; border-radius: 12px; background: var(--mist); font-size: 15px; font-weight: 800; }
-.hd-mynews li:first-child { background: var(--butter); }
+.hd-mynews li { padding: 8px 12px; border-radius: 12px; background: var(--mist); font-size: 15px; font-weight: 800; --text: var(--on-card); --ink-soft: var(--on-card-soft); --ink-faint: var(--on-card-faint); --danger-text: var(--on-card-danger); --edge: var(--mist-edge); color: var(--text); }
+.hd-mynews li:first-child { background: var(--butter); --text: var(--on-card); --ink-soft: var(--on-card-soft); --ink-faint: var(--on-card-faint); --danger-text: var(--on-card-danger); --edge: var(--butter-edge); color: var(--text); }
 /* Auction. */
 .hd-bidline { margin: 0; font-size: 18px; font-weight: 800; color: var(--ink-soft); }
-.hd-bidline.lead { color: var(--text); background: var(--yellow); padding: 8px; border-radius: 12px; }
+.hd-bidline.lead { color: var(--text); background: var(--yellow); padding: 8px; border-radius: 12px; --text: var(--on-tone); --ink-soft: var(--on-tone); --ink-faint: var(--on-tone); --danger-text: var(--on-tone); --edge: var(--yellow-edge); }
 .hd-bids { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 .hd-bids button { min-height: 60px; font-size: 20px; }
 /* Trade offer. */
@@ -342,9 +344,9 @@
 /* My places. */
 .hd-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; text-align: start; }
 .hd-place { border-radius: 14px; overflow: hidden; }
-.hd-place.open { background: var(--butter); }
+.hd-place.open { background: var(--butter); --text: var(--on-card); --ink-soft: var(--on-card-soft); --ink-faint: var(--on-card-faint); --danger-text: var(--on-card-danger); --edge: var(--butter-edge); color: var(--text); }
 .hd-place-row { width: 100%; display: flex; align-items: center; gap: 10px; padding: 12px; border: 0; background: transparent; color: inherit; font: inherit; text-align: start; cursor: pointer; min-height: 56px; }
-.hd-place-more { width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--ink); display: grid; place-items: center; font-size: 20px; font-weight: 800; flex-shrink: 0; background: var(--paper); }
+.hd-place-more { width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--edge); display: grid; place-items: center; font-size: 20px; font-weight: 800; flex-shrink: 0; background: var(--paper); --text: var(--on-card); --ink-soft: var(--on-card-soft); --ink-faint: var(--on-card-faint); --danger-text: var(--on-card-danger); --edge: var(--paper-edge); color: var(--text); }
 .hd-place-actions { display: grid; gap: 8px; padding: 0 12px 12px; }
 .hd-item-dot { width: 16px; align-self: stretch; border-radius: 6px; border: 2px solid var(--ink); flex-shrink: 0; min-height: 32px; }
 .hd-item-text { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.15; }
@@ -354,8 +356,8 @@
 .hd-deal section { display: grid; gap: 8px; text-align: start; }
 .hd-deal h2 { margin: 0; font-size: 16px; font-weight: 800; }
 .hd-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.hd-chip { min-height: 44px; display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 99px; border: 2px solid var(--ink); background: var(--paper); color: var(--text); font: inherit; font-size: 15px; font-weight: 800; cursor: pointer; }
-.hd-chip.on { background: var(--yellow); color: var(--on-tone); box-shadow: 3px 3px 0 var(--ink); }
+.hd-chip { min-height: 44px; display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 99px; border: 2px solid var(--edge); background: var(--paper); color: var(--text); font: inherit; font-size: 15px; font-weight: 800; cursor: pointer; --text: var(--on-card); --ink-soft: var(--on-card-soft); --ink-faint: var(--on-card-faint); --danger-text: var(--on-card-danger); --edge: var(--paper-edge); }
+.hd-chip.on { background: var(--yellow); color: var(--on-tone); box-shadow: 0 3px 0 var(--edge); --text: var(--on-tone); --ink-soft: var(--on-tone); --ink-faint: var(--on-tone); --danger-text: var(--on-tone); --edge: var(--yellow-edge); }
 .hd-chip-dot { width: 12px; height: 12px; border-radius: 4px; border: 2px solid var(--ink); }
 .hd-stepper { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 16px; font-weight: 800; }
 .hd-stepper button { min-width: 56px; font-size: 22px; }

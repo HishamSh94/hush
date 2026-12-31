@@ -237,7 +237,7 @@ function Board({ view, avatarOf }: { view: PlayView; avatarOf: (id: string) => s
       <svg className="jk-board" viewBox={`0 0 ${SIZE} ${SIZE}`} role="img" aria-label={t.board}>
         <polygon points={pts(OCTAGON)} fill="var(--ink)" transform="translate(10 12)" strokeLinejoin="round" />
         <polygon points={pts(OCTAGON)} fill="var(--butter)" stroke="var(--ink)" strokeWidth={8} strokeLinejoin="round" />
-        <polygon points={pts(TRAY)} fill="var(--cream)" stroke="var(--ink)" strokeWidth={6} strokeLinejoin="round" />
+        <polygon points={pts(TRAY)} fill="var(--mist)" stroke="var(--ink)" strokeWidth={6} strokeLinejoin="round" />
 
         {[0, 1, 2, 3].map((arm) => {
           const owner = seatByArm.get(arm);
@@ -263,7 +263,7 @@ function Board({ view, avatarOf }: { view: PlayView; avatarOf: (id: string) => s
           if (baseArm !== undefined)
             return (
               <g key={i} opacity={owner ? 1 : 0.45}>
-                <circle cx={x} cy={y} r={23} fill="var(--cream)" stroke="var(--ink)" strokeWidth={5} />
+                <circle cx={x} cy={y} r={23} fill="var(--mist)" stroke="var(--ink)" strokeWidth={5} />
                 <circle cx={x} cy={y} r={14} fill="none" stroke="var(--ink-soft)" strokeWidth={3} />
               </g>
             );

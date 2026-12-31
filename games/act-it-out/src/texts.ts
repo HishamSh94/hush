@@ -8,7 +8,7 @@ export const KIND_ICON: Record<Kind, string> = { movie: '🎬', series: '📺', 
 export const TEXT = texts(
   {
     name: 'Act It Out',
-    team: { coral: 'Team Coral', teal: 'Team Teal' } as Record<TeamId, string>,
+    team: { coral: 'Team Coral', teal: 'Team Green' } as Record<TeamId, string>,
     kind: { movie: 'Movie', series: 'Series', song: 'Song' } as Record<Kind, string>,
     twist: {
       oneHand: 'Use only one hand',
@@ -82,7 +82,7 @@ export const TEXT = texts(
   },
   {
     name: 'مثّلها',
-    team: { coral: 'الفريق المرجاني', teal: 'الفريق الفيروزي' },
+    team: { coral: 'الفريق المرجاني', teal: 'الفريق الأخضر' },
     kind: { movie: 'فيلم', series: 'مسلسل', song: 'أغنية' },
     twist: {
       oneHand: 'استخدم يدًا واحدة فقط',

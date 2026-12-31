@@ -5,7 +5,7 @@ import type { TeamId, TeamInfo } from './types.ts';
 export const TEXT = texts(
   {
     name: 'Letter Grab',
-    team: { coral: 'Team Coral', teal: 'Team Teal' } as Record<TeamId, string>,
+    team: { coral: 'Team Coral', teal: 'Team Green' } as Record<TeamId, string>,
     // Teams and how to play
     choosing: 'The party leader is choosing the teams',
     need: 'At least 1 player in each team',
@@ -56,7 +56,7 @@ export const TEXT = texts(
   },
   {
     name: 'اخطف الحرف',
-    team: { coral: 'الفريق المرجاني', teal: 'الفريق الفيروزي' },
+    team: { coral: 'الفريق المرجاني', teal: 'الفريق الأخضر' },
     choosing: 'قائد الحفلة يختار الفريقين',
     need: 'لاعب واحد على الأقل في كل فريق',
     pickTeams: 'اختر الفريقين',

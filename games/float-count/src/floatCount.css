@@ -6,13 +6,13 @@
 .fc-center { justify-content: center; align-items: center; }
 .fc-bar { display: flex; justify-content: space-between; align-items: center; gap: 2vh; }
 .fc-tag { font-size: 2.8vh; padding: 0.3vh 2.2vh; text-transform: none; letter-spacing: 0; }
-.fc-level-2 { background: var(--yellow); color: var(--on-tone); }
-.fc-level-3 { background: var(--coral); color: var(--on-tone); }
-.fc-title { margin: 0; font-size: 5.6vh; line-height: 1.15; display: flex; flex-wrap: wrap; gap: 0 3vh; align-items: baseline; }
+.fc-level-2 { background: var(--yellow); color: var(--on-tone); --text: var(--on-tone); --ink-soft: var(--on-tone); --ink-faint: var(--on-tone); --danger-text: var(--on-tone); --edge: var(--yellow-edge); }
+.fc-level-3 { background: var(--coral); color: var(--on-tone); --text: var(--on-tone); --ink-soft: var(--on-tone); --ink-faint: var(--on-tone); --danger-text: var(--on-tone); --edge: var(--coral-edge); }
+.fc-title { margin: 0; font-size: 5.6vh; line-height: 1.35; display: flex; flex-wrap: wrap; gap: 0 3vh; align-items: baseline; }
 .fc-perfects { font-size: 3.6vh; color: var(--ink-soft); }
 
 .fc-how { max-width: 84vw; padding: 4vh 5vh; border-radius: 4vh; }
-.fc-how h1 { margin: 2vh 0 1.5vh; font-size: 6vh; line-height: 1.1; }
+.fc-how h1 { margin: 1.2vh 0 0.8vh; font-size: 6vh; line-height: 1.35; }
 .fc-how ul { margin: 0; padding-inline-start: 4vh; display: grid; gap: 1vh; font-size: 3.4vh; font-weight: 700; }
 .fc-soon { margin: 2.5vh 0 0; font-size: 3vh; font-weight: 700; color: var(--ink-soft); }
 
@@ -30,16 +30,16 @@
 .fc-flyer svg.fc-fake { position: absolute; inset: 0; }
 .fc-fake path { fill: none; stroke-linecap: round; stroke: var(--card-ink); stroke-width: 20; }
 .fc-fake path + path { stroke: var(--danger); stroke-width: 11; }
-.fc-gold { position: absolute; inset-inline-end: -3vh; bottom: -1vh; padding: 0 1.4vh; border: 0.5vh solid var(--card-ink); border-radius: 3vh; background: var(--yellow); color: var(--on-tone); font-size: 6vh; line-height: 1.2; font-weight: 800; }
+.fc-gold { position: absolute; inset-inline-end: -3vh; bottom: -1vh; padding: 0 1.4vh; border: 0.5vh solid var(--card-ink); border-radius: 3vh; background: var(--yellow); color: var(--on-tone); font-size: 6vh; line-height: 1.2; font-weight: 800; --text: var(--on-tone); --ink-soft: var(--on-tone); --ink-faint: var(--on-tone); --danger-text: var(--on-tone); --edge: var(--yellow-edge); }
 
 /* Surprises. The colours are the same in day and night. */
 .fc-sky .fc-bar { position: relative; z-index: 3; }
-.fc-banner { position: absolute; z-index: 4; inset: 0; margin: auto; width: fit-content; height: fit-content; padding: 3vh 7vh; border-radius: 5vh; background: var(--yellow); color: var(--on-tone); font-size: 11vh; line-height: 1.2; }
+.fc-banner { position: absolute; z-index: 4; inset: 0; margin: auto; width: fit-content; height: fit-content; padding: 3vh 7vh; border-radius: 5vh; background: var(--yellow); color: var(--on-tone); font-size: 11vh; line-height: 1.2; --text: var(--on-tone); --ink-soft: var(--on-tone); --ink-faint: var(--on-tone); --danger-text: var(--on-tone); --edge: var(--yellow-edge); }
 .is-dark { background: var(--card-ink); }
 .is-dark .fc-flyer > svg:not(.fc-fake) { filter: brightness(0) invert(1); }
 .fc-clouds { position: absolute; z-index: 2; inset-inline: 0; bottom: 0; width: 100%; height: 54vh; }
 .fc-clouds path { fill: var(--card-face); stroke: var(--card-ink); stroke-width: 0.6vh; vector-effect: non-scaling-stroke; }
-.fc-switch { background: var(--yellow); }
+.fc-switch { background: var(--yellow); --text: var(--on-tone); --ink-soft: var(--on-tone); --ink-faint: var(--on-tone); --danger-text: var(--on-tone); --edge: var(--yellow-edge); color: var(--text); }
 .fc-switch .fc-title, .fc-switch .fc-perfects { color: var(--on-tone); }
 .fc-step { font-size: 8vh; line-height: 1; font-variant-numeric: tabular-nums; }
 .fc-row.stopped { opacity: 0.75; }
@@ -47,7 +47,7 @@
 .fc-results { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.8vh 2.4vh; }
 .fc-results.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .fc-row { display: grid; grid-template-columns: 8vh minmax(0, 1fr) auto auto 17vh; align-items: center; gap: 2vh; padding: 1vh 2.4vh; border-radius: 3vh; font-size: 3.4vh; font-weight: 700; }
-.fc-row.perfect { background: var(--yellow); color: var(--on-tone); }
+.fc-row.perfect { background: var(--yellow); color: var(--on-tone); --text: var(--on-tone); --ink-soft: var(--on-tone); --ink-faint: var(--on-tone); --danger-text: var(--on-tone); --edge: var(--yellow-edge); }
 .fc-row-picture { width: 8vh; height: 8vh; }
 .fc-number { display: grid; justify-items: center; font-size: 4vh; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
 .fc-number small { font-size: 2.2vh; font-weight: 700; }
@@ -94,7 +94,7 @@
   transition: transform 50ms;
 }
 .fc-tap:active { transform: scale(0.97); }
-.fc-tap:focus-visible { outline: 4px solid var(--ink); outline-offset: 4px; }
+.fc-tap:focus-visible { outline: 4px solid var(--yellow); outline-offset: 4px; }
 .fc-tap-picture { width: min(56vw, 30vh); height: min(56vw, 30vh); pointer-events: none; }
 .fc-tap-count { font-size: 64px; line-height: 1.05; font-variant-numeric: tabular-nums; animation: fc-pop 140ms ease-out; }
 .fc-tap-word { font-size: 24px; }

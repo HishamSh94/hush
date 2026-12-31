@@ -1,73 +1,117 @@
-/* The font, served from our own site (not Google): Arabic + Latin letters, three weights.
-   Each file only downloads when the page uses those letters. Font licence: SIL OFL 1.1 (free, commercial use OK). */
-@import '@fontsource/baloo-bhaijaan-2/500.css';
-@import '@fontsource/baloo-bhaijaan-2/700.css';
-@import '@fontsource/baloo-bhaijaan-2/800.css';
+/* The fonts, served from our own site (not Google): Arabic + Latin letters.
+   Rubik for reading, Marhey for names and titles. Each file only downloads when the page uses those letters.
+   Font licences: SIL OFL 1.1 (free, commercial use OK). */
+@import '@fontsource/rubik/500.css';
+@import '@fontsource/rubik/700.css';
+@import '@fontsource/rubik/800.css';
+@import '@fontsource/marhey/700.css';
 
-/* "Pop Party": the Hush Party look, shared by the TV, the phone and every game.
-   Cream paper, dark ink outlines, hard (unblurred) shadows and four bright tones.
-   Every colour text sits on has at least 4.5:1 contrast with the ink.
-   Text colours: --text (or --ink-soft, --ink-faint, --danger-text) on the page and cards, --on-tone on
-   the four tones. Never --ink for text: at night --ink is the near-black of the outlines.
+/* "Toy box": the Hush Party look, shared by the TV, the phone and every game (owner's choice, 2026-12-31;
+   the look before it is saved in git as the tag design-pop-party).
+   A cobalt table with chunky toys on it: rounded shapes without outlines, each standing on a darker edge.
 
-   Sizes: each app sets --line (outline width) and --lift (shadow offset) for its screen,
+   Three kinds of ground, each with its own text colours:
+   - the page (blue): --text, --ink-soft, --ink-faint and --danger-text are light;
+   - a card (--paper, --butter, --mist): the same names turn dark (at night: light);
+   - a tone (--coral, --teal, --yellow, --lavender): text is always --on-tone.
+   So a rule that sets a card or tone background also sets the text colours and the --edge of that ground (surfaces.test.ts
+   checks it). Everything inside then just uses var(--text) and var(--ink-soft).
+   Every text colour has at least 4.5:1 contrast with its ground (surfaces.test.ts checks that too).
+
+   Sizes: each app sets --line (border width) and --lift (height of the edge) for its screen,
    the TV in vh so it scales to any TV, the phone in px. */
 
 :root {
-  /* Paper and ink */
-  --cream: #fff1cc;      /* page background */
+  /* The grounds */
+  --page: #2857e0;       /* page background: the table */
+  --shelf: #1d43b8;      /* a darker strip of the table */
   --paper: #ffffff;      /* cards */
-  --butter: #ffe9a8;     /* highlighted card (you, the leader, first place) */
-  --mist: #f4f0ff;       /* faded card (away players) */
-  --ink: #2a1b5c;        /* outlines, shadows */
-  --text: #2a1b5c;       /* text on the page and on cards */
-  --on-tone: #2a1b5c;    /* text on the bright tones (same in day and night) */
-  --ink-soft: #5b4e86;   /* secondary text */
-  --ink-faint: #675c93;  /* dashed outlines, disabled (still readable: 4.5:1 or more) */
+  --butter: #fff0bf;     /* highlighted card (you, the leader, first place) */
+  --mist: #e9eefc;       /* faded card (away players, disabled) */
+  --chip: #dfe7ff;       /* small labels */
+  --ink: #10214f;        /* dark fills and the lines of drawings */
 
-  /* The four tones (answers A–D, seats, room-code letters) */
-  --coral: #ff6b5b;
-  --teal: #2ec4b6;
-  --yellow: #ffc93c;
-  --lavender: #b9a6ff;
+  /* The four tones (answers A–D, seats, room-code letters). --teal is a green since the Toy box look. */
+  --coral: #ff8177;
+  --teal: #63d98a;
+  --yellow: #ffd23f;
+  --lavender: #dcb0ff;
+
+  /* Text on each ground */
+  --on-page: #ffffff;
+  --on-page-soft: #e4ebff;
+  --on-page-faint: #d8e2ff;
+  --on-page-danger: #ffdedb;
+  --on-card: #10214f;
+  --on-card-soft: #44547f;
+  --on-card-faint: #55648e;
+  --on-card-danger: #a01530;
+  --on-tone: #10214f;    /* same in day and night */
+
+  /* The darker edge under each ground */
+  --page-edge: #1a3da8;
+  --paper-edge: #c3cfee;
+  --butter-edge: #e2c35c;
+  --mist-edge: #bcc8e8;
+  --coral-edge: #d1453c;
+  --teal-edge: #2a9a54;
+  --yellow-edge: #d39a00;
+  --lavender-edge: #9d62d6;
+  --danger-edge: #8f1022;
+
+  /* The ground we are on now: the page, until a card or tone changes it. */
+  --text: var(--on-page);
+  --ink-soft: var(--on-page-soft);
+  --ink-faint: var(--on-page-faint);
+  --danger-text: var(--on-page-danger);
+  --edge: var(--page-edge);
 
   /* Signals */
-  --go: #2ec4b6;
+  --go: #63d98a;
   --danger: #d7263d;     /* AFK, errors: white text on it */
   --danger-soft: #ffe1e1;  /* error box */
-  --danger-text: #8f1022;
 
   /* Playing cards look like real cards in day and night: white face, ink and red print. */
   --card-face: #ffffff;
-  --card-ink: #2a1b5c;
+  --card-ink: #10214f;
   --card-red: #d7263d;
 
-  /* One font for English and Arabic, with safe fallbacks while it loads. */
-  --font: 'Baloo Bhaijaan 2', system-ui, 'Segoe UI', Roboto, 'Noto Sans', 'Noto Sans Arabic', Tahoma, sans-serif;
+  /* Fonts for English and Arabic, with safe fallbacks while they load. */
+  --font: 'Rubik', system-ui, 'Segoe UI', Roboto, 'Noto Sans', 'Noto Sans Arabic', Tahoma, sans-serif;
+  --font-toy: 'Marhey', 'Rubik', system-ui, 'Segoe UI', 'Noto Sans Arabic', Tahoma, sans-serif;
 
   --line: 3px;
-  --lift: 5px;
+  --lift: 6px;
 
   color-scheme: light;
   font-family: var(--font);
-  background: var(--cream);
+  background: var(--page);
   color: var(--text);
 }
 
 /* Night mode: the party leader switches it on for the whole room (TV and every phone).
-   Dark paper, light text; outlines and shadows go darker still, so the "sticker" look stays.
-   The four tones do not change, so answers keep the same colours in both modes. */
+   The table and the cards go dark, text on cards goes light. The four tones do not change,
+   so answers keep the same colours in both modes. */
 :root[data-theme='night'] {
-  --cream: #1a1238;
-  --paper: #2b2160;
-  --butter: #463685;
-  --mist: #211a45;
-  --ink: #0b061d;
-  --text: #fff1cc;
-  --ink-soft: #c9bfee;
-  --ink-faint: #a79dd6;
+  --page: #0f1a3d;
+  --shelf: #0a1229;
+  --paper: #1e2f66;
+  --butter: #33478c;
+  --mist: #18264f;
+  --chip: #33478c;
+  --ink: #070d20;
+  --on-page-soft: #c9d4f7;
+  --on-page-faint: #a5b4e4;
+  --on-page-danger: #ffb8c2;
+  --on-card: #ffffff;
+  --on-card-soft: #c9d4f7;
+  --on-card-faint: #b9c6f0;
+  --on-card-danger: #ffc6ce;
+  --page-edge: #2b3f7f;
+  --paper-edge: #3c52a0;
+  --butter-edge: #5a70bd;
+  --mist-edge: #2f4182;
   --danger-soft: #4a1424;
-  --danger-text: #ffb8c2;
   color-scheme: dark;
 }
 
@@ -75,19 +119,22 @@
 html, body, #root { height: 100%; margin: 0; }
 button, input { font: inherit; color: inherit; }
 
-/* A "sticker": outlined card with a hard shadow. The basic building block. */
+/* Titles, names of games and big buttons: the playful font. Codes, numbers and small text stay in Rubik. */
+h1, h2, .brand, .button, .toy-font { font-family: var(--font-toy); font-weight: 700; }
+
+/* A "sticker" (the name from the first look): a rounded toy standing on its darker edge. The basic building block. */
 .sticker {
-  border: var(--line) solid var(--ink);
+  border: var(--line) solid transparent;
   background: var(--paper);
-  box-shadow: var(--lift) var(--lift) 0 var(--ink);
+  box-shadow: 0 var(--lift) 0 var(--edge);
+  --text: var(--on-card); --ink-soft: var(--on-card-soft); --ink-faint: var(--on-card-faint); --danger-text: var(--on-card-danger); --edge: var(--paper-edge); color: var(--text);
 }
 
-/* Tones: paint any element. Ink text reads well on all four. (after .sticker, so a tone wins over its white) */
-.tone-coral, .tone-teal, .tone-yellow, .tone-lavender { color: var(--on-tone); }
-.tone-coral { background: var(--coral); }
-.tone-teal { background: var(--teal); }
-.tone-yellow { background: var(--yellow); }
-.tone-lavender { background: var(--lavender); }
+/* Tones: paint any element. Dark text reads well on all four. (after .sticker, so a tone wins over its white) */
+.tone-coral { background: var(--coral); --text: var(--on-tone); --ink-soft: var(--on-tone); --ink-faint: var(--on-tone); --danger-text: var(--on-tone); --edge: var(--coral-edge); color: var(--text); }
+.tone-teal { background: var(--teal); --text: var(--on-tone); --ink-soft: var(--on-tone); --ink-faint: var(--on-tone); --danger-text: var(--on-tone); --edge: var(--teal-edge); color: var(--text); }
+.tone-yellow { background: var(--yellow); --text: var(--on-tone); --ink-soft: var(--on-tone); --ink-faint: var(--on-tone); --danger-text: var(--on-tone); --edge: var(--yellow-edge); color: var(--text); }
+.tone-lavender { background: var(--lavender); --text: var(--on-tone); --ink-soft: var(--on-tone); --ink-faint: var(--on-tone); --danger-text: var(--on-tone); --edge: var(--lavender-edge); color: var(--text); }
 
 /* Small rounded label: LEADER, AFK, game name… */
 .tag {
@@ -97,32 +144,29 @@ button, input { font: inherit; color: inherit; }
   text-transform: uppercase;
   border-radius: 99px;
   white-space: nowrap;
-  background: var(--ink);
-  color: var(--yellow);
+  background: var(--chip);
+  color: var(--on-card);
+  --text: var(--on-card); --ink-soft: var(--on-card-soft); --ink-faint: var(--on-card-faint); --danger-text: var(--on-card-danger); --edge: var(--mist-edge);
 }
-.tag.afk { background: var(--danger); color: #fff; }
+.tag.afk { background: var(--danger); color: #fff; --edge: var(--danger-edge); }
 .tag.quiet { background: transparent; color: var(--ink-soft); border: calc(var(--line) * 0.7) solid var(--ink-faint); }
 
 /* The logo face (logo.tsx) above the badge: a round sticker, sized by each screen with width. */
-.logo-face { display: block; width: 96px; aspect-ratio: 1; flex: none; filter: drop-shadow(4px 4px 0 var(--ink)); }
+.logo-face { display: block; width: 96px; aspect-ratio: 1; flex: none; }
 .logo-face { height: auto; user-select: none; }
 
-/* The face with the badge just below it, slightly overlapping (brand-lockup-row: side by side, TV lobby). */
+/* The face with the badge just below it, close together (brand-lockup-row: side by side, TV lobby). */
 .brand-lockup { display: flex; flex-direction: column; align-items: center; text-decoration: none; color: inherit; }
-.brand-lockup > .logo-face + * { position: relative; margin-top: -0.35em; }
+.brand-lockup > .logo-face + * { position: relative; margin-top: 0.05em; }
 .brand-lockup-row { flex-direction: row; gap: 1.6vh; }
 .brand-lockup-row > .logo-face + * { margin-top: 0; }
 
-/* The tilted "hush party!" logo badge. */
+/* The "hush party!" logo lettering. */
 .brand {
   display: inline-block;
-  font-weight: 800;
-  border: var(--line) solid var(--ink);
-  border-radius: 99px;
-  background: var(--yellow);
-  color: var(--on-tone);
-  transform: rotate(-3deg);
+  color: var(--yellow);
   line-height: 1.3;
+  white-space: nowrap;
   /* The logo is a name: it reads left-to-right on Arabic pages too ("hush party!", not "!hush party"). */
   direction: ltr;
   unicode-bidi: isolate;

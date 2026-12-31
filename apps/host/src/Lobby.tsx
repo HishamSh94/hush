@@ -84,11 +84,17 @@ export function Lobby({ snapshot, joinBase, presses, soundLocked, onNewRoom }: P
   return (
     <main className="lobby">
       <section className="join-panel" aria-label={t.howToJoin}>
-        <div className="brand-lockup brand-lockup-row">
-          <LogoFace />
-          <span className="brand brand-tv">{APP_NAME.toLowerCase()}!</span>
+        <div className="lobby-head">
+          <div className="brand-lockup brand-lockup-row">
+            <LogoFace />
+            <span className="brand brand-tv">{APP_NAME.toLowerCase()}!</span>
+          </div>
+          {soundLocked && (
+            <p className="sound-hint" role="status">
+              {t.sound}
+            </p>
+          )}
         </div>
-        <p className="eyebrow">{t.joinOnPhone}</p>
         <p className="room-code" dir="ltr" aria-label={t.roomCode(snapshot.code.split('').join(' '))}>
           {snapshot.code.split('').map((letter, i) => (
             <span key={i} className={`code-tile sticker ${toneClass(TONES[i % TONES.length]!)}`} aria-hidden="true">
@@ -96,75 +102,83 @@ export function Lobby({ snapshot, joinBase, presses, soundLocked, onNewRoom }: P
             </span>
           ))}
         </p>
-        <div className="join-how">
-          <div className="qr-card sticker">
+        <div className="join-how sticker">
+          <div className="qr-card">
             <QrCode text={url} label={t.qr(snapshot.code)} />
           </div>
-          <p>
-            {t.scanBefore}
-            <strong dir="ltr">{shortUrl}</strong>
-            {t.scanAfter}
-          </p>
-        </div>
-        {soundLocked && (
-          <p className="sound-hint" role="status">
-            {t.sound}
-          </p>
-        )}
-        <div className="join-links">
-          <NewRoomButton people={players.length} onNewRoom={onNewRoom} />
-          {!inTvApp() && (
-            <a className="switch-link" href={playerPageUrl()}>
-              {t.playHere}
-            </a>
-          )}
+          <div>
+            <h2>{t.joinOnPhone}</h2>
+            <p>
+              {t.scanBefore}
+              <strong dir="ltr">{shortUrl}</strong>
+              {t.scanAfter}
+            </p>
+          </div>
         </div>
       </section>
 
       <GameShow votes={snapshot.votes ?? {}} />
 
-      <section className="players-panel sticker" aria-label={t.players}>
-        <h2>
-          {t.players}{' '}
-          <span className="count" dir="ltr">
-            {players.length} / {MAX_PLAYERS}
-          </span>
-        </h2>
+      <section className="players-panel" aria-label={t.players}>
+        <div className="players-head">
+          <h2>
+            {t.players}{' '}
+            <span className="count" dir="ltr">
+              {players.length} / {MAX_PLAYERS}
+            </span>
+          </h2>
+          {leaderName && (
+            <p className="waiting next-step">
+              <bdi>{leaderName}</bdi>
+              {t.picking}
+            </p>
+          )}
+          <div className="join-links">
+            <NewRoomButton people={players.length} onNewRoom={onNewRoom} />
+            {!inTvApp() && (
+              <a className="switch-link" href={playerPageUrl()}>
+                {t.playHere}
+              </a>
+            )}
+          </div>
+        </div>
         {players.length === 0 ? (
           <p className="waiting">{t.waiting}</p>
         ) : (
-          <ol className={players.length > 8 ? 'players compact packed' : players.length > 6 ? 'players compact' : 'players'}>
+          <ol className={players.length > 5 ? 'players compact' : 'players'}>
             {players.map((p) => {
-              const classes = ['player'];
-              if (p.id === leaderId) classes.push('leader');
+              // The toy has the seat's colour (games use seat colours).
+              const classes = ['player', toneClass(seatTone(p.seat))];
               if (!p.connected || p.away) classes.push('dim');
               return (
                 <li key={p.id} className={classes.join(' ')}>
-                  {/* The avatar, with a dot in the seat colour (games use seat colours). */}
                   <span className="seat-avatar">
                     <Avatar avatar={p.avatar} size="100%" decorative />
-                    <span className={`seat-dot ${toneClass(seatTone(p.seat))}`} aria-hidden="true" />
                   </span>
                   {/* Each name gets its own direction from its first letter:
                       "هِشام" reads right-to-left, "Ali علي" stays left-to-right. */}
-                  <span className="name" dir="auto">
-                    {p.name}
+                  <span className="player-who">
+                    <span className="name" dir="auto">
+                      {p.name}
+                    </span>
+                    <span className="player-tags">
+                      {p.id === leaderId && <span className="leader-word">{t.leader}</span>}
+                      {/* AFK = left the game page (switched app, locked phone…). Helps spot answer-searching. */}
+                      {/* One status tag, so the row always fits: lost connection beats "off the page". */}
+                      {!p.connected ? (
+                        <span className="tag afk" title={t.offlineNote}>
+                          {t.offline}
+                        </span>
+                      ) : (
+                        p.away && <span className="tag afk">{t.afk}</span>
+                      )}
+                      {!p.away && p.awayCount > 0 && (
+                        <span className="left-count" title={t.leftNote}>
+                          {t.left(p.awayCount)}
+                        </span>
+                      )}
+                    </span>
                   </span>
-                  {p.id === leaderId && <span className="tag">{t.leader}</span>}
-                  {/* AFK = left the game page (switched app, locked phone…). Helps spot answer-searching. */}
-                  {/* One status tag, so the row always fits: lost connection beats "off the page". */}
-                  {!p.connected ? (
-                    <span className="tag afk" title={t.offlineNote}>
-                      {t.offline}
-                    </span>
-                  ) : (
-                    p.away && <span className="tag afk">{t.afk}</span>
-                  )}
-                  {!p.away && p.awayCount > 0 && (
-                    <span className="left-count" title={t.leftNote}>
-                      {t.left(p.awayCount)}
-                    </span>
-                  )}
                   {presses[p.id] && (
                     // The key changes on every press, so the flash animation plays again.
                     <span
@@ -179,12 +193,6 @@ export function Lobby({ snapshot, joinBase, presses, soundLocked, onNewRoom }: P
               );
             })}
           </ol>
-        )}
-        {leaderName && (
-          <p className="waiting next-step">
-            <bdi>{leaderName}</bdi>
-            {t.picking}
-          </p>
         )}
       </section>
     </main>

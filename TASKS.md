@@ -102,6 +102,12 @@ Set up (free unless noted; I give click-by-click steps):
 - [x] For Phase 2: the Google sign-in keys (2026-12-19). Supabase is not needed (DECISIONS #36)
 - [ ] Review the Arabic texts of the sign-in screens and the code email (apps/controller/src/SignIn.tsx, MyAccount.tsx, apps/edge/src/codeEmail.ts)
 
+## New look "Toy box" (owner 2026-12-31; decision 45)
+- [x] Backup of the old look (git tag design-pop-party + folder backup-2026-12-31-pop-party)
+- [x] Whole site in the new look: TV, phone, all 16 games, results, sign-in, legal pages, emails; English, Arabic, night mode
+- [ ] Owner: look at it on the real TV and phones, and play one game
+- [ ] Later, if wanted: app icons, the link preview picture and the Google Play pictures in the new look
+
 ## Step 0 - Setup (week 1)
 - [x] Claude plan that includes Claude Code (Pro, Max, Team, Enterprise or Console account)
 - [x] Node.js (current LTS) installed (v26.15.0)

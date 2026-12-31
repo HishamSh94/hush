@@ -19,9 +19,9 @@ export function statsPage(s: StatsSnapshot, since = 'Since the server last start
       .join(', ') || 'none';
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${APP_NAME} statistics</title><style>
-body{font:16px/1.5 system-ui,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;background:#fff1cc;color:#2a1b5c}
+body{font:16px/1.5 system-ui,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;background:#e9eefc;color:#10214f}
 h1{margin:0 0 4px}h2{margin:28px 0 8px}table{border-collapse:collapse;width:100%}td,th{padding:6px 10px;border-bottom:1px solid #8a7fb0;text-align:left}
-.good{color:#2a1b5c}.bad{color:#8f1022}.none{color:#5b4e86}.note{color:#5b4e86}</style></head><body>
+.good{color:#10214f}.bad{color:#8f1022}.none{color:#44547f}.note{color:#44547f}</style></head><body>
 <h1>${APP_NAME} statistics</h1>
 <p class="note">${since}: ${new Date(s.since).toUTCString()}. Counts only, no names.</p>
 <h2>Phase 1 goals</h2><table>

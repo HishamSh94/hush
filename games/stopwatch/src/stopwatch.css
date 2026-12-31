@@ -13,10 +13,10 @@
 }
 .sw-center { justify-content: center; align-items: center; }
 .sw-bar { display: flex; justify-content: space-between; align-items: center; }
-.sw-counter, .sw-game-tag { font-size: 2.8vh; padding: 0.3vh 2.2vh; text-transform: none; letter-spacing: 0; background: var(--ink); color: var(--yellow); }
+.sw-counter, .sw-game-tag { font-size: 2.8vh; padding: 0.3vh 2.2vh; text-transform: none; letter-spacing: 0; background: var(--chip); color: var(--on-card); }
 
-.sw-how { max-width: 80vw; padding: 4vh 5vh; border-radius: 4vh; background: var(--paper); }
-.sw-how h1 { margin: 2vh 0 1.5vh; font-size: 6vh; line-height: 1.1; }
+.sw-how { max-width: 80vw; padding: 4vh 5vh; border-radius: 4vh; background: var(--paper); --text: var(--on-card); --ink-soft: var(--on-card-soft); --ink-faint: var(--on-card-faint); --danger-text: var(--on-card-danger); --edge: var(--paper-edge); color: var(--text); }
+.sw-how h1 { margin: 1.2vh 0 0.8vh; font-size: 6vh; line-height: 1.35; }
 .sw-how ol { margin: 0; padding-inline-start: 4vh; display: grid; gap: 1.2vh; font-size: 3.4vh; font-weight: 700; }
 .sw-soon { margin: 2.5vh 0 0; font-size: 3vh; font-weight: 700; color: var(--ink-soft); }
 
@@ -32,6 +32,7 @@
   justify-content: center;
   text-align: center;
   padding: 3vh;
+  --text: var(--on-tone); --ink-soft: var(--on-tone); --ink-faint: var(--on-tone); --danger-text: var(--on-tone); --edge: var(--coral-edge);
 }
 .sw-label { margin: 0; font-size: 5vh; font-weight: 800; }
 .sw-time { margin: 0; font-size: 26vh; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
@@ -49,8 +50,9 @@
   font-size: 3vh;
   font-weight: 700;
   max-width: 30vw;
+  --text: var(--on-card); --ink-soft: var(--on-card-soft); --ink-faint: var(--on-card-faint); --danger-text: var(--on-card-danger); --edge: var(--paper-edge); color: var(--text);
 }
-.sw-chip.counting { background: var(--butter); }
+.sw-chip.counting { background: var(--butter); --text: var(--on-card); --ink-soft: var(--on-card-soft); --ink-faint: var(--on-card-faint); --danger-text: var(--on-card-danger); --edge: var(--butter-edge); color: var(--text); }
 .sw-dot { flex: none; width: 2.4vh; height: 2.4vh; border-radius: 50%; border: calc(var(--line) * 0.5) solid var(--ink); }
 .sw-state { flex: none; font-size: 2.4vh; opacity: 0.85; }
 
@@ -62,9 +64,10 @@
   padding: 2.4vh 3vh;
   position: relative;
   z-index: 2;
+  --text: var(--on-tone); --ink-soft: var(--on-tone); --ink-faint: var(--on-tone); --danger-text: var(--on-tone); --edge: var(--yellow-edge);
 }
 .sw-banner-text { margin: 0; font-size: 4.6vh; font-weight: 800; }
-.sw-banner.perfect { background: var(--lavender); animation: sw-pop 600ms cubic-bezier(0.2, 1.6, 0.4, 1) both; }
+.sw-banner.perfect { background: var(--lavender); animation: sw-pop 600ms cubic-bezier(0.2, 1.6, 0.4, 1) both; --text: var(--on-tone); --ink-soft: var(--on-tone); --ink-faint: var(--on-tone); --danger-text: var(--on-tone); --edge: var(--lavender-edge); color: var(--text); }
 .sw-perfect {
   margin: 0;
   font-size: 15vh;
@@ -74,7 +77,7 @@
   color: var(--yellow);
   -webkit-text-stroke: 0.5vh var(--ink);
   paint-order: stroke fill;
-  text-shadow: 0.8vh 0.8vh 0 var(--ink);
+  text-shadow: 0 0.8vh 0 var(--edge);
   animation: sw-wiggle 1.2s ease-in-out 600ms infinite;
 }
 
@@ -89,14 +92,15 @@
   background: var(--paper);
   font-size: 3.4vh;
   font-weight: 700;
+  --text: var(--on-card); --ink-soft: var(--on-card-soft); --ink-faint: var(--on-card-faint); --danger-text: var(--on-card-danger); --edge: var(--paper-edge); color: var(--text);
 }
-.sw-row.perfect { background: var(--yellow); color: var(--on-tone); }
+.sw-row.perfect { background: var(--yellow); color: var(--on-tone); --text: var(--on-tone); --ink-soft: var(--on-tone); --ink-faint: var(--on-tone); --danger-text: var(--on-tone); --edge: var(--yellow-edge); }
 .sw-row.late { opacity: 0.7; }
 .sw-place {
   width: 5.2vh;
   height: 5.2vh;
   border-radius: 50%;
-  border: calc(var(--line) * 0.6) solid var(--ink);
+  border: calc(var(--line) * 0.6) solid var(--edge);
   display: grid;
   place-items: center;
   font-weight: 800;
@@ -113,7 +117,7 @@
   top: -4vh;
   width: 1.4vh;
   height: 2.6vh;
-  border: 0.25vh solid var(--ink);
+  border: 0.25vh solid var(--edge);
   border-radius: 0.4vh;
   animation-name: sw-fall;
   animation-timing-function: linear;
@@ -139,12 +143,12 @@
 .sw-board .sw-results { flex: 1; min-height: 0; grid-template-columns: minmax(0, 1fr); grid-auto-rows: minmax(0, 7.4vh); gap: 0.9vh; padding: 0 0.8vh 0.8vh 0; overflow: visible; }
 .sw-board .sw-row { grid-template-columns: 4.6vh 4.2vh minmax(0, 1fr) auto 11.5vh 9.5vh; gap: 1.2vh; padding: 0 1.8vh; border-radius: 2.4vh; font-size: 2.9vh; }
 /* A small shadow and no squeezing: with 10 players the rows sit close together. */
-.sw-board .sw-row { box-shadow: 0 0.35vh 0 var(--ink); border-width: 0.35vh; overflow: hidden; }
+.sw-board .sw-row { box-shadow: 0 0.35vh 0 var(--edge); border-width: 0.35vh; overflow: hidden; }
 .sw-board .sw-row.sw-total { grid-template-columns: 4.6vh 4.2vh minmax(0, 1fr) auto; }
 .sw-board .sw-row-name { justify-self: start; max-width: 100%; }
 .sw-board .sw-row-off { font-size: 2.4vh; }
 .sw-board .sw-place { width: 4.2vh; height: 4.2vh; font-size: 2.4vh; }
-.sw-row.leading { background: var(--butter); }
+.sw-row.leading { background: var(--butter); --text: var(--on-card); --ink-soft: var(--on-card-soft); --ink-faint: var(--on-card-faint); --danger-text: var(--on-card-danger); --edge: var(--butter-edge); color: var(--text); }
 .sw-banner { flex: none; }
 .sw-tv:has(.sw-boards) { gap: 1.6vh; padding: 3.5vh 4vw; }
 .sw-tv:has(.sw-boards) .sw-banner { padding: 1vh 3vh; }
@@ -164,7 +168,7 @@
   text-align: center;
 }
 .sw-phone-title { margin: 8px 0 0; font-size: 28px; }
-.sw-phone-how { padding: 16px 18px; border-radius: 22px; background: var(--paper); text-align: start; }
+.sw-phone-how { padding: 16px 18px; border-radius: 22px; background: var(--paper); text-align: start; --text: var(--on-card); --ink-soft: var(--on-card-soft); --ink-faint: var(--on-card-faint); --danger-text: var(--on-card-danger); --edge: var(--paper-edge); color: var(--text); }
 .sw-phone-how h2 { margin: 0 0 8px; font-size: 20px; }
 .sw-phone-how ul { margin: 0; padding-inline-start: 20px; display: grid; gap: 6px; font-weight: 600; }
 .sw-phone-note { margin: 0; font-size: 18px; font-weight: 700; color: var(--ink-soft); }
@@ -177,34 +181,35 @@
   aspect-ratio: 1;
   margin: 12px 0;
   border-radius: 50%;
-  border: var(--line) solid var(--ink);
+  border: var(--line) solid var(--edge);
   background: var(--danger);
   color: #fff;
   font: inherit;
   font-size: 44px;
   font-weight: 800;
   letter-spacing: 0.06em;
-  box-shadow: 0 calc(var(--lift) * 2) 0 var(--ink);
+  box-shadow: 0 calc(var(--lift) * 2) 0 var(--edge);
   cursor: pointer;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
   user-select: none;
   transition: transform 60ms, box-shadow 60ms;
+  --edge: var(--danger-edge);
 }
-.sw-red:active:not(:disabled) { transform: translateY(calc(var(--lift) * 1.6)); box-shadow: 0 calc(var(--lift) * 0.4) 0 var(--ink); }
+.sw-red:active:not(:disabled) { transform: translateY(calc(var(--lift) * 1.6)); box-shadow: 0 calc(var(--lift) * 0.4) 0 var(--edge); }
 /* Green to start; red (pulsing) while your stopwatch runs; grey once stopped. */
-.sw-red.waiting { background: var(--go); color: var(--on-tone); }
+.sw-red.waiting { background: var(--go); --edge: var(--teal-edge); color: var(--on-tone); }
 .sw-red.running { animation: sw-pulse 1.4s ease-in-out infinite; }
-.sw-red.stopped { background: var(--ink-faint); color: var(--paper); box-shadow: none; font-size: 30px; cursor: default; }
+.sw-red.stopped { background: var(--mist); --text: var(--on-card); --ink-soft: var(--on-card-soft); --ink-faint: var(--on-card-faint); --danger-text: var(--on-card-danger); --edge: var(--mist-edge); color: var(--ink-soft); box-shadow: none; cursor: default; font-size: 30px; }
 .sw-red:focus-visible { outline: 4px solid var(--yellow); outline-offset: 6px; }
 
 @keyframes sw-pulse {
-  0%, 100% { box-shadow: 0 calc(var(--lift) * 2) 0 var(--ink), 0 0 0 0 rgba(215, 38, 61, 0.45); }
-  50% { box-shadow: 0 calc(var(--lift) * 2) 0 var(--ink), 0 0 0 18px rgba(215, 38, 61, 0); }
+  0%, 100% { box-shadow: 0 calc(var(--lift) * 2) 0 var(--edge), 0 0 0 0 rgba(215, 38, 61, 0.45); }
+  50% { box-shadow: 0 calc(var(--lift) * 2) 0 var(--edge), 0 0 0 18px rgba(215, 38, 61, 0); }
 }
 
-.sw-mine { width: 100%; max-width: 360px; box-sizing: border-box; padding: 22px 18px; border-radius: 22px; background: var(--paper); display: grid; gap: 4px; }
-.sw-mine.perfect { background: var(--yellow); color: var(--on-tone); animation: sw-pop 600ms cubic-bezier(0.2, 1.6, 0.4, 1) both; }
+.sw-mine { width: 100%; max-width: 360px; box-sizing: border-box; padding: 22px 18px; border-radius: 22px; background: var(--paper); display: grid; gap: 4px; --text: var(--on-card); --ink-soft: var(--on-card-soft); --ink-faint: var(--on-card-faint); --danger-text: var(--on-card-danger); --edge: var(--paper-edge); color: var(--text); }
+.sw-mine.perfect { background: var(--yellow); color: var(--on-tone); animation: sw-pop 600ms cubic-bezier(0.2, 1.6, 0.4, 1) both; --text: var(--on-tone); --ink-soft: var(--on-tone); --ink-faint: var(--on-tone); --danger-text: var(--on-tone); --edge: var(--yellow-edge); }
 .sw-mine p { margin: 0; }
 .sw-mine-target { font-size: 18px; font-weight: 700; color: var(--ink-soft); }
 .sw-mine.perfect .sw-mine-target { color: inherit; }

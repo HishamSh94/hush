@@ -3,7 +3,7 @@
 import { useId } from 'react';
 import { isAvatarId, AVATARS, type AvatarId } from '@hush/shared';
 
-const INK = '#2a1b5c';
+const INK = '#10214f';
 const TONE = { coral: '#ff6b5b', teal: '#2ec4b6', yellow: '#ffc93c', lavender: '#b9a6ff' };
 const SKIN = { light: '#f8d5b8', fair: '#f1c09a', medium: '#e0a878', tan: '#c98a5a', dark: '#8d5a3b' };
 const O = `stroke="${INK}" stroke-width="3" stroke-linejoin="round"`;

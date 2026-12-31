@@ -17,7 +17,7 @@ export function JakarooArt() {
     <GameArtFrame background="var(--teal)">
       <circle {...LINE} cx="62" cy="62" r="48" fill="var(--card-face)" />
       {HOLES.map(([x, y], i) => (
-        <circle key={i} cx={x} cy={y} r="3.5" fill="var(--ink-faint)" opacity={0.6} />
+        <circle key={i} cx={x} cy={y} r="3.5" fill="var(--on-card-faint)" opacity={0.6} />
       ))}
       {MARBLES.map(([i, colour]) => (
         <circle key={i} {...LINE} cx={HOLES[i]![0]} cy={HOLES[i]![1]} r="7.5" fill={colour} />

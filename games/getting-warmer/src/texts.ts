@@ -5,7 +5,7 @@ import type { HeatLevel, NameProblem, TeamId, TeamInfo, WordProblem } from './ty
 export const TEXT = texts(
   {
     name: 'Getting Warmer',
-    team: { coral: 'Team Coral', teal: 'Team Teal' } as Record<TeamId, string>,
+    team: { coral: 'Team Coral', teal: 'Team Green' } as Record<TeamId, string>,
     captain: 'Captain',
     roundOf: (n: number, of: number) => `Round ${n} of ${of}`,
     // Teams
@@ -88,7 +88,7 @@ export const TEXT = texts(
   },
   {
     name: 'قرّبت',
-    team: { coral: 'الفريق المرجاني', teal: 'الفريق الفيروزي' },
+    team: { coral: 'الفريق المرجاني', teal: 'الفريق الأخضر' },
     captain: 'الكابتن',
     roundOf: (n, of) => `الجولة ${n} من ${of}`,
     choosing: 'قائد الحفلة يختار الفريقين',

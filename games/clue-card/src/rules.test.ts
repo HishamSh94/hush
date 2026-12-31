@@ -38,7 +38,7 @@ describe('Clue Card', () => {
       ['Sara', 'Lina'],
     ]);
     expect(intro.turns).toBe(1);
-    expect(intro.teams.map((team: { name: string }) => team.name)).toEqual(['Team Coral', 'Team Teal']);
+    expect(intro.teams.map((team: { name: string }) => team.name)).toEqual(['Team Coral', 'Team Green']);
     t.letsPlay();
     expect(t.view()).toMatchObject({ stage: 'ready', turn: 1, total: 4, team: 'coral', giver: { id: 'Ali' } });
   });
@@ -235,7 +235,7 @@ describe('Clue Card', () => {
       t.input('Sara', { rename: 'teal', name: 'Winners' });
       t.input('Sara', { go: true });
       expect(membersOf(t)).toEqual([['Ali', 'Omar'], ['Sara', 'Lina']]);
-      expect(t.view().teams[1].name).toBe('Team Teal');
+      expect(t.view().teams[1].name).toBe('Team Green');
       expect(t.view().stage).toBe('setup');
     });
 

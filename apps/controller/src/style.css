@@ -2,7 +2,7 @@
    Colours, fonts and the "sticker" look come from @hush/theme (pop.css). */
 :root {
   --line: 3px;
-  --lift: 5px;
+  --lift: 6px;
   -webkit-text-size-adjust: 100%;
   -webkit-tap-highlight-color: transparent;
 }
@@ -18,7 +18,7 @@ html, body, #root { min-height: 100%; }
   gap: 20px;
   text-align: center;
 }
-.logo { font-size: 44px; margin: 0 0 8px; padding: 0 22px; }
+.logo { font-size: 42px; margin: 0; }
 .big { font-size: 40px; font-weight: 800; margin: 0; }
 .eyebrow { margin: 0; font-size: 17px; font-weight: 700; color: var(--ink-soft); }
 .hint { margin: 0; font-size: 18px; font-weight: 500; color: var(--ink-soft); max-width: 22em; }
@@ -28,7 +28,12 @@ html, body, #root { min-height: 100%; }
 .crash-hint { margin: 0; font-size: 18px; font-weight: 500; color: var(--ink-soft); }
 
 /* ---------- Join form ---------- */
-.join-form { width: 100%; max-width: 380px; display: flex; flex-direction: column; gap: 20px; text-align: start; }
+/* The form is a white toy card on the blue table. */
+.join-form {
+  width: 100%; max-width: 400px; display: flex; flex-direction: column; gap: 20px; text-align: start; padding: 22px 18px 24px; border-radius: 30px;
+  background: var(--paper); box-shadow: 0 var(--lift) 0 var(--edge);
+  --text: var(--on-card); --ink-soft: var(--on-card-soft); --ink-faint: var(--on-card-faint); --danger-text: var(--on-card-danger); --edge: var(--paper-edge); color: var(--text);
+}
 .field { display: flex; flex-direction: column; gap: 6px; }
 .label { font-size: 18px; font-weight: 800; }
 .help { font-size: 15px; font-weight: 500; color: var(--ink-soft); }
@@ -39,12 +44,13 @@ html, body, #root { min-height: 100%; }
   min-height: 60px;
   padding: 10px 16px;
   border-radius: 18px;
-  border: var(--line) solid var(--ink);
+  border: var(--line) solid #6b7bab;
   background: var(--paper);
   width: 100%;
+  --text: var(--on-card); --ink-soft: var(--on-card-soft); --ink-faint: var(--on-card-faint); --danger-text: var(--on-card-danger); --edge: var(--paper-edge); color: var(--text);
 }
 .input::placeholder { color: var(--ink-faint); font-weight: 500; }
-.input:focus { outline: none; box-shadow: var(--lift) var(--lift) 0 var(--ink); }
+.input:focus { outline: none; border-color: var(--yellow); box-shadow: 0 0 0 3px var(--on-tone); }
 .code-input {
   font-size: 36px;
   font-weight: 800;
@@ -60,6 +66,7 @@ html, body, #root { min-height: 100%; }
   border: var(--line) solid var(--danger);
   border-radius: 16px;
   background: var(--danger-soft);
+  --danger-text: var(--on-card-danger);
   color: var(--danger-text);
   font-size: 16px;
   font-weight: 700;
@@ -69,18 +76,21 @@ html, body, #root { min-height: 100%; }
   font-weight: 800;
   min-height: 60px;
   padding: 10px 32px;
-  border: var(--line) solid var(--ink);
+  border: var(--line) solid transparent;
   border-radius: 99px;
   background: var(--yellow);
   color: var(--on-tone);
-  box-shadow: var(--lift) var(--lift) 0 var(--ink);
+  box-shadow: 0 var(--lift) 0 var(--edge);
   cursor: pointer;
   touch-action: manipulation;
+  --text: var(--on-tone); --ink-soft: var(--on-tone); --ink-faint: var(--on-tone); --danger-text: var(--on-tone); --edge: var(--yellow-edge);
 }
-.button:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--ink); }
-.button:disabled { background: var(--paper); color: var(--ink-faint); border-color: var(--ink-faint); box-shadow: none; transform: none; cursor: default; }
-.button.secondary { background: var(--paper); color: var(--text); }
-:focus-visible { outline: 3px solid var(--coral); outline-offset: 4px; }
+.button:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--edge); }
+.button:disabled, .button[aria-disabled='true'] { background: var(--mist); --text: var(--on-card); --ink-soft: var(--on-card-soft); --ink-faint: var(--on-card-faint); --danger-text: var(--on-card-danger); --edge: var(--mist-edge); color: var(--ink-faint); box-shadow: none; cursor: default; transform: none; }
+.join-form .button.secondary { background: var(--mist); --text: var(--on-card); --edge: var(--mist-edge); }
+.button.secondary { background: var(--paper); color: var(--text); --text: var(--on-card); --ink-soft: var(--on-card-soft); --ink-faint: var(--on-card-faint); --danger-text: var(--on-card-danger); --edge: var(--paper-edge); }
+/* Two colours, so it shows on the blue page and on white cards. */
+:focus-visible { outline: 3px solid var(--on-tone); outline-offset: 2px; box-shadow: 0 0 0 8px var(--yellow); }
 
 /* ---------- Joined (lobby) ---------- */
 /* Lobby: everything stacks from the top (the A/B pad, when shown, takes the rest of the screen). */
@@ -93,19 +103,20 @@ html, body, #root { min-height: 100%; }
   align-items: center;
   gap: 12px;
   padding: 5px 18px 5px 5px;
-  border: var(--line) solid var(--ink);
+  border: var(--line) solid var(--edge);
   border-radius: 99px;
   background: var(--paper);
-  box-shadow: var(--lift) var(--lift) 0 var(--ink);
+  box-shadow: 0 var(--lift) 0 var(--edge);
   font-size: 24px;
   font-weight: 800;
   max-width: 100%;
+  --text: var(--on-card); --ink-soft: var(--on-card-soft); --ink-faint: var(--on-card-faint); --danger-text: var(--on-card-danger); --edge: var(--paper-edge); color: var(--text);
 }
 .seat {
   flex: none;
   width: 44px;
   height: 44px;
-  border: var(--line) solid var(--ink);
+  border: var(--line) solid var(--edge);
   border-radius: 50%;
   display: grid;
   place-items: center;
@@ -121,7 +132,7 @@ html, body, #root { min-height: 100%; }
   font-size: 64px;
   font-weight: 800;
   aspect-ratio: 1;
-  border: 4px solid var(--ink);
+  border: 4px solid var(--edge);
   border-radius: 28px;
   color: var(--on-tone);
   cursor: pointer;
@@ -129,13 +140,13 @@ html, body, #root { min-height: 100%; }
   touch-action: manipulation;
   user-select: none;
   -webkit-user-select: none;
-  box-shadow: 7px 7px 0 var(--ink);
+  box-shadow: 0 7px 0 var(--edge);
   transition: transform 60ms, box-shadow 60ms;
 }
-.pad-A { background: var(--coral); }
-.pad-B { background: var(--teal); }
-.pad-button:active { transform: translate(5px, 5px); box-shadow: 2px 2px 0 var(--ink); }
-.pad-button:disabled { background: var(--mist); color: var(--ink-faint); border-color: var(--ink-faint); box-shadow: none; }
+.pad-A { background: var(--coral); --text: var(--on-tone); --ink-soft: var(--on-tone); --ink-faint: var(--on-tone); --danger-text: var(--on-tone); --edge: var(--coral-edge); color: var(--text); }
+.pad-B { background: var(--teal); --text: var(--on-tone); --ink-soft: var(--on-tone); --ink-faint: var(--on-tone); --danger-text: var(--on-tone); --edge: var(--teal-edge); color: var(--text); }
+.pad-button:active { transform: translateY(5px); box-shadow: 0 2px 0 var(--edge); }
+.pad-button:disabled { background: var(--mist); color: var(--ink-faint); border-color: var(--ink-faint); box-shadow: none; --text: var(--on-card); --ink-soft: var(--on-card-soft); --ink-faint: var(--on-card-faint); --danger-text: var(--on-card-danger); --edge: var(--mist-edge); }
 
 /* Connection dropped: a calm banner at the top. The seat is saved, nothing to do. */
 .banner {
@@ -145,15 +156,16 @@ html, body, #root { min-height: 100%; }
   right: 12px;
   margin: 0;
   padding: 10px 16px;
-  border: var(--line) solid var(--ink);
+  border: var(--line) solid var(--edge);
   border-radius: 16px;
   background: var(--yellow);
   color: var(--on-tone);
-  box-shadow: var(--lift) var(--lift) 0 var(--ink);
+  box-shadow: 0 var(--lift) 0 var(--edge);
   font-size: 16px;
   font-weight: 800;
   text-align: center;
   z-index: 10;
+  --text: var(--on-tone); --ink-soft: var(--on-tone); --ink-faint: var(--on-tone); --danger-text: var(--on-tone); --edge: var(--yellow-edge);
 }
 .latency { margin: 0; text-align: center; font-size: 15px; font-weight: 700; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
 
@@ -172,22 +184,24 @@ html, body, #root { min-height: 100%; }
   gap: 2px;
   cursor: pointer;
   touch-action: manipulation;
+  --text: var(--on-tone); --ink-soft: var(--on-tone); --ink-faint: var(--on-tone); --danger-text: var(--on-tone); --edge: var(--yellow-edge);
 }
-.game-card:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--ink); }
-.game-card:disabled { background: var(--mist); border-color: var(--ink-faint); color: var(--ink-soft); box-shadow: none; transform: none; cursor: default; }
+.game-card:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--edge); }
+.game-card:disabled { background: var(--mist);  color: var(--ink-soft); box-shadow: none; transform: none; cursor: default; --text: var(--on-card); --ink-soft: var(--on-card-soft); --ink-faint: var(--on-card-faint); --danger-text: var(--on-card-danger); --edge: var(--mist-edge); }
 .game-name { font-size: 24px; font-weight: 800; line-height: 1.2; }
 /* The game grid: two picture squares per row. */
 .game-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .game-tile {
   display: flex; flex-direction: column; padding: 0; overflow: hidden; border-radius: 22px;
   background: var(--paper); color: var(--text); text-align: start; cursor: pointer; touch-action: manipulation;
+  --text: var(--on-card); --ink-soft: var(--on-card-soft); --ink-faint: var(--on-card-faint); --danger-text: var(--on-card-danger); --edge: var(--paper-edge);
 }
-.game-tile:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--ink); }
-.game-tile .game-art { display: block; width: 100%; aspect-ratio: 4 / 3; height: auto; border-bottom: var(--line) solid var(--ink); }
+.game-tile:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--edge); }
+.game-tile .game-art { display: block; width: 100%; aspect-ratio: 4 / 3; height: auto; border-bottom: var(--line) solid var(--edge); }
 .game-tile-text { display: flex; flex-direction: column; gap: 2px; padding: 8px 12px 10px; }
 .game-tile-name { font-size: 17px; font-weight: 800; line-height: 1.2; }
 .game-tile-line { font-size: 13px; font-weight: 600; color: var(--ink-soft); }
-.game-tile:disabled { cursor: default; box-shadow: none; transform: none; border-color: var(--ink-faint); background: var(--mist); }
+.game-tile:disabled { cursor: default; box-shadow: none; transform: none; border-color: var(--ink-faint); background: var(--mist); --text: var(--on-card); --ink-soft: var(--on-card-soft); --ink-faint: var(--on-card-faint); --danger-text: var(--on-card-danger); --edge: var(--mist-edge); color: var(--text); }
 .game-tile:disabled .game-art { filter: grayscale(1); opacity: 0.45; }
 .game-tile:disabled .game-tile-line { color: var(--danger-text); }
 .game-tagline { font-size: 15px; font-weight: 500; }
@@ -221,7 +235,7 @@ html, body, #root { min-height: 100%; }
 }
 .pause-card .hint { margin: 0; }
 .pause-title { margin: 0; font-size: 34px; font-weight: 800; }
-.end-game.armed { background: var(--danger); border-color: var(--ink); color: #fff; }
+.end-game.armed { background: var(--danger); border-color: var(--ink); color: #fff; --edge: var(--danger-edge); }
 
 /* ---------- Results ---------- */
 .phone-results { display: flex; flex-direction: column; align-items: center; gap: 18px; width: 100%; }
@@ -255,16 +269,18 @@ html, body, #root { min-height: 100%; }
   font-weight: 700;
   cursor: pointer;
   touch-action: manipulation;
+  --text: var(--on-card); --ink-soft: var(--on-card-soft); --ink-faint: var(--on-card-faint); --danger-text: var(--on-card-danger); --edge: var(--paper-edge);
 }
 .night-icon { font-size: 20px; line-height: 1; }
 .switch {
   position: relative;
   width: 48px;
   height: 28px;
-  border: 2px solid var(--ink);
+  border: 2px solid var(--edge);
   border-radius: 99px;
   background: var(--mist);
   transition: background-color 150ms;
+  --text: var(--on-card); --ink-soft: var(--on-card-soft); --ink-faint: var(--on-card-faint); --danger-text: var(--on-card-danger); --edge: var(--mist-edge); color: var(--text);
 }
 .knob {
   position: absolute;
@@ -272,13 +288,14 @@ html, body, #root { min-height: 100%; }
   inset-inline-start: 2px;
   width: 20px;
   height: 20px;
-  border: 2px solid var(--ink);
+  border: 2px solid var(--edge);
   border-radius: 50%;
   background: var(--paper);
   transition: transform 150ms;
+  --text: var(--on-card); --ink-soft: var(--on-card-soft); --ink-faint: var(--on-card-faint); --danger-text: var(--on-card-danger); --edge: var(--paper-edge); color: var(--text);
 }
-.night-toggle[aria-checked='true'] .switch { background: var(--lavender); }
-.night-toggle[aria-checked='true'] .knob { transform: translateX(20px); background: var(--yellow); }
+.night-toggle[aria-checked='true'] .switch { background: var(--lavender); --text: var(--on-tone); --ink-soft: var(--on-tone); --ink-faint: var(--on-tone); --danger-text: var(--on-tone); --edge: var(--lavender-edge); color: var(--text); }
+.night-toggle[aria-checked='true'] .knob { transform: translateX(20px); background: var(--yellow); --text: var(--on-tone); --ink-soft: var(--on-tone); --ink-faint: var(--on-tone); --danger-text: var(--on-tone); --edge: var(--yellow-edge); color: var(--text); }
 [dir='rtl'] .night-toggle[aria-checked='true'] .knob { transform: translateX(-20px); }
 
 /* The room's language: two halves, the chosen one filled. */
@@ -290,6 +307,7 @@ html, body, #root { min-height: 100%; }
   border: 2px solid var(--ink-faint);
   border-radius: 99px;
   background: var(--paper);
+  --text: var(--on-card); --ink-soft: var(--on-card-soft); --ink-faint: var(--on-card-faint); --danger-text: var(--on-card-danger); --edge: var(--paper-edge); color: var(--text);
 }
 .language-toggle button {
   min-width: 88px;
@@ -303,11 +321,11 @@ html, body, #root { min-height: 100%; }
   cursor: pointer;
   touch-action: manipulation;
 }
-.language-toggle button.on { background: var(--yellow); color: var(--on-tone); }
+.language-toggle button.on { background: var(--yellow); color: var(--on-tone); --text: var(--on-tone); --ink-soft: var(--on-tone); --ink-faint: var(--on-tone); --danger-text: var(--on-tone); --edge: var(--yellow-edge); }
 
 /* ---------- Player menu (tap your name) ---------- */
 button.me { cursor: pointer; touch-action: manipulation; }
-button.me:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--ink); }
+button.me:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--edge); }
 .me-more { flex: none; font-size: 14px; letter-spacing: 1px; color: var(--ink-soft); }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
@@ -353,19 +371,20 @@ button.me:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--i
   gap: 12px;
   min-height: 56px;
   padding: 8px 18px;
-  border: var(--line) solid var(--ink);
+  border: var(--line) solid var(--edge);
   border-radius: 18px;
-  background: var(--cream);
+  background: var(--mist);
+  --text: var(--on-card); --ink-soft: var(--on-card-soft); --ink-faint: var(--on-card-faint); --danger-text: var(--on-card-danger); --edge: var(--mist-edge); color: var(--text);
   font-size: 19px;
   font-weight: 700;
   text-align: start;
   cursor: pointer;
   touch-action: manipulation;
 }
-.menu-item:active { background: var(--butter); }
+.menu-item:active { background: var(--butter); --text: var(--on-card); --ink-soft: var(--on-card-soft); --ink-faint: var(--on-card-faint); --danger-text: var(--on-card-danger); --edge: var(--butter-edge); color: var(--text); }
 .menu-item.danger { color: var(--danger-text); border-color: var(--danger); }
 .player-item { padding-inline-start: 6px; }
-.button.danger { background: var(--danger); color: #fff; }
+.button.danger { background: var(--danger); color: #fff; --edge: var(--danger-edge); }
 
 /* ---------- Game setup (leader's choices, e.g. language and category) ---------- */
 .setup-head { display: flex; align-items: center; gap: 10px; }
@@ -383,17 +402,17 @@ button.me:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--i
 .setup-question { margin: 0 0 4px; font-size: 28px; font-weight: 800; text-align: start; }
 /* The tone classes colour each choice; text stays dark on them. */
 .game-card.setup-choice { min-height: 84px; justify-content: center; }
-.setup-choice.tone-coral { background: var(--coral); }
-.setup-choice.tone-teal { background: var(--teal); }
-.setup-choice.tone-yellow { background: var(--yellow); }
-.setup-choice.tone-lavender { background: var(--lavender); }
+.setup-choice.tone-coral { background: var(--coral); --text: var(--on-tone); --ink-soft: var(--on-tone); --ink-faint: var(--on-tone); --danger-text: var(--on-tone); --edge: var(--coral-edge); color: var(--text); }
+.setup-choice.tone-teal { background: var(--teal); --text: var(--on-tone); --ink-soft: var(--on-tone); --ink-faint: var(--on-tone); --danger-text: var(--on-tone); --edge: var(--teal-edge); color: var(--text); }
+.setup-choice.tone-yellow { background: var(--yellow); --text: var(--on-tone); --ink-soft: var(--on-tone); --ink-faint: var(--on-tone); --danger-text: var(--on-tone); --edge: var(--yellow-edge); color: var(--text); }
+.setup-choice.tone-lavender { background: var(--lavender); --text: var(--on-tone); --ink-soft: var(--on-tone); --ink-faint: var(--on-tone); --danger-text: var(--on-tone); --edge: var(--lavender-edge); color: var(--text); }
 
 /* Small link under the join form: "Host a party on this screen instead". */
 .switch-link {
   margin-top: 8px; padding: 12px 16px; font-size: 16px; font-weight: 700; color: var(--ink-soft);
   text-decoration: underline; text-underline-offset: 4px;
 }
-.switch-link:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; border-radius: 10px; }
+.switch-link:focus-visible { border-radius: 10px; }
 
 /* ---------- Sign in and My account ---------- */
 .switch-link.plain { border: none; background: none; cursor: pointer; align-self: center; margin: 0; }
@@ -435,7 +454,7 @@ button.me:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--i
 .site-footer { width: 100%; padding: 8px 0 0; }
 .site-footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; }
 .site-footer a { color: var(--ink-soft); font-size: 15px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; padding: 6px 2px; }
-.site-footer a:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; border-radius: 8px; }
+.site-footer a:focus-visible { border-radius: 8px; }
 
 /* ---------- Landing page (computers, TVs and /about) ---------- */
 .landing {
@@ -448,7 +467,7 @@ button.me:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--i
 }
 .landing-hero { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px; }
 .landing-hero .logo { margin: 0; }
-.landing-hero h1 { margin: 0; font-size: clamp(34px, 5.4vw, 64px); line-height: 1.08; font-weight: 800; max-width: 15em; }
+.landing-hero h1 { margin: 0; font-size: clamp(34px, 5.4vw, 64px); line-height: 1.3; font-weight: 700; max-width: 15em; }
 .landing-lead { margin: 0; font-size: clamp(18px, 2vw, 24px); font-weight: 600; color: var(--ink-soft); max-width: 34em; }
 .landing-actions { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 8px; }
 .landing-actions .button { text-decoration: none; display: inline-flex; align-items: center; justify-content: center; min-width: 260px; }
@@ -457,31 +476,31 @@ button.me:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--i
 .landing-section h2 { margin: 0 0 18px; font-size: clamp(26px, 3vw, 38px); text-align: center; }
 .landing-steps, .landing-games { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
 .landing-games { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
-.landing-steps li, .landing-games li { display: flex; flex-direction: column; gap: 8px; padding: 22px; border-radius: 26px; background: var(--paper); text-align: start; }
+.landing-steps li, .landing-games li { display: flex; flex-direction: column; gap: 8px; padding: 22px; border-radius: 26px; background: var(--paper); text-align: start; --text: var(--on-card); --ink-soft: var(--on-card-soft); --ink-faint: var(--on-card-faint); --danger-text: var(--on-card-danger); --edge: var(--paper-edge); color: var(--text); }
 .landing-steps strong, .landing-games strong { font-size: 22px; line-height: 1.2; }
 .landing-steps span, .landing-games span:not(.tag) { font-size: 17px; font-weight: 600; color: var(--ink-soft); }
-.landing-step-no { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--coral); color: var(--on-tone) !important; font-size: 24px !important; font-weight: 800 !important; border: var(--line) solid var(--ink); }
-.landing-steps li:nth-child(2) .landing-step-no { background: var(--teal); }
-.landing-steps li:nth-child(3) .landing-step-no { background: var(--yellow); }
+.landing-step-no { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--coral); color: var(--on-tone) !important; font-size: 24px !important; font-weight: 800 !important; border: var(--line) solid var(--edge); --text: var(--on-tone); --ink-soft: var(--on-tone); --ink-faint: var(--on-tone); --danger-text: var(--on-tone); --edge: var(--coral-edge); }
+.landing-steps li:nth-child(2) .landing-step-no { background: var(--teal); --text: var(--on-tone); --ink-soft: var(--on-tone); --ink-faint: var(--on-tone); --danger-text: var(--on-tone); --edge: var(--teal-edge); color: var(--text); }
+.landing-steps li:nth-child(3) .landing-step-no { background: var(--yellow); --text: var(--on-tone); --ink-soft: var(--on-tone); --ink-faint: var(--on-tone); --danger-text: var(--on-tone); --edge: var(--yellow-edge); color: var(--text); }
 .landing-games .tag { align-self: flex-start; margin-top: auto; }
 /* Each game card on the about page: its picture on top, then the text (the same pictures as the leader's game grid). */
 .landing-games li { padding: 0; overflow: hidden; }
 .landing-games li > a { flex: 1; display: flex; flex-direction: column; color: inherit; text-decoration: none; }
-.landing-games li:hover, .landing-games li:focus-within { background: var(--butter); }
+.landing-games li:hover, .landing-games li:focus-within { background: var(--butter); --text: var(--on-card); --ink-soft: var(--on-card-soft); --ink-faint: var(--on-card-faint); --danger-text: var(--on-card-danger); --edge: var(--butter-edge); color: var(--text); }
 .landing-games li:has(a:focus-visible) { outline: 5px solid var(--yellow); outline-offset: 4px; }
 .landing-games li > a:focus-visible { outline: none; }
-.landing-games .game-art { display: block; width: 100%; aspect-ratio: 4 / 3; height: auto; border-bottom: var(--line) solid var(--ink); }
+.landing-games .game-art { display: block; width: 100%; aspect-ratio: 4 / 3; height: auto; border-bottom: var(--line) solid var(--edge); }
 .landing-game-text { flex: 1; display: flex; flex-direction: column; gap: 8px; padding: 18px 22px 22px; }
 .landing-points { list-style: none; margin: 0 auto; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; max-width: 900px; }
-.landing-points li { padding: 10px 18px; border-radius: 999px; border: var(--line) solid var(--ink); background: var(--butter); font-size: 17px; font-weight: 700; }
+.landing-points li { padding: 10px 18px; border-radius: 999px; border: var(--line) solid var(--edge); background: var(--butter); font-size: 17px; font-weight: 700; --text: var(--on-card); --ink-soft: var(--on-card-soft); --ink-faint: var(--on-card-faint); --danger-text: var(--on-card-danger); --edge: var(--butter-edge); color: var(--text); }
 
 /* ---------- Privacy policy and terms ---------- */
 .legal { max-width: 820px; margin: 0 auto; padding: max(28px, env(safe-area-inset-top)) 18px max(28px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: center; gap: 24px; }
 .legal-logo { text-decoration: none; color: inherit; }
-.legal-body { width: 100%; box-sizing: border-box; padding: clamp(20px, 4vw, 40px); border-radius: 28px; background: var(--paper); text-align: start; }
+.legal-body { width: 100%; box-sizing: border-box; padding: clamp(20px, 4vw, 40px); border-radius: 28px; background: var(--paper); text-align: start; --text: var(--on-card); --ink-soft: var(--on-card-soft); --ink-faint: var(--on-card-faint); --danger-text: var(--on-card-danger); --edge: var(--paper-edge); color: var(--text); }
 .legal-body h1 { margin: 0; font-size: clamp(30px, 4vw, 44px); }
 .legal-date { margin: 4px 0 20px; color: var(--ink-soft); font-weight: 700; }
-.legal-draft { margin: 0 0 18px; padding: 12px 16px; border: var(--line) solid var(--ink); border-radius: 16px; background: var(--yellow); color: var(--on-tone); font-weight: 700; line-height: 1.5; }
+.legal-draft { margin: 0 0 18px; padding: 12px 16px; border: var(--line) solid var(--edge); border-radius: 16px; background: var(--yellow); color: var(--on-tone); font-weight: 700; line-height: 1.5; --text: var(--on-tone); --ink-soft: var(--on-tone); --ink-faint: var(--on-tone); --danger-text: var(--on-tone); --edge: var(--yellow-edge); }
 .legal-body h2 { margin: 28px 0 8px; font-size: 24px; }
 .legal-body h3 { margin: 18px 0 4px; font-size: 19px; }
 .legal-body p, .legal-body li { font-size: 17px; line-height: 1.55; font-weight: 500; }
@@ -491,7 +510,7 @@ button.me:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--i
 .page-button, .legal-body a.page-button { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
 .legal-body a.button.danger { color: #fff; }
 .game-page-art { margin: 18px 0; }
-.game-page-art .game-art { display: block; width: 100%; max-width: 460px; aspect-ratio: 4 / 3; height: auto; border: var(--line) solid var(--ink); border-radius: 22px; }
+.game-page-art .game-art { display: block; width: 100%; max-width: 460px; aspect-ratio: 4 / 3; height: auto; border: var(--line) solid var(--edge); border-radius: 22px; }
 .legal-body .game-page-line { font-size: 21px; font-weight: 700; }
 
 /* ---------- Avatars ---------- */
@@ -508,14 +527,13 @@ button.me:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--i
   transition: transform 80ms;
 }
 .avatar-choice .avatar { display: block; }
-.avatar-choice.picked { border-color: var(--ink); background: var(--butter); box-shadow: 0 var(--lift) 0 var(--ink); transform: translateY(calc(var(--lift) * -0.4)); }
-.avatar-choice:focus-visible { outline: 4px solid var(--ink); outline-offset: 2px; }
+.avatar-choice.picked { border-color: var(--on-tone); background: var(--butter); box-shadow: 0 var(--lift) 0 var(--edge); transform: translateY(calc(var(--lift) * -0.4)); --text: var(--on-card); --ink-soft: var(--on-card-soft); --ink-faint: var(--on-card-faint); --danger-text: var(--on-card-danger); --edge: var(--butter-edge); color: var(--text); }
 /* A button that looks like the footer links (the English / العربية switch). */
 .link-button {
   background: none; border: 0; cursor: pointer; color: var(--ink-soft); font-size: 15px; font-weight: 700;
   text-decoration: underline; text-underline-offset: 3px; padding: 6px 2px;
 }
-.link-button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; border-radius: 8px; }
+.link-button:focus-visible { border-radius: 8px; }
 /* Arabic reads right-to-left, so "back" points right. */
 [dir='rtl'] .sheet-back, [dir='rtl'] .setup-back { transform: scaleX(-1); }
 
@@ -526,16 +544,17 @@ button.me:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--i
 /* "Ali left the game page": a small notice at the top. */
 .notice {
   position: fixed; top: max(10px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); z-index: 9; margin: 0; padding: 6px 16px; max-width: 92vw;
-  border: 2px solid var(--ink); border-radius: 99px; background: var(--yellow); color: var(--on-tone); font-size: 15px; font-weight: 800; pointer-events: none;
+  border: 2px solid var(--edge); border-radius: 99px; background: var(--yellow); color: var(--on-tone); font-size: 15px; font-weight: 800; pointer-events: none;
+  --text: var(--on-tone); --ink-soft: var(--on-tone); --ink-faint: var(--on-tone); --danger-text: var(--on-tone); --edge: var(--yellow-edge);
 }
 /* Votes in the lobby. */
 .game-tile { position: relative; }
 .game-tile.voted { outline: 4px solid var(--coral); outline-offset: 2px; }
-.game-tile-votes { position: absolute; top: 8px; inset-inline-end: 8px; padding: 2px 10px; border: 2px solid var(--ink); border-radius: 99px; background: var(--yellow); color: var(--on-tone); font-size: 15px; font-weight: 800; }
+.game-tile-votes { position: absolute; top: 8px; inset-inline-end: 8px; padding: 2px 10px; border: 2px solid var(--edge); border-radius: 99px; background: var(--yellow); color: var(--on-tone); font-size: 15px; font-weight: 800; --text: var(--on-tone); --ink-soft: var(--on-tone); --ink-faint: var(--on-tone); --danger-text: var(--on-tone); --edge: var(--yellow-edge); }
 
 /* "Report a question" under a game and its results. */
 .report-link { min-height: 44px; padding: 0 16px; border: 0; background: none; color: var(--ink-soft); font-size: 15px; font-weight: 700; text-decoration: underline; cursor: pointer; }
 .report-which { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.report-which button { min-height: 52px; border: var(--line) solid var(--ink); border-radius: 18px; background: var(--paper); font-weight: 700; cursor: pointer; }
-.report-which button.on { background: var(--yellow); color: var(--on-tone); }
+.report-which button { min-height: 52px; border: var(--line) solid var(--edge); border-radius: 18px; background: var(--paper); font-weight: 700; cursor: pointer; --text: var(--on-card); --ink-soft: var(--on-card-soft); --ink-faint: var(--on-card-faint); --danger-text: var(--on-card-danger); --edge: var(--paper-edge); color: var(--text); }
+.report-which button.on { background: var(--yellow); color: var(--on-tone); --text: var(--on-tone); --ink-soft: var(--on-tone); --ink-faint: var(--on-tone); --danger-text: var(--on-tone); --edge: var(--yellow-edge); }
 .report-thanks { margin: 0; padding: 18px 0 10px; font-size: 21px; font-weight: 700; text-align: center; }
