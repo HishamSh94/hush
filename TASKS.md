@@ -48,7 +48,7 @@ Cloudflare server (2026-12-17; since step 3 every party plays on it, no ?server=
 Play on real devices (TV + phones) and send notes:
 - [ ] Line It Up / وين مكاني؟ (new 2026-12-23): play once with 4+ friends, once in each language. Are 45 seconds enough? Was a right
       answer ever refused, or a wrong one accepted? (Tell Claude the word: each answer has a list of accepted names.)
-- [ ] Line It Up: review the Arabic (screens and the 69 questions in content/ar/line-it-up)
+- [ ] Line It Up: review the Arabic (screens and the 99 questions in content/ar/line-it-up; the last 30 are new, 2027-01-01)
 - [ ] Letter Grab / اخطف الحرف (new 2026-12-24): play once with 4+ friends, once in each language. Are 25 seconds enough? Too hard?
       Was a right answer ever refused, or a wrong one accepted?
 - [ ] Letter Grab: review the Arabic (screens and the 240 questions in content/ar/letter-grab)
@@ -298,7 +298,7 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
       no longer stop when someone leaves at a bad moment; Imposter votes stay counted; an empty room shows its code again; "Play again"
       is off with too few players. New tests: random careless players in every game (apps/edge/src/careless.ts), all screens drawn
 - [x] **Line It Up** (Arabic: **وين مكاني؟**; the owner's rules, 2026-12-23), 4-10 players in two teams: six hidden answers in order,
-      10 to 60 points, 3 rounds, captains type, teammates send ideas. Rules: docs/games/line-it-up-design.md. 69 questions per language.
+      10 to 60 points, 3 rounds, captains type, teammates send ideas. Rules: docs/games/line-it-up-design.md. 69 questions per language (Arabic 99 since 2027-01-01, owner: Arabic only).
 - [x] **Letter Grab** (Arabic: **اخطف الحرف**; owner 2026-12-24), 2-10 players in two teams: 20 letters, the answer starts with the letter,
       everyone types at once, touching letters pay more, the last 5 are golden. Rules: docs/games/letter-grab-design.md. 460 questions,
       medium and hard only (owner). Played in the browser in English (whole game) and Arabic. Answer checking is shared with Line It Up
