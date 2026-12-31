@@ -87,7 +87,7 @@ translated: check that a clue about a name's meaning doesn't give the answer awa
 ## Act It Out (مثّلها): act-it-out/titles.json
 
 Same format and rules as content/en/README.md, ids `ar-act-<number>`. Only Arabic movies, series and songs, most of
-them Egyptian (owner 2026-12-26). The same goes for quick-quiz/movies.json. The English list has only English-language titles.
+them Egyptian (owner 2026-12-26). The same goes for quick-quiz/movies.json. Since 2026-12-31 also: quick-quiz/music.json (Arab singers, no foreign ones) and the singers and movies of behind-the-door/mysteries.json (Arab only, the wrong answers too). The English list has only English-language titles.
 
 ## Line It Up: line-it-up/questions.json
 

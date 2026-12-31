@@ -550,6 +550,9 @@ Owner to check
 - [x] Quick Fix, step 1: the generator, English and Arabic (on the website since 2026-12-24)
 - [x] Quick Fix, step 2: the party lights; a game is now 4 machines in 6 minutes
 - [x] Quick Fix: its own sounds on the TV (swap, bulbs, mistakes, repaired, last 30 seconds, stars, out of time), 2026-12-27
+- [x] Arabic rooms: only Arab movies, series, music and singers in Quick Quiz and Behind the Door (owner; 2026-12-31). About 35 foreign quiz
+      questions and 130 foreign mysteries out; 36 new titles, 15 new singers and 32 new questions in
+- [ ] Owner: read the new Arabic items (Behind the Door ar-bd-701 and up, Quick Quiz ar-mu-102 and up)
 - [ ] Owner: listen to the Quick Fix sounds on the real TV: too loud, too quiet, any annoying?
 - [ ] Owner tries the generator and the party lights with friends at hushparty.app: is the talking fun? Is 6 minutes too long or too short? Read the Arabic (games/quick-fix/src/texts.ts)
 - [ ] Quick Fix / صلّحها بسرعة (plan in docs/games/quick-fix-design.md; name chosen by the owner 2026-12-24): the first game where everyone is on one team. The TV shows a broken machine, each phone
