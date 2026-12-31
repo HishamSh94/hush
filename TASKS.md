@@ -557,6 +557,7 @@ Owner to check
 - [ ] Play again with friends at hushparty.app: iPhone keyboard in Letter Grab, phones that lock, 9-10 players on every board
 - [ ] Read the new Arabic: 96 movie and series questions (content/ar/quick-quiz/movies.json) and the titles of Act It Out (content/ar/act-it-out/titles.json)
 - [x] Line It Up: only the captain's own team sees the suggested words (owner 2026-12-26)
+- [x] Line It Up: all suggested words of a turn stay, and the captain has a second button to suggest a word to the team (owner 2027-01-01)
 
 ## Game ideas to choose from (2026-12-24, after the owner asked to look at kilija.net; nothing decided, nothing copied)
 - [ ] Lawyer, with the name "Hush Party": also the game name "Quick Fix" (a web search found no live US trademark for a game)

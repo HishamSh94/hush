@@ -1,4 +1,4 @@
-// Line It Up on the phone. The captain types the answer (and taps a teammate's idea to use it), teammates send
+// Line It Up on the phone. The captain types the answer (and taps an idea to use it) or suggests one, teammates send
 // ideas, the other team thinks ahead. The party leader can always reveal all the answers (after "are you sure?").
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { PhoneScreenProps } from '@hush/sdk';
@@ -11,13 +11,13 @@ import './lineItUp.css';
 
 type Say = (input: LineInput) => void;
 
-function TextForm(props: { value: string; onChange(text: string): void; onSend(text: string): void; label: string; placeholder: string; button: string; max: number; focus?: boolean }) {
+function TextForm(props: { value: string; onChange(text: string): void; onSend(text: string): void; label: string; placeholder: string; button: string; max: number; focus?: boolean; second?: { label: string; onSend(text: string): void } }) {
   const length = visibleLength(props.value.trim());
   const bad = length === 0 || length > props.max;
   const input = useRef<HTMLInputElement>(null);
   return (
     <form
-      className="li-form"
+      className={`li-form ${props.second ? 'two' : ''}`}
       onSubmit={(e) => {
         e.preventDefault();
         input.current?.focus(); // the keyboard stays open (iPhone)
@@ -42,6 +42,20 @@ function TextForm(props: { value: string; onChange(text: string): void; onSend(t
       <button className="button" type="submit" aria-disabled={bad} onMouseDown={(e) => e.preventDefault()}>
         {props.button}
       </button>
+      {props.second && (
+        <button
+          className="button secondary"
+          type="button"
+          aria-disabled={bad}
+          onMouseDown={(e) => e.preventDefault()}
+          onClick={() => {
+            input.current?.focus();
+            if (!bad) props.second!.onSend(props.value);
+          }}
+        >
+          {props.second.label}
+        </button>
+      )}
     </form>
   );
 }
@@ -69,7 +83,14 @@ function AnswerBox({ turn, ideas, problem, say }: { turn: number; ideas: Idea[];
         }}
         label={t.answerLabel}
         placeholder={t.answerPlaceholder}
-        button={t.send}
+        button={t.sendAnswer}
+        second={{
+          label: t.suggest,
+          onSend: (idea) => {
+            say({ idea, turn });
+            setText('');
+          },
+        }}
         max={ANSWER_MAX}
         focus
       />

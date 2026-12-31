@@ -175,13 +175,33 @@ describe('Line It Up: a round', () => {
     const { turn } = round(t);
     for (const idea of ['one', 'two', 'three', 'three', 'shit']) t.input('Omar', { idea, turn });
     t.input('Lina', { idea: 'spy', turn });
-    expect(priv(t, 'Ali').ideas.map((i) => i.text)).toEqual(['three', 'two']);
+    expect(priv(t, 'Ali').ideas.map((i) => i.text)).toEqual(['three', 'two', 'one']);
     expect(priv(t, 'Ali').ideas[0]!.from).toBe('Omar');
-    expect(priv(t, 'Omar').ideas).toHaveLength(2);
+    expect(priv(t, 'Omar').ideas).toHaveLength(3);
     for (const who of ['Sara', 'Lina']) expect(priv(t, who).ideas).toEqual([]);
     expect(JSON.stringify(round(t))).not.toContain('three');
     t.advance(49_000);
     expect(priv(t, 'Ali').ideas).toEqual([]);
+  });
+
+  it('keeps every idea of a turn', () => {
+    const t = firstTurn();
+    const { turn } = round(t);
+    for (let i = 1; i <= 15; i++) t.input('Omar', { idea: `idea ${i}`, turn });
+    expect(priv(t, 'Ali').ideas).toHaveLength(15);
+  });
+
+  it('the captain can suggest an idea to the team: it is not an answer, not even when the time runs out', () => {
+    const t = firstTurn();
+    const { turn } = round(t);
+    t.input('Ali', { draft: 'mine', turn });
+    t.input('Ali', { idea: 'mine', turn });
+    for (const who of ['Ali', 'Omar']) expect(priv(t, who).ideas).toMatchObject([{ from: 'Ali', text: 'mine' }]);
+    for (const who of ['Sara', 'Lina']) expect(priv(t, who).ideas).toEqual([]);
+    expect(round(t).step).toBe('turn');
+    expect(round(t).misses).toEqual([]);
+    t.advance(46_000);
+    expect(round(t).outcome).toMatchObject({ kind: 'none' });
   });
 
   it('never sends an answer nobody found to the screens', () => {

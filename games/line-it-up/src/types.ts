@@ -19,8 +19,8 @@ export const MIN_TEAM = 2;
 /** In visible characters. */
 export const ANSWER_MAX = 40;
 export const TEAM_NAME_MAX = 14;
-/** Ideas shown from each teammate (the newest ones). */
-export const IDEAS_EACH = 2;
+/** Every idea of a turn is kept (owner, 2027-01-01). This many from one player is only a guard against a phone that floods. */
+export const IDEAS_EACH = 40;
 
 export type TeamId = 'coral' | 'teal';
 export const TEAM_IDS: readonly TeamId[] = ['coral', 'teal'];
@@ -115,7 +115,7 @@ export type LineInput =
   /** The captain whose turn it is. `draft`: what is in the box so far. */
   | { answer: string; turn: number }
   | { draft: string; turn: number }
-  /** A teammate of theirs. */
+  /** Anyone in the playing team, the captain too. */
   | { idea: string; turn: number }
   /** The leader. */
   | { reveal: true }

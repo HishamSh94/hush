@@ -394,16 +394,22 @@ export const lineItUp: GameRules = {
         } else if (phase === 'names') {
           if (typeof data.name === 'string') nameTeam(ctx, playerId, data.name);
         } else if ((phase === 'turn' || phase === 'extra') && data.turn === turn) {
-          if (playerId === captain[team]) {
+          const isCaptain = playerId === captain[team];
+          if (isCaptain && typeof data.idea !== 'string') {
             if (typeof data.answer === 'string') answer(ctx, data.answer);
             else if (typeof data.draft === 'string') draft = data.draft.slice(0, ANSWER_MAX * 4);
           } else if (typeof data.idea === 'string' && teamOf(playerId) === team) {
+            // The captain can suggest too: what was in the box is an idea now, not the answer.
+            if (isCaptain) {
+              draft = '';
+              problem = null;
+              tell(ctx, playerId);
+            }
             const text = tidy(data.idea);
             if (!text || visibleLength(text) > ANSWER_MAX || isOffensive(text)) return;
             if (ideas.some((i) => keyOf(i.text) === keyOf(text))) return;
-            const mine = ideas.filter((i) => i.player === playerId).slice(0, IDEAS_EACH - 1);
-            const others = ideas.filter((i) => i.player !== playerId);
-            ideas = [{ id: ++ideaNo, player: playerId, from: names.get(playerId) ?? '', text }, ...mine, ...others].sort((a, b) => b.id - a.id);
+            if (ideas.filter((i) => i.player === playerId).length >= IDEAS_EACH) return;
+            ideas = [{ id: ++ideaNo, player: playerId, from: names.get(playerId) ?? '', text }, ...ideas];
             for (const p of ctx.players()) tell(ctx, p.id);
           }
         }
