@@ -103,8 +103,8 @@ export interface RoomKeeping {
   /** The running game's notes: a new game starts (head), another piece of notes, or null: no game to keep. */
   onGame?: (what: { head: GameHead } | { n: number; notes: GameLog } | null) => void;
   savedGame?: SavedGame;
-  /** The published version (see GameHead). */
-  version?: string;
+  /** The fingerprint of a game's code (see GameHead). */
+  version?: (gameId: string) => string;
 }
 
 /** The leader's phone is off this long: the next player leads until they are back. */
@@ -251,6 +251,10 @@ export class PartyCore {
     this.keeping.onSave({ ...(JSON.parse(text) as typeof room), savedAt: this.lastSavedAt });
   }
 
+  private versionOf(gameId: string) {
+    return this.keeping.version?.(gameId) ?? '';
+  }
+
   /** The same room after a restart: everyone's seat is held until their screen reconnects (by itself). */
   private restore(saved: SavedRoom, game?: SavedGame) {
     this.nextId = saved.nextId;
@@ -278,8 +282,11 @@ export class PartyCore {
       this.seats.set(s.id, seat);
       this.hold(seat);
     }
-    if (game && game.head.version === (this.keeping.version ?? '')) this.continueGame(game);
-    else if (game) this.keeping.onGame?.(null);
+    if (game && game.head.version === this.versionOf(game.head.gameId)) this.continueGame(game);
+    else if (game) {
+      console.warn(`[${this.code}] game "${game.head.gameId}" ended: an update changed this game`);
+      this.keeping.onGame?.(null);
+    }
   }
 
   // ---------- Sockets coming and going ----------
@@ -649,7 +656,7 @@ export class PartyCore {
       options,
       memory: JSON.parse(JSON.stringify(memory)) as Record<string, unknown>,
       seed: Math.floor(this.clock.random() * 2 ** 32),
-      version: this.keeping.version ?? '',
+      version: this.versionOf(rules.info.id),
     };
     this.keeping.onGame?.({ head });
     const session = this.makeRun(rules, head, memory);

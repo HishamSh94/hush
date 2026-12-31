@@ -16,13 +16,12 @@ import { Dashboard, periodOf } from './dashboard.ts';
 import { isCodeFile, missingFileCheck } from './files.ts';
 import { MAX_NOTES, PIECE, type GameHead, type GameLog, type SavedGame } from './gameRun.ts';
 import { EDGE_GAMES } from './games.ts';
+import GAME_VERSIONS from './gameVersions.json';
 import { EDGE_CLOSE } from './protocol.ts';
 import { PartyCore, SAVE_VALID_MS, type JoinRequest, type Peer, type RoomKeeping, type SavedRoom } from './room.ts';
 import { cors, networkOf, originAllowed, readSmall, withSecurityHeaders, type Watched } from './security.ts';
 
 interface Env {
-  /** Which published version this is. */
-  CF_VERSION_METADATA?: { id: string };
   ASSETS: { fetch(request: Request): Promise<Response> };
   ROOMS: DurableObjectNamespace<PartyRoomObject>;
   STATS: DurableObjectNamespace<StatsObject>;
@@ -228,7 +227,7 @@ async function answer(request: Request, env: Env, url: URL): Promise<Response> {
 /**
  * One party room. Lives in memory while the TV or a phone is connected (sockets keep it awake).
  * Cloudflare restarts it after every published update: the players and settings are saved, so the screens'
- * automatic reconnect finds the same room. A running game goes on too, unless a new version was published.
+ * automatic reconnect finds the same room. A running game goes on too, unless the update changed that game.
  */
 export class PartyRoomObject extends DurableObject<Env> {
   private core: PartyCore | null = null;
@@ -244,6 +243,8 @@ export class PartyRoomObject extends DurableObject<Env> {
       }
       console.log(`[rooms] ${kept.code} is back after a restart`);
       const head = await ctx.storage.get<GameHead>('game');
+      // Games started before the fingerprints (2026-12-31): that version had the same games as this one. Can go later.
+      if (head?.version === 'a71aaa50-a53c-4342-b81c-042c5ac549d9') head.version = (GAME_VERSIONS as Record<string, string>)[head.gameId] ?? '';
       const log = head ? [...(await ctx.storage.list<GameLog>({ prefix: 'log:' })).values()].flat() : [];
       this.core = this.makeCore(kept.code, kept.room, head && log.length ? { head, log } : undefined);
     });
@@ -260,7 +261,7 @@ export class PartyRoomObject extends DurableObject<Env> {
     return new PartyCore(code, realClock(), EDGE_GAMES, () => void this.ctx.storage.deleteAll(), this.statsSink(), {
       saved,
       savedGame,
-      version: this.env.CF_VERSION_METADATA?.id ?? 'dev',
+      version: (gameId) => (GAME_VERSIONS as Record<string, string>)[gameId] ?? '',
       onGame: (what) => void this.keepGame(what).catch((error: unknown) => console.error(`[${code}] could not keep the game`, error)),
       onSave: (room) => {
         // Saving must never stop a party.

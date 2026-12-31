@@ -64,11 +64,19 @@ describe('the server restarts in the middle of a game', () => {
     });
   }
 
-  it('Goal Rush is not kept, and neither is a game from another version: back to the lobby', async () => {
+  it('an update that changed another game: this one goes on', async () => {
+    const { room } = await playFor('quick-quiz', 4000);
+    const after = setup(EDGE_GAMES, room.saves.at(-1), room.savedGameNow(), (id) => (id === 'stopwatch' ? 'v2' : 'v1'));
+    const tv = after.connect({ role: 'rejoin', ticket: room.tv.ticket() });
+    await flush();
+    expect(tv.state()).toMatchObject({ phase: 'playing', game: { id: 'quick-quiz' } });
+  });
+
+  it('Goal Rush is not kept, and neither is a game whose code changed: back to the lobby', async () => {
     const rush = await playFor('goal-rush', 260_000);
     if (rush.room.tv.state().phase === 'playing') expect(rush.room.savedGameNow()).toBeUndefined();
     const { room } = await playFor('stopwatch', 3000);
-    const after = setup(EDGE_GAMES, room.saves.at(-1), room.savedGameNow(), 'v2');
+    const after = setup(EDGE_GAMES, room.saves.at(-1), room.savedGameNow(), () => 'v2');
     const tv = after.connect({ role: 'rejoin', ticket: room.tv.ticket() });
     await flush();
     expect(tv.state()).toMatchObject({ phase: 'lobby', game: null });

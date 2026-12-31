@@ -102,6 +102,11 @@ Set up (free unless noted; I give click-by-click steps):
 - [x] For Phase 2: the Google sign-in keys (2026-12-19). Supabase is not needed (DECISIONS #36)
 - [ ] Review the Arabic texts of the sign-in screens and the code email (apps/controller/src/SignIn.tsx, MyAccount.tsx, apps/edge/src/codeEmail.ts)
 
+## Game ended in the middle of a party (owner's game night, 2026-12-31)
+- [x] Cause: two updates published during the party; each restarted the rooms, and any update ended the running game
+- [x] Fix: a running game goes on after an update, unless that game itself changed (scripts/game-versions.mjs; tried with a real server restart)
+- [ ] Goal Rush still ends at a restart (too many moves a second to keep)
+
 ## New look "Toy box" (owner 2026-12-31; decision 45)
 - [x] Title font changed from Marhey to Alexandria, English and Arabic (owner, 2026-12-31); all screens and the longest quiz questions checked
 - [x] Backup of the old look (git tag design-pop-party + folder backup-2026-12-31-pop-party)

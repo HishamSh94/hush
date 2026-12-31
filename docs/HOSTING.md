@@ -116,4 +116,6 @@ report shows our real file and line. They never go on the website. It needs one 
 Without it, or when Sentry is down, the website still goes live; new reports are just hard to read.
 
 **What players notice.** Cloudflare restarts every open room about 5 minutes after an update. Since 2026-12-19
-the room is saved, so everyone gets back in by themselves, but a running game ends (they land in the lobby).
+the room is saved, so everyone gets back in by themselves. Since 2026-12-31 a running game goes on too, after a pause of a few seconds,
+unless the update changed that game's rules or questions (or the game engine): then they land in the lobby. Each game has
+a fingerprint for this (scripts/game-versions.mjs). Goal Rush is never kept (30 moves a second).

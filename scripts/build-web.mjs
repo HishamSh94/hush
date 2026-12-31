@@ -8,6 +8,7 @@ import { codeFileId } from '../packages/shared/src/errorReport.ts';
 
 const run = (command) => execSync(command, { stdio: 'inherit' });
 
+run('node scripts/game-versions.mjs');
 run('npm run build -w @hush/controller');
 run('npm run build -w @hush/host');
 

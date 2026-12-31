@@ -27,7 +27,8 @@ export interface GameHead {
   /** The room's notebook for this game as it was when the game started. */
   memory: Record<string, unknown>;
   seed: number;
-  /** The published version: other code could play the notes differently, so they are only used by the same one. */
+  /** The fingerprint of the game's code (scripts/game-versions.mjs): other code could play the notes differently, so
+      they are only used by the same code. An update that leaves this game alone does not end it. */
   version: string;
 }
 

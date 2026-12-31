@@ -69,7 +69,7 @@ export class FakePhone implements Peer {
 }
 
 /** `saved`: the room starts again from what an earlier one saved (a server restart); no TV connects by itself. */
-export function setup(games: ReadonlyMap<string, GameRules>, saved?: SavedRoom, savedGame?: SavedGame, version = 'v1') {
+export function setup(games: ReadonlyMap<string, GameRules>, saved?: SavedRoom, savedGame?: SavedGame, version: (gameId: string) => string = () => 'v1') {
   const clock = fakeClock();
   const saves: SavedRoom[] = [];
   /** The running game's notes, as the storage would have them. */
