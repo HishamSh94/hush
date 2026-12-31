@@ -1,4 +1,4 @@
-// Six big buttons, one per avatar. Used on the join form and in the player menu.
+// Big buttons, one per avatar, five in a row. Used on the join form and in the player menu.
 import { AVATARS, type AvatarId } from '@hush/shared';
 import { Avatar } from '@hush/theme/avatar';
 import { useLanguage } from '@hush/sdk/language';
@@ -11,6 +11,9 @@ const ARABIC_NAMES: Record<AvatarId, string> = {
   'long-hair': 'شعر طويل',
   hijab: 'حجاب',
   buns: 'كعكتا شعر',
+  shemagh: 'شماغ ونظارات شمسية',
+  cat: 'قطة',
+  robot: 'روبوت',
 };
 
 interface Props {

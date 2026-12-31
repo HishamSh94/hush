@@ -150,6 +150,7 @@ Step 1 status (2026-12-15): DONE. Next: Step 2. Host reconnect, Game SDK v0, tim
       - [x] Free: 3 male + 3 female characters, Sticker style (owner picked it 2026-12-16): Curly, Cap & beard,
             Glasses, Long hair, Hijab, Space buns. Picked on the join form or in the player menu; shown in the TV
             lobby (with a seat-colour dot), on the podium and results, and on the phone. Drawings: packages/theme/src/avatar.tsx
+      - [x] Three more free ones that look different (owner 2026-12-31): Shemagh & sunglasses, Cat, Robot; nine in all
       - [x] Show avatars inside the games too: scoreboards, results rows, voters, team lists, colour key
       - Paid (players buy them): 3 male + 3 female EPIC characters, clearly cooler than the free ones
         (e.g. special outfits, glow, animated details on the TV). Bought avatars stay with the player's account

@@ -8,6 +8,9 @@ export const AVATARS = [
   { id: 'long-hair', name: 'Long hair' },
   { id: 'hijab', name: 'Hijab' },
   { id: 'buns', name: 'Space buns' },
+  { id: 'shemagh', name: 'Shemagh & sunglasses' },
+  { id: 'cat', name: 'Cat' },
+  { id: 'robot', name: 'Robot' },
 ] as const;
 
 export type AvatarId = (typeof AVATARS)[number]['id'];

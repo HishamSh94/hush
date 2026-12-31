@@ -83,7 +83,7 @@
 25. Tap Rush replaces Quick Tap (2026-12-16, owner): Tap Rush becomes a mixed reflex game (Quick Tap's GO round is
     one of its challenges). Quick Tap leaves the game list once Tap Rush is ready.
 26. Dropped (2026-12-16, owner): "mute a player" for the party leader, and background music. Sound effects stay.
-24. Avatars (2026-12-16, owner): no emojis. Original drawn characters: 3 male + 3 female free, and
+24. Avatars (2026-12-16, owner): no emojis. Original drawn characters: 3 male + 3 female free (since 2026-12-31 also a shemagh man, a cat and a robot), and
     3 male + 3 female paid "epic" ones (cooler, special effects) that players buy.
     Price (owner, same day): 1 USD each, sold one at a time; not part of the Hero plan.
 27. Website in Arabic and English (2026-12-16, owner; replaces "UI English only"): the party leader picks the

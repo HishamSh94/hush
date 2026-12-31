@@ -514,12 +514,13 @@ button.me:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--edge); 
 .legal-body .game-page-line { font-size: 21px; font-weight: 700; }
 
 /* ---------- Avatars ---------- */
-.avatar-picker { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+/* Nine characters in two rows, so the Join button stays on the screen without scrolling. */
+.avatar-picker { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px 4px; }
 .avatar-choice {
   aspect-ratio: 1;
-  min-height: 64px;
-  padding: 6px;
-  border-radius: 22px;
+  min-height: 40px;
+  padding: 2px;
+  border-radius: 18px;
   border: var(--line) solid transparent;
   background: transparent;
   cursor: pointer;
