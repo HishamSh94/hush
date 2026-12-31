@@ -14,7 +14,7 @@
     "typecheck": "tsc -p ."
   },
   "dependencies": {
-    "@fontsource/marhey": "^6.0.1",
+    "@fontsource/alexandria": "^6.0.2",
     "@fontsource/rubik": "^6.0.1",
     "@hush/shared": "*"
   },

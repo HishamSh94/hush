@@ -148,7 +148,7 @@
 
 45. **Visual style: "Toy box" (owner 2026-12-31, look 3 of the three samples; replaces 13)**: a cobalt-blue page, chunky rounded
     toys without outlines that stand on a darker edge, the four bright tones, night mode in dark blue. Teal became green, so
-    "Team Teal" is now "Team Green" / الفريق الأخضر (inside the code the team is still called teal). Fonts: Marhey for titles
+    "Team Teal" is now "Team Green" / الفريق الأخضر (inside the code the team is still called teal). Fonts: Alexandria for titles (replaced Marhey the same day, owner)
     and buttons, Rubik for reading (both free, SIL Open Font License, English and Arabic), served from our own site.
     A test (packages/theme/src/surfaces.test.ts) checks that every text colour reads well on its background, day and night.
     The old look is kept: git tag design-pop-party, and the folder E:\Hush\backup-2026-12-31-pop-party on the owner's PC.
