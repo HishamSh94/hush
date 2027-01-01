@@ -46,6 +46,7 @@ function shuffle<T>(ctx: GameContext, items: readonly T[]): T[] {
 
 export const letterGrab: GameRules = {
   info: letterGrabInfo,
+  content: (language) => QUESTION_FILES[language].questions.map((q) => ({ id: q.id, text: `${q.letter}: ${q.question}`, answer: q.answer, level: q.level })),
 
   create(options) {
     const language: Language = options.language === 'ar' ? 'ar' : 'en';

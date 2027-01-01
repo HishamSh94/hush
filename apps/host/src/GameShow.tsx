@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { gameName, gameTagline } from '@hush/sdk';
 import { arCount, texts, useTexts, useLanguage } from '@hush/sdk/language';
+import { gameIsOff, type GameSwitches } from '@hush/shared';
 import { TV_GAMES } from './games.ts';
 
 /** How long each game stays on screen. */
@@ -23,11 +24,11 @@ const TEXT = texts(
   },
 );
 
-/** `votes`: player id -> the game they would like (the leader still chooses). */
-export function GameShow({ votes }: { votes: Record<string, string> }) {
+/** `votes`: player id -> the game they would like (the leader still chooses). `message`: the owner's, from the dashboard. */
+export function GameShow({ votes, off, message }: { votes: Record<string, string>; off?: GameSwitches | null; message?: string }) {
   const t = useTexts(TEXT);
   const language = useLanguage();
-  const games = Object.values(TV_GAMES);
+  const games = Object.values(TV_GAMES).filter((g) => !gameIsOff(off, g.info.id));
   const [index, setIndex] = useState(0);
   useEffect(() => {
     const timer = setInterval(() => setIndex((i) => (i + 1) % games.length), SLIDE_MS);
@@ -40,6 +41,7 @@ export function GameShow({ votes }: { votes: Record<string, string> }) {
   const { info, Art } = games[index % games.length]!;
   return (
     <section className="game-show sticker" aria-label={t.games} aria-roledescription="carousel">
+      {message && <p className="owner-notice" dir="auto">{message}</p>}
       {/* The key changes with the game, so the slide-in animation plays for each one. */}
       <div key={info.id} className="game-show-slide" aria-live="off">
         <div className="game-show-art">

@@ -9,7 +9,7 @@
 .admin-note { color: var(--ink-soft); font-size: 15px; }
 section > .admin-note { margin-bottom: 10px; }
 
-.admin button, .admin select { min-height: 44px; border: 2px solid var(--edge); border-radius: 12px; background: var(--paper); padding: 0 14px; font: inherit; font-weight: 700; color: var(--text); cursor: pointer; --text: var(--on-card); --ink-soft: var(--on-card-soft); --ink-faint: var(--on-card-faint); --danger-text: var(--on-card-danger); --edge: var(--paper-edge); }
+.admin button, .admin select, .admin input, .admin textarea { min-height: 44px; border: 2px solid var(--edge); border-radius: 12px; background: var(--paper); padding: 0 14px; font: inherit; font-weight: 700; color: var(--text); cursor: pointer; --text: var(--on-card); --ink-soft: var(--on-card-soft); --ink-faint: var(--on-card-faint); --danger-text: var(--on-card-danger); --edge: var(--paper-edge); }
 .admin button:hover { background: var(--butter); --text: var(--on-card); --ink-soft: var(--on-card-soft); --ink-faint: var(--on-card-faint); --danger-text: var(--on-card-danger); --edge: var(--butter-edge); color: var(--text); }
 .admin button:disabled { opacity: 0.6; cursor: default; }
 .admin-periods { display: flex; }
@@ -66,3 +66,47 @@ section > .admin-note { margin-bottom: 10px; }
 .admin-reports { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
 .admin-question { font-size: 18px; font-weight: 700; }
 .admin-report-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; }
+
+/* The pages (tabs). On a phone they take more rows, so all of them stay in sight. */
+.admin-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.admin-tabs a { flex: none; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 12px; background: var(--shelf); color: var(--text); font-weight: 700; text-decoration: none; }
+.admin-tabs a:hover { text-decoration: underline; }
+.admin-tabs a[aria-current] { background: var(--yellow); --text: var(--on-tone); --ink-soft: var(--on-tone); --ink-faint: var(--on-tone); --danger-text: var(--on-tone); --edge: var(--yellow-edge); color: var(--text); }
+.admin-badge { min-width: 26px; padding: 2px 7px; border-radius: 99px; background: var(--danger); color: #fff; font-size: 14px; text-align: center; }
+.admin main > section:first-child, .admin main > .admin-note:first-child { margin-top: 24px; }
+.admin main > .alert, .admin section > .alert { margin: 12px 0; }
+
+.admin-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.admin-list li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 12px 16px; border: 2px solid var(--edge); border-radius: 16px; background: var(--paper); --text: var(--on-card); --ink-soft: var(--on-card-soft); --ink-faint: var(--on-card-faint); --danger-text: var(--on-card-danger); --edge: var(--paper-edge); color: var(--text); }
+.admin-list li > span { flex: 1 1 260px; }
+
+.admin-games { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); align-items: start; gap: 12px; }
+.admin-games > li { padding: 12px 14px; border: 2px solid var(--edge); border-radius: 16px; background: var(--paper); --text: var(--on-card); --ink-soft: var(--on-card-soft); --ink-faint: var(--on-card-faint); --danger-text: var(--on-card-danger); --edge: var(--paper-edge); color: var(--text); }
+.admin-games > li.off { background: var(--mist); --text: var(--on-card); --ink-soft: var(--on-card-soft); --ink-faint: var(--on-card-faint); --danger-text: var(--on-card-danger); --edge: var(--mist-edge); color: var(--text); }
+.admin-games > li.off .admin-game-art { filter: grayscale(1); opacity: 0.5; }
+.admin-game-head { display: flex; align-items: center; gap: 12px; }
+.admin-game-art { flex: none; width: 64px; border-radius: 10px; overflow: hidden; }
+.admin-game-art .game-art { display: block; width: 100%; height: auto; }
+.admin-game-name { flex: 1; min-width: 0; display: grid; }
+.admin-game-name > span { color: var(--ink-soft); text-align: left; }
+.admin-games details { margin-top: 10px; }
+.admin-games summary { min-height: 36px; padding: 6px 0; cursor: pointer; font-weight: 700; }
+.admin-categories { list-style: none; margin: 0; padding: 0; }
+.admin-categories li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 0; border-top: 1px solid var(--ink-faint); }
+.admin-categories small { color: var(--ink-soft); font-size: 15px; }
+.admin .admin-switch { flex: none; display: flex; align-items: center; gap: 8px; padding: 0 12px 0 8px; }
+.admin-switch i { position: relative; width: 44px; height: 26px; border-radius: 99px; background: var(--ink-faint); }
+.admin-switch i::after { content: ''; position: absolute; top: 3px; inset-inline-start: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; }
+.admin-switch.on i { background: var(--teal-edge); }
+.admin-switch.on i::after { inset-inline: auto 3px; }
+.admin-switch span { min-width: 26px; text-align: start; }
+
+.admin input[type='search'] { flex: 1 1 200px; min-width: 0; cursor: text; }
+.admin textarea { width: 100%; padding: 12px 14px; cursor: text; resize: vertical; }
+.admin input::placeholder, .admin textarea::placeholder { color: var(--ink-faint); font-weight: 500; }
+.admin-field { display: grid; gap: 6px; max-width: 640px; margin: 0 0 16px; }
+.admin-now { margin: 0 0 16px; }
+.admin section > .admin-now { margin-bottom: 16px; }
+.admin button.primary { background: var(--yellow); --text: var(--on-tone); --ink-soft: var(--on-tone); --ink-faint: var(--on-tone); --danger-text: var(--on-tone); --edge: var(--yellow-edge); color: var(--text); }
+.admin-more { margin-top: 12px; }
+.admin-buttons { display: flex; flex-wrap: wrap; gap: 8px; }

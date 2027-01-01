@@ -111,6 +111,7 @@ export function Joined({ snapshot, connection, status, onRename, onAvatar, onLea
   }
 
   // Lobby
+  const message = snapshot.notice?.[snapshot.language];
   const others = snapshot.players.length - 1;
   const leaderName = snapshot.players.find((p) => p.id === snapshot.leaderId)?.name ?? t.theLeader;
   return (
@@ -137,6 +138,7 @@ export function Joined({ snapshot, connection, status, onRename, onAvatar, onLea
           {isLeader ? t.youLead : ''}
         </p>
       </header>
+      {message && <p className="owner-notice" dir="auto">{message}</p>}
       {isLeader && (
         <div className="room-switches">
           <LanguageToggle connection={connection} language={snapshot.language} />
@@ -145,7 +147,7 @@ export function Joined({ snapshot, connection, status, onRename, onAvatar, onLea
         </div>
       )}
       {isLeader ? (
-        <GamePicker connection={connection} playerCount={snapshot.players.length} language={snapshot.language} votes={snapshot.votes ?? {}} />
+        <GamePicker connection={connection} playerCount={snapshot.players.length} language={snapshot.language} votes={snapshot.votes ?? {}} off={snapshot.off} />
       ) : (
         <>
           <p className="hint">
@@ -153,7 +155,7 @@ export function Joined({ snapshot, connection, status, onRename, onAvatar, onLea
             <bdi>{leaderName}</bdi>
             {t.waitingAfter}
           </p>
-          <GamePicker connection={connection} playerCount={snapshot.players.length} language={snapshot.language} votes={snapshot.votes ?? {}} voter={myId} />
+          <GamePicker connection={connection} playerCount={snapshot.players.length} language={snapshot.language} votes={snapshot.votes ?? {}} off={snapshot.off} voter={myId} />
         </>
       )}
       {menuOpen && (

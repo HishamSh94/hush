@@ -8,6 +8,18 @@ export const imposterInfo: GameInfo = {
   minPlayers: 4,
   maxPlayers: 10,
   reports: 'card',
+  categories: [
+    { id: 'food', label: 'Food', byLanguage: { ar: { label: 'أكل' } } },
+    { id: 'animals', label: 'Animals', byLanguage: { ar: { label: 'حيوانات' } } },
+    { id: 'places', label: 'Places', byLanguage: { ar: { label: 'أماكن' } } },
+    { id: 'jobs', label: 'Jobs', byLanguage: { ar: { label: 'مهن' } } },
+    { id: 'home', label: 'At home', byLanguage: { ar: { label: 'في البيت' } } },
+    { id: 'sports', label: 'Sports and games', byLanguage: { ar: { label: 'رياضة وألعاب' } } },
+    { id: 'countries', label: 'Countries', byLanguage: { ar: { label: 'دول' } } },
+    { id: 'school', label: 'At school', byLanguage: { ar: { label: 'في المدرسة' } } },
+    { id: 'clothes', label: 'Clothes', byLanguage: { ar: { label: 'ملابس' } } },
+    { id: 'sweets', label: 'Sweets and drinks', byLanguage: { ar: { label: 'حلويات ومشروبات' } } },
+  ],
   options: [
     {
       // The room's language (set by the platform, never asked).

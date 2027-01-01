@@ -7,7 +7,7 @@
 //
 // This file has no network or React code, so game rules can be tested quickly (see testing.ts).
 
-import type { PhaseInfo } from '@hush/shared';
+import type { ContentEntry, PhaseInfo } from '@hush/shared';
 
 /** One choice the leader makes before a game starts, e.g. the language or the category. */
 export interface GameOption {
@@ -60,6 +60,11 @@ export interface GameInfo {
   together?: boolean;
   /** It asks questions or shows secret cards that players can report (see GameContext.setItem). */
   reports?: 'question' | 'card';
+  /**
+   * What its questions are about, when the leader doesn't pick it: the owner can switch each one off on the dashboard.
+   * A game with a "category" option needs no list here (see categoriesOf).
+   */
+  categories?: readonly GameOptionChoice[];
   /** Choices the leader makes, in order, before the game starts. */
   options?: readonly GameOption[];
 }
@@ -82,6 +87,32 @@ export function resolveOptions(info: GameInfo, raw: unknown): GameOptions | null
     }
   }
   return result;
+}
+
+/** The option in which the leader picks a category, and its choice for "a bit of everything". */
+export const CATEGORY_OPTION = 'category';
+export const MIX = 'mix';
+/** Added by the room to the options a game gets: the switched-off categories, e.g. "music,kids". */
+export const OFF_OPTION = 'off';
+
+/** The categories of a game the owner can switch off ([] = it has none). */
+export const categoriesOf = (info: GameInfo): readonly GameOptionChoice[] =>
+  info.categories ?? info.options?.find((o) => o.id === CATEGORY_OPTION)?.choices.filter((c) => c.id !== MIX) ?? [];
+
+/** For game rules: the parts of the content whose category is switched on (all of them if none would be left). */
+export function switchedOn<T>(options: GameOptions, items: readonly T[], categoryOf: (item: T) => string): readonly T[] {
+  const off = new Set((options[OFF_OPTION] ?? '').split(',').filter(Boolean));
+  if (off.size === 0) return items;
+  const on = items.filter((item) => !off.has(categoryOf(item)));
+  return on.length > 0 ? on : items;
+}
+
+/** The choices of an option without the switched-off categories. With one category left, "Mix" goes too. */
+export function openChoices(option: GameOption, off: readonly string[]): readonly GameOptionChoice[] {
+  if (option.id !== CATEGORY_OPTION || off.length === 0) return option.choices;
+  const on = option.choices.filter((c) => !off.includes(c.id));
+  const real = on.filter((c) => c.id !== MIX);
+  return real.length === 1 ? real : on;
 }
 
 /** Was the game that just ended played in teams? */
@@ -177,6 +208,8 @@ export interface GameRules {
   info: GameInfo;
   /** Called once per game played, so each play starts fresh. `options` = the leader's choices. */
   create(options: GameOptions): GameInstance;
+  /** All its questions or cards, for the owner's dashboard. Only for games with content files. */
+  content?(language: 'en' | 'ar'): ContentEntry[];
 }
 
 // ---------- The engine ----------

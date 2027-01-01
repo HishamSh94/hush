@@ -1,0 +1,46 @@
+// What the dashboard asks the server (apps/edge/src/worker.ts). Only the owner's account gets an answer.
+import type { ContentCount, ContentEntry, ControlChange, Controls, DashboardData, QuestionReport } from '@hush/shared';
+import { edgeServerUrl } from '../site.ts';
+
+const ask = (query: string, init: RequestInit = {}) =>
+  fetch(new URL(`/auth/admin${query}`, edgeServerUrl()), { credentials: 'include', signal: AbortSignal.timeout(15_000), ...init });
+
+export type Problem = 'SIGN_IN' | 'NOT_OWNER' | 'FAILED';
+
+export async function load(days: number): Promise<DashboardData | Problem> {
+  try {
+    const response = await ask(`?days=${days}`);
+    if (response.status === 401) return 'SIGN_IN';
+    if (response.status === 403) return 'NOT_OWNER';
+    return response.ok ? ((await response.json()) as DashboardData) : 'FAILED';
+  } catch {
+    return 'FAILED';
+  }
+}
+
+async function read<T>(query: string): Promise<T> {
+  const response = await ask(query);
+  if (!response.ok) throw new Error('FAILED');
+  return (await response.json()) as T;
+}
+export const loadCounts = () => read<ContentCount[]>('?content=all');
+export const loadContent = (game: string, language: string) => read<ContentEntry[]>(`?content=${encodeURIComponent(game)}&language=${language}`);
+
+/** Changes a switch or the message. Returns everything as it is now, or why not. */
+export async function change(what: ControlChange): Promise<Controls | 'LAST_ONE' | 'FAILED'> {
+  try {
+    const response = await ask('', { method: 'POST', body: JSON.stringify(what) });
+    if (response.status === 409) return 'LAST_ONE';
+    return response.ok ? ((await response.json()) as { controls: Controls }).controls : 'FAILED';
+  } catch {
+    return 'FAILED';
+  }
+}
+
+export async function markReport({ game, language, item }: QuestionReport, status: QuestionReport['status']): Promise<boolean> {
+  try {
+    return (await ask('', { method: 'POST', body: JSON.stringify({ game, language, item, status }) })).ok;
+  } catch {
+    return false;
+  }
+}

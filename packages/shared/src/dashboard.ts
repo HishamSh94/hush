@@ -1,6 +1,8 @@
 // The owner's private dashboard (hushparty.app/admin): what the server answers and what a player can report.
 // Counts only, never names. The server's side: apps/edge/src/dashboard.ts; the page: apps/controller/src/admin.
 
+import type { Controls, LiveNow } from './controls.ts';
+
 /** What can be wrong with a question or card. */
 export const REPORT_REASONS = ['answer', 'unclear', 'spelling', 'unsuitable', 'difficulty'] as const;
 export type ReportReason = (typeof REPORT_REASONS)[number];
@@ -85,4 +87,6 @@ export interface DashboardData {
   /** Player accounts; null where there are none (at home). */
   accounts: { total: number; fresh: number } | null;
   reports: QuestionReport[];
+  controls: Controls;
+  live: LiveNow;
 }

@@ -5,7 +5,7 @@
 // Questions don't repeat in a room until every question of that set has been asked.
 import type { GameContext, GameRules } from '@hush/sdk/game';
 import { quickQuizInfo } from './info.ts';
-import { directionOf, questionsFor, type Category, type Language, type Question, type LevelChoice } from './questions.ts';
+import { allContent, directionOf, questionsFor, type Category, type Language, type Question, type LevelChoice } from './questions.ts';
 import {
   ANSWER_SECONDS,
   BASE_POINTS,
@@ -62,11 +62,12 @@ function pick(ctx: GameContext, pool: readonly Question[], count: number): Quest
 
 export const quickQuiz: GameRules = {
   info: quickQuizInfo,
+  content: allContent,
 
   create(options) {
     const language = options.language as Language;
     const level: LevelChoice = options.level === 'hard' ? 'hard' : 'easy';
-    const { title, questions: pool } = questionsFor(language, options.category as Category | 'mix', level);
+    const { title, questions: pool } = questionsFor(language, options.category as Category | 'mix', level, options);
     const dir = directionOf(language);
     const count = Number(options.questions) || QUESTIONS_PER_GAME;
 

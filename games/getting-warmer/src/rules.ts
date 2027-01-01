@@ -3,7 +3,7 @@
 import { isOffensive, keyOf, visibleLength } from '@hush/shared';
 import { TAP_GUARD_MS, type GameContext, type GameRules } from '@hush/sdk/game';
 import { gettingWarmerInfo } from './info.ts';
-import { wordBook } from './books.ts';
+import { secretWords, wordBook } from './books.ts';
 import { wordKey, type Language, type Secret } from './words.ts';
 import {
   CAPTAIN_AWAY_SECONDS,
@@ -64,6 +64,7 @@ interface Hunt {
 
 export const gettingWarmer: GameRules = {
   info: gettingWarmerInfo,
+  content: secretWords,
 
   create(options) {
     const language: Language = options.language === 'ar' ? 'ar' : 'en';

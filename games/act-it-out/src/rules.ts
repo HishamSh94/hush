@@ -2,7 +2,7 @@
 // acts as many titles (movies, series, songs) as they can without a sound; the others shout guesses.
 // Two teams: the actor's team guesses, the other team sees the secret. Everyone guesses: the actor taps who guessed
 // it, and both get the points. Skipping is free. Titles don't repeat in a room until the whole list has been played.
-import type { GameContext, GameRules } from '@hush/sdk/game';
+import { switchedOn, type GameContext, type GameRules } from '@hush/sdk/game';
 import { actItOutInfo } from './info.ts';
 import { TITLE_FILES, type Language, type TitleEntry } from './titles.ts';
 import {
@@ -39,11 +39,12 @@ function shuffle<T>(ctx: GameContext, items: readonly T[]): T[] {
 
 export const actItOut: GameRules = {
   info: actItOutInfo,
+  content: (language) => TITLE_FILES[language].titles.map((e) => ({ id: e.id, text: e.text, category: e.kind, level: e.level })),
 
   create(options) {
     const language: Language = options.language === 'ar' ? 'ar' : 'en';
     const dir: Dir = language === 'ar' ? 'rtl' : 'ltr';
-    const all = TITLE_FILES[language].titles;
+    const all = switchedOn(options, TITLE_FILES[language].titles, (e) => e.kind);
     const rounds = Number(options.rounds) || 1;
     const twists = options.twist === 'on';
 

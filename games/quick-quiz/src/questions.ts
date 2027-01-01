@@ -18,6 +18,8 @@ import arFood from '../../../content/ar/quick-quiz/food.json' with { type: 'json
 import arScience from '../../../content/ar/quick-quiz/science.json' with { type: 'json' };
 import arArab from '../../../content/ar/quick-quiz/arab-world.json' with { type: 'json' };
 import arKids from '../../../content/ar/quick-quiz/kids.json' with { type: 'json' };
+import { switchedOn, type GameOptions } from '@hush/sdk/game';
+import type { ContentEntry } from '@hush/shared';
 import type { Dir } from './types.ts';
 
 /** How hard a question is. The leader picks Easy (easy only) or Hard (medium and hard). */
@@ -76,14 +78,19 @@ export const directionOf = (language: Language): Dir => (language === 'ar' ? 'rt
 /** Easy: easy questions only. Hard: medium and hard ones. */
 export const fitsLevel = (q: Question, choice: LevelChoice) => (choice === 'easy' ? q.level === 'easy' : q.level !== 'easy');
 
-/** All questions for the leader's choice ('mix' = every category) and level, and the title to show. */
+/** Everything, for the owner's dashboard. */
+export const allContent = (language: Language): ContentEntry[] =>
+  Object.entries(QUESTION_FILES[language]).flatMap(([category, f]) => f.questions.map((q) => ({ id: q.id, text: q.question, answer: q.answers[0]!, category, level: q.level })));
+
+/** All questions for the leader's choice ('mix' = every category that is switched on, see `options`) and level, and the title to show. */
 export function questionsFor(
   language: Language,
   category: Category | 'mix',
   level: LevelChoice = 'easy',
+  options: GameOptions = {},
 ): { title: string; questions: Question[] } {
   const files = QUESTION_FILES[language];
-  const all = category === 'mix' ? Object.values(files).flatMap((f) => f.questions) : files[category].questions;
+  const all = category === 'mix' ? switchedOn(options, Object.entries(files), ([id]) => id).flatMap(([, f]) => f.questions) : files[category].questions;
   const title = category === 'mix' ? MIX_TITLE[language] : files[category].title;
   return { title, questions: all.filter((q) => fitsLevel(q, level)) };
 }

@@ -10,6 +10,11 @@ export const actItOutInfo: GameInfo = {
   reports: 'card',
   // Not when everyone guesses: then the view has no teams.
   teams: (view) => !!(view as { teams?: unknown } | null)?.teams,
+  categories: [
+    { id: 'movie', label: 'Movies', byLanguage: { ar: { label: 'أفلام' } } },
+    { id: 'series', label: 'Series', byLanguage: { ar: { label: 'مسلسلات' } } },
+    { id: 'song', label: 'Songs', byLanguage: { ar: { label: 'أغانٍ' } } },
+  ],
   options: [
     {
       // The room's language (set by the platform, never asked).

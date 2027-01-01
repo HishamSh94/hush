@@ -559,3 +559,6 @@ button.me:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--edge); 
 .report-which button { min-height: 52px; border: var(--line) solid var(--edge); border-radius: 18px; background: var(--paper); font-weight: 700; cursor: pointer; --text: var(--on-card); --ink-soft: var(--on-card-soft); --ink-faint: var(--on-card-faint); --danger-text: var(--on-card-danger); --edge: var(--paper-edge); color: var(--text); }
 .report-which button.on { background: var(--yellow); color: var(--on-tone); --text: var(--on-tone); --ink-soft: var(--on-tone); --ink-faint: var(--on-tone); --danger-text: var(--on-tone); --edge: var(--yellow-edge); }
 .report-thanks { margin: 0; padding: 18px 0 10px; font-size: 21px; font-weight: 700; text-align: center; }
+
+/* The owner's message to everyone (from the dashboard). */
+.owner-notice { margin: 0; padding: 12px 16px; border-radius: 18px; background: var(--butter); font-size: 16px; font-weight: 700; line-height: 1.4; text-align: center; --text: var(--on-card); --ink-soft: var(--on-card-soft); --ink-faint: var(--on-card-faint); --danger-text: var(--on-card-danger); --edge: var(--butter-edge); color: var(--text); }

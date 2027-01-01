@@ -9,6 +9,19 @@ export const lineItUpInfo: GameInfo = {
   maxPlayers: 10,
   reports: 'question',
   teams: true,
+  categories: [
+    { id: 'space', label: 'Space', byLanguage: { ar: { label: 'الفضاء' } } },
+    { id: 'places', label: 'Places', byLanguage: { ar: { label: 'أماكن' } } },
+    { id: 'people', label: 'People and population', byLanguage: { ar: { label: 'الناس والسكان' } } },
+    { id: 'countries', label: 'Countries', byLanguage: { ar: { label: 'دول' } } },
+    { id: 'money', label: 'Money', byLanguage: { ar: { label: 'المال' } } },
+    { id: 'food', label: 'Food', byLanguage: { ar: { label: 'أكل' } } },
+    { id: 'science', label: 'Science', byLanguage: { ar: { label: 'علوم' } } },
+    { id: 'words', label: 'Words and order', byLanguage: { ar: { label: 'كلمات وترتيب' } } },
+    { id: 'screen', label: 'Movies and TV', byLanguage: { ar: { label: 'أفلام وتلفزيون' } } },
+    { id: 'sport', label: 'Sport', byLanguage: { ar: { label: 'رياضة' } } },
+    { id: 'history', label: 'History', byLanguage: { ar: { label: 'تاريخ' } } },
+  ],
   options: [
     {
       // The room's language (set by the platform, never asked).

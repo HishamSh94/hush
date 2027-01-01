@@ -3,18 +3,22 @@
 // and be tested with fake phones. The Durable Object (worker.ts) only passes sockets and messages in.
 import {
   CLOSE_KICKED,
+  ALL_ON,
   LANGUAGE_OPTION,
   MAX_MESSAGES_PER_SECOND,
   MAX_PLAYERS,
   RECONNECT_PLAYING_SECONDS,
   RECONNECT_SECONDS,
+  categoriesOff,
   checkPlayerName,
   freeAvatar,
+  gameIsOff,
   isAvatarId,
   isButtonId,
   isReportReason,
   isRoomLanguage,
   type AvatarId,
+  type Controls,
   type JoinError,
   type PlayRecord,
   type PlayerInfo,
@@ -23,7 +27,7 @@ import {
   type RoomSnapshot,
   type StatsEvent,
 } from '@hush/shared';
-import { resolveOptions, type ContentItem, type GameOptions, type GameRules } from '@hush/sdk/game';
+import { CATEGORY_OPTION, MIX, OFF_OPTION, openChoices, resolveOptions, type ContentItem, type GameOptions, type GameRules } from '@hush/sdk/game';
 import { GameRun, type GameHead, type GameLog, type SavedGame } from './gameRun.ts';
 import { EDGE_CLOSE, HEARTBEAT_TIMEOUT_MS, type EdgeServerMessage } from './protocol.ts';
 
@@ -134,6 +138,8 @@ export class PartyCore {
   /** The leader whose phone is off, while someone stands in ('' = nobody). */
   private leaderAway = '';
   private votes: Record<string, string> = {};
+  /** What the owner switched off for every room, and the owner's message (worker.ts brings it). */
+  private controls: Controls = ALL_ON;
   private night = false;
   private language: RoomLanguage = 'en';
   private languagePicked = false;
@@ -458,23 +464,30 @@ export class PartyCore {
       case 'start': {
         if (!isLeader || this.phase === 'playing') return;
         const rules = typeof m.gameId === 'string' ? this.games.get(m.gameId) : undefined;
-        if (!rules) return;
+        if (!rules || gameIsOff(this.controls.off, rules.info.id)) return;
         const count = this.players.size;
         if (count < rules.info.minPlayers || count > rules.info.maxPlayers) return;
         const raw = m.options ?? this.lastOptions.get(rules.info.id);
         const withLanguage = { ...(raw && typeof raw === 'object' ? raw : {}), [LANGUAGE_OPTION]: this.language };
         const resolved = resolveOptions(rules.info, withLanguage);
         if (!resolved) return;
-        const options = { ...resolved, [LANGUAGE_OPTION]: this.language };
+        const options: Record<string, string> = { ...resolved, [LANGUAGE_OPTION]: this.language };
+        const off = categoriesOff(this.controls.off, rules.info.id);
+        // "Play again" with a category that was switched off meanwhile: Mix (or the only one left).
+        const category = rules.info.options?.find((o) => o.id === CATEGORY_OPTION);
+        if (category && off.includes(options[CATEGORY_OPTION]!)) {
+          const open = openChoices(category, off);
+          options[CATEGORY_OPTION] = (open.find((c) => c.id === MIX) ?? open[0] ?? category.choices[0]!).id;
+        }
         this.lastOptions.set(rules.info.id, options);
-        this.startGame(rules, options);
+        this.startGame(rules, off.length > 0 ? { ...options, [OFF_OPTION]: off.join(',') } : options);
         return;
       }
       case 'lobby':
         if (isLeader) this.backToLobby();
         return;
       case 'vote':
-        if (player && this.phase === 'lobby' && typeof m.gameId === 'string' && (m.gameId === '' || this.games.has(m.gameId))) {
+        if (player && this.phase === 'lobby' && typeof m.gameId === 'string' && (m.gameId === '' || (this.games.has(m.gameId) && !gameIsOff(this.controls.off, m.gameId)))) {
           const { [id]: _old, ...others } = this.votes;
           this.votes = m.gameId ? { ...others, [id]: m.gameId } : others;
           this.changed();
@@ -578,6 +591,8 @@ export class PartyCore {
       language: this.language,
       sound: this.sound,
       votes: this.votes,
+      off: this.controls.off.games.length > 0 || Object.keys(this.controls.off.categories).length > 0 ? this.controls.off : null,
+      notice: this.controls.notice,
       game: this.gameId
         ? { id: this.gameId, phase: { ...this.gamePhase }, paused: this.paused, view: this.gameView, computerWon: this.computerWon, reportable: this.items.length }
         : null,
@@ -627,10 +642,18 @@ export class PartyCore {
 
   // ---------- Games ----------
 
+  /** The owner's switches and message, when the room opens and whenever they change. A running game goes on. */
+  setControls(controls: Controls) {
+    this.set(() => {
+      this.controls = controls;
+      this.votes = Object.fromEntries(Object.entries(this.votes).filter(([, game]) => !gameIsOff(controls.off, game)));
+    });
+  }
+
   /** A game ended, one way or another: its details for the dashboard. */
   private playEnded(outcome: PlayRecord['outcome']) {
     const { from, rounds, players, options } = this.play;
-    const { [LANGUAGE_OPTION]: language = this.language, ...choices } = options;
+    const { [LANGUAGE_OPTION]: language = this.language, [OFF_OPTION]: _off, ...choices } = options;
     const seconds = from ? Math.max(0, Math.round((this.clock.now() - from) / 1000)) : 0;
     this.stat(['gamePlayed', { game: this.gameId, outcome, seconds, rounds, players, language, options: choices }]);
   }

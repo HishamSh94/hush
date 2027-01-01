@@ -39,6 +39,7 @@ function shuffle<T>(ctx: GameContext, items: readonly T[]): T[] {
 
 export const clueCard: GameRules = {
   info: clueCardInfo,
+  content: (language) => CARD_FILES[language].cards.map((c) => ({ id: c.id, text: c.word })),
 
   create(options) {
     const language = options.language as Language;

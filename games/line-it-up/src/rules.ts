@@ -2,7 +2,7 @@
 // captain types one answer in 45 seconds. Place 1 gives 10 points, place 6 gives 60.
 // The rules in words: docs/games/line-it-up-design.md
 import { isOffensive, visibleLength } from '@hush/shared';
-import { TAP_GUARD_MS, type GameContext, type GameRules } from '@hush/sdk/game';
+import { TAP_GUARD_MS, switchedOn, type GameContext, type GameRules } from '@hush/sdk/game';
 import { lineItUpInfo } from './info.ts';
 import { findAnswer, keyOf, knownThings } from './match.ts';
 import { QUESTION_FILES, type Language, type Question } from './questions.ts';
@@ -50,11 +50,14 @@ const tidy = (text: string) => text.replace(/\s+/g, ' ').trim();
 
 export const lineItUp: GameRules = {
   info: lineItUpInfo,
+  content: (language) =>
+    QUESTION_FILES[language].questions.map((q) => ({ id: q.id, text: q.question, answer: q.answers.map((a) => a.text).join(' / '), category: q.topic })),
 
   create(options) {
     const language: Language = options.language === 'ar' ? 'ar' : 'en';
     const file = QUESTION_FILES[language];
     const known = knownThings(file);
+    const open = switchedOn(options, file.questions, (q) => q.topic);
 
     const names = new Map<string, string>();
     const members: Record<TeamId, string[]> = { coral: [], teal: [] };
@@ -171,10 +174,10 @@ export const lineItUp: GameRules = {
     /** Three questions this room hasn't played, each about something else. */
     function pickQuestions(ctx: GameContext) {
       let used = Array.isArray(ctx.memory.used) ? (ctx.memory.used as string[]) : [];
-      let fresh = file.questions.filter((q) => !used.includes(q.id));
+      let fresh = open.filter((q) => !used.includes(q.id));
       if (fresh.length < ROUNDS) {
         used = [];
-        fresh = file.questions;
+        fresh = [...open];
       }
       const deck = shuffle(ctx, fresh);
       while (questions.length < ROUNDS) {

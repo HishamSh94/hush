@@ -70,6 +70,7 @@ export function checkFake(input: unknown, prompt: Prompt, language: Language): {
 
 export const fakeFacts: GameRules = {
   info: fakeFactsInfo,
+  content: (language) => PROMPT_FILES[language].prompts.map((p) => ({ id: p.id, text: p.prompt, answer: p.answer })),
 
   create(options) {
     const language = options.language as Language;

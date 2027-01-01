@@ -2,7 +2,8 @@
 // choices (e.g. Quick Quiz: language, then category), asks them one screen at a time first.
 import { useState } from "react";
 import type { GameInfo, GameOption, PartyConnection } from "@hush/sdk";
-import { LANGUAGE_OPTION, type RoomLanguage } from "@hush/shared";
+import { openChoices } from "@hush/sdk/game";
+import { LANGUAGE_OPTION, categoriesOff, gameIsOff, type GameSwitches, type RoomLanguage } from "@hush/shared";
 import { TONES, toneClass } from "@hush/theme";
 import { PHONE_GAMES } from "./games.ts";
 import { arCount, texts, useTexts } from "@hush/sdk/language";
@@ -49,6 +50,7 @@ export function GamePicker({
   language,
   votes,
   voter,
+  off,
 }: {
   connection: PartyConnection;
   playerCount: number;
@@ -58,6 +60,8 @@ export function GamePicker({
   votes: Record<string, string>;
   /** Set for everyone but the leader: tapping a game votes for it (again: takes the vote back). */
   voter?: string;
+  /** What the owner of Hush Party switched off. */
+  off?: GameSwitches | null;
 }) {
   const t = useTexts(TEXT);
   const [setup, setSetup] = useState<Setup | null>(null);
@@ -87,7 +91,7 @@ export function GamePicker({
           </p>
         </div>
         <h2 className="setup-question">{question}</h2>
-        {option.choices.map((choice, i) => {
+        {openChoices(option, categoriesOff(off, setup.info.id)).map((choice, i) => {
           // Content names follow the language picked earlier (e.g. Arabic category names after "Arabic").
           const named = choice.byLanguage?.[language] ?? choice;
           return (
@@ -124,7 +128,7 @@ export function GamePicker({
     <section className="picker" aria-label={voter ? t.vote : t.pick}>
       <p className="eyebrow">{voter ? t.vote : t.pick}</p>
       <div className="game-grid">
-        {Object.values(PHONE_GAMES).map(({ info, Art }) => {
+        {Object.values(PHONE_GAMES).filter(({ info }) => !gameIsOff(off, info.id)).map(({ info, Art }) => {
           const tooFew = playerCount < info.minPlayers;
           const tooMany = playerCount > info.maxPlayers;
           const count = Object.values(votes).filter((v) => v === info.id).length;

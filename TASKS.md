@@ -22,6 +22,11 @@ Security review (2026-12-20, done and live; docs/SECURITY-REPORT.md):
 - [x] Private statistics page (owner 2026-12-26): the dashboard at hushparty.app/admin, only for the owner's account (its email
       fingerprint: OWNERS in wrangler.jsonc). All games together and each game: games, rounds, play time, players, languages,
       settings, days, hours; joining; accounts. The open page /rooms/stats now leads there. Details kept since 2026-12-26
+- [x] Dashboard rebuilt with seven tabs (owner 2027-01-01): Home (now, this week, what needs you), Statistics, Reports (with "Copy this
+      list"), Games on/off, Questions (how many, read and search all), Message (a line in every lobby), Health. Games and categories
+      (Quick Quiz, Behind the Door, Act It Out, Line It Up, Imposter) are switched off for every room by the server; "Mix" leaves
+      closed categories out; a running game is finished. Code: apps/edge/src/controls.ts, apps/controller/src/admin
+- [ ] Owner: look at the 13 reported questions: Reports, "Copy this list", paste it in the chat; Claude checks and fixes them
 - [x] Players can report a question or card from the phone (during the game and on its results); the reports are in the dashboard,
       nothing is emailed and it is not kept who reported. No blocking of players (owner: friends sitting together)
 - [ ] Lawyer: check the two small additions to the privacy page (play statistics; reporting a question), both languages

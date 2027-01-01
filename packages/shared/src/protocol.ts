@@ -4,6 +4,7 @@
 // Golden rule: the server decides everything (who is in the room, scores, timers).
 // Phones and the TV only send inputs and draw what the server tells them.
 
+import type { GameSwitches, Notice } from './controls.ts';
 import type { AvatarId } from './avatar.ts';
 import type { ReportReason } from './dashboard.ts';
 import type { PlayerNameProblem } from './playerName.ts';
@@ -97,6 +98,9 @@ export interface RoomSnapshot {
   sound: boolean;
   /** The lobby: which game each player would like to play next (player id -> game id). The leader still chooses. */
   votes?: Record<string, string>;
+  /** Games and categories the owner switched off (null or missing: nothing), and the owner's message for the lobby. */
+  off?: GameSwitches | null;
+  notice?: Notice | null;
   /** The game being played or just finished; null in the lobby. */
   game: GameSnapshot | null;
   /** What only this phone may see (e.g. a secret clue). Always null on the TV. */

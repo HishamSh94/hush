@@ -4,7 +4,7 @@
 // Nobody learns who was right until the door opens, so one lucky guess never ends the round for the others.
 // Double door: once per game, before the first clue: right = double points, wrong or no answer = -200.
 // Teams mode: one answer and one double door per team; teammates get different secret clues to share.
-import { TAP_GUARD_MS, type GameContext, type GameRules } from '@hush/sdk/game';
+import { TAP_GUARD_MS, switchedOn, type GameContext, type GameRules } from '@hush/sdk/game';
 import { behindTheDoorInfo } from './info.ts';
 import { MYSTERY_FILES, cluesFor, type Category, type Language, type Mystery } from './mysteries.ts';
 import {
@@ -38,11 +38,13 @@ interface Try {
 
 export const behindTheDoor: GameRules = {
   info: behindTheDoorInfo,
+  content: (language) =>
+    MYSTERY_FILES[language].categories.flatMap((c) => c.mysteries.map((m) => ({ id: m.id, text: m.clues.join(' / '), answer: m.answer, category: c.id }))),
 
   create(options) {
     const language: Language = options.language === 'ar' ? 'ar' : 'en';
     const dir: Dir = language === 'ar' ? 'rtl' : 'ltr';
-    const all = MYSTERY_FILES[language].categories;
+    const all = [...switchedOn(options, MYSTERY_FILES[language].categories, (c) => c.id)];
     const chosen = all.filter((c) => c.id === options.category);
     const categories: Category[] = options.category === 'mix' ? all : chosen.length > 0 ? chosen : [all[0]!];
     const total = Number(options.rounds) || 5;

@@ -3,7 +3,7 @@
 // word" they get a close word (and don't know). Players type one hint each, in turn (twice round with 5 or
 // fewer players), then everyone votes. Caught with "No word": the Imposter can still steal points by
 // picking the word from 4 choices.
-import { TAP_GUARD_MS, type GameContext, type GameRules } from '@hush/sdk/game';
+import { TAP_GUARD_MS, switchedOn, type GameContext, type GameRules } from '@hush/sdk/game';
 import { answerKey, isOffensive, normalizePlayerName, visibleLength } from '@hush/shared';
 import { imposterInfo } from './info.ts';
 import {
@@ -42,10 +42,11 @@ export function checkHint(raw: string, secret: string | null): { ok: true; text:
 
 export const imposter: GameRules = {
   info: imposterInfo,
+  content: (language) => WORD_FILES[language].categories.flatMap((c) => c.pairs.map((p) => ({ id: p.id, text: p.word, answer: p.close, category: c.id }))),
 
   create(options) {
     const language: Language = options.language === 'ar' ? 'ar' : 'en';
-    const file = WORD_FILES[language];
+    const categories = switchedOn(options, WORD_FILES[language].categories, (c) => c.id);
     const dir: Dir = language === 'ar' ? 'rtl' : 'ltr';
     const mode: ImposterMode = options.imposter === 'close' ? 'close' : 'none';
     const total = Number(options.rounds) || 3;
@@ -53,8 +54,8 @@ export const imposter: GameRules = {
     let round = 0;
     let stage: ImposterView['stage'] = 'intro';
     let stageAt = 0;
-    let pair: Pair = file.categories[0]!.pairs[0]!;
-    let category: Category = file.categories[0]!;
+    let pair: Pair = categories[0]!.pairs[0]!;
+    let category: Category = categories[0]!;
     let imposterId = '';
     let imposterLeft = false;
     /** Hint order for this round (player ids); laps: how many times round. */
@@ -82,7 +83,7 @@ export const imposter: GameRules = {
 
     /** The next word pair: new ones first (the room remembers what it played in ctx.memory.used). */
     function pickPair(ctx: GameContext) {
-      const all = file.categories.flatMap((c) => c.pairs.map((p) => ({ c, p })));
+      const all = categories.flatMap((c) => c.pairs.map((p) => ({ c, p })));
       let used = new Set(Array.isArray(ctx.memory.used) ? (ctx.memory.used as string[]) : []);
       let fresh = all.filter((x) => !used.has(x.p.id));
       if (fresh.length === 0) {

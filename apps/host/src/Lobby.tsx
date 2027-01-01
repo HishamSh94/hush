@@ -79,6 +79,8 @@ export function Lobby({ snapshot, joinBase, presses, soundLocked, onNewRoom }: P
   // What people type: "hushparty.app" online, "192.168.1.8:5174" at home.
   const shortUrl = joinBase.replace(/^https?:\/\//, '');
   const { players, leaderId } = snapshot;
+  /** The owner's message, written on the dashboard. */
+  const message = snapshot.notice?.[snapshot.language];
   const leaderName = players.find((p) => p.id === leaderId)?.name;
 
   return (
@@ -117,7 +119,7 @@ export function Lobby({ snapshot, joinBase, presses, soundLocked, onNewRoom }: P
         </div>
       </section>
 
-      <GameShow votes={snapshot.votes ?? {}} />
+      <GameShow votes={snapshot.votes ?? {}} off={snapshot.off} message={message} />
 
       <section className="players-panel" aria-label={t.players}>
         <div className="players-head">

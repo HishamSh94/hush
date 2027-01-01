@@ -1,5 +1,5 @@
 // After a game: your place. The leader chooses what happens next.
-import { rankPlayers, type PlayerInfo, type RoomSnapshot } from '@hush/shared';
+import { gameIsOff, rankPlayers, type PlayerInfo, type RoomSnapshot } from '@hush/shared';
 import type { PartyConnection } from '@hush/sdk';
 import { playedInTeams } from '@hush/sdk/game';
 import { teamResults } from '@hush/sdk/teams';
@@ -78,6 +78,7 @@ export function PhoneResults({ snapshot, connection, me, isLeader }: Props) {
     playedInTeams(info, snapshot.game?.view) ? (n > 1 ? t.teamSecond : ranked.every((p) => p.place === 1) ? t.teamTie : t.teamWon) : n === 1 ? t.won : t.place(n);
   /** Someone left: the server would not start the game again. */
   const tooFew = !!info && snapshot.players.length < info.minPlayers;
+  const switchedOff = gameIsOff(snapshot.off, gameId);
   const gameName = info ? nameOf(info, language) : t.theGame;
 
   return (
@@ -93,9 +94,11 @@ export function PhoneResults({ snapshot, connection, me, isLeader }: Props) {
       )}
       {isLeader ? (
         <div className="leader-actions">
-          <button className="button" disabled={tooFew} onClick={() => connection.send({ type: 'start', gameId })}>
-            {t.again(gameName)}
-          </button>
+          {!switchedOff && (
+            <button className="button" disabled={tooFew} onClick={() => connection.send({ type: 'start', gameId })}>
+              {t.again(gameName)}
+            </button>
+          )}
           {tooFew && <p className="hint">{t.needs(info.minPlayers)}</p>}
           <button className="button secondary" onClick={() => connection.send({ type: 'lobby' })}>
             {t.lobby}

@@ -1,6 +1,7 @@
 // Hush Party on Cloudflare (test, 2026-12-17): the website plus the game rooms, in one Worker.
 //   /rooms/health           is the server awake? (always: Durable Objects start instantly)
-//   /auth/admin?days=7      the owner's dashboard as data (the page is /admin); POST: a reported question is done
+//   /auth/admin?days=7      the owner's dashboard as data (the page is /admin); POST: a report is done, a switch, the message
+//   /auth/admin?content=…   how many questions there are (all), or those of one game (&language=ar)
 //   /rooms/busy             how many rooms and phones are connected now (look before publishing an update)
 //   /rooms/stats/join       phones report how joining went (POST, once per page visit)
 //   /rooms/new?language=en  the TV opens a WebSocket here: a new room with a fresh 4-letter code
@@ -9,9 +10,10 @@
 // Each room is one Durable Object, named by its code, running PartyCore (room.ts).
 // Everything else is the website (apps/controller/dist), served as before.
 import { DurableObject } from 'cloudflare:workers';
-import { ACCOUNTS, APP_NAME, PORTS, PlayStats, generateRoomCode, isValidRoomCode, normalizeRoomCode, parseJoinReport, type DashboardData, type PlayStatsData, type QuestionReport, type ServerHealth, type StatsEvent } from '@hush/shared';
+import { ACCOUNTS, APP_NAME, PORTS, PlayStats, generateRoomCode, isValidRoomCode, normalizeRoomCode, parseJoinReport, type ControlChange, type Controls, type DashboardData, type LiveNow, type PlayStatsData, type QuestionReport, type ServerHealth, type StatsEvent } from '@hush/shared';
 import { cleanUpAccounts, countAccounts, handleAccounts, isSignedIn, ownerCheck, report, type AccountDeps } from './accounts.ts';
 import { CODE_SENDER, codeEmail } from './codeEmail.ts';
+import { applyChange, cleanControls, countContent, readChange } from './controls.ts';
 import { Dashboard, periodOf } from './dashboard.ts';
 import { isCodeFile, missingFileCheck } from './files.ts';
 import { MAX_NOTES, PIECE, type GameHead, type GameLog, type SavedGame } from './gameRun.ts';
@@ -151,16 +153,26 @@ async function admin(request: Request, env: Env, url: URL): Promise<Response> {
   if (request.method === 'POST') {
     // Browsers always say where a POST comes from; originAllowed checked it.
     if (!request.headers.get('Origin')) return reply({ error: 'BAD_REQUEST' }, 403);
-    let asked: Partial<QuestionReport> | null = null;
+    type Asked = Partial<QuestionReport> & { set?: unknown };
+    let asked = null as Asked | null;
     try {
-      asked = JSON.parse((await readSmall(request, 500)) ?? '') as Partial<QuestionReport> | null;
+      asked = JSON.parse((await readSmall(request, 2500)) ?? '') as Asked | null;
     } catch {
-      /* not a question */
+      /* not a request of ours */
+    }
+    if (asked?.set !== undefined) {
+      const change = readChange(asked, EDGE_GAMES);
+      if (!change) return reply({ error: 'BAD_REQUEST' }, 400);
+      const controls = await statsOf(env).change(change);
+      return controls === 'LAST_ONE' ? reply({ error: controls }, 409) : reply({ controls });
     }
     const { game, language, item, status } = asked ?? {};
     if (typeof game !== 'string' || typeof language !== 'string' || typeof item !== 'string' || (status !== 'open' && status !== 'done')) return reply({ error: 'BAD_REQUEST' }, 400);
     return reply({ ok: await statsOf(env).markReport(game, language, item, status) });
   }
+  const content = url.searchParams.get('content');
+  if (content === 'all') return reply(countContent(EDGE_GAMES));
+  if (content !== null) return reply(EDGE_GAMES.get(content)?.content?.(url.searchParams.get('language') === 'en' ? 'en' : 'ar') ?? []);
   const days = periodOf(url.searchParams.get('days'));
   const [data, accounts] = await Promise.all([
     statsOf(env).dashboard(days),
@@ -258,7 +270,7 @@ export class PartyRoomObject extends DurableObject<Env> {
   }
 
   private makeCore(code: string, saved?: SavedRoom, savedGame?: SavedGame): PartyCore {
-    return new PartyCore(code, realClock(), EDGE_GAMES, () => void this.ctx.storage.deleteAll(), this.statsSink(), {
+    const core: PartyCore = new PartyCore(code, realClock(), EDGE_GAMES, () => void this.ctx.storage.deleteAll(), this.statsSink(), {
       saved,
       savedGame,
       version: (gameId) => (GAME_VERSIONS as Record<string, string>)[gameId] ?? '',
@@ -270,8 +282,13 @@ export class PartyRoomObject extends DurableObject<Env> {
           this.ctx.storage.setAlarm(Date.now() + SAVE_VALID_MS + 60_000), // an open room saves again long before this
         ]).catch((error: unknown) => console.error(`[${code}] could not save`, error));
       },
-      onBusy: (players, playing) => void statsOf(this.env).busy(code, players, playing).catch(() => {}),
+      // About once a minute; the answer brings the owner's switches, so open rooms follow a change too.
+      onBusy: (players, playing) => learn(statsOf(this.env).busy(code, players, playing)),
     });
+    // The room opens at once. Should this fail, everything can be played until the next try.
+    const learn = (controls: Promise<Controls>) => void controls.then((c) => core.setControls(c)).catch(() => {});
+    learn(statsOf(this.env).controls());
+    return core;
   }
 
   /** Cut off by a restart and nobody came back: the saved names must not stay behind. */
@@ -397,18 +414,29 @@ export class StatsObject extends DurableObject<Env> {
   /** Rooms with people in them (memory only; every such room reports about once a minute). */
   private readonly rooms = new Map<string, { at: number; players: number; playing: boolean }>();
 
-  async busy(code: string, players: number, playing: boolean) {
+  async busy(code: string, players: number, playing: boolean): Promise<Controls> {
     this.rooms.set(code, { at: Date.now(), players, playing });
+    return this.controls();
   }
 
-  async busyNow() {
+  async controls(): Promise<Controls> {
+    return cleanControls(await this.ctx.storage.get<Controls>('controls'), EDGE_GAMES);
+  }
+
+  async change(change: ControlChange): Promise<Controls | 'LAST_ONE'> {
+    const next = applyChange(await this.controls(), change, EDGE_GAMES);
+    if (next !== 'LAST_ONE') await this.ctx.storage.put('controls', next);
+    return next;
+  }
+
+  async busyNow(): Promise<LiveNow> {
     for (const [code, room] of this.rooms) if (Date.now() - room.at > 130_000) this.rooms.delete(code);
     const rooms = [...this.rooms.values()];
     return { rooms: rooms.length, playing: rooms.filter((r) => r.playing).length, players: rooms.reduce((sum, r) => sum + r.players, 0) };
   }
 
   async dashboard(days: number) {
-    return this.details.data(days, Date.now(), (await this.load()).snapshot());
+    return { ...this.details.data(days, Date.now(), (await this.load()).snapshot()), controls: await this.controls(), live: await this.busyNow() };
   }
 
   async markReport(game: string, language: string, item: string, status: QuestionReport['status']) {
