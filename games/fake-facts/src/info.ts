@@ -6,7 +6,7 @@ export const fakeFactsInfo: GameInfo = {
   tagline: 'Write a fake answer, fool your friends, find the real one.',
   ar: { name: 'حقيقة ولا خرط؟', tagline: 'اكتب إجابة مزيّفة، اخدع أصدقاءك، واكتشف الحقيقية.' },
   minPlayers: 3,
-  maxPlayers: 10,
+  maxPlayers: 12,
   reports: 'question',
   options: [
     {

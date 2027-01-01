@@ -6,7 +6,7 @@ export const letterGrabInfo: GameInfo = {
   tagline: 'A race: the answer starts with the letter. The first right answer grabs it.',
   ar: { name: 'اخطف الحرف', tagline: 'سباق: الجواب يبدأ بالحرف، وأول جواب صحيح يخطفه.' },
   minPlayers: 2,
-  maxPlayers: 10,
+  maxPlayers: 12,
   reports: 'question',
   // Not when everyone plays for themselves.
   teams: (view) => (view as { solo?: unknown } | null)?.solo !== true,

@@ -231,6 +231,10 @@
   --text: var(--on-card); --ink-soft: var(--on-card-soft); --ink-faint: var(--on-card-faint); --danger-text: var(--on-card-danger); --edge: var(--paper-edge); color: var(--text);
 }
 .rest-pill .name { max-width: 24vh; }
+/* 8 or 9 pills (11 or 12 players) in two rows. */
+.results-rest.many { gap: 1.2vh 1.4vh; }
+.results-rest.many .rest-pill { font-size: 2.9vh; padding: 0.4vh 2vh; gap: 1.2vh; }
+.results-rest.many .rest-pill .name { max-width: 20vh; }
 .rest-points { color: var(--ink-soft); }
 .results .subtitle { margin-top: auto; }
 
@@ -242,6 +246,14 @@
 .players.compact .leader-word { font-size: 2.2vh; }
 .players.compact .tag { font-size: 1.9vh; padding: 0.2vh 1vh; }
 .players.compact .press { width: 4.4vh; height: 4.4vh; font-size: 2.8vh; }
+/* 11 or 12 players: six toys a row. */
+.players.six { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2vh 1.2vh; }
+.players.six .player { font-size: 2.6vh; gap: 0.8vh; }
+/* The tags go under the name, so the name keeps its room. */
+.players.six .player-who { flex-direction: column; align-items: stretch; gap: 0; }
+.players.six .player-who .name { flex: none; line-height: 1.25; }
+.players.six .leader-word, .players.six .left-count { font-size: 1.9vh; line-height: 1.2; }
+.players.six .tag { font-size: 1.7vh; line-height: 1.25; padding: 0 1vh; }
 
 /* Safety net: if a row is still too crowded, tags shorten with "…" instead of spilling out. */
 .player .tag { min-width: 0; overflow: hidden; text-overflow: ellipsis; }

@@ -6,7 +6,7 @@ export const imposterInfo: GameInfo = {
   tagline: 'Everyone has the same secret word, except one. Give hints, then find the Imposter!',
   ar: { name: 'برا السالفة', tagline: 'الكل عنده نفس الكلمة السرية إلا واحد. لمّحوا، ثم اكتشفوا الدخيل!' },
   minPlayers: 4,
-  maxPlayers: 10,
+  maxPlayers: 12,
   reports: 'card',
   categories: [
     { id: 'food', label: 'Food', byLanguage: { ar: { label: 'أكل' } } },

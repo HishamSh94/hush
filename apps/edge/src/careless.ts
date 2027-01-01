@@ -15,6 +15,8 @@ function seeded(seed: number) {
 }
 
 const NAMES = ['Ali', 'Sara', 'Omar', 'Lina', 'Rami', 'Noor'];
+/** A full room. */
+export const TWELVE = [...NAMES, 'Huda', 'Zaid', 'Maya', 'Fadi', 'Dana', 'Karim'];
 /** Something a phone could send now: what its screen offers, or any button of any game. */
 export function tap(rnd: () => number, view: any, mine: any, ids: string[]): unknown {
   const one = <T>(list: readonly T[]): T => list[Math.floor(rnd() * list.length)]!;
@@ -73,13 +75,13 @@ export function tap(rnd: () => number, view: any, mine: any, ids: string[]): unk
 }
 
 /** Plays one game. `onStep` runs after every tap, wait or leave; `where` says how to find this moment again. */
-export function playCarelessly(rules: GameRules, seed: number, onStep: (t: TestGame, where: string, options: Record<string, string>) => void): TestGame {
+export function playCarelessly(rules: GameRules, seed: number, onStep: (t: TestGame, where: string, options: Record<string, string>) => void, full = false): TestGame {
   const rnd = seeded(seed);
   const { minPlayers, maxPlayers } = rules.info;
-  const count = Math.min(maxPlayers, Math.max(minPlayers, 1 + Math.floor(rnd() * NAMES.length)));
+  const count = full ? Math.min(maxPlayers, TWELVE.length) : Math.min(maxPlayers, Math.max(minPlayers, 1 + Math.floor(rnd() * NAMES.length)));
   const options: Record<string, string> = { language: rnd() < 0.5 ? 'en' : 'ar' };
   for (const o of rules.info.options ?? []) if (o.id !== 'language') options[o.id] = o.choices[Math.floor(rnd() * o.choices.length)]!.id;
-  const t = testGame(rules, NAMES.slice(0, count), { options, random: Array.from({ length: 4000 }, rnd) });
+  const t = testGame(rules, TWELVE.slice(0, count), { options, random: Array.from({ length: 4000 }, rnd) });
   t.start();
   for (let i = 0; i < 250 && !t.ended() && t.players.length > 0; i++) {
     // After some careless taps on the rules (no timer), the leader starts the game.

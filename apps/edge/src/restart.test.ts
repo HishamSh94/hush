@@ -9,6 +9,17 @@ import { COMEBACK_MS, LEADER_AWAY_MS } from './room.ts';
 
 const NAMES = ['Ali', 'Sara', 'Omar', 'Lina'];
 
+type Room = ReturnType<typeof setup>;
+/** The notes are written up to 0.4 s late (WRITE_MS in gameRun.ts): go on to a moment when the TV has not changed for that long. */
+async function settle(room: Room, tv: Room['tv']) {
+  const shown = () => JSON.stringify(tv.state().game?.view);
+  for (let last = shown(), quiet = 0, i = 0; quiet < 450 && i < 60; i++) {
+    await room.clock.advance(50);
+    quiet = shown() === last ? quiet + 50 : 0;
+    last = shown();
+  }
+}
+
 async function playFor(id: string, ms: number) {
   const room = setup(EDGE_GAMES);
   const phones = NAMES.map((name) => room.connect({ role: 'player', name }));
@@ -27,6 +38,7 @@ async function playFor(id: string, ms: number) {
     await room.clock.advance(500);
   }
   await room.wait(500);
+  await settle(room, room.tv);
   return { room, phones };
 }
 
@@ -56,6 +68,7 @@ describe('the server restarts in the middle of a game', () => {
       expect(tv.state().phase).not.toBe('lobby');
 
       // And once more.
+      await settle(after, tv);
       if (tv.state().phase !== 'playing') return;
       const again = setup(EDGE_GAMES, after.saves.at(-1), after.savedGameNow());
       const tv2 = again.connect({ role: 'rejoin', ticket: room.tv.ticket() });

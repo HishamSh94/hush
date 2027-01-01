@@ -26,14 +26,15 @@ export interface Lights {
 export const ROW_LENGTH = [4, 6] as const;
 
 /**
- * New lights. On the hard level one shape has no clue: it is the colour nobody mentions. (Not with 10 players, who
- * would not all have something then.)
+ * New lights. On the hard level one shape has no clue: it is the colour nobody mentions. (Not with 10 players or
+ * more, who would not all have something then. With 11 and 12, one or two clues are on two phones.)
  */
 export function makeLights(level: number, players: number, rnd: Rnd): Lights {
   const hard = level > 0;
   const colours = shuffle(COLOURS, rnd);
   const colourOf = new Map(FUSES.map((shape, i) => [shape, colours[i]!]));
   const missing = hard && players + 1 <= FUSES.length + COLOURS.length ? FUSES[Math.min(4, Math.floor(rnd() * 5))]! : null;
+  const spare = Math.max(0, players - FUSES.length - COLOURS.length);
   const length = ROW_LENGTH[hard ? 1 : 0];
   // First different shapes (the one without a clue always among them), then any that is not the same as its neighbours.
   const first = shuffle(FUSES, rnd).slice(0, Math.min(length, FUSES.length));
@@ -43,7 +44,7 @@ export function makeLights(level: number, players: number, rnd: Rnd): Lights {
   return {
     row,
     answer: row.map((s) => colourOf.get(s)!),
-    clues: shuffle(FUSES.filter((s) => s !== missing).map((a) => ({ kind: 'means' as const, a, colour: colourOf.get(a)! })), rnd),
+    clues: shuffle([...FUSES.filter((s) => s !== missing), ...shuffle(FUSES, rnd).slice(0, spare)].map((a) => ({ kind: 'means' as const, a, colour: colourOf.get(a)! })), rnd),
   };
 }
 

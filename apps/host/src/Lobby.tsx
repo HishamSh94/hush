@@ -147,7 +147,7 @@ export function Lobby({ snapshot, joinBase, presses, soundLocked, onNewRoom }: P
         {players.length === 0 ? (
           <p className="waiting">{t.waiting}</p>
         ) : (
-          <ol className={players.length > 5 ? 'players compact' : 'players'}>
+          <ol className={players.length > 10 ? 'players compact six' : players.length > 5 ? 'players compact' : 'players'}>
             {players.map((p) => {
               // The toy has the seat's colour (games use seat colours).
               const classes = ['player', toneClass(seatTone(p.seat))];

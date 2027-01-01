@@ -6,7 +6,7 @@ export const floatCountInfo: GameInfo = {
   tagline: 'Count your own object as it jumps, hides and tries to trick you!',
   ar: { name: 'لا ترمش', tagline: 'عُدّ الشيء الخاص بك وهو يقفز ويختبئ ويحاول خداعك!' },
   minPlayers: 1,
-  maxPlayers: 10,
+  maxPlayers: 12,
   options: [
     {
       id: 'rounds',

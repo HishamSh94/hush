@@ -6,7 +6,7 @@ export const clueCardInfo: GameInfo = {
   tagline: 'Two teams. Describe the secret word on your phone, without saying it.',
   ar: { name: 'كلمة السر', tagline: 'فريقان. صِف الكلمة السرية الظاهرة على هاتفك، دون أن تقولها.' },
   minPlayers: 4,
-  maxPlayers: 10,
+  maxPlayers: 12,
   reports: 'card',
   teams: true,
   options: [

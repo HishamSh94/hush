@@ -6,7 +6,7 @@ export const stopwatchInfo: GameInfo = {
   tagline: 'Stop your secret stopwatch at the exact target time. No clock to look at!',
   ar: { name: 'تحدّي الساعة', tagline: 'أوقف ساعتك السرية عند الوقت المستهدف بالضبط. بلا ساعة تنظر إليها!' },
   minPlayers: 1,
-  maxPlayers: 10,
+  maxPlayers: 12,
   options: [
     {
       id: 'rounds',

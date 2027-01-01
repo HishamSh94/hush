@@ -74,7 +74,11 @@ export function handOver(hands: Map<string, Hand>, from: string, to: readonly st
   if (!old || sizeOf(old) === 0 || others.length === 0) return;
   for (const id of others) if (!hands.has(id)) hands.set(id, emptyHand());
   const least = () => others.map((id) => hands.get(id)!).reduce((x, y) => (sizeOf(y) < sizeOf(x) ? y : x));
-  for (const c of old.clues) least().clues.push(c);
+  const holds = (h: Hand | undefined, clue: string) => h?.clues.some((x) => JSON.stringify(x) === clue);
+  for (const c of old.clues) {
+    // A clue that is on two phones (11 or 12 players) never comes twice on one phone.
+    if (!others.some((id) => holds(hands.get(id), JSON.stringify(c)))) least().clues.push(c);
+  }
   for (const b of buttonsOf(old)) give(least(), b);
   hands.set(from, emptyHand());
 }

@@ -1,4 +1,4 @@
-// Don't Blink: everyone gets their own object. All ten kinds jump up on the TV and drop back, more and more at once,
+// Don't Blink: everyone gets their own object. All twelve kinds jump up on the TV and drop back, more and more at once,
 // with tricks and surprises. One tap = one counted. At the end the whole room counts up: who was right?
 import { TAP_GUARD_MS, type GameContext, type GameRules } from '@hush/sdk/game';
 import { floatCountInfo } from './info.ts';

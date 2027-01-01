@@ -6,7 +6,7 @@ export const gettingWarmerInfo: GameInfo = {
   tagline: 'Two teams hunt a secret word. Every guess is hotter or colder!',
   ar: { name: 'قرّبت', tagline: 'فريقان يبحثان عن كلمة سرية. كل محاولة أبرد أو أسخن!' },
   minPlayers: 2,
-  maxPlayers: 10,
+  maxPlayers: 12,
   reports: 'card',
   teams: true,
   options: [

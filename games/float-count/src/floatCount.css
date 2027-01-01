@@ -21,6 +21,9 @@
 .fc-owner { width: 16vw; padding: 2vh 1.6vh; border-radius: 3vh; display: flex; flex-direction: column; align-items: center; gap: 1.2vh; font-size: 3.2vh; font-weight: 800; }
 .fc-owner .fc-who { max-width: 100%; }
 .fc-owner-picture { width: 17vh; height: 17vh; }
+/* 11 or 12 players: six in a row. */
+.fc-owners.many { gap: 2vh; }
+.fc-owners.many .fc-owner { width: 13.4vw; }
 
 .fc-air { position: absolute; inset: 0; overflow: hidden; }
 .fc-flyer { position: absolute; top: 101vh; width: 20vh; height: 20vh; margin-left: -10vh; will-change: transform; }

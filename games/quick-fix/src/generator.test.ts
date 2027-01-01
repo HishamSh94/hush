@@ -15,9 +15,9 @@ const ids = (n: number) => Array.from({ length: n }, (_, i) => `p${i}`);
 const EACH = 120;
 
 describe('the generator puzzle', () => {
-  it.each([0, 1, 2])('level %i: exactly one answer, for 2 to 10 players', (level) => {
+  it.each([0, 1, 2])('level %i: exactly one answer, for 2 to 12 players', (level) => {
     const rnd = seeded(level + 1);
-    for (let n = 2; n <= 10; n++) {
+    for (let n = 2; n <= 12; n++) {
       for (let i = 0; i < EACH; i++) {
         const { answer, start, clues } = makeGenerator(level, n, rnd);
         expect(answers(clues)).toEqual([answer]);
@@ -35,7 +35,7 @@ describe('the generator puzzle', () => {
 
   it('shares everything out: everyone has something, and nobody can solve it alone', () => {
     const rnd = seeded(9);
-    for (let n = 2; n <= 10; n++) {
+    for (let n = 2; n <= 12; n++) {
       for (let i = 0; i < EACH; i++) {
         const { clues } = makeGenerator(i % 3, n, rnd);
         const hands = [...dealGenerator(clues, ids(n), rnd).values()];

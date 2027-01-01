@@ -1,4 +1,4 @@
-// The ten objects, drawn in the "Sticker" style. Each has its own shape and colour, so nobody mixes them up from the sofa.
+// The twelve objects, drawn in the "Sticker" style. Each has its own shape and colour, so nobody mixes them up from the sofa.
 import type { ReactNode } from 'react';
 import { LINE } from '@hush/theme/art';
 import type { Kind } from './types.ts';
@@ -86,6 +86,25 @@ const PICTURES: Record<Kind, ReactNode> = {
       <path {...O} d="M38 74 V60 H28 C16 60 14 52 14 44 V36 a7 7 0 0 1 14 0 V44 H38 V20 a12 12 0 0 1 24 0 V54 H72 V40 a7 7 0 0 1 14 0 V52 C86 62 82 68 72 68 H62 V74 Z" fill="var(--teal)" />
       <path {...O} strokeWidth={3} d="M50 20 v7 M46 38 v7 M54 52 v7" fill="none" />
       <path {...O} d="M26 72 H74 L68 96 H32 Z" fill="var(--coral)" />
+    </>
+  ),
+  car: (
+    <>
+      <path {...O} d="M5 70 V54 Q5 46 14 45 L23 43 L32 26 Q34 22 39 22 H63 Q68 22 71 26 L82 43 Q95 46 95 56 V70 Z" fill="var(--coral)" />
+      <path {...O} d="M33 43 L40 30 H49 V43 Z M56 43 V30 H63 L71 43 Z" fill="var(--card-face)" />
+      <circle {...O} cx="27" cy="71" r="11" fill="var(--card-ink)" />
+      <circle {...O} cx="73" cy="71" r="11" fill="var(--card-ink)" />
+      <circle cx="27" cy="71" r="4" fill="var(--card-face)" />
+      <circle cx="73" cy="71" r="4" fill="var(--card-face)" />
+    </>
+  ),
+  crown: (
+    <>
+      <path {...O} d="M14 84 L6 30 L30 52 L50 16 L70 52 L94 30 L86 84 Z" fill="var(--yellow)" />
+      <path {...O} d="M14 84 L11.5 67 H88.5 L86 84 Z" fill="var(--coral)" />
+      <circle {...O} cx="6" cy="26" r="5" fill="var(--lavender)" />
+      <circle {...O} cx="50" cy="12" r="6" fill="var(--lavender)" />
+      <circle {...O} cx="94" cy="26" r="5" fill="var(--lavender)" />
     </>
   ),
 };

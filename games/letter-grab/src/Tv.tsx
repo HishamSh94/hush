@@ -43,7 +43,7 @@ function Score({ team }: { team: TeamInfo }) {
   );
 }
 
-/** Everyone for themselves: up to 10 players in one row, or in a list at the end. */
+/** Everyone for themselves: up to 12 players in a row or two, or in a list at the end. */
 function SoloScores({ teams, players, now, list }: { teams: TeamInfo[]; players: PlayerInfo[]; now?: string; list?: boolean }) {
   const shown = list ? [...teams].sort((a, b) => b.score - a.score) : teams;
   return (

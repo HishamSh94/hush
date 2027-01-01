@@ -128,7 +128,7 @@ export function QuickQuizTv({ view, secondsLeft, players }: TvScreenProps<QuizVi
           </span>
         </header>
         <h1 className="qq-board-title">{t.scoreboard}</h1>
-        <ol className={`qq-board ${view.board.length > 7 ? 'compact packed' : view.board.length > 6 ? 'compact' : ''}`}>
+        <ol className={`qq-board ${view.board.length > 10 ? 'two' : view.board.length > 7 ? 'compact packed' : view.board.length > 6 ? 'compact' : ''}`}>
           {view.board.map((row, i) => (
             <li key={row.id} className={i === 0 ? 'first' : ''}>
               <span className="qq-place">{placeOf(view.board, row.score)}</span>

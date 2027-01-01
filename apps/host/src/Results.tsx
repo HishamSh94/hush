@@ -129,7 +129,7 @@ export function Results({ snapshot, onNewRoom }: { snapshot: RoomSnapshot; onNew
         })}
       </ol>}
       {rest.length > 0 && (
-        <ol className={`results-rest ${together ? 'together' : ''}`}>
+        <ol className={`results-rest ${together ? 'together' : rest.length > 7 ? 'many' : ''}`}>
           {rest.map((p) => (
             <li key={p.id} className="rest-pill">
               {!together && <span className="rest-place">{p.place}</span>}

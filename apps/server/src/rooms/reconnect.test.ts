@@ -2,7 +2,7 @@
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { boot, type ColyseusTestServer } from '@colyseus/testing';
 import type { Room as ClientRoom } from '@colyseus/sdk';
-import { RECONNECT_SECONDS } from '@hush/shared';
+import { MAX_PLAYERS, RECONNECT_SECONDS } from '@hush/shared';
 import { createGameServer } from '../app.ts';
 import { PartyRoom } from './PartyRoom.ts';
 
@@ -152,7 +152,7 @@ describe('when the seat is not held any more', () => {
   it('a held seat still counts, so a full room stays full while someone is away', async () => {
     const { room, code } = await createParty();
     const phones: ClientRoom[] = [];
-    for (let i = 1; i <= 10; i++) phones.push(await phoneJoin(code, `P${i}`, { autoReconnect: false }));
+    for (let i = 1; i <= MAX_PLAYERS; i++) phones.push(await phoneJoin(code, `P${i}`, { autoReconnect: false }));
     await drop(phones[0]!);
     await waitUntil(() => room.state.players.get(phones[0]!.sessionId)?.connected === false);
     await expect(phoneJoin(code, 'Sneaky')).rejects.toMatchObject({ message: 'ROOM_FULL' });

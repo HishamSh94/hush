@@ -15,10 +15,10 @@ function seeded(seed: number) {
 }
 
 describe('the party lights puzzle', () => {
-  it.each([0, 1])('level %i: the clues always give the whole answer, for 2 to 10 players', (level) => {
+  it.each([0, 1])('level %i: the clues always give the whole answer, for 2 to 12 players', (level) => {
     const rnd = seeded(level + 5);
     let alone = 0;
-    for (let n = 2; n <= 10; n++) {
+    for (let n = 2; n <= 12; n++) {
       for (let i = 0; i < 150; i++) {
         const { row, answer, clues } = makeLights(level, n, rnd);
         expect(row).toHaveLength(level ? 6 : 4);
@@ -37,12 +37,13 @@ describe('the party lights puzzle', () => {
 
         const hands = [...dealLights(clues, Array.from({ length: n }, (_, k) => `p${k}`), rnd).values()];
         expect(hands.every((h) => sizeOf(h) > 0)).toBe(true);
+        expect(clues.length).toBe(n > 10 ? n - 5 : known.size - shapes.length);
         expect(hands.flatMap((h) => h.colours).sort()).toEqual([...COLOURS].sort());
         expect(hands.flatMap((h) => h.clues)).toHaveLength(clues.length);
         expect(hands.every((h) => h.colours.length < COLOURS.length)).toBe(true);
         alone += hands.flatMap((h) => h.clues.filter((c) => c.kind === 'means' && h.colours.includes(c.colour))).length / clues.length;
       }
     }
-    expect(alone / (9 * 150)).toBeLessThan(0.15); // your own clue is rarely about your own button
+    expect(alone / (11 * 150)).toBeLessThan(0.15); // your own clue is rarely about your own button
   });
 });

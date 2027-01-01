@@ -9,7 +9,6 @@ import type { AvatarId } from './avatar.ts';
 import type { ReportReason } from './dashboard.ts';
 import type { PlayerNameProblem } from './playerName.ts';
 
-/** Players per room in the prototype. Games can ask for less later. */
 /** The languages a room can play in (game content: questions, words, prompts). English first: the default. */
 export const ROOM_LANGUAGES = ['en', 'ar'] as const;
 export type RoomLanguage = (typeof ROOM_LANGUAGES)[number];
@@ -17,7 +16,8 @@ export const isRoomLanguage = (value: unknown): value is RoomLanguage => ROOM_LA
 /** A game option with this id is not asked: it is filled in with the room's language. */
 export const LANGUAGE_OPTION = 'language';
 
-export const MAX_PLAYERS = 10;
+/** Players per room (12 since 2027-01-02, for Hush Pro). A game can take fewer: maxPlayers in its info.ts. */
+export const MAX_PLAYERS = 12;
 
 /**
  * How long a disconnected phone keeps its seat before it is given away.

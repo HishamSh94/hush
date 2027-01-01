@@ -1,7 +1,7 @@
 // Don't Blink: what the rules show to the screens, the pace and the scoring.
-// Ten kinds of objects jump up on the TV and drop back. Each player owns one kind and taps once for each one of theirs.
+// Twelve kinds of objects jump up on the TV and drop back. Each player owns one kind and taps once for each one of theirs.
 
-export const KINDS = ['balloon', 'rocket', 'butterfly', 'fish', 'umbrella', 'star', 'duck', 'icecream', 'ghost', 'cactus'] as const;
+export const KINDS = ['balloon', 'rocket', 'butterfly', 'fish', 'umbrella', 'star', 'duck', 'icecream', 'ghost', 'cactus', 'car', 'crown'] as const;
 export type Kind = (typeof KINDS)[number];
 
 /** 1 = warm-up, 2 = tricks, 3 = chaos (with a switch). A game of one round plays 2. */

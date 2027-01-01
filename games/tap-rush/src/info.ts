@@ -6,7 +6,7 @@ export const tapRushInfo: GameInfo = {
   tagline: 'A surprise reflex challenge every round. Watch the TV, tap fast, avoid the traps!',
   ar: { name: 'اضغط بسرعة', tagline: 'تحدٍّ مفاجئ لسرعة ردّ الفعل في كل جولة. انظر إلى التلفاز، اضغط بسرعة، وتجنّب الفخاخ!' },
   minPlayers: 1,
-  maxPlayers: 10,
+  maxPlayers: 12,
   options: [
     {
       id: 'rounds',

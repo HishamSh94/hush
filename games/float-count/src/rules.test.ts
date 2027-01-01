@@ -146,7 +146,7 @@ describe("Don't Blink", () => {
     for (const steps of plans(TEN, 1)) expect(groupsOf(steps).flatMap((g) => g.looks).some((l) => l.mark)).toBe(false);
     for (const steps of plans(TEN, 2)) {
       const looks = groupsOf(steps).flatMap((g) => g.looks);
-      for (const kind of KINDS) {
+      for (const kind of KINDS.slice(0, TEN.length)) { // the ones somebody owns
         expect(looks.filter((l) => l.kind === kind && l.mark === 'gold').length).toBe(1);
         expect(looks.filter((l) => l.kind === kind && l.mark === 'fake').length).toBe(1);
       }

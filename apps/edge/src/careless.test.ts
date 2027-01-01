@@ -26,4 +26,15 @@ describe('careless players', () => {
       expect(t.ended() || JSON.stringify([t.phase(), t.view()]) !== before, `${where} is stuck`).toBe(true);
     }
   });
+
+  it.each([...EDGE_GAMES])('%s with a full room never crashes', (_id, rules) => {
+    for (let seed = 1; seed <= 8; seed++) {
+      let most = 0;
+      playCarelessly(rules, seed, (game, at) => {
+        most = Math.max(most, game.players.length);
+        expect(game.crash, `${at}: ${(game.crash as Error | undefined)?.stack}`).toBeUndefined();
+      }, true);
+      expect(most).toBeGreaterThanOrEqual(rules.info.maxPlayers - 1); // somebody may leave at the very first step
+    }
+  });
 });

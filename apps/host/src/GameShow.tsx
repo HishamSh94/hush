@@ -19,7 +19,7 @@ const TEXT = texts(
   {
     games: 'الألعاب',
     votes: 'التصويت',
-    players: (min, max) => (min === max ? `${arCount(min, 'لاعب واحد', 'لاعبان', 'لاعبين', 'لاعبًا')}` : `من ${min} إلى ${max} لاعبين`),
+    players: (min, max) => (min === max ? `${arCount(min, 'لاعب واحد', 'لاعبان', 'لاعبين', 'لاعبًا')}` : `من ${min} إلى ${arCount(max, 'لاعب واحد', 'لاعبَين', 'لاعبين', 'لاعبًا')}`),
     slide: (n, of) => `اللعبة ${n} من ${of}`,
   },
 );

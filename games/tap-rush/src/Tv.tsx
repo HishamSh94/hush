@@ -283,7 +283,7 @@ export function TapRushTv({ view, secondsLeft, players }: TvScreenProps<TapRushV
         {t.results(t.challenge[view.challenge].name)}
         {view.target ? t.numberWas(view.target) : ''}
       </h2>
-      <ol className="tr-results">
+      <ol className={`tr-results ${view.rows.length > 6 ? 'two' : ''}`} style={view.rows.length > 6 ? { gridTemplateRows: `repeat(${Math.ceil(view.rows.length / 2)}, auto)` } : undefined}>
         {view.rows.map((row) => {
           const seat = players.find((p) => p.id === row.id)?.seat ?? 1;
           return (

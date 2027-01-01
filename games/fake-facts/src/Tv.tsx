@@ -302,7 +302,7 @@ export function FakeFactsTv({ view, secondsLeft, players }: TvScreenProps<FactsV
                 )}
               </span>
               {item.voters.length > 0 && (
-                <span className="ff-voters">
+                <span className={`ff-voters ${item.voters.length > 4 ? 'faces' : ''}`}>
                   {item.voters.map((v) => (
                     <span key={v.id} className="ff-voter">
                       <Avatar avatar={avatarOf(v.id)} size="3.4vh" decorative />
@@ -323,7 +323,7 @@ export function FakeFactsTv({ view, secondsLeft, players }: TvScreenProps<FactsV
     <main className="ff-tv">
       <Header view={view} />
       <h1 className="ff-board-title">{t.scoreboard}</h1>
-      <ol className={`ff-board ${view.board.length > 7 ? 'compact packed' : view.board.length > 6 ? 'compact' : ''}`}>
+      <ol className={`ff-board ${view.board.length > 10 ? 'two' : view.board.length > 7 ? 'compact packed' : view.board.length > 6 ? 'compact' : ''}`}>
         {view.board.map((row, i) => (
           <li key={row.id} className={i === 0 ? 'first' : ''}>
             <span className="ff-place">{placeOf(view.board, row.score)}</span>

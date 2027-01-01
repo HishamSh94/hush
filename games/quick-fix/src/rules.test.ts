@@ -182,8 +182,8 @@ describe('Quick Fix', () => {
     expect(t.ended()).toBe(true);
   });
 
-  it('works with 2 and with 10 players', () => {
-    for (const n of [2, 10]) {
+  it('works with 2 and with 12 players', () => {
+    for (const n of [2, 12]) {
       const t = play(Array.from({ length: n }, (_, i) => `P${i}`));
       fix(t);
       expect(t.view().stage).toBe('fixed');

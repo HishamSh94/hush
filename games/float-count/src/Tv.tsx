@@ -14,6 +14,7 @@ export const TEXT = texts(
     kind: {
       balloon: 'Balloon', rocket: 'Rocket', butterfly: 'Butterfly', fish: 'Fish', umbrella: 'Umbrella',
       star: 'Star', duck: 'Duck', icecream: 'Ice cream', ghost: 'Ghost', cactus: 'Cactus',
+      car: 'Car', crown: 'Crown',
     } as Record<Kind, string>,
     how: 'How to play',
     rules: [
@@ -71,6 +72,7 @@ export const TEXT = texts(
     kind: {
       balloon: 'بالون', rocket: 'صاروخ', butterfly: 'فراشة', fish: 'سمكة', umbrella: 'مظلة',
       star: 'نجمة', duck: 'بطة', icecream: 'آيس كريم', ghost: 'شبح', cactus: 'صبّار',
+      car: 'سيارة', crown: 'تاج',
     },
     how: 'طريقة اللعب',
     rules: [
@@ -273,7 +275,7 @@ export function FloatCountTv({ view, players, secondsLeft, paused = false }: TvS
         <h1 className="fc-title">
           {swap ? t.switch : t.whose} <span className="fc-perfects">{swap ? t.switchHow : t.mode[view.mode]}</span>
         </h1>
-        <ul className="fc-owners">
+        <ul className={`fc-owners ${players.length > 10 ? 'many' : ''}`}>
           {players
             .filter((p) => view.owners[p.id])
             .map((p) => (

@@ -6,7 +6,7 @@ export const behindTheDoorInfo: GameInfo = {
   tagline: 'Clue by clue, who or what is hiding? Guess early for more points.',
   ar: { name: 'مين ورا الباب؟', tagline: 'تلميح بعد تلميح: من أو ماذا يختبئ؟ خمّن مبكرًا لتربح أكثر.' },
   minPlayers: 1,
-  maxPlayers: 10,
+  maxPlayers: 12,
   reports: 'question',
   // Only in "Two teams": otherwise the view has no teams.
   teams: (view) => !!(view as { teams?: unknown } | null)?.teams,

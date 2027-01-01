@@ -430,7 +430,9 @@ Players log in; the TV never does. The game is free for 2 players. One Pro playe
 (New Hush Pro plan, owner 2027-01-02, DECISIONS #46. Needed before the Android app goes public.)
 - [ ] Free plan: Quick Quiz always + 2 games that change every week, up to 4 players in a room
 - [ ] The week's 2 free games: chosen in the dashboard (games that work with 4 players or fewer), locked games shown with a Pro badge
-- [ ] Rooms of up to 12 players with Pro: today the limit is 10 in the room and in most games; check every TV and phone screen with 12
+- [x] Rooms of up to 12 players (2027-01-02): for everybody until Pro exists. 13 games take 12; Jakaroo and Goal Rush stay at 4, Hush Deals at 6.
+      Don't Blink has two new objects (car, crown); Quick Fix gives two phones the same light clue with 11 or 12. Every screen looked at with 12
+  - [ ] Owner: a party with more than 10 people on real phones; are the small names on the TV readable from the sofa?
 - [ ] Hush Pro plan: one Pro player in the room opens all games and up to 12 players for everybody
 - [ ] The Pro player always becomes the party leader, also when they join later, with a "Pro" badge on the TV and phones
 - [ ] "Get Hush Pro to play with more friends" screen when a 5th player tries to join a free room, or the leader picks a locked game

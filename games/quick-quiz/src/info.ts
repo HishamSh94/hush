@@ -6,7 +6,7 @@ export const quickQuizInfo: GameInfo = {
   tagline: 'Pick a category. Answer fast for more points.',
   ar: { name: 'سؤال سريع', tagline: 'اختر فئة، وأجب بسرعة لتربح نقاطًا أكثر.' },
   minPlayers: 1,
-  maxPlayers: 10,
+  maxPlayers: 12,
   reports: 'question',
   options: [
     {
