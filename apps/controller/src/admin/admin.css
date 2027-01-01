@@ -9,7 +9,7 @@
 .admin-note { color: var(--ink-soft); font-size: 15px; }
 section > .admin-note { margin-bottom: 10px; }
 
-.admin button, .admin select { min-height: 44px; border: 2px solid var(--edge); border-radius: 12px; background: var(--paper); padding: 0 14px; font: inherit; font-weight: 700; color: inherit; cursor: pointer; --text: var(--on-card); --ink-soft: var(--on-card-soft); --ink-faint: var(--on-card-faint); --danger-text: var(--on-card-danger); --edge: var(--paper-edge); }
+.admin button, .admin select { min-height: 44px; border: 2px solid var(--edge); border-radius: 12px; background: var(--paper); padding: 0 14px; font: inherit; font-weight: 700; color: var(--text); cursor: pointer; --text: var(--on-card); --ink-soft: var(--on-card-soft); --ink-faint: var(--on-card-faint); --danger-text: var(--on-card-danger); --edge: var(--paper-edge); }
 .admin button:hover { background: var(--butter); --text: var(--on-card); --ink-soft: var(--on-card-soft); --ink-faint: var(--on-card-faint); --danger-text: var(--on-card-danger); --edge: var(--butter-edge); color: var(--text); }
 .admin button:disabled { opacity: 0.6; cursor: default; }
 .admin-periods { display: flex; }

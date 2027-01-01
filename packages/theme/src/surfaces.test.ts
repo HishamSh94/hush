@@ -57,3 +57,10 @@ it.each(files)('%s: a card or tone background brings its own text colours', (fil
     .map(([, selector]) => selector!.trim());
   expect(wrong).toEqual([]);
 });
+
+it.each(files)('%s: a ground never takes its text colour from the ground around it', (file) => {
+  const wrong = [...read(file).matchAll(/([^{}]+)\{([^{}]*)\}/g)]
+    .filter(([, , body]) => /--text:/.test(body!) && /(^|[;\s])color:\s*inherit/.test(body!))
+    .map(([, selector]) => selector!.trim());
+  expect(wrong).toEqual([]);
+});
