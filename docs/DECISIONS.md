@@ -153,5 +153,14 @@
     A test (packages/theme/src/surfaces.test.ts) checks that every text colour reads well on its background, day and night.
     The old look is kept: git tag design-pop-party, and the folder E:\Hush\backup-2026-12-31-pop-party on the owner's PC.
 
+46. **Hush Pro, new plan (owner 2027-01-02; replaces "free for 2 players" in 22)**. Not built yet.
+    - Free: Quick Quiz always, plus 2 other games that change every week; rooms of up to 4 players.
+    - Hush Pro: all games, rooms of up to 12 players. One person pays and the whole room plays.
+    - Whoever has Pro always becomes the party leader, also when they join later.
+    - Prices stay as in 31 (day $1.99, month $4.49, year $20.99); avatars stay separate (24).
+    - Proposed by Claude, to confirm when we build it: with two Pro players the first one in leads; while the Pro player's phone is
+      off somebody stands in, as today; a party that has started is never cut when Pro runs out or the week changes.
+    - Pro has to be ready before the Android app goes public, so the free limits are there from the first day.
+
 ## Open questions
 - None right now.

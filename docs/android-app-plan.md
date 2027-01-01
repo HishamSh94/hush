@@ -75,8 +75,8 @@ Each step ends with something to look at, tests, and a commit.
 - Phone apps must be made for Android 16 (G). Ours already is.
 
 ## Decide before the app goes public (not before the test)
-1. **What stays free.** By our notes of 2026-12-20, what is free when an app starts must stay free. Today up to 10 play free; Hush Pro
-   was planned to limit free rooms to 2 players. This needs an answer, with the lawyer, before production.
+1. **What stays free.** Decided 2027-01-02 (DECISIONS #46): Quick Quiz + 2 weekly games, up to 4 players; Pro opens all games and 12
+   players. So Hush Pro must be built before production (the test can start without it). Ask the lawyer to check it.
 2. **The name.** The lawyer's answer about "Hush Party".
 3. **Film, series and song titles** in Act It Out: also on the lawyer's list.
 

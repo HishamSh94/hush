@@ -427,12 +427,17 @@ Players log in; the TV never does. The game is free for 2 players. One Pro playe
       Owner sets up (I give click-by-click steps): Google Cloud sign-in keys (free),
       Apple Developer account (about $99/year, needed for Sign in with Apple)
 - [ ] TV / host page stays login-free (open the site, get a room code)
-- [ ] Free plan: up to 2 players in a room
-- [ ] Hush Pro plan: one Pro player in the room is enough to play with more than 2 players
-- [ ] The Pro player becomes the party leader by default, with a "Pro" badge on the TV and phones
-- [ ] "Get Hush Pro to play with more friends" screen when a 3rd player tries to join a free room
+(New Hush Pro plan, owner 2027-01-02, DECISIONS #46. Needed before the Android app goes public.)
+- [ ] Free plan: Quick Quiz always + 2 games that change every week, up to 4 players in a room
+- [ ] The week's 2 free games: chosen in the dashboard (games that work with 4 players or fewer), locked games shown with a Pro badge
+- [ ] Rooms of up to 12 players with Pro: today the limit is 10 in the room and in most games; check every TV and phone screen with 12
+- [ ] Hush Pro plan: one Pro player in the room opens all games and up to 12 players for everybody
+- [ ] The Pro player always becomes the party leader, also when they join later, with a "Pro" badge on the TV and phones
+- [ ] "Get Hush Pro to play with more friends" screen when a 5th player tries to join a free room, or the leader picks a locked game
 - [ ] Hush Pro plans: day pass $1.99, monthly $4.49, yearly $20.99 (owner 2026-12-18, DECISIONS #31)
-- [ ] Payments: Stripe on the website; Google Play / Apple in-app purchase inside the phone apps (their store rules)
+- [ ] Where the money can arrive (looked up 2027-01-02): Google's list has Jordan for selling on Google Play (check it in Play Console);
+      Stripe accounts seem not to be offered in Jordan, so the website needs another company (Paddle or Polar: to be confirmed with them)
+- [ ] Payments: Stripe (or another company, see above) on the website; Google Play / Apple in-app purchase inside the phone apps (their store rules)
       Owner opens the Stripe account; nothing is charged until the owner switches it on
 - [ ] Privacy policy + terms updated for accounts and payments (before charging anyone); add the governing country
 - [x] Accounts switched on for everyone (owner, 2026-12-20): ACCOUNTS = 'on' in packages/shared/src/site.ts ('test' + push to go back).
