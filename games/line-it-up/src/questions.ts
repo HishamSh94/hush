@@ -6,6 +6,9 @@ export interface Answer {
   text: string;
   /** Other names for the same thing: "USA", "America". */
   also?: string[];
+  /** Shown from the start, to guess from: a flag (flags.ts) or a few words about a person. Then the places go from easy to hard. */
+  flag?: string;
+  clue?: string;
 }
 
 export interface Question {

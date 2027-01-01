@@ -16,9 +16,10 @@ export interface Mystery {
   decoys: string[];
 }
 
-/** The TV clues and the secret clues for a level. Hard never shows clues 3 to 5, nor the normal secret clues. */
+/** The TV clues and the secret clues for a level. Hard: one hard, one medium and one easy clue (owner,
+ * 2027-01-01: everyone can still guess), and harder secret clues. */
 export function cluesFor(m: Mystery, hard: boolean): { tv: string[]; secrets: string[] } {
-  return hard ? { tv: m.hard.slice(0, 3), secrets: [m.hard[3]!, m.clues[0]!, m.clues[1]!] } : { tv: m.clues, secrets: m.secrets };
+  return hard ? { tv: [m.hard[0]!, m.clues[2]!, m.clues[4]!], secrets: [m.hard[3]!, m.clues[0]!, m.clues[1]!] } : { tv: m.clues, secrets: m.secrets };
 }
 
 export interface Category {

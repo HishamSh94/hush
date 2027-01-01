@@ -51,8 +51,8 @@ describe('the questions on the dashboard', () => {
     const [ar, en] = (['ar', 'en'] as const).map((l) => new Set(rules.content!(l).map((x) => x.category)));
     const listed = categoriesOf(rules.info).map((c) => c.id);
     expect([...new Set([...ar!, ...en!])].sort()).toEqual([...listed].sort());
-    // Line It Up has its history questions in Arabic only.
-    expect(listed.filter((c) => !ar!.has(c) || !en!.has(c))).toEqual(rules.info.id === 'line-it-up' ? ['history'] : []);
+    // Line It Up has these questions in Arabic only.
+    expect(listed.filter((c) => !ar!.has(c) || !en!.has(c))).toEqual(rules.info.id === 'line-it-up' ? ['flags', 'famous', 'history'] : []);
   });
   it.each([...EDGE_GAMES].filter(([, r]) => r.info.reports))('%s: every question is listed once, in both languages', (_id, rules) => {
     for (const language of ['ar', 'en'] as const) {

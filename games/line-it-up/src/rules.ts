@@ -4,6 +4,7 @@
 import { isOffensive, visibleLength } from '@hush/shared';
 import { TAP_GUARD_MS, switchedOn, type GameContext, type GameRules } from '@hush/sdk/game';
 import { lineItUpInfo } from './info.ts';
+import { flagPicture } from './flags.ts';
 import { findAnswer, keyOf, knownThings } from './match.ts';
 import { QUESTION_FILES, type Language, type Question } from './questions.ts';
 import {
@@ -51,7 +52,7 @@ const tidy = (text: string) => text.replace(/\s+/g, ' ').trim();
 export const lineItUp: GameRules = {
   info: lineItUpInfo,
   content: (language) =>
-    QUESTION_FILES[language].questions.map((q) => ({ id: q.id, text: q.question, answer: q.answers.map((a) => a.text).join(' / '), category: q.topic })),
+    QUESTION_FILES[language].questions.map((q) => ({ id: q.id, text: q.question, answer: q.answers.map((a) => (a.clue ? `${a.text} (${a.clue})` : a.text)).join(' / '), category: q.topic })),
 
   create(options) {
     const language: Language = options.language === 'ar' ? 'ar' : 'en';
@@ -224,7 +225,7 @@ export const lineItUp: GameRules = {
       round++;
       sync(ctx);
       ctx.memory.used = [...(ctx.memory.used as string[]), question().id];
-      places = Array.from({ length: PLACES }, (_, i) => ({ place: i + 1, text: null, by: null }));
+      places = question().answers.map(({ flag, clue }, i) => ({ place: i + 1, text: null, by: null, ...(flag ? { picture: flagPicture(flag)! } : {}), ...(clue ? { clue } : {}) }));
       misses = [];
       outcome = null;
       if (round === 1) team = starter;

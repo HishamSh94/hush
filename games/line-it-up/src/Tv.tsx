@@ -136,7 +136,11 @@ export function LineItUpTv({ view, secondsLeft, players }: TvScreenProps<LineVie
         {view.places.map((p) => (
           <li key={p.place} className={`li-place sticker ${p.text === null ? 'closed' : p.by ? `tone-${p.by}` : 'missed'}`}>
             <span className="li-number">{p.place}</span>
-            <bdi className="li-answer">{p.text ?? '? ? ?'}</bdi>
+            {p.picture && <img className="li-picture" src={`data:image/svg+xml,${encodeURIComponent(p.picture)}`} alt="" />}
+            <span className="li-words">
+              {(p.text !== null || !p.clue) && <bdi className="li-answer">{p.text ?? '? ? ?'}</bdi>}
+              {p.clue && <bdi className={p.text === null ? 'li-clue' : 'li-clue small'}>{p.clue}</bdi>}
+            </span>
             <span className="li-points">{pointsFor(p.place)}</span>
           </li>
         ))}

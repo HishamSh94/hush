@@ -14,7 +14,7 @@ const save = (name, data) => {
   console.log(name, fs.statSync(path.join(out, name)).size);
 };
 
-const quiz = ['general', 'football', 'movies', 'music', 'geography', 'food', 'science', 'arab-world', 'kids'];
+const quiz = ['general', 'football', 'movies', 'music', 'geography', 'food', 'science', 'arab-world', 'gulf', 'kids'];
 save('quick-quiz.json', { categories: quiz.map((id) => ({ id, ...read(`content/ar/quick-quiz/${id}.json`) })) });
 save('behind-the-door.json', read('content/ar/behind-the-door/mysteries.json'));
 save('fake-facts.json', read('content/ar/fake-facts/facts.json'));

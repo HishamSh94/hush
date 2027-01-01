@@ -238,6 +238,29 @@ describe('Line It Up: a round', () => {
   });
 });
 
+describe('Line It Up: flags and "who is it?" (Arabic)', () => {
+  it.each(['flags', 'famous'])('%s: something to guess from at every place, and no answer before it is found', (topic) => {
+    const used = QUESTION_FILES.ar.questions.filter((q) => q.topic !== topic).map((q) => q.id);
+    const t = testGame(lineItUp, NAMES, { random: [0.1], options: { language: 'ar' }, memory: { used } });
+    t.start();
+    t.input('Ali', { go: true });
+    t.input('Ali', { next: true });
+    t.advance(6000 + 5000);
+    const q = QUESTION_FILES.ar.questions.find((x) => x.question === round(t).question)!;
+    expect(q.topic).toBe(topic);
+    for (const p of round(t).places) expect(topic === 'flags' ? p.picture : p.clue).toBeTruthy();
+    const sent = JSON.stringify(round(t));
+    for (const a of q.answers) {
+      expect(sent).not.toContain(a.text);
+      if (a.flag) expect(sent).not.toContain(a.flag);
+    }
+    say(t, q.answers[5]!.text);
+    expect(round(t).places[5]).toMatchObject({ text: q.answers[5]!.text, by: 'coral' });
+    expect(topic === 'flags' ? round(t).places[5]!.picture : round(t).places[5]!.clue).toBeTruthy();
+    expect(scores(t)).toEqual([60, 0]);
+  });
+});
+
 describe('Line It Up: the end, and phones that go away', () => {
   const skipRound = (t: TestGame) => {
     t.input('Ali', { reveal: true });

@@ -44,6 +44,9 @@ export interface Place {
   place: number;
   /** null while nobody has found it. */
   text: string | null;
+  /** A picture (SVG) or a few words to guess it from: every place of a flag or "who is it?" question has one. */
+  picture?: string;
+  clue?: string;
   /** Who found it; null when it was only revealed. */
   by: TeamId | null;
 }

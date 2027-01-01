@@ -9,6 +9,7 @@ import enFood from '../../../content/en/quick-quiz/food.json' with { type: 'json
 import enScience from '../../../content/en/quick-quiz/science.json' with { type: 'json' };
 import enArab from '../../../content/en/quick-quiz/arab-world.json' with { type: 'json' };
 import enKids from '../../../content/en/quick-quiz/kids.json' with { type: 'json' };
+import enGulf from '../../../content/en/quick-quiz/gulf.json' with { type: 'json' };
 import arFootball from '../../../content/ar/quick-quiz/football.json' with { type: 'json' };
 import arGeneral from '../../../content/ar/quick-quiz/general.json' with { type: 'json' };
 import arMovies from '../../../content/ar/quick-quiz/movies.json' with { type: 'json' };
@@ -18,6 +19,7 @@ import arFood from '../../../content/ar/quick-quiz/food.json' with { type: 'json
 import arScience from '../../../content/ar/quick-quiz/science.json' with { type: 'json' };
 import arArab from '../../../content/ar/quick-quiz/arab-world.json' with { type: 'json' };
 import arKids from '../../../content/ar/quick-quiz/kids.json' with { type: 'json' };
+import arGulf from '../../../content/ar/quick-quiz/gulf.json' with { type: 'json' };
 import { switchedOn, type GameOptions } from '@hush/sdk/game';
 import type { ContentEntry } from '@hush/shared';
 import type { Dir } from './types.ts';
@@ -40,7 +42,7 @@ export interface QuestionFile {
 }
 
 export type Language = 'en' | 'ar';
-export const CATEGORIES = ['general', 'football', 'movies', 'music', 'geography', 'food', 'science', 'arab-world', 'kids'] as const;
+export const CATEGORIES = ['general', 'football', 'movies', 'music', 'geography', 'food', 'science', 'arab-world', 'gulf', 'kids'] as const;
 export type Category = (typeof CATEGORIES)[number];
 
 // JSON files type "level" as any string; the content test checks every level is one of LEVELS.
@@ -57,6 +59,7 @@ export const QUESTION_FILES: Record<Language, Record<Category, QuestionFile>> = 
     science: file(enScience),
     'arab-world': file(enArab),
     kids: file(enKids),
+    gulf: file(enGulf),
   },
   ar: {
     general: file(arGeneral),
@@ -68,6 +71,7 @@ export const QUESTION_FILES: Record<Language, Record<Category, QuestionFile>> = 
     science: file(arScience),
     'arab-world': file(arArab),
     kids: file(arKids),
+    gulf: file(arGulf),
   },
 };
 

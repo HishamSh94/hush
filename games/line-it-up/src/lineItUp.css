@@ -57,7 +57,11 @@
 .li-place.closed .li-answer { color: var(--ink-faint); letter-spacing: 0.1em; }
 .li-place.missed { background: var(--mist); --text: var(--on-card); --ink-soft: var(--on-card-soft); --ink-faint: var(--on-card-faint); --danger-text: var(--on-card-danger); --edge: var(--mist-edge); color: var(--text); }
 .li-number { flex: none; width: 7vh; height: 7vh; border-radius: 50%; display: grid; place-items: center; background: var(--on-card); color: var(--paper); font-size: 4vh; }
-.li-answer { flex: 1; min-width: 0; font-size: 4.2vh; line-height: 1.1; text-align: start; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.li-words { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.4vh; text-align: start; }
+.li-picture { flex: none; width: 15vh; height: 10vh; border: 2px solid var(--edge); border-radius: 1vh; }
+.li-clue { font-size: 3.4vh; line-height: 1.2; }
+.li-clue.small { font-size: 2.4vh; color: var(--ink-soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.li-answer { min-width: 0; font-size: 4.2vh; line-height: 1.1; text-align: start; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 .li-points { flex: none; padding: 0.2vh 1.6vh; border-radius: 99px; background: var(--yellow); color: var(--on-tone); font-size: 3.4vh; font-variant-numeric: tabular-nums; --text: var(--on-tone); --ink-soft: var(--on-tone); --ink-faint: var(--on-tone); --danger-text: var(--on-tone); --edge: var(--yellow-edge); }
 
 .li-misses { min-height: 5vh; display: flex; align-items: center; justify-content: center; gap: 1.4vh; overflow: hidden; white-space: nowrap; font-size: 2.8vh; font-weight: 700; color: var(--ink-soft); }
@@ -79,6 +83,7 @@
 .li-banner.near { background: var(--lavender); color: var(--on-tone); --text: var(--on-tone); --ink-soft: var(--on-tone); --ink-faint: var(--on-tone); --danger-text: var(--on-tone); --edge: var(--lavender-edge); }
 @keyframes li-pop { from { opacity: 0; transform: translate(-50%, -50%) scale(0.6) rotate(-5deg); } }
 @media (prefers-reduced-motion: reduce) { .li-banner { animation: none; } }
+
 
 /* ---------- Phone ---------- */
 .li-phone { flex: 1; width: 100%; max-width: 420px; margin-inline: auto; display: flex; flex-direction: column; gap: 14px; }

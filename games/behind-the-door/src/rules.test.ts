@@ -150,13 +150,13 @@ describe('Behind the Door', () => {
     expect(t.view().doubles).toEqual([]);
   });
 
-  it('hard: 3 hard clues on the TV, and no easy secret clues', () => {
+  it('hard: a hard, a medium and an easy clue on the TV, and no easy secret clues', () => {
     const names = ['Ali', 'Sara', 'Omar'];
     const t = play(names, { level: 'hard', category: 'players' });
     const mystery = find(t, 'Ali');
     expect(names.map((id) => t.privateView(id).secret).sort()).toEqual([mystery.hard[3], ...mystery.clues.slice(0, 2)].sort());
     toClue(t, 3);
-    expect(t.view()).toMatchObject({ of: 3, points: 300, clues: mystery.hard.slice(0, 3) });
+    expect(t.view()).toMatchObject({ of: 3, points: 300, clues: [mystery.hard[0], mystery.clues[2], mystery.clues[4]] });
     t.advance(10_000);
     expect(t.view().stage).toBe('reveal');
   });

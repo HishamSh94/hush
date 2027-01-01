@@ -50,7 +50,7 @@ export const behindTheDoorInfo: GameInfo = {
       labelAr: 'ما مستوى الصعوبة؟',
       choices: [
         { id: 'easy', label: 'Easy', hint: 'All 5 clues', byLanguage: { ar: { label: 'سهل', hint: 'كل التلميحات الخمسة' } } },
-        { id: 'hard', label: 'Hard', hint: '3 clues, really hard ones', byLanguage: { ar: { label: 'صعب', hint: '3 تلميحات صعبة جدًا' } } },
+        { id: 'hard', label: 'Hard', hint: '3 clues: hard, medium, easy', byLanguage: { ar: { label: 'صعب', hint: '3 تلميحات: صعب ثم متوسط ثم سهل' } } },
       ],
     },
     {

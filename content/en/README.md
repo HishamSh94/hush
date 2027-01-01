@@ -86,8 +86,8 @@ English game content (questions, prompts, words).
 ```
 
 - The thing behind the door speaks: "I have three eyelids…". Clue 1 stumps almost everyone, clue 5 gives it away.
-- `hard`: 4 clues for the Hard level that only a fan or an expert knows. The TV shows the first 3; phones get the
-  4th, or clue 1 or 2. Hard never uses clues 3 to 5 or `secrets`.
+- `hard`: 4 clues for the Hard level that only a fan or an expert knows. Hard shows 3 clues on the TV:
+  the first of these (hard), then clue 3 (medium), then clue 5 (easy) (owner, 2027-01-01). Phones get the 4th of these, or clue 1 or 2.
 - `secrets`: each phone gets one, so they help but don't decide (about as hard as clue 2 or 3).
 - The 3 wrong answers come from the same category, so every category needs mysteries of the same kind
   (at least 15; a test checks). No clue may contain the answer. Clues up to 80 characters, answers up to 28.
@@ -115,6 +115,9 @@ English game content (questions, prompts, words).
 - `also`: other names for the same thing (USA, America). Small typos, "the" and "ال" are accepted without listing them.
 - `year` for facts that change. `source` always. No question where two places are too close to call or disputed.
 - `topic`: the three questions of a game come from different topics. `notTypos`: real names that never count as a typo.
+- Flags and "who is it?" (Arabic only so far): every answer has `flag` (a name in games/line-it-up/src/flags.ts) or `clue` (up to 50
+  characters, never with the answer in it). The places then go from easy (10) to hard (60); no `near`. Flags that look the same
+  (Indonesia and Monaco) go in questions that name different parts of the world.
 - At least 60 questions (a test checks).
 
 ## Letter Grab: letter-grab/questions.json

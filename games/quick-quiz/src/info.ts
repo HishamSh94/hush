@@ -30,6 +30,7 @@ export const quickQuizInfo: GameInfo = {
         { id: 'food', label: 'Food', byLanguage: { ar: { label: 'أكل' } } },
         { id: 'science', label: 'Science & nature', byLanguage: { ar: { label: 'علوم وطبيعة' } } },
         { id: 'arab-world', label: 'Arab world', hint: 'History, places, culture', byLanguage: { ar: { label: 'العالم العربي', hint: 'تاريخ، أماكن، ثقافة' } } },
+        { id: 'gulf', label: 'The Gulf', hint: 'Saudi, UAE, Kuwait, Qatar, Bahrain, Oman', byLanguage: { ar: { label: 'الخليج', hint: 'السعودية والإمارات والكويت وقطر والبحرين وعُمان' } } },
         { id: 'kids', label: 'Kids', hint: 'For younger players', byLanguage: { ar: { label: 'أطفال', hint: 'للاعبين الصغار' } } },
         { id: 'mix', label: 'Mix', hint: 'Every category', byLanguage: { ar: { label: 'منوّعات', hint: 'كل الفئات' } } },
       ],
