@@ -428,14 +428,18 @@ Players log in; the TV never does. The game is free for 2 players. One Pro playe
       Apple Developer account (about $99/year, needed for Sign in with Apple)
 - [ ] TV / host page stays login-free (open the site, get a room code)
 (New Hush Pro plan, owner 2027-01-02, DECISIONS #46. Needed before the Android app goes public.)
-- [ ] Free plan: Quick Quiz always + 2 games that change every week, up to 4 players in a room
-- [ ] The week's 2 free games: chosen in the dashboard (games that work with 4 players or fewer), locked games shown with a Pro badge
+- [x] Free plan: Quick Quiz always + 2 games that change every week, up to 4 players in a room (built 2027-01-02, limits still OFF for everybody:
+      dashboard → Pro → "Switch the limits on", only when Pro can be bought; "Open a test room" has them already)
+  - [ ] Owner: give Pro to one account, open a test room and try both sides on real phones
+  - [ ] Owner: review the new Arabic texts (ProInfo.tsx, "room is full", My account) and tell the lawyer about the new "Hush Pro" line in the privacy policy
+- [x] The week's 2 free games (2027-01-02, change on Sundays; they choose themselves if the owner doesn't): chosen in the dashboard (games that work with 4 players or fewer), locked games shown with a Pro badge
 - [x] Rooms of up to 12 players (2027-01-02): for everybody until Pro exists. 13 games take 12; Jakaroo and Goal Rush stay at 4, Hush Deals at 6.
       Don't Blink has two new objects (car, crown); Quick Fix gives two phones the same light clue with 11 or 12. Every screen looked at with 12
   - [ ] Owner: a party with more than 10 people on real phones; are the small names on the TV readable from the sofa?
-- [ ] Hush Pro plan: one Pro player in the room opens all games and up to 12 players for everybody
-- [ ] The Pro player always becomes the party leader, also when they join later, with a "Pro" badge on the TV and phones
-- [ ] "Get Hush Pro to play with more friends" screen when a 5th player tries to join a free room, or the leader picks a locked game
+- [x] Hush Pro plan (2027-01-02): one Pro player in the room opens all games and up to 12 players for everybody
+- [x] The Pro player always becomes the party leader (2027-01-02), also when they join later, with a "Pro" badge on the TV and phones
+- [x] What Hush Pro is: shown when a 5th player tries to join a free room, or somebody taps a locked game (2027-01-02)
+  - [ ] With the payments: a "Get Hush Pro" button and the prices there
 - [ ] Hush Pro plans: day pass $1.99, monthly $4.49, yearly $20.99 (owner 2026-12-18, DECISIONS #31)
 - [ ] Where the money can arrive (looked up 2027-01-02): Google's list has Jordan for selling on Google Play (check it in Play Console);
       Stripe accounts seem not to be offered in Jordan, so the website needs another company (Paddle or Polar: to be confirmed with them)
@@ -453,8 +457,8 @@ A private page at hushparty.app/admin, only for the owner.
 - [ ] Players and logins: new sign-ups, daily/monthly active players, Google vs Apple, search a player
 - [ ] Money: Hush Pro sales by plan (day / month / year), revenue after store and Stripe fees, active subscriptions, cancellations
 - [x] Play statistics: rooms opened, games played per game, players per room, join success, party length (dashboard, 2026-12-26)
-- [ ] Give Hush Pro to a player (search by name or email): an on/off toggle per player, optional end date, for testing and gifts
-- [ ] A list of every Hush Pro given by hand (who, when, until when), so gifts are never mixed up with real sales
+- [x] Give Hush Pro to a player (dashboard → Pro, 2027-01-02): search by email, a day / week / month / year or an exact end date, take back
+- [x] A list of every Hush Pro given by hand (who, when, until when), so gifts are never mixed up with real sales
 
 ## Phase 2 - Apps (required, owner 2026-12-16)
 The apps wrap the same website, so every game and fix reaches the apps too.
