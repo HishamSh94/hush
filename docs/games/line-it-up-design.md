@@ -18,8 +18,8 @@ e.g. "The largest planets". Place 1 is worth 10 points, place 6 is worth 60 (the
    "are you sure?" first. Answers nobody found give no points.
 7. Most points after 3 rounds wins. Level: the TV says it's a tie (no extra question).
 
-Flags and famous people (owner, 2027-01-01, Arabic first): the board shows a flag, or a few words about a person, at every place from
-the start, from easy (10) to hard (60). The teams name them in any order.
+Flags, maps and famous people (owner, 2027-01-01, Arabic first): the board shows a flag, the shape of a country, or a few words about a person, at every place from
+the start, from easy (10) to hard (60). Flags: only 1 and 2 are easy, 6 is very hard (owner, 2027-01-01). The teams name them in any order.
 
 Accepting answers (games/line-it-up/src/match.ts): capitals, accents, "the", "ال" and Arabic letter shapes don't matter;
 small typos are accepted; other names for the same thing come from each question's list (`also`). A word that is itself

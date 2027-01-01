@@ -238,8 +238,8 @@ describe('Line It Up: a round', () => {
   });
 });
 
-describe('Line It Up: flags and "who is it?" (Arabic)', () => {
-  it.each(['flags', 'famous'])('%s: something to guess from at every place, and no answer before it is found', (topic) => {
+describe('Line It Up: flags, maps and "who is it?" (Arabic)', () => {
+  it.each(['flags', 'maps', 'famous'])('%s: something to guess from at every place, and no answer before it is found', (topic) => {
     const used = QUESTION_FILES.ar.questions.filter((q) => q.topic !== topic).map((q) => q.id);
     const t = testGame(lineItUp, NAMES, { random: [0.1], options: { language: 'ar' }, memory: { used } });
     t.start();
@@ -248,15 +248,15 @@ describe('Line It Up: flags and "who is it?" (Arabic)', () => {
     t.advance(6000 + 5000);
     const q = QUESTION_FILES.ar.questions.find((x) => x.question === round(t).question)!;
     expect(q.topic).toBe(topic);
-    for (const p of round(t).places) expect(topic === 'flags' ? p.picture : p.clue).toBeTruthy();
+    for (const p of round(t).places) expect(topic === 'famous' ? p.clue : p.picture).toBeTruthy();
     const sent = JSON.stringify(round(t));
     for (const a of q.answers) {
       expect(sent).not.toContain(a.text);
-      if (a.flag) expect(sent).not.toContain(a.flag);
+      if (a.flag ?? a.map) expect(sent).not.toContain((a.flag ?? a.map)!);
     }
     say(t, q.answers[5]!.text);
     expect(round(t).places[5]).toMatchObject({ text: q.answers[5]!.text, by: 'coral' });
-    expect(topic === 'flags' ? round(t).places[5]!.picture : round(t).places[5]!.clue).toBeTruthy();
+    expect(topic === 'famous' ? round(t).places[5]!.clue : round(t).places[5]!.picture).toBeTruthy();
     expect(scores(t)).toEqual([60, 0]);
   });
 });

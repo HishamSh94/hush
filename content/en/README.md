@@ -115,7 +115,8 @@ English game content (questions, prompts, words).
 - `also`: other names for the same thing (USA, America). Small typos, "the" and "ال" are accepted without listing them.
 - `year` for facts that change. `source` always. No question where two places are too close to call or disputed.
 - `topic`: the three questions of a game come from different topics. `notTypos`: real names that never count as a typo.
-- Flags and "who is it?" (Arabic only so far): every answer has `flag` (a name in games/line-it-up/src/flags.ts) or `clue` (up to 50
+- Flags, maps and "who is it?" (Arabic only so far): every answer has `flag` (a name in games/line-it-up/src/flags.ts), `map` (a name
+  in scripts/line-it-up-maps.mjs; no countries with disputed borders) or `clue` (up to 50
   characters, never with the answer in it). The places then go from easy (10) to hard (60); no `near`. Flags that look the same
   (Indonesia and Monaco) go in questions that name different parts of the world.
 - At least 60 questions (a test checks).

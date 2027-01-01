@@ -27,10 +27,10 @@ Security review (2026-12-20, done and live; docs/SECURITY-REPORT.md):
       (Quick Quiz, Behind the Door, Act It Out, Line It Up, Imposter) are switched off for every room by the server; "Mix" leaves
       closed categories out; a running game is finished. Code: apps/edge/src/controls.ts, apps/controller/src/admin
 - [x] Content round (owner 2027-01-01): Quick Quiz has a category The Gulf (Arabic 61, English 60) and 40 new Arabic General knowledge
-      questions; Line It Up has 34 new Arabic rounds, none about the USA: 11 with flags, 10 "who is it?", 13 lists; Behind the Door's
+      questions; Line It Up has 37 new Arabic rounds, none about the USA: 14 with flags (1 and 2 easy, 6 very hard), 10 "who is it?", 13 lists; Behind the Door's
       Hard level gives a hard, then a medium, then an easy clue
 - [ ] Owner: read the new Arabic questions (dashboard, Questions)
-- [ ] Line It Up rounds with maps: needs the owner's OK to download country outlines (Natural Earth, public domain)
+- [x] Line It Up: 11 Arabic rounds with country shapes (owner's OK for the map file 2027-01-01; Natural Earth, public domain)
 - [ ] Owner: look at the 13 reported questions: Reports, "Copy this list", paste it in the chat; Claude checks and fixes them
 - [x] Players can report a question or card from the phone (during the game and on its results); the reports are in the dashboard,
       nothing is emailed and it is not kept who reported. No blocking of players (owner: friends sitting together)

@@ -5,6 +5,7 @@ import { isOffensive, visibleLength } from '@hush/shared';
 import { TAP_GUARD_MS, switchedOn, type GameContext, type GameRules } from '@hush/sdk/game';
 import { lineItUpInfo } from './info.ts';
 import { flagPicture } from './flags.ts';
+import { mapPicture } from './maps.ts';
 import { findAnswer, keyOf, knownThings } from './match.ts';
 import { QUESTION_FILES, type Language, type Question } from './questions.ts';
 import {
@@ -225,7 +226,7 @@ export const lineItUp: GameRules = {
       round++;
       sync(ctx);
       ctx.memory.used = [...(ctx.memory.used as string[]), question().id];
-      places = question().answers.map(({ flag, clue }, i) => ({ place: i + 1, text: null, by: null, ...(flag ? { picture: flagPicture(flag)! } : {}), ...(clue ? { clue } : {}) }));
+      places = question().answers.map(({ flag, map, clue }, i) => ({ place: i + 1, text: null, by: null, ...(flag ? { picture: flagPicture(flag)! } : map ? { picture: mapPicture(map)! } : {}), ...(clue ? { clue } : {}) }));
       misses = [];
       outcome = null;
       if (round === 1) team = starter;

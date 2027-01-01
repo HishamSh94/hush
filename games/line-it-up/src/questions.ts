@@ -6,8 +6,10 @@ export interface Answer {
   text: string;
   /** Other names for the same thing: "USA", "America". */
   also?: string[];
-  /** Shown from the start, to guess from: a flag (flags.ts) or a few words about a person. Then the places go from easy to hard. */
+  /** Shown from the start, to guess from: a flag (flags.ts), the shape of a country (maps.ts)
+   *  or a few words about a person. Then the places go from easy to hard. */
   flag?: string;
+  map?: string;
   clue?: string;
 }
 

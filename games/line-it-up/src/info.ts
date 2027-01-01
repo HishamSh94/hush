@@ -21,6 +21,7 @@ export const lineItUpInfo: GameInfo = {
     { id: 'screen', label: 'Movies and TV', byLanguage: { ar: { label: 'أفلام وتلفزيون' } } },
     { id: 'sport', label: 'Sport', byLanguage: { ar: { label: 'رياضة' } } },
     { id: 'flags', label: 'Flags', byLanguage: { ar: { label: 'أعلام' } } },
+    { id: 'maps', label: 'Maps', byLanguage: { ar: { label: 'خرائط' } } },
     { id: 'famous', label: 'Famous people', byLanguage: { ar: { label: 'مشاهير' } } },
     { id: 'history', label: 'History', byLanguage: { ar: { label: 'تاريخ' } } },
   ],

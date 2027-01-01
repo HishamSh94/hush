@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { hasArabic, isOffensive, visibleLength } from '@hush/shared';
 import { flagPicture } from './flags.ts';
+import { mapPicture } from './maps.ts';
 import { findAnswer, keyOf, knownThings } from './match.ts';
 import { QUESTION_FILES } from './questions.ts';
 import { ANSWER_MAX, PLACES } from './types.ts';
@@ -22,8 +23,8 @@ describe.each(['en', 'ar'] as const)('Line It Up questions (%s)', (language) => 
     expect(visibleLength(q.question)).toBeLessThanOrEqual(100);
     expect(q.answers).toHaveLength(PLACES);
     const near = q.near ?? [];
-    // A flag or "who is it?" question: every place has something to guess from, and it never says the answer.
-    for (const kind of ['flag', 'clue'] as const) {
+    // A flag, map or "who is it?" question: every place has something to guess from, and it never says the answer.
+    for (const kind of ['flag', 'map', 'clue'] as const) {
       const given = q.answers.filter((a) => a[kind]);
       expect([0, PLACES], `${kind} at every place`).toContain(given.length);
       expect(new Set(given.map((a) => a[kind])).size).toBe(given.length);
@@ -31,6 +32,7 @@ describe.each(['en', 'ar'] as const)('Line It Up questions (%s)', (language) => 
     }
     for (const a of q.answers) {
       if (a.flag) expect(flagPicture(a.flag), a.flag).not.toBeNull();
+      if (a.map) expect(mapPicture(a.map), a.map).not.toBeNull();
       if (!a.clue) continue;
       expect(visibleLength(a.clue), a.clue).toBeLessThanOrEqual(50);
       for (const name of [a.text, ...(a.also ?? [])]) expect(` ${keyOf(a.clue)} `.includes(` ${keyOf(name)} `), `${a.clue} says ${name}`).toBe(false);
