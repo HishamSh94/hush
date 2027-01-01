@@ -83,6 +83,8 @@ export function PlayerMenu({ snapshot, me, isLeader, connection, onRename, onAva
   const t = useTexts(TEXT);
   const [view, setView] = useState<View>({ kind: 'menu' });
   const others = snapshot.players.filter((p) => p.id !== me.id);
+  /** Whoever has Hush Pro leads: only another player with Pro can take over. */
+  const canLead = snapshot.players.some((p) => p.pro) ? others.filter((p) => p.pro) : others;
   const sheet = useRef<HTMLDivElement>(null);
 
   // Escape closes; focus moves into the sheet so keyboard and screen-reader users land in it.
@@ -109,9 +111,11 @@ export function PlayerMenu({ snapshot, me, isLeader, connection, onRename, onAva
         </button>
         {isLeader && others.length > 0 && (
           <>
-            <button className="menu-item" onClick={() => setView({ kind: 'pick', action: 'leader' })}>
-              {t.makeLeader}
-            </button>
+            {canLead.length > 0 && (
+              <button className="menu-item" onClick={() => setView({ kind: 'pick', action: 'leader' })}>
+                {t.makeLeader}
+              </button>
+            )}
             <button className="menu-item" onClick={() => setView({ kind: 'pick', action: 'remove' })}>
               {t.remove}
             </button>
@@ -136,7 +140,7 @@ export function PlayerMenu({ snapshot, me, isLeader, connection, onRename, onAva
     title = view.action === 'leader' ? t.whoLeads : t.removeWho;
     body = (
       <div className="menu-list">
-        {others.map((p) => (
+        {(view.action === 'leader' ? canLead : others).map((p) => (
           <button
             key={p.id}
             className="menu-item player-item"

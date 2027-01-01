@@ -149,6 +149,8 @@ h1, h2, .brand, .button, .toy-font { font-family: var(--font-toy); font-weight: 
   --text: var(--on-card); --ink-soft: var(--on-card-soft); --ink-faint: var(--on-card-faint); --danger-text: var(--on-card-danger); --edge: var(--mist-edge);
 }
 .tag.afk { background: var(--danger); color: #fff; --edge: var(--danger-edge); }
+/* Hush Pro: a player who has it, or a game that comes with it. */
+.tag.pro { background: var(--yellow); text-transform: none; --text: var(--on-tone); --ink-soft: var(--on-tone); --ink-faint: var(--on-tone); --danger-text: var(--on-tone); --edge: var(--yellow-edge); color: var(--text); }
 .tag.quiet { background: transparent; color: var(--ink-soft); border: calc(var(--line) * 0.7) solid var(--ink-faint); }
 
 /* The logo face (logo.tsx) above the badge: a round sticker, sized by each screen with width. */

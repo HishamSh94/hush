@@ -2,7 +2,9 @@
 import { hostParty, rejoinParty, type PartyConnection } from '@hush/sdk';
 import { deviceLanguage } from '@hush/sdk/language';
 
-const TICKET_KEY = 'hush.hostTicket';
+/** Opened from the dashboard (/tv/?free=try): a room with the limits of a party without Hush Pro. It keeps its own ticket. */
+const TRY_FREE = typeof location !== 'undefined' && new URLSearchParams(location.search).get('free') === 'try';
+const TICKET_KEY = TRY_FREE ? 'hush.hostTicket.free' : 'hush.hostTicket';
 
 export function saveHostTicket(ticket: string) {
   try {
@@ -39,7 +41,7 @@ async function openRoom(fresh: boolean): Promise<PartyConnection> {
     if (back) return back;
   }
   clearHostTicket();
-  const connection = await hostParty(undefined, deviceLanguage());
+  const connection = await hostParty(undefined, deviceLanguage(), TRY_FREE);
   saveHostTicket(connection.ticket());
   return connection;
 }

@@ -7,7 +7,7 @@
 // A lawyer checked the version with accounts in both languages (owner, 2026-12-20), also what was added
 // that day: "Visitor statistics" and codes for two-step sign-in. Change both languages together.
 // Not checked by the lawyer yet: "If you report a question" (2026-12-26); the date of birth is now asked with Google
-// too, and the link to /delete-account (2026-12-27).
+// too, and the link to /delete-account (2026-12-27); "Hush Pro" in the list of what an account keeps (2027-01-02).
 import { useEffect, useState, type ReactNode } from 'react';
 import { ACCOUNT_AGE, APP_NAME, PASSWORD_MIN, SITE } from '@hush/shared';
 import { LogoFace } from '@hush/theme/logo';
@@ -16,8 +16,8 @@ import { useLanguage } from '@hush/sdk/language';
 import { PrivacyPolicyAr, TermsOfUseAr } from './LegalAr.tsx';
 import { accountsWanted } from './account.ts';
 import { CONTACT_EMAIL } from './site.ts';
-export const PRIVACY_UPDATED = '27 December 2026';
-export const PRIVACY_UPDATED_AR = '27 ديسمبر 2026';
+export const PRIVACY_UPDATED = '2 January 2027';
+export const PRIVACY_UPDATED_AR = '2 يناير 2027';
 /** The terms of use. */
 export const LAST_UPDATED = '20 December 2026';
 export const LAST_UPDATED_AR = '20 ديسمبر 2026';
@@ -123,6 +123,10 @@ function PrivacyPolicyEn({ withAccounts }: Version) {
             </li>
             <li>
               <strong>The dates</strong> when you created the account and last signed in.
+            </li>
+            <li>
+              <strong>Hush Pro</strong>, if we gave it to you: since when and until when. Everyone in your room sees the
+              "Pro" badge next to your name. We clear these dates out 90 days after it ends.
             </li>
           </ul>
           <p>

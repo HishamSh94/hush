@@ -1,9 +1,10 @@
 // After a game: your place. The leader chooses what happens next.
-import { gameIsOff, rankPlayers, type PlayerInfo, type RoomSnapshot } from '@hush/shared';
+import { gameIsOff, isLocked, rankPlayers, type PlayerInfo, type RoomSnapshot } from '@hush/shared';
 import type { PartyConnection } from '@hush/sdk';
 import { playedInTeams } from '@hush/sdk/game';
 import { teamResults } from '@hush/sdk/teams';
 import { PHONE_GAMES } from './games.ts';
+import { ProReason } from './ProInfo.tsx';
 import { ReportQuestion } from './ReportQuestion.tsx';
 
 import { arCount, texts, useLanguage, useTexts } from '@hush/sdk/language';
@@ -79,6 +80,9 @@ export function PhoneResults({ snapshot, connection, me, isLeader }: Props) {
   /** Someone left: the server would not start the game again. */
   const tooFew = !!info && snapshot.players.length < info.minPlayers;
   const switchedOff = gameIsOff(snapshot.off, gameId);
+  /** Whoever had Hush Pro left: this room can't start the game again. */
+  const free = snapshot.free ?? null;
+  const needsPro = free !== null && (isLocked(free, gameId) || snapshot.players.length > free.players);
   const gameName = info ? nameOf(info, language) : t.theGame;
 
   return (
@@ -94,12 +98,18 @@ export function PhoneResults({ snapshot, connection, me, isLeader }: Props) {
       )}
       {isLeader ? (
         <div className="leader-actions">
-          {!switchedOff && (
+          {!switchedOff && !needsPro && (
             <button className="button" disabled={tooFew} onClick={() => connection.send({ type: 'start', gameId })}>
               {t.again(gameName)}
             </button>
           )}
-          {tooFew && <p className="hint">{t.needs(info.minPlayers)}</p>}
+          {needsPro ? (
+            <div className="hint">
+              <ProReason free={free} gameId={gameId} playerCount={snapshot.players.length} />
+            </div>
+          ) : (
+            tooFew && <p className="hint">{t.needs(info.minPlayers)}</p>
+          )}
           <button className="button secondary" onClick={() => connection.send({ type: 'lobby' })}>
             {t.lobby}
           </button>

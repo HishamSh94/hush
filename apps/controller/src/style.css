@@ -562,3 +562,9 @@ button.me:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--edge); 
 
 /* The owner's message to everyone (from the dashboard). */
 .owner-notice { margin: 0; padding: 12px 16px; border-radius: 18px; background: var(--butter); font-size: 16px; font-weight: 700; line-height: 1.4; text-align: center; --text: var(--on-card); --ink-soft: var(--on-card-soft); --ink-faint: var(--on-card-faint); --danger-text: var(--on-card-danger); --edge: var(--butter-edge); color: var(--text); }
+
+/* Hush Pro: games a room without it can't start, and what it is. */
+.game-tile-pro { position: absolute; top: 8px; inset-inline-start: 8px; padding: 2px 10px; border: 2px solid var(--yellow-edge); border-radius: 99px; background: var(--yellow); --text: var(--on-tone); --ink-soft: var(--on-tone); --ink-faint: var(--on-tone); --danger-text: var(--on-tone); --edge: var(--yellow-edge); color: var(--text); font-size: 15px; font-weight: 800; }
+.game-tile.locked .game-art { opacity: 0.55; }
+.pro-sheet p { margin: 0 0 12px; font-size: 17px; line-height: 1.5; }
+.account-pro { margin: 0; font-weight: 700; }

@@ -112,8 +112,8 @@ function failureOf(error: unknown): JoinError | 'SERVER_UNREACHABLE' {
   return JOIN_ERRORS.includes(message) ? (message as JoinError) : 'SERVER_UNREACHABLE';
 }
 
-export async function edgeHost(base: string, language?: RoomLanguage): Promise<PartyConnection> {
-  return wrap(base, await open(socketUrl(base, 'new', { language })));
+export async function edgeHost(base: string, language?: RoomLanguage, tryFree?: boolean): Promise<PartyConnection> {
+  return wrap(base, await open(socketUrl(base, 'new', { language, free: tryFree ? 'try' : undefined })));
 }
 
 export async function edgeJoin(base: string, code: string, name: string, fail: Fail, avatar?: string, language?: RoomLanguage): Promise<PartyConnection> {

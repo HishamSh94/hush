@@ -127,6 +127,7 @@ export function Joined({ snapshot, connection, status, onRename, onAvatar, onLea
           <span className="name" dir="auto">
             {me.name}
           </span>
+          {me.pro && <span className="tag pro">Pro</span>}
           {isLeader && <span className="tag">{t.leader}</span>}
           <span className="me-more" aria-hidden="true">
             •••
@@ -147,7 +148,7 @@ export function Joined({ snapshot, connection, status, onRename, onAvatar, onLea
         </div>
       )}
       {isLeader ? (
-        <GamePicker connection={connection} playerCount={snapshot.players.length} language={snapshot.language} votes={snapshot.votes ?? {}} off={snapshot.off} />
+        <GamePicker connection={connection} playerCount={snapshot.players.length} language={snapshot.language} votes={snapshot.votes ?? {}} off={snapshot.off} free={snapshot.free} />
       ) : (
         <>
           <p className="hint">
@@ -155,7 +156,7 @@ export function Joined({ snapshot, connection, status, onRename, onAvatar, onLea
             <bdi>{leaderName}</bdi>
             {t.waitingAfter}
           </p>
-          <GamePicker connection={connection} playerCount={snapshot.players.length} language={snapshot.language} votes={snapshot.votes ?? {}} off={snapshot.off} voter={myId} />
+          <GamePicker connection={connection} playerCount={snapshot.players.length} language={snapshot.language} votes={snapshot.votes ?? {}} off={snapshot.off} free={snapshot.free} voter={myId} />
         </>
       )}
       {menuOpen && (

@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { gameName, gameTagline } from '@hush/sdk';
 import { arCount, texts, useTexts, useLanguage } from '@hush/sdk/language';
-import { gameIsOff, type GameSwitches } from '@hush/shared';
+import { gameIsOff, isLocked, type FreeLimits, type GameSwitches } from '@hush/shared';
 import { TV_GAMES } from './games.ts';
 
 /** How long each game stays on screen. */
@@ -25,7 +25,7 @@ const TEXT = texts(
 );
 
 /** `votes`: player id -> the game they would like (the leader still chooses). `message`: the owner's, from the dashboard. */
-export function GameShow({ votes, off, message }: { votes: Record<string, string>; off?: GameSwitches | null; message?: string }) {
+export function GameShow({ votes, off, free, message }: { votes: Record<string, string>; off?: GameSwitches | null; free?: FreeLimits | null; message?: string }) {
   const t = useTexts(TEXT);
   const language = useLanguage();
   const games = Object.values(TV_GAMES).filter((g) => !gameIsOff(off, g.info.id));
@@ -46,6 +46,7 @@ export function GameShow({ votes, off, message }: { votes: Record<string, string
       <div key={info.id} className="game-show-slide" aria-live="off">
         <div className="game-show-art">
           <Art />
+          {isLocked(free, info.id) && <span className="tag pro">Pro</span>}
         </div>
         <div className="game-show-text">
           <h2 className="game-show-name">{gameName(info, language)}</h2>

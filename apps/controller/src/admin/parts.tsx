@@ -17,7 +17,7 @@ export const ROUND: Record<string, string> = {
 };
 export const LANGUAGES: Record<string, string> = { en: 'English', ar: 'Arabic' };
 export const PROBLEMS: Record<string, string> = {
-  ROOM_NOT_FOUND: 'Wrong room code', GAME_STARTED: 'The game had already started', ROOM_FULL: 'The room was full', NOT_ALLOWED: 'Name not allowed',
+  ROOM_NOT_FOUND: 'Wrong room code', GAME_STARTED: 'The game had already started', ROOM_FULL: 'The room was full', ROOM_FULL_FREE: 'The room was full (without Pro)', NOT_ALLOWED: 'Name not allowed',
   SIGN_IN: 'Not signed in', SERVER_UNREACHABLE: 'No connection',
 };
 export const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];

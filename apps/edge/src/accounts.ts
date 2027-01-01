@@ -44,6 +44,7 @@ export interface AccountDb {
 export interface AccountStatement {
   bind(...values: unknown[]): AccountStatement;
   first<T>(): Promise<T | null>;
+  all<T>(): Promise<{ results: T[] }>;
   run(): Promise<unknown>;
 }
 
@@ -107,10 +108,12 @@ const TABLES = [
     expires_at INTEGER NOT NULL)`,
   // Accounts that want a code by email at every password sign-in.
   'CREATE TABLE IF NOT EXISTS two_step (account_id TEXT PRIMARY KEY)',
+  // Hush Pro given by the owner (proGifts.ts). Bought Pro will get a table of its own.
+  'CREATE TABLE IF NOT EXISTS pro_gifts (account_id TEXT PRIMARY KEY, until INTEGER NOT NULL, given_at INTEGER NOT NULL)',
   'CREATE TABLE IF NOT EXISTS limits (key TEXT PRIMARY KEY, count INTEGER NOT NULL, reset_at INTEGER NOT NULL)',
 ];
 const prepared = new WeakMap<AccountDb, Promise<unknown>>();
-function ready(db: AccountDb): Promise<unknown> {
+export function ready(db: AccountDb): Promise<unknown> {
   let making = prepared.get(db);
   if (!making) {
     making = db.batch(TABLES.map((sql) => db.prepare(sql)));
@@ -128,6 +131,7 @@ export async function cleanUpAccounts(db: AccountDb, now: number): Promise<void>
     db.prepare('DELETE FROM google_waiting WHERE expires_at <= ?1').bind(now),
     db.prepare('DELETE FROM sessions WHERE expires_at <= ?1').bind(now),
     db.prepare('DELETE FROM limits WHERE reset_at <= ?1').bind(now),
+    db.prepare('DELETE FROM pro_gifts WHERE until <= ?1').bind(now - 90 * DAY), // ended long ago (KEEP_ENDED_MS)
   ]);
 }
 
@@ -257,6 +261,8 @@ interface AccountRow {
   google_id: string | null;
   name: string | null;
   avatar: string | null;
+  /** Hush Pro ends then (it may be over); null = never had it. */
+  pro_until: number | null;
 }
 
 interface Session {
@@ -273,7 +279,8 @@ async function findSession(request: Request, deps: AccountDeps): Promise<Session
   const tokenHash = await sha256(token);
   const row = await deps.db
     .prepare(
-      `SELECT a.id, a.email, a.google_id, a.name, a.avatar, s.renewed_at FROM sessions s JOIN accounts a ON a.id = s.account_id
+      `SELECT a.id, a.email, a.google_id, a.name, a.avatar, s.renewed_at,
+         (SELECT until FROM pro_gifts WHERE account_id = a.id) AS pro_until FROM sessions s JOIN accounts a ON a.id = s.account_id
        WHERE s.token_hash = ?1 AND s.expires_at > ?2`,
     )
     .bind(tokenHash, deps.now())
@@ -284,6 +291,12 @@ async function findSession(request: Request, deps: AccountDeps): Promise<Session
 /** For the rooms: may this phone join when accounts are required? */
 export async function isSignedIn(request: Request, deps: AccountDeps): Promise<boolean> {
   return (await findSession(request, deps)) !== null;
+}
+
+/** For the rooms: who is this phone? Null = not signed in. `proUntil`: when their Hush Pro ends, 0 = they have none. */
+export async function playerOf(request: Request, deps: AccountDeps): Promise<{ proUntil: number } | null> {
+  const session = await findSession(request, deps);
+  return session && { proUntil: proUntil(session.account, deps.now()) ?? 0 };
 }
 
 /** The fingerprint of an email address, to name the owner's account in wrangler.jsonc without writing the address there. */
@@ -317,7 +330,11 @@ async function startSession(url: URL, deps: AccountDeps, accountId: string): Pro
   return cookie(url, sessionCookieName(url), token, SESSION_MS / 1000);
 }
 
-const info = (a: AccountRow): AccountInfo => ({ email: a.email, name: a.name, avatar: isAvatarId(a.avatar) ? a.avatar : null });
+const proUntil = (a: AccountRow, now: number) => (a.pro_until && a.pro_until > now ? a.pro_until : undefined);
+const info = (a: AccountRow, now: number): AccountInfo => {
+  const pro = proUntil(a, now);
+  return { email: a.email, name: a.name, avatar: isAvatarId(a.avatar) ? a.avatar : null, ...(pro ? { proUntil: pro } : {}) };
+};
 
 /** The name if it may be used in a room, else null (the player then types one when joining). */
 const usableName = (name: unknown): string | null => {
@@ -326,7 +343,7 @@ const usableName = (name: unknown): string | null => {
   return checked.ok ? checked.name : null;
 };
 
-const ACCOUNT_COLUMNS = 'id, email, google_id, name, avatar';
+const ACCOUNT_COLUMNS = 'id, email, google_id, name, avatar, (SELECT until FROM pro_gifts WHERE account_id = accounts.id) AS pro_until';
 
 /** The account with this (proven) email address, made now if it is new. */
 async function accountForEmail(deps: AccountDeps, email: string, name: string | null): Promise<AccountRow> {
@@ -369,7 +386,7 @@ export async function handleAccounts(request: Request, deps: AccountDeps): Promi
         const status: AccountStatus = {
           google: deps.google !== null,
           email: deps.sendCode !== null,
-          me: session ? info(session.account) : null,
+          me: session ? info(session.account, deps.now()) : null,
           ...(newcomer ? { newcomer: newcomer.email } : {}),
         };
         return answer(status);
@@ -409,14 +426,14 @@ export async function handleAccounts(request: Request, deps: AccountDeps): Promi
         return answer({ ticket: await emailCode(request, deps, { email: account.email, language: languageOf(body) }) });
       }
       cookies.push(await startSession(url, deps, account.id));
-      return answer({ me: info(account) });
+      return answer({ me: info(account, deps.now()) });
     }
     if (part === 'birthday') {
       const forget = cookie(url, googleCookieName(url), '', 0);
       try {
         const account = await finishGoogle(request, url, deps, body);
         cookies.push(forget, await startSession(url, deps, account.id));
-        return answer({ me: info(account) });
+        return answer({ me: info(account, deps.now()) });
       } catch (error) {
         // A date that can't be right may be corrected; anything else ends here.
         if (error instanceof Refused && error.reason !== 'BAD_BIRTHDAY') cookies.push(forget);
@@ -439,7 +456,7 @@ export async function handleAccounts(request: Request, deps: AccountDeps): Promi
       if (body.name !== undefined && name === null) throw new Refused('BAD_NAME');
       const avatar = isAvatarId(body.avatar) ? body.avatar : account.avatar;
       await deps.db.prepare('UPDATE accounts SET name = ?1, avatar = ?2 WHERE id = ?3').bind(name, avatar, account.id).run();
-      return answer({ me: info({ ...account, name, avatar }) });
+      return answer({ me: info({ ...account, name, avatar }, deps.now()) });
     }
     if (part === 'security') {
       const now = await securityOf(deps, account.id);
@@ -456,6 +473,7 @@ export async function handleAccounts(request: Request, deps: AccountDeps): Promi
     if (part === 'delete') {
       await deps.db.batch([
         deps.db.prepare('DELETE FROM two_step WHERE account_id = ?1').bind(account.id),
+        deps.db.prepare('DELETE FROM pro_gifts WHERE account_id = ?1').bind(account.id),
         deps.db.prepare('DELETE FROM sessions WHERE account_id = ?1').bind(account.id),
         deps.db.prepare('DELETE FROM requests WHERE email = ?1').bind(account.email),
         deps.db.prepare('DELETE FROM account_secrets WHERE account_id = ?1').bind(account.id),
@@ -666,7 +684,8 @@ async function checkPassword(request: Request, deps: AccountDeps, body: Body): P
   }
   const row = await deps.db
     .prepare(
-      `SELECT a.id, a.email, a.google_id, a.name, a.avatar, s.password FROM accounts a
+      `SELECT a.id, a.email, a.google_id, a.name, a.avatar, s.password,
+         (SELECT until FROM pro_gifts WHERE account_id = a.id) AS pro_until FROM accounts a
        LEFT JOIN account_secrets s ON s.account_id = a.id WHERE a.email = ?1`,
     )
     .bind(email)

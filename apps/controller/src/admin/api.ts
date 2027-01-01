@@ -1,5 +1,5 @@
 // What the dashboard asks the server (apps/edge/src/worker.ts). Only the owner's account gets an answer.
-import type { ContentCount, ContentEntry, ControlChange, Controls, DashboardData, QuestionReport } from '@hush/shared';
+import type { ContentCount, ContentEntry, ControlChange, Controls, DashboardData, ProAnswer, ProRequest, QuestionReport } from '@hush/shared';
 import { edgeServerUrl } from '../site.ts';
 
 const ask = (query: string, init: RequestInit = {}) =>
@@ -32,6 +32,18 @@ export async function change(what: ControlChange): Promise<Controls | 'LAST_ONE'
     const response = await ask('', { method: 'POST', body: JSON.stringify(what) });
     if (response.status === 409) return 'LAST_ONE';
     return response.ok ? ((await response.json()) as { controls: Controls }).controls : 'FAILED';
+  } catch {
+    return 'FAILED';
+  }
+}
+
+/** Hush Pro given by hand. In the body, never in the address: it holds email addresses. */
+export async function askPro(what: ProRequest): Promise<ProAnswer | 'NOT_SET_UP' | 'NO_ACCOUNT' | 'FAILED'> {
+  try {
+    const response = await ask('', { method: 'POST', body: JSON.stringify(what) });
+    if (response.status === 503) return 'NOT_SET_UP';
+    if (response.status === 404) return 'NO_ACCOUNT';
+    return response.ok ? ((await response.json()) as ProAnswer) : 'FAILED';
   } catch {
     return 'FAILED';
   }

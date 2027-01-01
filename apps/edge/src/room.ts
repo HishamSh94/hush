@@ -4,6 +4,7 @@
 import {
   CLOSE_KICKED,
   ALL_ON,
+  FREE_PLAYERS,
   LANGUAGE_OPTION,
   MAX_MESSAGES_PER_SECOND,
   MAX_PLAYERS,
@@ -12,13 +13,16 @@ import {
   categoriesOff,
   checkPlayerName,
   freeAvatar,
+  freeGames,
   gameIsOff,
   isAvatarId,
   isButtonId,
+  isLocked,
   isReportReason,
   isRoomLanguage,
   type AvatarId,
   type Controls,
+  type FreeLimits,
   type JoinError,
   type PlayRecord,
   type PlayerInfo,
@@ -46,9 +50,10 @@ export interface RoomClock {
 
 /** Who is connecting. */
 export type JoinRequest =
-  | { role: 'host'; language?: unknown }
-  | { role: 'player'; name?: unknown; avatar?: unknown; language?: unknown }
-  | { role: 'rejoin'; ticket: string };
+  | { role: 'host'; language?: unknown; tryFree?: boolean }
+  /** `proUntil`: when their account's Hush Pro ends (the worker looks it up; phones can't say it themselves). */
+  | { role: 'player'; name?: unknown; avatar?: unknown; language?: unknown; proUntil?: number }
+  | { role: 'rejoin'; ticket: string; proUntil?: number };
 
 type Refusal = JoinError | 'SEAT_GONE' | 'HOST_TAKEN';
 
@@ -82,6 +87,10 @@ export interface SavedRoom {
   leaderId: string;
   /** The real leader, while someone else stands in. */
   leaderAway?: string;
+  /** Player id -> when their Hush Pro ends. */
+  pro?: Record<string, number>;
+  /** Opened from the dashboard to try the free limits. */
+  tryFree?: boolean;
   night: boolean;
   language: RoomLanguage;
   languagePicked: boolean;
@@ -116,6 +125,9 @@ export const LEADER_AWAY_MS = 45_000;
 /** After a restart a game waits for everyone this long at most (from when the TV is back). */
 export const COMEBACK_MS = 15_000;
 
+/** A party goes on this long after a player's Hush Pro ran out: nobody is cut off in the middle of an evening. */
+export const PRO_GRACE_MS = 12 * 3_600_000;
+
 /** Most reported questions one room can send. */
 export const MAX_REPORTS = 40;
 
@@ -137,6 +149,10 @@ export class PartyCore {
   private leaderId = '';
   /** The leader whose phone is off, while someone stands in ('' = nobody). */
   private leaderAway = '';
+  /** Player id -> when their Hush Pro ends. */
+  private pro: Record<string, number> = {};
+  /** The free limits hold here, even while they are off for everybody. */
+  private tryFree = false;
   private votes: Record<string, string> = {};
   /** What the owner switched off for every room, and the owner's message (worker.ts brings it). */
   private controls: Controls = ALL_ON;
@@ -240,6 +256,8 @@ export class PartyCore {
       players: [...this.players.values()].map((p) => ({ ...p, connected: false, away: true, awayCount: 0, score: 0 })),
       leaderId: this.leaderId,
       leaderAway: this.leaderAway,
+      pro: this.pro,
+      tryFree: this.tryFree,
       night: this.night,
       language: this.language,
       languagePicked: this.languagePicked,
@@ -266,6 +284,8 @@ export class PartyCore {
     this.nextId = saved.nextId;
     this.leaderId = saved.leaderId;
     this.leaderAway = saved.leaderAway ?? '';
+    this.pro = saved.pro ?? {};
+    this.tryFree = saved.tryFree === true;
     this.night = saved.night;
     this.language = saved.language;
     this.languagePicked = saved.languagePicked;
@@ -317,11 +337,13 @@ export class PartyCore {
         seat.peer = null;
         old.close(EDGE_CLOSE.replaced);
       }
+      this.knowPro(seat.id, request.proUntil);
       this.attach(seat, peer);
       return seat.id;
     }
 
     if (request.role === 'host') {
+      this.tryFree = request.tryFree === true;
       if (this.host) return refuse('HOST_TAKEN');
       if (isRoomLanguage(request.language) && this.players.size === 0) this.language = request.language;
       this.host = this.newSeat('tv');
@@ -337,6 +359,8 @@ export class PartyCore {
     if (!name.ok) return refuseCounted(name.problem);
     if (this.phase !== 'lobby') return refuseCounted('GAME_STARTED');
     if (this.players.size >= MAX_PLAYERS) return refuseCounted('ROOM_FULL');
+    const free = (request.proUntil ?? 0) > this.clock.now() ? null : this.freeLimits();
+    if (free && this.players.size >= free.players) return refuseCounted('ROOM_FULL_FREE');
 
     const seat = this.newSeat(`p${this.nextId++}`);
     this.seats.set(seat.id, seat);
@@ -355,6 +379,7 @@ export class PartyCore {
       this.leaderId = seat.id;
       if (isRoomLanguage(request.language) && !this.languagePicked) this.language = request.language;
     }
+    this.knowPro(seat.id, request.proUntil);
     this.stat(['joinAccepted']);
     this.mostPlayers = Math.max(this.mostPlayers, this.players.size);
     this.attach(seat, peer);
@@ -393,7 +418,7 @@ export class PartyCore {
   private watchLeader(now: number) {
     const seat = this.seats.get(this.leaderId);
     if (!seat || seat.peer || now - seat.droppedAt < LEADER_AWAY_MS) return;
-    const next = [...this.players.values()].sort((a, b) => a.seat - b.seat).find((p) => p.connected);
+    const next = this.inLine().find((p) => p.connected);
     if (!next) return;
     this.set(() => {
       this.leaderAway ||= this.leaderId;
@@ -466,6 +491,8 @@ export class PartyCore {
         const rules = typeof m.gameId === 'string' ? this.games.get(m.gameId) : undefined;
         if (!rules || gameIsOff(this.controls.off, rules.info.id)) return;
         const count = this.players.size;
+        const free = this.freeLimits();
+        if (isLocked(free, rules.info.id) || (free && count > free.players)) return;
         if (count < rules.info.minPlayers || count > rules.info.maxPlayers) return;
         const raw = m.options ?? this.lastOptions.get(rules.info.id);
         const withLanguage = { ...(raw && typeof raw === 'object' ? raw : {}), [LANGUAGE_OPTION]: this.language };
@@ -487,7 +514,7 @@ export class PartyCore {
         if (isLeader) this.backToLobby();
         return;
       case 'vote':
-        if (player && this.phase === 'lobby' && typeof m.gameId === 'string' && (m.gameId === '' || (this.games.has(m.gameId) && !gameIsOff(this.controls.off, m.gameId)))) {
+        if (player && this.phase === 'lobby' && typeof m.gameId === 'string' && (m.gameId === '' || (this.games.has(m.gameId) && !gameIsOff(this.controls.off, m.gameId) && !isLocked(this.freeLimits(), m.gameId)))) {
           const { [id]: _old, ...others } = this.votes;
           this.votes = m.gameId ? { ...others, [id]: m.gameId } : others;
           this.changed();
@@ -531,6 +558,8 @@ export class PartyCore {
       case 'makeLeader':
         if (isLeader && typeof m.playerId === 'string' && m.playerId !== id && this.players.has(m.playerId)) {
           const target = m.playerId;
+          // Whoever has Pro leads: only another player with Pro can take over.
+          if (!this.hasPro(target) && this.inLine().some((p) => this.hasPro(p.id))) return;
           this.set(() => {
             this.leaderId = target;
             this.leaderAway = '';
@@ -584,7 +613,7 @@ export class PartyCore {
     return {
       code: this.code,
       phase: this.phase,
-      players: [...this.players.values()].sort((a, b) => a.seat - b.seat).map((p) => ({ ...p })),
+      players: [...this.players.values()].sort((a, b) => a.seat - b.seat).map((p) => ({ ...p, ...(this.hasPro(p.id) ? { pro: true } : {}) })),
       leaderId: this.leaderId,
       hostConnected: this.hostConnected,
       night: this.night,
@@ -593,6 +622,7 @@ export class PartyCore {
       votes: this.votes,
       off: this.controls.off.games.length > 0 || Object.keys(this.controls.off.categories).length > 0 ? this.controls.off : null,
       notice: this.controls.notice,
+      free: this.freeLimits(),
       game: this.gameId
         ? { id: this.gameId, phase: { ...this.gamePhase }, paused: this.paused, view: this.gameView, computerWon: this.computerWon, reportable: this.items.length }
         : null,
@@ -646,8 +676,42 @@ export class PartyCore {
   setControls(controls: Controls) {
     this.set(() => {
       this.controls = controls;
-      this.votes = Object.fromEntries(Object.entries(this.votes).filter(([, game]) => !gameIsOff(controls.off, game)));
+      this.tidyVotes();
     });
+  }
+
+  // ---------- Hush Pro ----------
+
+  private hasPro(id: string) {
+    const until = this.pro[id];
+    return until !== undefined && until + PRO_GRACE_MS > this.clock.now();
+  }
+
+  /** What this room can do without Pro; null = everything. */
+  private freeLimits(): FreeLimits | null {
+    if (!(this.controls.limits || this.tryFree) || [...this.players.keys()].some((id) => this.hasPro(id))) return null;
+    return { games: freeGames(this.controls, [...this.games.values()].map((g) => g.info), this.clock.now()), players: FREE_PLAYERS };
+  }
+
+  /** Somebody joined or came back: with Pro they lead, unless somebody with Pro leads already. It is never taken away here. */
+  private knowPro(id: string, until = 0) {
+    if (!this.players.has(id)) return;
+    if (until > this.clock.now() && until > (this.pro[id] ?? 0)) this.pro = { ...this.pro, [id]: until };
+    if (!this.hasPro(id) || this.hasPro(this.leaderId)) return;
+    this.leaderId = id;
+    // Another player with Pro, whose phone is off now, still gets the lead back.
+    if (this.leaderAway === id || !this.hasPro(this.leaderAway)) this.leaderAway = '';
+  }
+
+  /** Who leads next: players with Pro first, then by seat. */
+  private inLine() {
+    return [...this.players.values()].sort((a, b) => Number(this.hasPro(b.id)) - Number(this.hasPro(a.id)) || a.seat - b.seat);
+  }
+
+  /** Votes for games that can't be played any more go. */
+  private tidyVotes() {
+    const free = this.freeLimits();
+    this.votes = Object.fromEntries(Object.entries(this.votes).filter(([, game]) => !gameIsOff(this.controls.off, game) && !isLocked(free, game)));
   }
 
   /** A game ended, one way or another: its details for the dashboard. */
@@ -838,9 +902,14 @@ export class PartyCore {
       const { [id]: _gone, ...others } = this.votes;
       this.votes = others;
     }
+    if (this.pro[id]) {
+      const { [id]: _gone, ...others } = this.pro;
+      this.pro = others;
+      this.tidyVotes();
+    }
     this.session?.playerLeft(id);
     if (this.leaderId === id) {
-      const next = [...this.players.values()].sort((a, b) => a.seat - b.seat)[0];
+      const next = this.inLine()[0];
       this.leaderId = next?.id ?? '';
     }
     // Nobody left to play or to press "Back to the lobby": show the room code again, so new players can join.

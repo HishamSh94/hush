@@ -13,6 +13,8 @@ export interface AccountInfo {
   /** Null until they choose one (the join form asks). */
   name: string | null;
   avatar: AvatarId | null;
+  /** Has Hush Pro until this moment (ms); missing = no Pro. */
+  proUntil?: number;
 }
 
 /** GET /auth/me: which ways to sign in are set up, and who is signed in on this phone. */

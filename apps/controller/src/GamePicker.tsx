@@ -3,11 +3,12 @@
 import { useState } from "react";
 import type { GameInfo, GameOption, PartyConnection } from "@hush/sdk";
 import { openChoices } from "@hush/sdk/game";
-import { LANGUAGE_OPTION, categoriesOff, gameIsOff, type GameSwitches, type RoomLanguage } from "@hush/shared";
+import { LANGUAGE_OPTION, categoriesOff, gameIsOff, isLocked, type FreeLimits, type GameSwitches, type RoomLanguage } from "@hush/shared";
 import { TONES, toneClass } from "@hush/theme";
 import { PHONE_GAMES } from "./games.ts";
 import { arCount, texts, useTexts } from "@hush/sdk/language";
 import { gameName } from "./gameText.ts";
+import { ProSheet } from "./ProInfo.tsx";
 
 const TEXT = texts(
   {
@@ -51,6 +52,7 @@ export function GamePicker({
   votes,
   voter,
   off,
+  free = null,
 }: {
   connection: PartyConnection;
   playerCount: number;
@@ -62,9 +64,18 @@ export function GamePicker({
   voter?: string;
   /** What the owner of Hush Party switched off. */
   off?: GameSwitches | null;
+  /** A room without Hush Pro: what it can play. Null: everything. */
+  free?: FreeLimits | null | undefined;
 }) {
   const t = useTexts(TEXT);
   const [setup, setSetup] = useState<Setup | null>(null);
+
+  /** Tapped a game that needs Hush Pro: say what that is. */
+  const [asked, setAsked] = useState("");
+  const tooManyForFree = free !== null && playerCount > free.players;
+  const needsPro = (id: string) => isLocked(free, id) || tooManyForFree;
+  // The ones they can play come first.
+  const games = Object.values(PHONE_GAMES).filter(({ info }) => !gameIsOff(off, info.id)).sort((a, b) => Number(isLocked(free, a.info.id)) - Number(isLocked(free, b.info.id)));
 
   const start = (info: GameInfo, options: Record<string, string>) =>
     connection.send({ type: "start", gameId: info.id, options });
@@ -128,7 +139,8 @@ export function GamePicker({
     <section className="picker" aria-label={voter ? t.vote : t.pick}>
       <p className="eyebrow">{voter ? t.vote : t.pick}</p>
       <div className="game-grid">
-        {Object.values(PHONE_GAMES).filter(({ info }) => !gameIsOff(off, info.id)).map(({ info, Art }) => {
+        {games.map(({ info, Art }) => {
+          const locked = needsPro(info.id);
           const tooFew = playerCount < info.minPlayers;
           const tooMany = playerCount > info.maxPlayers;
           const count = Object.values(votes).filter((v) => v === info.id).length;
@@ -136,10 +148,11 @@ export function GamePicker({
           return (
             <button
               key={info.id}
-              className={`game-tile sticker ${mine ? "voted" : ""}`}
-              disabled={!voter && (tooFew || tooMany)}
+              className={`game-tile sticker ${mine ? "voted" : ""} ${locked ? "locked" : ""}`}
+              disabled={!voter && !locked && (tooFew || tooMany)}
               aria-pressed={voter ? mine : undefined}
               onClick={() => {
+                if (locked) return setAsked(info.id);
                 if (voter) return connection.send({ type: "vote", gameId: mine ? "" : info.id });
                 const options = askedOptions(info, playerCount);
                 if (options.length) setSetup({ info, options, chosen: {} });
@@ -147,6 +160,7 @@ export function GamePicker({
               }}
             >
               <Art />
+              {isLocked(free, info.id) && <span className="game-tile-pro">Pro</span>}
               {count > 0 && <span className="game-tile-votes" aria-label={t.voted(count)}>👍 {count}</span>}
               <span className="game-tile-text">
                 <span className="game-tile-name">{gameName(info, language)}</span>
@@ -162,6 +176,7 @@ export function GamePicker({
           );
         })}
       </div>
+      {asked && free && <ProSheet free={free} gameId={asked} playerCount={playerCount} onClose={() => setAsked("")} />}
     </section>
   );
 }

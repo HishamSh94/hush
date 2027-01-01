@@ -119,14 +119,14 @@ export function Lobby({ snapshot, joinBase, presses, soundLocked, onNewRoom }: P
         </div>
       </section>
 
-      <GameShow votes={snapshot.votes ?? {}} off={snapshot.off} message={message} />
+      <GameShow votes={snapshot.votes ?? {}} off={snapshot.off} free={snapshot.free} message={message} />
 
       <section className="players-panel" aria-label={t.players}>
         <div className="players-head">
           <h2>
             {t.players}{' '}
             <span className="count" dir="ltr">
-              {players.length} / {MAX_PLAYERS}
+              {players.length} / {snapshot.free?.players ?? MAX_PLAYERS}
             </span>
           </h2>
           {leaderName && (
@@ -164,6 +164,7 @@ export function Lobby({ snapshot, joinBase, presses, soundLocked, onNewRoom }: P
                       {p.name}
                     </span>
                     <span className="player-tags">
+                      {p.pro && <span className="tag pro">Pro</span>}
                       {p.id === leaderId && <span className="leader-word">{t.leader}</span>}
                       {/* AFK = left the game page (switched app, locked phone…). Helps spot answer-searching. */}
                       {/* One status tag, so the row always fits: lost connection beats "off the page". */}

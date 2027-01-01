@@ -15,6 +15,7 @@ const TEXT = texts(
     save: 'Save',
     twoStep: 'Two-step sign-in',
     twoStepHelp: 'After your password, we also email you a code. Safer if someone learns your password.',
+    pro: (until: string) => `You have Hush Pro until ${until}.`,
     signOut: 'Sign out on this phone',
     remove: 'Delete my account',
     removeTitle: 'Delete your account?',
@@ -30,6 +31,7 @@ const TEXT = texts(
     save: 'احفظ',
     twoStep: 'الدخول بخطوتين',
     twoStepHelp: 'بعد كلمة المرور نرسل إليك رمزًا بالبريد الإلكتروني أيضًا. أكثر أمانًا إذا عرف أحد كلمة مرورك.',
+    pro: (until) => `لديك خطة برو حتى ${until}.`,
     signOut: 'سجّل الخروج من هذا الهاتف',
     remove: 'احذف حسابي',
     removeTitle: 'حذف حسابك؟',
@@ -104,6 +106,11 @@ export function MyAccount({ me, onChanged, onGone, onClose }: Props) {
         <p className="sent-to">
           <bdi dir="ltr">{me.email}</bdi>
         </p>
+        {me.proUntil && (
+          <p className="account-pro">
+            <span className="tag pro">Pro</span> {t.pro(new Date(me.proUntil).toLocaleDateString(language === 'ar' ? 'ar-JO-u-nu-latn' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' }))}
+          </p>
+        )}
         <label className="field">
           <span className="label">{t.name}</span>
           <input

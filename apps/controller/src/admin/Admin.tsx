@@ -9,6 +9,7 @@ import { GamesPage } from './GamesPage.tsx';
 import { Health } from './Health.tsx';
 import { Home } from './Home.tsx';
 import { Message } from './Message.tsx';
+import { ProPage } from './ProPage.tsx';
 import { Questions, type Find } from './Questions.tsx';
 import { Reports } from './Reports.tsx';
 import { Statistics } from './Statistics.tsx';
@@ -18,6 +19,7 @@ const PAGES = [
   { id: 'home', label: 'Home' },
   { id: 'statistics', label: 'Statistics' },
   { id: 'reports', label: 'Reports' },
+  { id: 'pro', label: 'Pro' },
   { id: 'games', label: 'Games on/off' },
   { id: 'questions', label: 'Questions' },
   { id: 'message', label: 'Message' },
@@ -133,6 +135,7 @@ export function Admin() {
             }
           />
         )}
+        {page === 'pro' && <ProPage controls={data.controls} onControls={onControls} />}
         {page === 'games' && <GamesPage controls={data.controls} onControls={onControls} />}
         {page === 'questions' && <Questions data={data} find={find} />}
         {page === 'message' && <Message controls={data.controls} onControls={onControls} />}

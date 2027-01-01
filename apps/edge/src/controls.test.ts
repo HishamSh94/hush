@@ -7,7 +7,7 @@ import { applyChange, cleanControls, countContent, readChange } from './controls
 import { flush, setup } from './fakes.ts';
 import { EDGE_GAMES } from './games.ts';
 
-const off = (games: string[], categories: Record<string, string[]> = {}): Controls => ({ off: { games, categories }, notice: null });
+const off = (games: string[], categories: Record<string, string[]> = {}): Controls => ({ ...ALL_ON, off: { games, categories } });
 const WITH_CATEGORIES = [...EDGE_GAMES].filter(([, rules]) => categoriesOf(rules.info).length > 0);
 
 describe('a change from the dashboard', () => {

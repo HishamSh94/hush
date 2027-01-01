@@ -198,7 +198,8 @@ describe('who may open it', () => {
     const statement = (sql: string, values: unknown[] = []): AccountStatement => ({
       bind: (...v) => statement(sql, v),
       first: async <T>() => (sqlite.prepare(sql).get(...(values as string[])) as T | undefined) ?? null,
-      run: async () => sqlite.prepare(sql).run(...(values as string[])),
+      all: async <T>() => ({ results: sqlite.prepare(sql).all(...(values as string[])) as T[] }),
+    run: async () => sqlite.prepare(sql).run(...(values as string[])),
     });
     const db: AccountDb = { prepare: (sql) => statement(sql), batch: async (all) => { for (const s of all) await s.run(); } };
     const deps: AccountDeps = { db, now: () => NOW, sendCode: null, google: null, pages: 'https://hushparty.app' };

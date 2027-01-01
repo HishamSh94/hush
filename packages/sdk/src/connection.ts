@@ -149,9 +149,9 @@ export async function fetchServerHealth(server: string = defaultServerHost()): P
   return (await res.json()) as ServerHealth;
 }
 
-/** The TV creates a new party room. */
-export async function hostParty(serverHost: string = defaultServerHost(), language?: RoomLanguage): Promise<PartyConnection> {
-  if (edgeBase) return edgeHost(edgeBase, language);
+/** The TV creates a new party room. `tryFree`: with the limits of a room without Hush Pro, even while they are switched off. */
+export async function hostParty(serverHost: string = defaultServerHost(), language?: RoomLanguage, tryFree?: boolean): Promise<PartyConnection> {
+  if (edgeBase) return edgeHost(edgeBase, language, tryFree);
   const room = await sdkFor(serverHost).create('party', { role: 'host', language });
   return wrap(room);
 }

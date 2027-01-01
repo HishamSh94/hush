@@ -5,6 +5,7 @@
 // Phones and the TV only send inputs and draw what the server tells them.
 
 import type { GameSwitches, Notice } from './controls.ts';
+import type { FreeLimits } from './pro.ts';
 import type { AvatarId } from './avatar.ts';
 import type { ReportReason } from './dashboard.ts';
 import type { PlayerNameProblem } from './playerName.ts';
@@ -54,6 +55,8 @@ export interface PlayerInfo {
   awayCount: number;
   /** Points in the current (or last) game. Reset when a new game starts. */
   score: number;
+  /** Has Hush Pro: opens everything for the whole room, and always leads the party. */
+  pro?: boolean;
 }
 
 /** A game phase as the screens see it. */
@@ -85,7 +88,7 @@ export interface RoomSnapshot {
   /**
    * Id of the party leader: the first phone to join. Only the leader can start the game,
    * kick players (and later: pick the game, end the game). '' when nobody has joined yet.
-   * If the leader leaves for good, the player in the lowest seat becomes leader.
+   * A player with Hush Pro takes the lead. If the leader leaves for good, the next one with Pro leads, or else the lowest seat.
    */
   leaderId: string;
   /** False while the TV is refreshing or offline. Phones show "Waiting for the TV…". */
@@ -101,6 +104,8 @@ export interface RoomSnapshot {
   /** Games and categories the owner switched off (null or missing: nothing), and the owner's message for the lobby. */
   off?: GameSwitches | null;
   notice?: Notice | null;
+  /** A room without Pro: what it can play, and for how many. Null or missing: everything. */
+  free?: FreeLimits | null;
   /** The game being played or just finished; null in the lobby. */
   game: GameSnapshot | null;
   /** What only this phone may see (e.g. a secret clue). Always null on the TV. */
@@ -122,6 +127,7 @@ export type JoinError =
   | 'INVALID_CODE' // not 4 allowed letters
   | 'ROOM_NOT_FOUND'
   | 'ROOM_FULL'
+  | 'ROOM_FULL_FREE' // a room without Hush Pro, with as many players as it can have
   | 'GAME_STARTED'
   | 'SIGN_IN' // accounts are required and this phone is not signed in
   | PlayerNameProblem; // 'EMPTY' | 'TOO_LONG' | 'NOT_ALLOWED'
@@ -131,6 +137,7 @@ export const JOIN_ERROR_TEXT: Record<JoinError, string> = {
   INVALID_CODE: 'Room codes are 4 letters. Check the code on the TV.',
   ROOM_NOT_FOUND: "We can't find that room. Check the code on the TV.",
   ROOM_FULL: 'This room is full.',
+  ROOM_FULL_FREE: 'This room is full: free parties are for up to 4 players. With Hush Pro, 12 can play.',
   GAME_STARTED: 'This game has already started. Wait for the next round.',
   SIGN_IN: 'Sign in to join the party.',
   EMPTY: 'Please enter your name.',

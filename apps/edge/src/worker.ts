@@ -1,17 +1,17 @@
 // Hush Party on Cloudflare (test, 2026-12-17): the website plus the game rooms, in one Worker.
 //   /rooms/health           is the server awake? (always: Durable Objects start instantly)
-//   /auth/admin?days=7      the owner's dashboard as data (the page is /admin); POST: a report is done, a switch, the message
+//   /auth/admin?days=7      the owner's dashboard as data (the page is /admin); POST: a report is done, a switch, the message, Hush Pro
 //   /auth/admin?content=…   how many questions there are (all), or those of one game (&language=ar)
 //   /rooms/busy             how many rooms and phones are connected now (look before publishing an update)
 //   /rooms/stats/join       phones report how joining went (POST, once per page visit)
-//   /rooms/new?language=en  the TV opens a WebSocket here: a new room with a fresh 4-letter code
+//   /rooms/new?language=en  the TV opens a WebSocket here: a new room with a fresh 4-letter code (&free=try: with the free limits)
 //   /rooms/ABCD?name=…      a phone joins room ABCD (or ?ticket=… to get its seat back)
 //   /auth/…                 player accounts (accounts.ts), only when they are switched on
 // Each room is one Durable Object, named by its code, running PartyCore (room.ts).
 // Everything else is the website (apps/controller/dist), served as before.
 import { DurableObject } from 'cloudflare:workers';
 import { ACCOUNTS, APP_NAME, PORTS, PlayStats, generateRoomCode, isValidRoomCode, normalizeRoomCode, parseJoinReport, type ControlChange, type Controls, type DashboardData, type LiveNow, type PlayStatsData, type QuestionReport, type ServerHealth, type StatsEvent } from '@hush/shared';
-import { cleanUpAccounts, countAccounts, handleAccounts, isSignedIn, ownerCheck, report, type AccountDeps } from './accounts.ts';
+import { cleanUpAccounts, countAccounts, handleAccounts, ownerCheck, playerOf, report, type AccountDeps } from './accounts.ts';
 import { CODE_SENDER, codeEmail } from './codeEmail.ts';
 import { applyChange, cleanControls, countContent, readChange } from './controls.ts';
 import { Dashboard, periodOf } from './dashboard.ts';
@@ -20,6 +20,7 @@ import { MAX_NOTES, PIECE, type GameHead, type GameLog, type SavedGame } from '.
 import { EDGE_GAMES } from './games.ts';
 import GAME_VERSIONS from './gameVersions.json';
 import { EDGE_CLOSE } from './protocol.ts';
+import { answerPro, readProRequest } from './proGifts.ts';
 import { PartyCore, SAVE_VALID_MS, type JoinRequest, type Peer, type RoomKeeping, type SavedRoom } from './room.ts';
 import { cors, networkOf, originAllowed, readSmall, withSecurityHeaders, type Watched } from './security.ts';
 
@@ -153,12 +154,19 @@ async function admin(request: Request, env: Env, url: URL): Promise<Response> {
   if (request.method === 'POST') {
     // Browsers always say where a POST comes from; originAllowed checked it.
     if (!request.headers.get('Origin')) return reply({ error: 'BAD_REQUEST' }, 403);
-    type Asked = Partial<QuestionReport> & { set?: unknown };
+    type Asked = Partial<QuestionReport> & { set?: unknown; pro?: unknown };
     let asked = null as Asked | null;
     try {
       asked = JSON.parse((await readSmall(request, 2500)) ?? '') as Asked | null;
     } catch {
       /* not a request of ours */
+    }
+    if (asked?.pro !== undefined) {
+      if (!deps) return reply({ error: 'NOT_SET_UP' }, 503);
+      const wanted = readProRequest(asked, Date.now());
+      if (!wanted) return reply({ error: 'BAD_REQUEST' }, 400);
+      const answer = await answerPro(deps.db, wanted, Date.now());
+      return answer ? reply(answer) : reply({ error: 'NO_ACCOUNT' }, 404);
     }
     if (asked?.set !== undefined) {
       const change = readChange(asked, EDGE_GAMES);
@@ -228,12 +236,21 @@ async function answer(request: Request, env: Env, url: URL): Promise<Response> {
 
   if (!isValidRoomCode(part)) return new Response('Bad room code', { status: 404 });
   const code = normalizeRoomCode(part);
-  // Coming back to a seat (ticket) needs no second check.
-  if (accountsMode(env) === 'on' && !url.searchParams.get('ticket')) {
-    const deps = accountDeps(env, url);
-    if (!deps || !(await isSignedIn(request, deps))) return refuseJoin('SIGN_IN');
+  const back = url.searchParams.has('ticket');
+  const deps = accountsMode(env) === 'off' ? null : accountDeps(env, url);
+  let player: Awaited<ReturnType<typeof playerOf>> = null;
+  try {
+    player = deps && (await playerOf(request, deps));
+  } catch (error) {
+    if (!back) throw error; // somebody with a seat always gets back in
   }
-  return env.ROOMS.get(env.ROOMS.idFromName(code)).fetch(new Request(`${url.origin}/join?code=${code}&${url.searchParams}`, request));
+  // Coming back to a seat (ticket) needs no sign-in; it only brings Hush Pro along if they got it meanwhile.
+  if (accountsMode(env) === 'on' && !back && !player) return refuseJoin('SIGN_IN');
+  // Only the account says who has Pro, never the address the phone asked for.
+  const params = new URLSearchParams(url.searchParams);
+  params.set('code', code);
+  params.set('pro', String(player?.proUntil ?? 0));
+  return env.ROOMS.get(env.ROOMS.idFromName(code)).fetch(new Request(`${url.origin}/join?${params}`, request));
 }
 
 /**
@@ -333,9 +350,10 @@ export class PartyRoomObject extends DurableObject<Env> {
 
     let request_: JoinRequest;
     const ticket = params.get('ticket');
-    if (opening) request_ = { role: 'host', language: params.get('language') ?? undefined };
-    else if (ticket) request_ = { role: 'rejoin', ticket };
-    else request_ = { role: 'player', name: params.get('name') ?? '', avatar: params.get('avatar') ?? undefined, language: params.get('language') ?? undefined };
+    const proUntil = Number(params.get('pro')) || 0;
+    if (opening) request_ = { role: 'host', language: params.get('language') ?? undefined, tryFree: params.get('free') === 'try' };
+    else if (ticket) request_ = { role: 'rejoin', ticket, proUntil };
+    else request_ = { role: 'player', name: params.get('name') ?? '', avatar: params.get('avatar') ?? undefined, language: params.get('language') ?? undefined, proUntil };
 
     if (!core) {
       peer.send({ t: 'error', reason: ticket ? 'SEAT_GONE' : 'ROOM_NOT_FOUND' });

@@ -18,18 +18,25 @@ export interface Notice {
 export interface Controls {
   off: GameSwitches;
   notice: Notice | null;
+  /** The free limits (pro.ts) hold in every room. Off: everybody can play everything. */
+  limits: boolean;
+  /** The free games the owner chose for a week (week number -> game ids). Other weeks choose themselves. */
+  weekly: Record<number, string[]>;
 }
 
 /** One change the owner makes. */
 export type ControlChange =
   | { set: 'game'; game: string; on: boolean }
   | { set: 'category'; game: string; category: string; on: boolean }
-  | { set: 'notice'; en: string; ar: string };
+  | { set: 'notice'; en: string; ar: string }
+  | { set: 'limits'; on: boolean }
+  /** No games: this week chooses itself again. */
+  | { set: 'weekly'; week: number; games: string[] };
 
 /** Longest message, in letters. */
 export const NOTICE_MAX = 140;
 
-export const ALL_ON: Controls = { off: { games: [], categories: {} }, notice: null };
+export const ALL_ON: Controls = { off: { games: [], categories: {} }, notice: null, limits: false, weekly: {} };
 
 export const gameIsOff = (off: GameSwitches | null | undefined, game: string) => off?.games.includes(game) === true;
 export const categoriesOff = (off: GameSwitches | null | undefined, game: string): readonly string[] => off?.categories[game] ?? [];

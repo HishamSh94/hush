@@ -25,6 +25,7 @@ function testDb() {
   const statement = (sql: string, values: unknown[] = []): AccountStatement => ({
     bind: (...v) => statement(sql, v),
     first: async <T>() => (sqlite.prepare(sql).get(...(values as string[])) as T | undefined) ?? null,
+    all: async <T>() => ({ results: sqlite.prepare(sql).all(...(values as string[])) as T[] }),
     run: async () => sqlite.prepare(sql).run(...(values as string[])),
   });
   const db: AccountDb = {

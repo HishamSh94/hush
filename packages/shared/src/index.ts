@@ -13,6 +13,7 @@ export * from './stats.ts';
 export * from './statsPage.ts';
 export * from './dashboard.ts';
 export * from './controls.ts';
+export * from './pro.ts';
 
 export const APP_NAME = 'Hush Party';
 
