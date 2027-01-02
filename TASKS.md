@@ -58,8 +58,8 @@ Cloudflare server (2026-12-17; since step 3 every party plays on it, no ?server=
 Play on real devices (TV + phones) and send notes:
 - [ ] Line It Up / وين مكاني؟ (new 2026-12-23): play once with 4+ friends, once in each language. Are 45 seconds enough? Was a right
       answer ever refused, or a wrong one accepted? (Tell Claude the word: each answer has a list of accepted names.)
-- [x] Line It Up: 40 more Arabic rounds (2027-01-02): emoji puzzles, riddles, proverbs, childhood cartoons, dice names, keyboard letters…; two new categories
-- [ ] Line It Up: review the Arabic (screens and the 187 questions in content/ar/line-it-up; the last 40 are new, 2027-01-02)
+- [x] Line It Up: 39 more Arabic rounds (2027-01-02): emoji puzzles, riddles, proverbs, childhood cartoons, dice names, keyboard letters…; two new categories
+- [ ] Line It Up: review the Arabic (screens and the 186 questions in content/ar/line-it-up; the last 39 are new, 2027-01-02)
 - [ ] Letter Grab / اخطف الحرف (new 2026-12-24): play once with 4+ friends, once in each language. Are 25 seconds enough? Too hard?
       Was a right answer ever refused, or a wrong one accepted?
 - [ ] Letter Grab: review the Arabic (screens and the 240 questions in content/ar/letter-grab)
