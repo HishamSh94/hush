@@ -197,7 +197,7 @@ export function JakarooPhone({ view, privateView, me, isLeader, send }: PhoneScr
     <div className="jk-phone">
       <p className="jk-status">
         <span className="jk-dot" style={{ background: `var(--${seat.tone})` }} />
-        {hand.myTurn ? t.yourTurn : <>{TURN_BEFORE[language]}<bdi>{turnName}</bdi>{t.turn}</>}
+        {hand.myTurn ? t.yourTurn : <span>{TURN_BEFORE[language]}<bdi>{turnName}</bdi>{t.turn}</span>}
       </p>
       <Turn hand={hand} seats={view.seats} send={send_} />
     </div>

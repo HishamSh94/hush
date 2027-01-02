@@ -15,8 +15,21 @@ android {
         versionName = "0.2"
     }
 
+    // The owner's key for Google Play. The file and its password are never in the project: release/build-release.ps1 asks for them.
+    val keyFile = System.getenv("HUSH_KEY_FILE")
+    val uploadPassword = System.getenv("HUSH_KEY_PASSWORD")
+    if (keyFile != null && uploadPassword != null) {
+        signingConfigs.create("upload") {
+            storeFile = file(keyFile)
+            storePassword = uploadPassword
+            keyAlias = "upload"
+            keyPassword = uploadPassword
+        }
+    }
+
     buildTypes {
         release {
+            signingConfig = signingConfigs.findByName("upload")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))

@@ -481,7 +481,12 @@ The apps wrap the same website, so every game and fix reaches the apps too.
   - [x] Step 4, our part (2027-01-02): a whole evening with the TV app, the phone app and two more phones, English and Arabic; browsers from 2021
         get what they miss (packages/sdk/src/oldBrowsers.ts), older ones an "update first" screen; "left ×2" no longer sticks out of the TV card
     - [ ] Owner: install the test file (version 0.2) on an Android phone and try it with the TV; sign in with Google once; read the Arabic of the "update first" screen
-  - [ ] Steps 5 to 7: signed version and store page, closed test, production
+  - [x] Step 5, our part (2027-01-02): signing scripts (tried with a throwaway key), store texts and 27 pictures in both languages, form answers, reviewer steps: docs/google-play.md
+    - [ ] Owner: make the key (release/make-key.ps1), keep two copies; build the signed file (release/build-release.ps1)
+    - [ ] Owner: read the Arabic store text; make the reviewer account; confirm the form answers
+    - [ ] Report a player, and a removal that lasts: Google asks for both (docs/google-play.md, 6). Needs the owner's OK: it changes the privacy page
+    - [ ] After the first upload: assetlinks.json with Google's fingerprints, so the QR code opens the app
+  - [ ] Steps 6 and 7: closed test, production
   - [ ] The app's opening screen on the TV is still the old purple; the website is blue since 2026-12-31. Ask the owner, then delete res/values-television/colors.xml
 - [x] New game **Don't Blink** (لا ترمش; first called Float Count, so its folder and id stay float-count), the owner's idea (2026-12-26): ten objects, one kind per player, float up the TV, slow to
       fastest, sometimes two together; one tap = one counted; results show each count, the real number and who was perfect.

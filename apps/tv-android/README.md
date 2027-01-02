@@ -77,6 +77,10 @@ adb shell am start -a android.intent.action.VIEW -d https://hushparty.app/j/ABCD
 The last two: let the app open party links, then open one (with the room's code). Android keeps the screen on while
 Chrome's inspector is connected to the app, so check "screen stays on" without it.
 
+## Signed file for Google Play
+The owner runs `release/make-key.ps1` once (makes the key, outside the project) and `release/build-release.ps1` for every version
+(asks for the password, makes `dist/HushParty-<version>.aab`). Store texts, pictures (`store/`) and form answers: docs/google-play.md.
+
 ## Install on a real phone (no Google Play)
 Copy the test app to the phone (`dist/HushParty-test-<version>.apk`), open it there and allow this one install. It is signed with this PC's
 test key: remove it before installing the one from Google Play.
