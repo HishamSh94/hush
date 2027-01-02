@@ -439,6 +439,8 @@ Players log in; the TV never does. The game is free for 2 players. One Pro playe
 - [x] Hush Pro plan (2027-01-02): one Pro player in the room opens all games and up to 12 players for everybody
 - [x] The Pro player always becomes the party leader (2027-01-02), also when they join later, with a "Pro" badge on the TV and phones
 - [x] What Hush Pro is: shown when a 5th player tries to join a free room, or somebody taps a locked game (2027-01-02)
+  - [x] A tapped locked game shows its picture and a teaser (owner 2027-01-02; texts in apps/controller/src/gameTeasers.ts)
+    - [ ] Owner: review the 16 Arabic teasers
   - [ ] With the payments: a "Get Hush Pro" button and the prices there
 - [ ] Hush Pro plans: day pass $1.99, monthly $4.49, yearly $20.99 (owner 2026-12-18, DECISIONS #31)
 - [ ] Where the money can arrive (looked up 2027-01-02): Google's list has Jordan for selling on Google Play (check it in Play Console);

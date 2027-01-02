@@ -566,5 +566,9 @@ button.me:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--edge); 
 /* Hush Pro: games a room without it can't start, and what it is. */
 .game-tile-pro { position: absolute; top: 8px; inset-inline-start: 8px; padding: 2px 10px; border: 2px solid var(--yellow-edge); border-radius: 99px; background: var(--yellow); --text: var(--on-tone); --ink-soft: var(--on-tone); --ink-faint: var(--on-tone); --danger-text: var(--on-tone); --edge: var(--yellow-edge); color: var(--text); font-size: 15px; font-weight: 800; }
 .game-tile.locked .game-art { opacity: 0.55; }
-.pro-sheet p { margin: 0 0 12px; font-size: 17px; line-height: 1.5; }
+.pro-sheet p { margin: 0 0 10px; font-size: 16px; line-height: 1.45; }
 .account-pro { margin: 0; font-weight: 700; }
+.pro-art { margin-bottom: 12px; }
+.pro-art .game-art { display: block; height: 20vh; width: auto; max-width: 100%; margin: 0 auto; aspect-ratio: 4 / 3; border-radius: 18px; }
+.pro-sheet .pro-teaser { font-size: 19px; font-weight: 700; line-height: 1.4; }
+.pro-sheet .button { width: 100%; }
