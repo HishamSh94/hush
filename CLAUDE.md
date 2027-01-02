@@ -35,8 +35,8 @@ Full plan: docs/Party-Game-Platform-Product-Document.pdf
   (packages/sdk) so the transport can be swapped later.
 - Player accounts: our own, on Cloudflare (D1 database, apps/edge/src/accounts.ts; #36), behind ACCOUNTS in
   packages/shared/src/site.ts ('on' since 2026-12-20). At home: npm run dev plays without accounts, npm run dev:accounts with them. Payments (Phase 2): Stripe on web, Google Play Billing in apps.
-- Google TV app (Phase 2): Kotlin shell with WebView around the host web app.
-- Mobile app (Phase 2): Capacitor wrapper around the controller web app.
+- Android app, TV and phone in one (apps/tv-android): Kotlin shell with WebView around the host and controller web apps.
+- iPhone app (Phase 2): Capacitor wrapper around the controller web app.
 
 ## Folder layout
 - apps/host        host web app (TV / PC)

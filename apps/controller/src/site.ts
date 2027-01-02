@@ -18,11 +18,23 @@ export function isTvLike(): boolean {
 }
 
 /**
+ * True inside the Hush Party app on a phone or tablet (apps/tv-android adds "HushPartyPhone/<version>" to its
+ * browser's description), false in a browser.
+ */
+export function inPhoneApp(userAgent: string = typeof navigator === 'undefined' ? '' : navigator.userAgent): boolean {
+  return /\bHushPartyPhone\/\d/.test(userAgent);
+}
+
+/** What the page can tell the phone app (PhoneActivity.kt). Undefined in a browser. */
+export const phoneApp = (): { night(on: boolean): void } | undefined => (window as unknown as { HushApp?: { night(on: boolean): void } }).HushApp;
+
+/**
  * A phone (touch screen first, small screen), as opposed to a computer, tablet or TV.
  * Some TV browsers say they are phones, so the screen size decides: no phone is 500 px on its short side,
  * every TV is at least 540.
  */
 export function isPhoneLike(): boolean {
+  if (inPhoneApp()) return true; // the app is for players, on a tablet too
   if (isTvLike()) return false;
   const touchFirst = window.matchMedia?.('(pointer: coarse)').matches ?? false;
   const mobileBrowser = /Mobi|iPhone|iPod|Android/i.test(navigator.userAgent);

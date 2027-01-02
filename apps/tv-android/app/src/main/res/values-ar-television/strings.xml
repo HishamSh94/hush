@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="offline_hint">تحقّقوا من شبكة الواي فاي أو كابل الشبكة في التلفاز. تفتح اللعبة وحدها عند عودة الإنترنت.</string>
+    <string name="unreachable_hint">التلفاز متصل بالإنترنت، لكن اللعبة لم تفتح. نواصل المحاولة تلقائيًا.</string>
+    <string name="try_again">حاولوا مجددًا</string>
+</resources>

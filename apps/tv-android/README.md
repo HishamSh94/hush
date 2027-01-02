@@ -1,10 +1,14 @@
-# Hush Party for Google TV / Android TV
+# Hush Party for Android: TV and phone, one app
 
-A small Android app (Kotlin, no libraries) that shows **https://hushparty.app/tv** full screen.
+A small Android app (Kotlin, no libraries) with two screens. The device decides which one opens:
+- **TV** (MainActivity.kt): https://hushparty.app/tv, full screen.
+- **Phone or tablet** (PhoneActivity.kt, since 2027-01-02): https://hushparty.app/join, the player's page.
+- What both share is in SiteActivity.kt. Colours and texts for the TV: `res/values-television`, `res/values-ar-television`.
+
 The games live on the website, so new games and fixes reach the TV without an app update.
 App ID: `app.hushparty` (permanent once on Google Play).
 
-What the app itself does:
+What the TV screen does:
 - Opening screen: the logo face pops in with our own "hello" sound (`art/make-hello.mjs`), then fades
   once the page has loaded (at least 1.8 s). On Android 12+ it continues the system splash (same face).
 - Keeps the screen on while open (party game: no screensaver mid-round).
@@ -16,6 +20,14 @@ What the app itself does:
   by itself every 5 seconds. If the internet drops during a party, the page itself shows a red banner and reconnects.
 - Only hushparty.app opens inside the app; other links are ignored (Google's TV rules: no web browser).
 - Sends `HushPartyTV/1` at the end of its user agent, so the site can tell it is in the app.
+
+What the phone screen does (the plan: docs/android-app-plan.md; step 1 of 7 is done):
+- Opens on the join page; with a seat in a party that is still on, straight back into it (apps/controller/src/App.tsx).
+- Back goes a page back; on the first page or in a room the app goes to the background and the seat is kept.
+- Keeps the page clear of the clock, the Back bar and the keyboard; those strips follow the room's night mode.
+- No internet: our own screen, as on the TV. If Android takes the page's memory away, it starts again in the same seat.
+- Email links and other websites open in the phone's own apps.
+- Sends `HushPartyPhone/1`, so the site hides "Host a party" and, until step 3, "Continue with Google".
 
 ## Build (on the owner's PC)
 Needs Java 21 (Microsoft OpenJDK) and the Android SDK in `%LOCALAPPDATA%\Android\Sdk` (`local.properties`).
@@ -42,6 +54,14 @@ adb shell am start -S -n app.hushparty/.MainActivity --es url http://10.0.2.2:51
 ```
 
 The Google Play build ignores that and always opens hushparty.app.
+
+## Test on the phone emulator
+`Medium_Phone_API_37.0`. The built website with the game server and accounts on port 8790, seen by the phone as its own:
+
+```powershell
+adb reverse tcp:8790 tcp:8790
+adb shell am start -n app.hushparty/.PhoneActivity --es url http://localhost:8790/join
+```
 
 ## Install on the real TV (no Google Play)
 1. TV: Settings → System → About → press OK on "Android TV OS build" 7 times ("You are now a developer").

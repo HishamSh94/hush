@@ -18,13 +18,14 @@ class OfflineScreen(context: Context, onRetry: () -> Unit) : FrameLayout(context
     private val again = Look.button(context, onRetry)
 
     init {
-        setBackgroundColor(Look.NIGHT)
+        setBackgroundColor(context.getColor(R.color.page))
         visibility = View.GONE
         layoutDirection = resources.configuration.layoutDirection
         val face = Look.dp(context, 130)
         addView(Look.column(context).apply {
             clipChildren = false
             addView(ImageView(context).apply { setImageResource(R.drawable.logo_face) }, LinearLayout.LayoutParams(face, face))
+            if (!Look.isTv(context)) setPadding(Look.dp(context, 24), 0, Look.dp(context, 24), 0)
             addView(title)
             addView(hint)
             addView(again, LinearLayout.LayoutParams(-2, -2).apply { topMargin = Look.dp(context, 28) })

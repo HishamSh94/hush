@@ -5,7 +5,7 @@ import { texts, useTexts } from '@hush/sdk/language';
 import type { AvatarId } from '@hush/shared';
 import type { JoinFailure } from '@hush/sdk';
 import { AvatarPicker } from './AvatarPicker.tsx';
-import { tvUrl } from './site.ts';
+import { inPhoneApp, tvUrl } from './site.ts';
 import { SiteFooter } from './SiteFooter.tsx';
 
 const TEXT = texts(
@@ -167,9 +167,12 @@ export function JoinForm({ initialCode, initialName, initialAvatar, busy, failur
           {t.account}
         </button>
       )}
-      <a className="switch-link" href={tvUrl()}>
-        {t.host}
-      </a>
+      {/* The app is for players: a phone is no TV. */}
+      {!inPhoneApp() && (
+        <a className="switch-link" href={tvUrl()}>
+          {t.host}
+        </a>
+      )}
       <SiteFooter about />
     </main>
   );

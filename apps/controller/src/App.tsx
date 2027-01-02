@@ -27,6 +27,7 @@ import { JoinForm } from './JoinForm.tsx';
 import { Joined } from './Joined.tsx';
 import { MyAccount } from './MyAccount.tsx';
 import { ACCOUNT_TEXT, SignIn } from './SignIn.tsx';
+import { inPhoneApp } from './site.ts';
 import { clearTicket, loadTicket, saveTicket } from './ticket.ts';
 import { useNightMode } from './useNightMode.ts';
 
@@ -47,6 +48,14 @@ export function forgetPlayer() {
 function codeFromUrl(): string {
   const match = location.pathname.match(/^\/j\/([^/]+)/i);
   return match ? decodeURIComponent(match[1]!).toUpperCase() : '';
+}
+
+/**
+ * The room this page is about. The phone app always opens on the join page, so there it is the party we still
+ * have a seat in, if any: opening the app again brings you back.
+ */
+function startCode(): string {
+  return codeFromUrl() || (inPhoneApp() ? ticketRoomCode(loadTicket() ?? '') : '') || '';
 }
 
 function savedName(): string {
@@ -74,10 +83,10 @@ function rememberAvatar(avatar: AvatarId) {
   }
 }
 
-/** A saved ticket for the room in the address bar, if any (so a reload puts us back in our seat). */
+/** A saved ticket for this page's room, if any (so a reload puts us back in our seat). */
 function ticketForThisPage(): string | null {
   const ticket = loadTicket();
-  return ticket && ticketRoomCode(ticket) === codeFromUrl() ? ticket : null;
+  return ticket && ticketRoomCode(ticket) === startCode() ? ticket : null;
 }
 
 /**
@@ -146,7 +155,7 @@ function PhoneApp({ onRoomLanguage }: { onRoomLanguage: (language: RoomSnapshot[
   const [screen, setScreen] = useState<Screen>(() =>
     ticketForThisPage() ? { kind: 'rejoining' } : { kind: 'form', failure: null, busy: false },
   );
-  const [code, setCode] = useState(codeFromUrl);
+  const [code, setCode] = useState(startCode);
   const [name, setName] = useState(savedName);
   const [avatar, setAvatar] = useState(savedAvatar);
   // Night mode follows the room; outside a room (join form, "room closed") it's day.
@@ -211,6 +220,7 @@ function PhoneApp({ onRoomLanguage }: { onRoomLanguage: (language: RoomSnapshot[
         enter(connection);
       } else {
         clearTicket();
+        if (!codeFromUrl()) setCode(''); // the app's last party is over: an empty form
         setScreen({ kind: 'form', failure: null, busy: false });
       }
     });

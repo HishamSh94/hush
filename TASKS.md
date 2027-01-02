@@ -471,7 +471,12 @@ The apps wrap the same website, so every game and fix reaches the apps too.
         (2026-12-23; tested on the Google TV emulator; the owner checked both on the TV 2026-12-24)
   - [ ] Then: signed release build, Google Play upload (internal test) - owner: not before Friday 2026-12-25, more app changes may come first
 - [ ] Google TV app: test on the owner's TCL TV, then publish on Google Play (Android TV / Google TV section)
-- [ ] Phone app for Android, together with the TV app as one Google Play app: plan in docs/android-app-plan.md (2026-12-26), waiting for the owner's OK
+- [ ] Phone app for Android, together with the TV app as one Google Play app: plan in docs/android-app-plan.md (owner's OK 2027-01-02)
+  - [x] Step 1: the phone screen (2027-01-02). Tried on the phone emulator (Android 17): join, play, close and reopen, no internet, night, sideways
+  - [ ] Step 2: links and QR codes open the app; Back asks in a party; Goal Rush sideways; screen stays on
+  - [ ] Step 3: Google sign-in through the phone's browser (the button is hidden in the app until then)
+  - [ ] Steps 4 to 7: test file for a real phone, signed version and store page, closed test, production
+  - [ ] The app's opening screen on the TV is still the old purple; the website is blue since 2026-12-31. Ask the owner, then delete res/values-television/colors.xml
 - [x] New game **Don't Blink** (لا ترمش; first called Float Count, so its folder and id stay float-count), the owner's idea (2026-12-26): ten objects, one kind per player, float up the TV, slow to
       fastest, sometimes two together; one tap = one counted; results show each count, the real number and who was perfect.
       1 round (about a minute) or 3. Each object comes 5 to 9 times; kinds nobody owns float by too

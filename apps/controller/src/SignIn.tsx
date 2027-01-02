@@ -35,7 +35,7 @@ import {
   type Waiting,
 } from './account.ts';
 import { SiteFooter } from './SiteFooter.tsx';
-import { tvUrl } from './site.ts';
+import { inPhoneApp, tvUrl } from './site.ts';
 
 /** The server sends a new code at most this often. */
 const RESEND_SECONDS = 30;
@@ -371,7 +371,8 @@ export function SignIn({ roomCode, back, first = 'start', ways, failure: firstFa
       (step === 'signin' || confirm !== '') &&
       (step !== 'create' || (name.trim() !== '' && birthday !== ''));
     const title = { create: t.create, signin: t.signIn, reset: t.reset }[step];
-    const google = ways.google && step !== 'reset';
+    // Google refuses its sign-in inside an app; the app gets its own way round that (docs/android-app-plan.md, step 3).
+    const google = ways.google && !inPhoneApp() && step !== 'reset';
     return (
       <main className="screen">
         <form className="join-form" onSubmit={(e) => void submit(e)} noValidate>
@@ -486,9 +487,12 @@ export function SignIn({ roomCode, back, first = 'start', ways, failure: firstFa
         <br />
         <strong>{t.ages}</strong>
       </p>
-      <a className="switch-link" href={tvUrl()}>
-        {t.host}
-      </a>
+      {/* The app is for players: a phone is no TV. */}
+      {!inPhoneApp() && (
+        <a className="switch-link" href={tvUrl()}>
+          {t.host}
+        </a>
+      )}
       <SiteFooter about />
     </main>
   );

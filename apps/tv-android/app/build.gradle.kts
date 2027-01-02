@@ -9,7 +9,7 @@ android {
 
     defaultConfig {
         applicationId = "app.hushparty"
-        minSdk = 28 // Android 9: older TVs often have a WebView too old for the game
+        minSdk = 28 // Android 9: older devices often have a WebView too old for the game
         targetSdk = 36
         versionCode = 1
         versionName = "0.1"

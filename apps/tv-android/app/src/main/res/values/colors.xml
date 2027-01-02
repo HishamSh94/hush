@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The phone screen: the website's own colours (packages/theme/src/pop.css). The TV has its own in values-television. -->
+<resources>
+    <color name="page">#2857e0</color>
+    <color name="page_night">#0f1a3d</color>
+    <color name="icon_back">#2857e0</color>
+    <color name="text_soft">#e4ebff</color>
+    <color name="coral">#ff8177</color>
+</resources>
