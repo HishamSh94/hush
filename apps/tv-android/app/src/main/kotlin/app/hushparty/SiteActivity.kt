@@ -151,6 +151,9 @@ abstract class SiteActivity : Activity() {
     /** The PC, as seen from a test device on it (localhost: after "adb reverse"). */
     private fun isHome(url: Uri) = url.scheme == "http" && url.host in setOf("10.0.2.2", "localhost")
 
+    /** Our website (or the PC's test server, in the test build). */
+    protected fun isSite(url: Uri) = isOurs(url) || (isTestBuild && isHome(url))
+
     /** Fades the opening screen away: after the page has loaded (or failed), and never before the logo has had its moment. */
     private fun closeOpening() {
         if (opening.visibility != View.VISIBLE || opening.tag != null) return
@@ -184,7 +187,7 @@ abstract class SiteActivity : Activity() {
 
         // Only our own site opens in the app.
         override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
-            if (isOurs(request.url) || (isTestBuild && isHome(request.url))) return false
+            if (isSite(request.url)) return false
             otherLink(request.url)
             return true
         }

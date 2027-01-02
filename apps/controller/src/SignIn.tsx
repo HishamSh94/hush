@@ -17,11 +17,13 @@ import {
   type AccountStatus,
 } from '@hush/shared';
 import { LogoFace } from '@hush/theme/logo';
+import { phoneApp } from '@hush/sdk/phone-app';
 import { texts, useLanguage, useTexts } from '@hush/sdk/language';
 import {
   createAccount,
   failureOf,
   finishGoogle,
+  googleFromApp,
   googleProblem,
   googleUrl,
   loadWaiting,
@@ -277,6 +279,22 @@ export function SignIn({ roomCode, back, first = 'start', ways, failure: firstFa
     }
   }
 
+  const backTo = back ?? (roomCode ? `/j/${roomCode}` : '/join');
+
+  /** In the phone app: Google's page opens in the phone's browser, over the app. */
+  async function openGoogle() {
+    if (busy) return;
+    setProblem(null);
+    setBusy(true);
+    try {
+      if (!phoneApp()?.google?.(await googleFromApp(backTo, language))) setProblem(failureText.NOT_SET_UP);
+    } catch (error) {
+      setProblem(failureText[failureOf(error)]);
+    } finally {
+      setBusy(false);
+    }
+  }
+
   async function sendBirthday(event: FormEvent) {
     event.preventDefault();
     if (busy) return;
@@ -371,17 +389,24 @@ export function SignIn({ roomCode, back, first = 'start', ways, failure: firstFa
       (step === 'signin' || confirm !== '') &&
       (step !== 'create' || (name.trim() !== '' && birthday !== ''));
     const title = { create: t.create, signin: t.signIn, reset: t.reset }[step];
-    // Google refuses its sign-in inside an app; the app gets its own way round that (docs/android-app-plan.md, step 3).
-    const google = ways.google && !inPhoneApp() && step !== 'reset';
+    // Inside the app, only when it knows the way through the browser.
+    const inApp = inPhoneApp();
+    const google = ways.google && step !== 'reset' && (!inApp || phoneApp()?.google !== undefined);
     return (
       <main className="screen">
         <form className="join-form" onSubmit={(e) => void submit(e)} noValidate>
           {top(title, step === 'reset' ? 'signin' : 'start')}
-          {google && (
-            <a className="button secondary google-button" href={googleUrl(roomCode, back)}>
+          {google && !inApp && (
+            <a className="button secondary google-button" href={googleUrl(backTo)}>
               <GoogleMark />
               {t.google}
             </a>
+          )}
+          {google && inApp && (
+            <button type="button" className="button secondary google-button" disabled={busy} onClick={() => void openGoogle()}>
+              <GoogleMark />
+              {t.google}
+            </button>
           )}
           {google && ways.email && <p className="or-line">{t.or}</p>}
           {step === 'reset' && <p className="sent-to">{t.resetNote}</p>}

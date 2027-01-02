@@ -26,13 +26,15 @@ class PhoneActivity : SiteActivity() {
     private lateinit var root: FrameLayout
     /** The room of the link or QR code that opened the app, until its page is open. */
     private var room: String? = null
+    /** Back from Google in the browser: the code that signs this app in, "" when it didn't work out. */
+    private var googleCode: String? = null
     private var lyingDown = false
     private var askingPage = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         // Only a fresh tap on a link: Android repeats the old one when it brings the app back from the recent apps.
         val again = savedInstanceState != null || intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0
-        room = if (again) null else roomIn(intent)
+        if (!again) read(intent)
         super.onCreate(savedInstanceState)
         // Started on a TV all the same (an app list that shows phone apps): open the TV screen instead.
         if (Look.isTv(this)) {
@@ -41,11 +43,26 @@ class PhoneActivity : SiteActivity() {
         }
     }
 
-    /** A party link while the app is already open. */
+    /** A party link, or back from Google, while the app is already open. */
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
-        room = roomIn(intent) ?: return
-        load()
+        if (read(intent)) load()
+    }
+
+    /** Is there somewhere to go in this intent? */
+    private fun read(intent: Intent): Boolean {
+        room = roomIn(intent)
+        googleCode = codeIn(intent)
+        return room != null || googleCode != null
+    }
+
+    /**
+     * hushparty://signed-in?code=… from our page in the browser (apps/edge/src/backToApp.ts). Any app can send us this:
+     * the server only takes a code that belongs to the trip this app started.
+     */
+    private fun codeIn(intent: Intent): String? {
+        val link = intent.data?.takeIf { intent.action == Intent.ACTION_VIEW && it.scheme == "hushparty" && it.host == "signed-in" } ?: return null
+        return link.getQueryParameter("code")?.takeIf { Regex("[A-Za-z0-9_-]{43}").matches(it) } ?: ""
     }
 
     /** The code in https://hushparty.app/j/ABCD. Any app can send us a link, so nothing else of it is used. */
@@ -54,10 +71,15 @@ class PhoneActivity : SiteActivity() {
         return Regex("/j/([A-Za-z]{4})/?").matchEntire(link.path ?: "")?.groupValues?.get(1)?.uppercase(Locale.ROOT)
     }
 
-    override fun address(usual: String) = room?.let { usual.removeSuffix("/join") + "/j/" + it } ?: usual
+    override fun address(usual: String): String {
+        val site = usual.removeSuffix("/join")
+        googleCode?.let { return "$site/auth/google/app?code=$it" }
+        return room?.let { "$site/j/$it" } ?: usual
+    }
 
     override fun started() {
         room = null
+        googleCode = null
     }
 
     override fun prepare(web: WebView) = web.addJavascriptInterface(Page(), "HushApp")
@@ -75,6 +97,22 @@ class PhoneActivity : SiteActivity() {
         /** Goal Rush: the phone is a game pad, held sideways. */
         @JavascriptInterface
         fun sideways(on: Boolean) = runOnUiThread { lieDown(on) }
+
+        /** "Continue with Google": Google refuses its sign-in inside an app. Nothing but our own sign-in link opens here. */
+        @JavascriptInterface
+        fun google(url: String): Boolean {
+            val link = Uri.parse(url)
+            if (link.path != "/auth/google" || !isSite(link)) return false
+            // The browser's page lies over the app (a "custom tab") and is gone when we come back.
+            // A browser that doesn't know these opens it as a normal page.
+            val tab = Bundle().apply { putBinder("android.support.customtabs.extra.SESSION", null) }
+            return try {
+                startActivity(Intent(Intent.ACTION_VIEW, link).putExtras(tab))
+                true
+            } catch (_: ActivityNotFoundException) {
+                false
+            }
+        }
     }
 
     override fun newPage() {

@@ -81,8 +81,11 @@ export const saveProfile = async (change: { name?: string; avatar?: AvatarId }) 
 export const signOut = () => ask<object>('signout', {});
 export const deleteAccount = () => ask<object>('delete', {});
 
+/** Inside the phone app: where its browser page has to go. The app comes back to `back`, signed in (accounts.ts on the server). */
+export const googleFromApp = async (back: string, language: RoomLanguage) => (await ask<{ url: string }>('google/app', { back, language })).url;
+
 /** A link (not a request): the whole page goes to Google and comes back. */
-export function googleUrl(roomCode: string, back = roomCode ? `/j/${roomCode}` : '/join'): string {
+export function googleUrl(back: string): string {
   const url = new URL('/auth/google', edgeServerUrl());
   url.searchParams.set('back', back);
   return url.toString();

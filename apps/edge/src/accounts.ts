@@ -13,6 +13,8 @@
 //   POST /auth/delete            deletes the account and everything we keep about it
 //   GET  /auth/google?back=/j/…  to Google and back (/auth/google/callback)
 //   POST /auth/birthday          { birthday }                    new with Google: account made, signed in
+//   POST /auth/google/app        { back, language }              the phone app starts a trip: answers { url } for the browser
+//   GET  /auth/google/app?code=  the phone app is back with its code: signed in (see "Google, from the phone app")
 // Somebody new with Google has no account until we know they are old enough: who they are waits in google_waiting for
 // ten minutes, under a ticket in the same short cookie that the trip to Google used.
 // The phone holds a random session token in a cookie that page scripts cannot read; the database only keeps
@@ -34,6 +36,7 @@ import {
   type AccountSecurity,
   type AccountStatus,
 } from '@hush/shared';
+import { backToAppPage } from './backToApp.ts';
 import { networkOf, readSmall, watch, type Watched } from './security.ts';
 
 /** The parts of Cloudflare's D1 database we use (the tests run the same SQL on Node's own SQLite). */
@@ -66,6 +69,8 @@ const HOUR = 60 * MINUTE;
 const DAY = 24 * HOUR;
 
 export const CODE_VALID_MS = 10 * MINUTE;
+/** From the browser back to the app: it opens at once. */
+export const APP_CODE_MS = MINUTE;
 export const CODE_TRIES = 5;
 export const CODE_PAUSE_MS = 30_000;
 const SESSION_MS = 180 * DAY;
@@ -106,6 +111,10 @@ const TABLES = [
   `CREATE TABLE IF NOT EXISTS google_waiting (
     ticket_hash TEXT PRIMARY KEY, google_id TEXT NOT NULL, email TEXT NOT NULL, name TEXT, owns_mailbox INTEGER NOT NULL,
     expires_at INTEGER NOT NULL)`,
+  // Back from Google in the browser, on the way to the phone app. app_hash: which app may use the code.
+  `CREATE TABLE IF NOT EXISTS google_to_app (
+    code_hash TEXT PRIMARY KEY, app_hash TEXT NOT NULL, google_id TEXT NOT NULL, email TEXT NOT NULL, name TEXT,
+    owns_mailbox INTEGER NOT NULL, expires_at INTEGER NOT NULL)`,
   // Accounts that want a code by email at every password sign-in.
   'CREATE TABLE IF NOT EXISTS two_step (account_id TEXT PRIMARY KEY)',
   // Hush Pro given by the owner (proGifts.ts). Bought Pro will get a table of its own.
@@ -129,6 +138,7 @@ export async function cleanUpAccounts(db: AccountDb, now: number): Promise<void>
   await db.batch([
     db.prepare('DELETE FROM requests WHERE expires_at <= ?1').bind(now),
     db.prepare('DELETE FROM google_waiting WHERE expires_at <= ?1').bind(now),
+    db.prepare('DELETE FROM google_to_app WHERE expires_at <= ?1').bind(now),
     db.prepare('DELETE FROM sessions WHERE expires_at <= ?1').bind(now),
     db.prepare('DELETE FROM limits WHERE reset_at <= ?1').bind(now),
     db.prepare('DELETE FROM pro_gifts WHERE until <= ?1').bind(now - 90 * DAY), // ended long ago (KEEP_ENDED_MS)
@@ -174,6 +184,7 @@ const secure = (url: URL) => url.protocol === 'https:';
 /** "__Host-": the browser only accepts the cookie over https, from this exact website. */
 const sessionCookieName = (url: URL) => (secure(url) ? '__Host-hush' : 'hush');
 const googleCookieName = (url: URL) => (secure(url) ? '__Host-hush-google' : 'hush-google');
+const appCookieName = (url: URL) => (secure(url) ? '__Host-hush-app' : 'hush-app');
 const cookie = (url: URL, name: string, value: string, seconds: number) =>
   `${name}=${value}; Path=/; Max-Age=${seconds}; HttpOnly; SameSite=Lax${secure(url) ? '; Secure' : ''}`;
 
@@ -398,6 +409,7 @@ export async function handleAccounts(request: Request, deps: AccountDeps): Promi
       }
       if (part === 'google') return await toGoogle(url, deps);
       if (part === 'google/callback') return await fromGoogle(request, url, deps);
+      if (part === 'google/app') return await finishInApp(request, url, deps);
       return answer({ error: 'NOT_FOUND' }, 404);
     }
     if (request.method !== 'POST') return answer({ error: 'NOT_FOUND' }, 404);
@@ -415,6 +427,11 @@ export async function handleAccounts(request: Request, deps: AccountDeps): Promi
     }
 
     if (part === 'create' || part === 'reset') return answer({ ticket: await askForCode(request, deps, body, part === 'create') });
+    if (part === 'google/app') {
+      const started = await startInApp(url, deps, body);
+      cookies.push(started.cookie);
+      return answer({ url: started.google });
+    }
     if (part === 'again') {
       await sendAgain(request, deps, body);
       return answer({ ok: true });
@@ -712,6 +729,8 @@ const redirect = (to: string, setCookies: string[]) => {
 
 async function toGoogle(url: URL, deps: AccountDeps): Promise<Response> {
   if (!deps.google) throw new Refused('NOT_SET_UP');
+  const app = url.searchParams.get('app');
+  if (app !== null && !/^[0-9a-f]{64}$/.test(app)) throw new Refused('NOT_SET_UP');
   const [state, verifier] = [randomToken(), randomToken()];
   const challenge = base64url(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier))));
   const google = new URL('https://accounts.google.com/o/oauth2/v2/auth');
@@ -725,12 +744,12 @@ async function toGoogle(url: URL, deps: AccountDeps): Promise<Response> {
     code_challenge_method: 'S256',
     prompt: 'select_account', // phones are shared: always let the player choose
   }).toString();
-  const memory = [state, verifier, encodeURIComponent(safeBack(url.searchParams.get('back')))].join('.');
+  const memory = [state, verifier, encodeURIComponent(safeBack(url.searchParams.get('back'))), ...(app ? [app, languageOf({ language: url.searchParams.get('language') })] : [])].join('.');
   return redirect(google.toString(), [cookie(url, googleCookieName(url), memory, 600)]);
 }
 
 async function fromGoogle(request: Request, url: URL, deps: AccountDeps): Promise<Response> {
-  const [state, verifier, back] = (readCookie(request, googleCookieName(url)) ?? '').split('.');
+  const [state, verifier, back, app, language] = (readCookie(request, googleCookieName(url)) ?? '').split('.');
   let path = '/join';
   try {
     path = safeBack(decodeURIComponent(back ?? ''));
@@ -738,7 +757,12 @@ async function fromGoogle(request: Request, url: URL, deps: AccountDeps): Promis
     /* not ours */
   }
   const forget = cookie(url, googleCookieName(url), '', 0);
-  const failed = (why: 'failed' | 'email') => redirect(`${deps.pages}${path}?signin=${why}`, [forget]);
+  // From the phone app: nobody is signed in here in the browser. The app says what happened.
+  const toApp = (code: string | null) =>
+    new Response(backToAppPage(code, languageOf({ language })), {
+      headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'Set-Cookie': forget },
+    });
+  const failed = (why: 'failed' | 'email') => (app ? toApp(null) : redirect(`${deps.pages}${path}?signin=${why}`, [forget]));
   const code = url.searchParams.get('code');
   // No code: the player pressed "Cancel" at Google. A different state: this is not the trip we started.
   if (!deps.google || !code || !state || !verifier || url.searchParams.get('state') !== state) return failed('failed');
@@ -758,6 +782,7 @@ async function fromGoogle(request: Request, url: URL, deps: AccountDeps): Promis
     if (!response.ok) throw new Error(`Google answered ${response.status}`);
     const { id_token } = (await response.json()) as { id_token?: string };
     const who = readIdToken(id_token ?? '', deps.google.clientId, deps.now());
+    if (app) return toApp(await codeForApp(deps, who, app));
     const found = await accountForGoogle(deps, who);
     if (found === 'taken') return failed('email');
     // Somebody new: the page they come back to asks for their birthday first (GET /auth/me tells it to).
@@ -767,6 +792,61 @@ async function fromGoogle(request: Request, url: URL, deps: AccountDeps): Promis
     console.error('[accounts] Google sign-in failed:', error instanceof Error ? error.message : 'failed');
     return failed('failed');
   }
+}
+
+// ---------- Google, from the phone app ----------
+// Google refuses its sign-in inside an app, so the app sends the player to the phone's browser and gets them back:
+//   1. The app's page asks for the trip. It gets a secret in a cookie that even its own scripts can't read, and a link
+//      that carries only the secret's fingerprint.
+//   2. The browser goes to Google with that link. Back here, it is not signed in: it gets a code, for our app only
+//      (backToApp.ts), that works once and for one minute.
+//   3. The app opens /auth/google/app with the code. Only the app that holds the secret is signed in.
+// So somebody who catches the code can do nothing with it. And somebody who sends you their own link or code gets
+// nothing either: your app has another secret than theirs, or none.
+
+async function startInApp(url: URL, deps: AccountDeps, body: Body): Promise<{ cookie: string; google: string }> {
+  if (!deps.google) throw new Refused('NOT_SET_UP');
+  const secret = randomToken();
+  const back = safeBack(typeof body.back === 'string' ? body.back : null);
+  const google = new URL('/auth/google', url.origin);
+  google.search = new URLSearchParams({ app: await sha256(secret), language: languageOf(body) }).toString();
+  return { google: google.toString(), cookie: cookie(url, appCookieName(url), `${secret}.${encodeURIComponent(back)}`, CODE_VALID_MS / 1000) };
+}
+
+async function codeForApp(deps: AccountDeps, who: GoogleUser, app: string): Promise<string> {
+  const code = randomToken();
+  await deps.db
+    .prepare('INSERT INTO google_to_app (code_hash, app_hash, google_id, email, name, owns_mailbox, expires_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)')
+    .bind(await sha256(code), app, who.id, who.email, who.name, who.ownsMailbox ? 1 : 0, deps.now() + APP_CODE_MS)
+    .run();
+  return code;
+}
+
+async function finishInApp(request: Request, url: URL, deps: AccountDeps): Promise<Response> {
+  const [secret, kept] = (readCookie(request, appCookieName(url)) ?? '').split('.');
+  // No trip under way in this app (an old link, or somebody else's): nothing happens.
+  if (!secret) return redirect(`${deps.pages}/join`, []);
+  let path = '/join';
+  try {
+    path = safeBack(decodeURIComponent(kept ?? ''));
+  } catch {
+    /* not ours */
+  }
+  const forget = cookie(url, appCookieName(url), '', 0);
+  const back = (why: 'failed' | 'email' | null, ...more: string[]) => redirect(`${deps.pages}${path}${why ? `?signin=${why}` : ''}`, [forget, ...more]);
+  const code = url.searchParams.get('code');
+  if (!deps.google || !code) return back('failed');
+  // Read and removed in one go: the same code can't be used twice, not even at the same moment.
+  const row = await deps.db
+    .prepare('DELETE FROM google_to_app WHERE code_hash = ?1 RETURNING app_hash, google_id, email, name, owns_mailbox, expires_at')
+    .bind(await sha256(code))
+    .first<{ app_hash: string; google_id: string; email: string; name: string | null; owns_mailbox: number; expires_at: number }>();
+  if (!row || row.expires_at <= deps.now() || row.app_hash !== (await sha256(secret))) return back('failed');
+  const who: GoogleUser = { id: row.google_id, email: row.email, name: row.name, ownsMailbox: row.owns_mailbox === 1 };
+  const found = await accountForGoogle(deps, who);
+  if (found === 'taken') return back('email');
+  if (found === 'new') return back(null, await waitForBirthday(url, deps, who));
+  return back(null, await startSession(url, deps, found.id));
 }
 
 interface GoogleUser {

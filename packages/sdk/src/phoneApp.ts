@@ -8,6 +8,8 @@ export interface PhoneApp {
   awake?(on: boolean): void;
   /** Turns the screen sideways (either way round) and hides the clock and the Back bar. */
   sideways?(on: boolean): void;
+  /** Opens our Google sign-in link in the phone's browser (Google refuses it inside an app). False: there is none. */
+  google?(url: string): boolean;
 }
 
 export const phoneApp = (): PhoneApp | undefined =>

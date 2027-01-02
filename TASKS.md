@@ -476,7 +476,8 @@ The apps wrap the same website, so every game and fix reaches the apps too.
   - [x] Step 2: links and QR codes open the app; Back asks in a party; Goal Rush sideways; screen stays on (2027-01-02)
     - [ ] With step 5: put the signing key's fingerprint in apps/controller/public/.well-known/assetlinks.json, so links open the app without asking
     - [ ] Owner: read the new Arabic sentence in "Leave the room?" during a game (PlayerMenu.tsx, leaveGame)
-  - [ ] Step 3: Google sign-in through the phone's browser (the button is hidden in the app until then)
+  - [x] Step 3: Google sign-in through the phone's browser (the button is hidden in the app until then) (2027-01-02)
+    - [ ] With step 4: one real "Continue with Google" on a real phone (tested so far with a stand-in for Google)
   - [ ] Steps 4 to 7: test file for a real phone, signed version and store page, closed test, production
   - [ ] The app's opening screen on the TV is still the old purple; the website is blue since 2026-12-31. Ask the owner, then delete res/values-television/colors.xml
 - [x] New game **Don't Blink** (لا ترمش; first called Float Count, so its folder and id stay float-count), the owner's idea (2026-12-26): ten objects, one kind per player, float up the TV, slow to

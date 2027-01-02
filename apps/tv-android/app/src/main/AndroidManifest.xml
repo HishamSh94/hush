@@ -54,6 +54,13 @@
                 <data android:host="hushparty.app" />
                 <data android:pathPrefix="/j/" />
             </intent-filter>
+            <!-- Back from "Continue with Google" in the phone's browser (apps/edge/src/backToApp.ts). -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="hushparty" android:host="signed-in" />
+            </intent-filter>
         </activity>
     </application>
 </manifest>

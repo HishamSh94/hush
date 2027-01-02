@@ -1,6 +1,6 @@
 # Plan: the Android app (phone + TV in one Google Play app)
 
-Written 2026-12-26. Status: owner's OK 2027-01-02; steps 1 and 2 done that day, step 3 is next. Facts marked (G) were read on Google's own pages that day; links at the end.
+Written 2026-12-26. Status: owner's OK 2027-01-02; steps 1 to 3 done that day, step 4 is next. Facts marked (G) were read on Google's own pages that day; links at the end.
 
 ## In short
 One app on Google Play, "Hush Party". On a phone it opens the player page; on a TV it opens the TV page.
@@ -44,7 +44,8 @@ Google does not allow its sign-in inside an app's built-in browser (G). Email an
 2. Google sends the player back to our site, which makes a code that works once and for one minute.
 3. That code opens the app again, and the app swaps it for the normal sign-in. The code only works together with a secret that
    the app made before leaving, so somebody else who catches the code can do nothing with it.
-No new Google project, no outside parts. It needs tests, because it touches accounts.
+No new Google project, no outside parts. Built in step 3: apps/edge/src/accounts.ts ("Google, from the phone app") explains it,
+accounts.test.ts tries to misuse it.
 
 ## Steps
 Each step ends with something to look at, tests, and a commit.

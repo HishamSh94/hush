@@ -2,6 +2,7 @@
 import { DatabaseSync } from 'node:sqlite';
 import { beforeEach, describe, expect, it } from 'vitest';
 import {
+  APP_CODE_MS,
   CODE_PAUSE_MS,
   CODE_TRIES,
   CODE_VALID_MS,
@@ -107,7 +108,7 @@ async function signIn(p: ReturnType<typeof phone>, email = 'sara@example.com', n
   return result;
 }
 
-const TABLES = ['google_waiting', 'accounts', 'account_secrets', 'two_step', 'sessions', 'requests', 'limits'];
+const TABLES = ['google_to_app', 'google_waiting', 'accounts', 'account_secrets', 'two_step', 'sessions', 'requests', 'limits'];
 const everything = () => JSON.stringify(TABLES.map((t) => store.sqlite.prepare(`SELECT * FROM ${t}`).all()));
 const wrong = (code: string) => (code === '000000' ? '000001' : '000000');
 
@@ -573,6 +574,143 @@ describe('Google', () => {
     const stranger = await phone(deps).get('/auth/google/callback?code=x&state=y');
     expect(stranger.headers.get('Location')).toContain('signin=failed');
     expect(asked).toBeNull();
+  });
+
+  describe('from the phone app', () => {
+    /** The app asks for the trip; a browser makes it. Gives the code that the browser hands to the app. */
+    async function away(app: ReturnType<typeof phone>, browser = phone(deps), back = '/j/ABCD', change?: (url: URL) => void) {
+      const started = await app.post('/auth/google/app', { back, language: 'ar' });
+      const link = new URL(started.body.url as string);
+      expect(link.origin + link.pathname).toBe(`${SITE}/auth/google`);
+      const google = new URL((await browser.get(link.pathname + link.search)).headers.get('Location')!);
+      const home = new URL(google.searchParams.get('redirect_uri')!);
+      home.searchParams.set('code', 'from-google');
+      home.searchParams.set('state', google.searchParams.get('state')!);
+      change?.(home);
+      const response = await browser.get(home.pathname + home.search);
+      const page = await response.text();
+      return { browser, link, page, code: /signed-in\?code=([\w-]{43})#Intent;scheme=hushparty;package=app\.hushparty;end"/.exec(page)?.[1] ?? null };
+    }
+    const arrive = async (app: ReturnType<typeof phone>, code: string | null) =>
+      (await app.get(`/auth/google/app?code=${code ?? ''}`)).headers.get('Location');
+    /** Sara already has an account with Google. */
+    const sara = async () => {
+      const p = phone(deps);
+      await trip(p);
+      await birthday(p);
+    };
+
+    it('signs the app in, and not the browser', async () => {
+      await sara();
+      const app = phone(deps);
+      const { browser, code, page } = await away(app);
+      expect(page).toContain('dir="rtl"');
+      expect(await app.me()).toBeNull();
+      expect(await arrive(app, code)).toBe(`${SITE}/j/ABCD`);
+      expect(await app.me()).toMatchObject({ email: 'sara@gmail.com' });
+      expect(await browser.me()).toBeNull();
+      expect([...browser.jar.keys()]).toEqual([]);
+      expect(store.count('google_to_app')).toBe(0);
+    });
+
+    it('asks somebody new for their birthday, in the app', async () => {
+      const app = phone(deps);
+      const { browser, code } = await away(app);
+      expect(await arrive(app, code)).toBe(`${SITE}/j/ABCD`);
+      expect(await status(app)).toMatchObject({ me: null, newcomer: 'sara@gmail.com' });
+      expect(await status(browser)).not.toHaveProperty('newcomer');
+      expect((await birthday(app)).status).toBe(200);
+      expect(await app.me()).toMatchObject({ email: 'sara@gmail.com' });
+    });
+
+    it('a code works once, and for one minute', async () => {
+      await sara();
+      const app = phone(deps);
+      const first = await away(app);
+      const secret = app.jar.get('__Host-hush-app')!;
+      await arrive(app, first.code);
+      const again = phone(deps);
+      again.jar.set('__Host-hush-app', secret); // even with the right secret
+      expect(await arrive(again, first.code)).toContain('signin=failed');
+      expect(await again.me()).toBeNull();
+
+      const late = phone(deps);
+      const { code } = await away(late);
+      now += APP_CODE_MS;
+      expect(await arrive(late, code)).toContain('signin=failed');
+      expect(await late.me()).toBeNull();
+    });
+
+    it('a stolen code is worth nothing, with no secret or with another one', async () => {
+      await sara();
+      for (const thiefStartedToo of [false, true]) {
+        const app = phone(deps);
+        const { code } = await away(app);
+        const thief = phone(deps, '6.6.6.6');
+        if (thiefStartedToo) await thief.post('/auth/google/app', { back: '/join' });
+        await arrive(thief, code);
+        expect(await thief.me()).toBeNull();
+        expect(await (await thief.get('/auth/me')).json()).not.toHaveProperty('newcomer');
+      }
+    });
+
+    it("somebody else's code does not sign you in to their account, or out of yours", async () => {
+      const [attacker, victim] = [phone(deps, '6.6.6.6'), phone(deps)];
+      await signIn(victim, 'omar@example.com', 'Omar');
+      const { code } = await away(attacker);
+      expect(await arrive(victim, code)).toBe(`${SITE}/join`); // no trip under way: nothing happens
+      expect(await victim.me()).toMatchObject({ email: 'omar@example.com' });
+      const waiting = phone(deps);
+      await waiting.post('/auth/google/app', { back: '/join' });
+      expect(await arrive(waiting, (await away(attacker)).code)).toContain('signin=failed');
+      expect(await waiting.me()).toBeNull();
+    });
+
+    it('the browser never sees the secret, and the secret is not readable by scripts', async () => {
+      const app = phone(deps);
+      const { link, page } = await away(app);
+      const secret = app.jar.get('__Host-hush-app')!.split('.')[0]!;
+      expect(secret).toMatch(/^[\w-]{43}$/);
+      expect(link.href + page).not.toContain(secret);
+      const started = await app.post('/auth/google/app', {});
+      expect(started.response.headers.get('Set-Cookie')).toMatch(/HttpOnly; SameSite=Lax; Secure$/);
+      expect(JSON.stringify(started.body)).not.toContain(app.jar.get('__Host-hush-app')!.split('.')[0]!);
+    });
+
+    it('cancelled, or not the trip we started: back to the app, which says so', async () => {
+      for (const change of [(u: URL) => u.searchParams.delete('code'), (u: URL) => u.searchParams.set('state', 'other')]) {
+        const app = phone(deps);
+        const { code, page } = await away(app, undefined, '/j/ABCD', change);
+        expect(code).toBeNull();
+        expect(page).toContain('intent://signed-in#Intent');
+        expect(await arrive(app, null)).toBe(`${SITE}/j/ABCD?signin=failed`);
+      }
+      expect(store.count('google_to_app')).toBe(0);
+    });
+
+    it('still asks for the password when Google does not run the mailbox', async () => {
+      await signIn(phone(deps), 'sara@example.com');
+      claims = { ...claims, email: 'sara@example.com' };
+      const app = phone(deps);
+      expect(await arrive(app, (await away(app)).code)).toBe(`${SITE}/j/ABCD?signin=email`);
+      expect(await app.me()).toBeNull();
+    });
+
+    it('only comes back to our own pages, and refuses a crooked link', async () => {
+      const app = phone(deps);
+      expect(await arrive(app, (await away(app, undefined, '//evil.example')).code)).toBe(`${SITE}/join`);
+      for (const bad of ['', 'x', '"><script>', 'A'.repeat(64)]) {
+        expect((await phone(deps).get(`/auth/google?app=${encodeURIComponent(bad)}`)).status).toBe(503);
+      }
+    });
+
+    it('a forgotten code is cleaned up', async () => {
+      await away(phone(deps));
+      expect(store.count('google_to_app')).toBe(1);
+      now += APP_CODE_MS;
+      await cleanUpAccounts(store.db, now);
+      expect(store.count('google_to_app')).toBe(0);
+    });
   });
 
   it('only ever comes back to our own pages', async () => {
