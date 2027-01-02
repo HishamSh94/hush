@@ -313,7 +313,7 @@ export function SignIn({ roomCode, back, first = 'start', ways, failure: firstFa
   );
   const top = (title: string, to: Step, onBack = () => goTo(to)) => (
     <div className="signin-head">
-      <button type="button" className="setup-back" onClick={onBack} aria-label={t.back}>
+      <button data-back type="button" className="setup-back" onClick={onBack} aria-label={t.back}>
         <span aria-hidden="true">{language === 'ar' ? '›' : '‹'}</span>
       </button>
       <h1>{title}</h1>

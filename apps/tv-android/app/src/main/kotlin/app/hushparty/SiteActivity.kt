@@ -5,6 +5,7 @@ package app.hushparty
 
 import android.annotation.SuppressLint
 import android.app.Activity
+import android.graphics.Bitmap
 import android.net.Uri
 import android.net.http.SslError
 import android.os.Build
@@ -14,8 +15,8 @@ import android.os.Looper
 import android.os.SystemClock
 import android.view.View
 import android.view.animation.OvershootInterpolator
-import android.webkit.SslErrorHandler
 import android.webkit.RenderProcessGoneDetail
+import android.webkit.SslErrorHandler
 import android.webkit.WebResourceError
 import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
@@ -44,6 +45,8 @@ abstract class SiteActivity : Activity() {
     private val tooSlow = Runnable { web.stopLoading(); loadFailed() }
     /** This attempt to open the page went wrong. (Android still reports such a page as "finished".) */
     private var failed = false
+    /** Opening the page this screen starts with, not a link inside the site. */
+    private var starting = false
 
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -92,10 +95,20 @@ abstract class SiteActivity : Activity() {
     /** Settings only one of the two screens needs, before the page is opened. */
     protected open fun prepare(web: WebView) {}
 
+    /** The start page is open. */
+    protected open fun started() {}
+
+    /** A page begins to load: what the page before it asked of the app no longer counts. */
+    protected open fun newPage() {}
+
+    /** Where to start, on our site or on the PC's test server: both have the same paths. */
+    protected open fun address(usual: String): String = usual
+
     /** The layout is on the screen: make room for the status bar and so on. */
     protected open fun arrange(root: FrameLayout) {}
 
-    private fun load() {
+    protected fun load() {
+        starting = true
         clock.removeCallbacksAndMessages(null)
         failed = false
         clock.postDelayed(tooSlow, TOO_SLOW_MS)
@@ -115,8 +128,12 @@ abstract class SiteActivity : Activity() {
     private fun pageLoaded() {
         if (failed) return
         clock.removeCallbacksAndMessages(null)
+        if (starting) {
+            starting = false
+            web.clearHistory() // Back must not return to a failed page, or to an earlier room
+            started()
+        }
         if (web.visibility != View.VISIBLE) {
-            web.clearHistory() // Back must not return to a failed page
             web.visibility = View.VISIBLE
             offline.hide()
             web.requestFocus()
@@ -129,7 +146,7 @@ abstract class SiteActivity : Activity() {
     /** Only the test build (never the one on Google Play) may be pointed at the PC's own server, see README.md:
      *  adb shell am start -n app.hushparty/.MainActivity --es url http://10.0.2.2:5173/ */
     private fun startUrl(): String =
-        intent.getStringExtra("url")?.takeIf { isTestBuild && isHome(Uri.parse(it)) } ?: page
+        address(intent.getStringExtra("url")?.takeIf { isTestBuild && isHome(Uri.parse(it)) } ?: page)
 
     /** The PC, as seen from a test device on it (localhost: after "adb reverse"). */
     private fun isHome(url: Uri) = url.scheme == "http" && url.host in setOf("10.0.2.2", "localhost")
@@ -146,6 +163,8 @@ abstract class SiteActivity : Activity() {
     }
 
     private inner class Client : WebViewClient() {
+        override fun onPageStarted(view: WebView, url: String, favicon: Bitmap?) = newPage()
+
         override fun onPageFinished(view: WebView, url: String) = pageLoaded()
 
         // Only the page itself counts; a missing picture or sound is the page's own business.

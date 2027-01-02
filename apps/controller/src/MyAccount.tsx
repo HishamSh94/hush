@@ -98,7 +98,7 @@ export function MyAccount({ me, onChanged, onGone, onClose }: Props) {
     <main className="screen">
       <form className="join-form" onSubmit={save} noValidate>
         <div className="signin-head">
-          <button type="button" className="setup-back" onClick={onClose} aria-label={t.back}>
+          <button data-back type="button" className="setup-back" onClick={onClose} aria-label={t.back}>
             <span aria-hidden="true">{language === 'ar' ? '›' : '‹'}</span>
           </button>
           <h1>{t.title}</h1>

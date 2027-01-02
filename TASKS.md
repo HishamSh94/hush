@@ -473,7 +473,9 @@ The apps wrap the same website, so every game and fix reaches the apps too.
 - [ ] Google TV app: test on the owner's TCL TV, then publish on Google Play (Android TV / Google TV section)
 - [ ] Phone app for Android, together with the TV app as one Google Play app: plan in docs/android-app-plan.md (owner's OK 2027-01-02)
   - [x] Step 1: the phone screen (2027-01-02). Tried on the phone emulator (Android 17): join, play, close and reopen, no internet, night, sideways
-  - [ ] Step 2: links and QR codes open the app; Back asks in a party; Goal Rush sideways; screen stays on
+  - [x] Step 2: links and QR codes open the app; Back asks in a party; Goal Rush sideways; screen stays on (2027-01-02)
+    - [ ] With step 5: put the signing key's fingerprint in apps/controller/public/.well-known/assetlinks.json, so links open the app without asking
+    - [ ] Owner: read the new Arabic sentence in "Leave the room?" during a game (PlayerMenu.tsx, leaveGame)
   - [ ] Step 3: Google sign-in through the phone's browser (the button is hidden in the app until then)
   - [ ] Steps 4 to 7: test file for a real phone, signed version and store page, closed test, production
   - [ ] The app's opening screen on the TV is still the old purple; the website is blue since 2026-12-31. Ask the owner, then delete res/values-television/colors.xml

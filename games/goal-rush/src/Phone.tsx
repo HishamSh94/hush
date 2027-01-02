@@ -4,6 +4,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { PhoneScreenProps } from '@hush/sdk';
 import { texts, useTexts } from '@hush/sdk/language';
+import { phoneApp } from '@hush/sdk/phone-app';
 import { TEAM_NAMES, TEAM_NAMES_AR, type GoalRushInput, type GoalRushPrivate, type GoalRushView, type Race } from './types.ts';
 import './goalRush.css';
 
@@ -73,8 +74,9 @@ function usePortrait(): boolean {
   return portrait;
 }
 
-/** Android browsers can go full screen and lock sideways; iPhone Safari cannot. */
+/** Android browsers can go full screen and lock sideways; iPhone Safari cannot. (The phone app turns by itself.) */
 const canLock = () =>
+  !phoneApp() &&
   typeof document !== 'undefined' &&
   typeof document.documentElement.requestFullscreen === 'function' &&
   typeof (screen.orientation as { lock?: unknown } | undefined)?.lock === 'function';
@@ -104,6 +106,14 @@ export function GoalRushPhone({ view, privateView: me, isLeader, send }: PhoneSc
     touches.current = me.touches;
     conceded.current = me.conceded;
   }, [me?.touches, me?.conceded]);
+
+  // In the phone app the screen turns sideways by itself, and back when the game is over.
+  const lying = view !== null && me !== null && view.stage !== 'over';
+  useEffect(() => {
+    if (!lying) return;
+    phoneApp()?.sideways?.(true);
+    return () => phoneApp()?.sideways?.(false);
+  }, [lying]);
 
   // Leaving the game: out of full screen, back to upright.
   useEffect(

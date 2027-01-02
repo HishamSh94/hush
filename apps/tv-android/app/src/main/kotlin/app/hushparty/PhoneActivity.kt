@@ -3,14 +3,19 @@ package app.hushparty
 
 import android.content.ActivityNotFoundException
 import android.content.Intent
+import android.content.pm.ActivityInfo
+import android.graphics.Rect
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.view.WindowInsets
+import android.view.WindowInsetsController
+import android.view.WindowManager
 import android.webkit.CookieManager
 import android.webkit.JavascriptInterface
 import android.webkit.WebView
 import android.widget.FrameLayout
+import java.util.Locale
 
 class PhoneActivity : SiteActivity() {
     // With a seat in a party, the website goes straight back to it (apps/controller/src/App.tsx).
@@ -19,8 +24,15 @@ class PhoneActivity : SiteActivity() {
     override val openingMs = 900L
 
     private lateinit var root: FrameLayout
+    /** The room of the link or QR code that opened the app, until its page is open. */
+    private var room: String? = null
+    private var lyingDown = false
+    private var askingPage = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        // Only a fresh tap on a link: Android repeats the old one when it brings the app back from the recent apps.
+        val again = savedInstanceState != null || intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0
+        room = if (again) null else roomIn(intent)
         super.onCreate(savedInstanceState)
         // Started on a TV all the same (an app list that shows phone apps): open the TV screen instead.
         if (Look.isTv(this)) {
@@ -29,18 +41,77 @@ class PhoneActivity : SiteActivity() {
         }
     }
 
+    /** A party link while the app is already open. */
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        room = roomIn(intent) ?: return
+        load()
+    }
+
+    /** The code in https://hushparty.app/j/ABCD. Any app can send us a link, so nothing else of it is used. */
+    private fun roomIn(intent: Intent): String? {
+        val link = intent.data?.takeIf { intent.action == Intent.ACTION_VIEW && isOurs(it) } ?: return null
+        return Regex("/j/([A-Za-z]{4})/?").matchEntire(link.path ?: "")?.groupValues?.get(1)?.uppercase(Locale.ROOT)
+    }
+
+    override fun address(usual: String) = room?.let { usual.removeSuffix("/join") + "/j/" + it } ?: usual
+
+    override fun started() {
+        room = null
+    }
+
     override fun prepare(web: WebView) = web.addJavascriptInterface(Page(), "HushApp")
 
-    /** What the website can tell the app (apps/controller/src/site.ts). Called on another thread than the screen's. */
+    /** What the website can ask of the app (packages/sdk/src/phoneApp.ts). Called on another thread than the screen's. */
     private inner class Page {
         /** The room's night mode: the strips behind the clock and the Back bar take the page's colour. */
         @JavascriptInterface
         fun night(on: Boolean) = runOnUiThread { colourBars(if (on) R.color.page_night else R.color.page) }
+
+        /** In a room: a locked phone loses its connection. */
+        @JavascriptInterface
+        fun awake(on: Boolean) = runOnUiThread { keepAwake(on) }
+
+        /** Goal Rush: the phone is a game pad, held sideways. */
+        @JavascriptInterface
+        fun sideways(on: Boolean) = runOnUiThread { lieDown(on) }
+    }
+
+    override fun newPage() {
+        colourBars(R.color.page)
+        keepAwake(false)
+        lieDown(false)
+    }
+
+    private fun keepAwake(on: Boolean) {
+        val flag = WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON
+        if (on) window.addFlags(flag) else window.clearFlags(flag)
+    }
+
+    private fun lieDown(on: Boolean) {
+        if (lyingDown == on) return
+        lyingDown = on
+        requestedOrientation = if (on) ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE else ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
+        if (Build.VERSION.SDK_INT >= 30) {
+            window.insetsController?.apply {
+                // A swipe from the edge shows the bars for a moment; the next one is Back.
+                systemBarsBehavior = WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+                if (on) hide(WindowInsets.Type.systemBars()) else show(WindowInsets.Type.systemBars())
+            }
+        }
+        keepThumbs()
+    }
+
+    /** Sideways, thumbs slide at the edges of the screen: that must not count as the Back swipe. */
+    private fun keepThumbs() {
+        if (Build.VERSION.SDK_INT < 29) return
+        root.systemGestureExclusionRects = if (lyingDown) listOf(Rect(0, 0, root.width, root.height)) else emptyList()
     }
 
     /** Android draws apps behind the clock, the Back bar and the keyboard: keep the page clear of them. */
     override fun arrange(root: FrameLayout) {
         this.root = root
+        root.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ -> keepThumbs() }
         colourBars(R.color.page)
         if (Build.VERSION.SDK_INT >= 29) window.isNavigationBarContrastEnforced = false
         if (Build.VERSION.SDK_INT < 30) return // these still keep apps clear by themselves
@@ -73,13 +144,36 @@ class PhoneActivity : SiteActivity() {
         }
     }
 
-    /** Back goes a page back; on the first page (or in a room) the app goes to the background and the seat is kept. */
+    /**
+     * Back: the page may use it itself (close a window, or ask "Leave the room?": apps/controller/src/appBack.ts).
+     * Otherwise a page back, and from the first page the app goes to the background.
+     */
     override fun back() {
-        if (pageShown && web.canGoBack()) web.goBack() else moveTaskToBack(true)
+        if (!pageShown) {
+            moveTaskToBack(true)
+            return
+        }
+        if (askingPage) return
+        askingPage = true
+        var answered = false
+        fun answer(used: Boolean, frozen: Boolean = false) {
+            if (answered) return
+            answered = true
+            askingPage = false
+            if (used || isFinishing || isDestroyed) return
+            if (!frozen && web.canGoBack()) web.goBack() else moveTaskToBack(true)
+        }
+        web.evaluateJavascript("!!(window.hushBack && window.hushBack())") { answer(it == "true") }
+        // A frozen page never answers; Back must still work.
+        web.postDelayed({ answer(used = false, frozen = true) }, PAGE_ANSWER_MS)
     }
 
     override fun onPause() {
         CookieManager.getInstance().flush() // stay signed in, also when Android closes the app
         super.onPause()
+    }
+
+    private companion object {
+        const val PAGE_ANSWER_MS = 700L
     }
 }

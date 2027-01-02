@@ -10,6 +10,7 @@
     "./sound": "./src/sound.ts",
     "./language": "./src/language.ts",
     "./teams": "./src/teams.ts",
+    "./phone-app": "./src/phoneApp.ts",
     "./leavers": "./src/leavers.ts",
     "./tap-guard": "./src/tapGuard.ts",
     "./lazy-screen": "./src/lazyScreen.ts",

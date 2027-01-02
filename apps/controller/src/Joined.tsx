@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import type { AvatarId, RoomSnapshot } from '@hush/shared';
 import { Avatar } from '@hush/theme/avatar';
 import type { ConnectionStatus, PartyConnection } from '@hush/sdk';
@@ -9,6 +9,7 @@ import { SoundToggle } from './SoundToggle.tsx';
 import { PhoneGame } from './PhoneGame.tsx';
 import { PhoneResults } from './PhoneResults.tsx';
 import { PlayerMenu } from './PlayerMenu.tsx';
+import { useBackAsks } from './appBack.ts';
 import { useKeepAwake } from './useKeepAwake.ts';
 import { usePresence } from './usePresence.ts';
 import { useLeavers } from '@hush/sdk/leavers';
@@ -61,6 +62,9 @@ export function Joined({ snapshot, connection, status, onRename, onAvatar, onLea
   const notices = useLeavers(snapshot.players, snapshot.phase === 'playing', connection.myId);
   const t = useTexts(TEXT);
   const [menuOpen, setMenuOpen] = useState(false);
+  // The phone app's Back button: "Leave the room?", in a game too.
+  const [leaving, setLeaving] = useState(false);
+  useBackAsks(useCallback(() => setLeaving(true), []));
   const myId = connection.myId;
   const me = snapshot.players.find((p) => p.id === myId);
   const isLeader = snapshot.leaderId === myId;
@@ -92,11 +96,26 @@ export function Joined({ snapshot, connection, status, onRename, onAvatar, onLea
     );
   }
 
+  const leaveQuestion = leaving && (
+    <PlayerMenu
+      leaving
+      snapshot={snapshot}
+      me={me}
+      isLeader={isLeader}
+      connection={connection}
+      onRename={onRename}
+      onAvatar={onAvatar}
+      onLeave={onLeave}
+      onClose={() => setLeaving(false)}
+    />
+  );
+
   if (snapshot.phase === 'playing') {
     return (
       <main className="screen playing">
         {banner}
         <PhoneGame snapshot={snapshot} connection={connection} me={me} isLeader={isLeader} disabled={reconnecting} />
+        {leaveQuestion}
       </main>
     );
   }
@@ -106,6 +125,7 @@ export function Joined({ snapshot, connection, status, onRename, onAvatar, onLea
       <main className="screen">
         {banner}
         <PhoneResults snapshot={snapshot} connection={connection} me={me} isLeader={isLeader} />
+        {leaveQuestion}
       </main>
     );
   }
@@ -171,6 +191,7 @@ export function Joined({ snapshot, connection, status, onRename, onAvatar, onLea
           onClose={() => setMenuOpen(false)}
         />
       )}
+      {leaveQuestion}
     </main>
   );
 }

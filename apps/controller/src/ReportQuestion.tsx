@@ -72,7 +72,7 @@ export function ReportQuestion({ game, connection }: { game: GameSnapshot; conne
           <div className="sheet sticker" role="dialog" aria-modal="true" aria-label={t[kind]} ref={sheet}>
             <div className="sheet-head">
               <h2>{t[kind]}</h2>
-              <button className="sheet-close" onClick={() => setOpen(false)} aria-label={t.close}>
+              <button data-back className="sheet-close" onClick={() => setOpen(false)} aria-label={t.close}>
                 ×
               </button>
             </div>

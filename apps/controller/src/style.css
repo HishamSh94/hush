@@ -332,7 +332,7 @@ button.me:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--edge); 
 .sheet-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 20;
+  z-index: 40; /* over a game's own full-screen pad too */
   display: flex;
   align-items: flex-end;
   justify-content: center;

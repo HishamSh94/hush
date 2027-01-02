@@ -94,7 +94,7 @@ export function GamePicker({
     return (
       <section className="picker" aria-label={question}>
         <div className="setup-head">
-          <button className="setup-back" onClick={back} aria-label={t.back}>
+          <button data-back className="setup-back" onClick={back} aria-label={t.back}>
             ‹
           </button>
           <p className="eyebrow">

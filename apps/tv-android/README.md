@@ -21,9 +21,14 @@ What the TV screen does:
 - Only hushparty.app opens inside the app; other links are ignored (Google's TV rules: no web browser).
 - Sends `HushPartyTV/1` at the end of its user agent, so the site can tell it is in the app.
 
-What the phone screen does (the plan: docs/android-app-plan.md; step 1 of 7 is done):
+What the phone screen does (the plan: docs/android-app-plan.md; steps 1 and 2 of 7 are done):
 - Opens on the join page; with a seat in a party that is still on, straight back into it (apps/controller/src/App.tsx).
-- Back goes a page back; on the first page or in a room the app goes to the background and the seat is kept.
+- A party link or QR code (hushparty.app/j/ABCD) opens the app in that room. Android does this by itself only once the site has
+  `/.well-known/assetlinks.json` with the app's signing key (step 5); until then it asks, or opens the browser.
+- Back first goes to the page (apps/controller/src/appBack.ts): it closes the open window or step (the button marked
+  `data-back`), or asks "Leave the room?". Otherwise a page back, and from the first page the app goes to the background.
+- The screen stays on while in a room. Goal Rush turns the phone sideways and hides the clock and the Back bar.
+  The page asks for these through `window.HushApp` (packages/sdk/src/phoneApp.ts).
 - Keeps the page clear of the clock, the Back bar and the keyboard; those strips follow the room's night mode.
 - No internet: our own screen, as on the TV. If Android takes the page's memory away, it starts again in the same seat.
 - Email links and other websites open in the phone's own apps.
@@ -61,7 +66,12 @@ The Google Play build ignores that and always opens hushparty.app.
 ```powershell
 adb reverse tcp:8790 tcp:8790
 adb shell am start -n app.hushparty/.PhoneActivity --es url http://localhost:8790/join
+adb shell pm set-app-links-user-selection --user 0 --package app.hushparty true hushparty.app
+adb shell am start -a android.intent.action.VIEW -d https://hushparty.app/j/ABCD
 ```
+
+The last two: let the app open party links, then open one (with the room's code). Android keeps the screen on while
+Chrome's inspector is connected to the app, so check "screen stays on" without it.
 
 ## Install on the real TV (no Google Play)
 1. TV: Settings → System → About → press OK on "Android TV OS build" 7 times ("You are now a developer").

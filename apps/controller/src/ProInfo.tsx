@@ -75,7 +75,7 @@ export function ProSheet({ onClose, ...props }: Props & { onClose: () => void })
         <p className="pro-free">
           <b>{t.free}</b> {names.join(language === 'ar' ? '، ' : ', ')}. {t.players(props.free.players)}
         </p>
-        <button ref={ok} className="button" onClick={onClose}>
+        <button data-back ref={ok} className="button" onClick={onClose}>
           {t.close}
         </button>
       </div>

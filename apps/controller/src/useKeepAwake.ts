@@ -1,10 +1,16 @@
 import { useEffect } from 'react';
+import { phoneApp } from '@hush/sdk/phone-app';
 
 /**
  * Keeps the phone's screen on while in a room: a locked phone loses its connection, and in games where you only guess
  * out loud nobody touches the screen (owner's game night, 2026-12-24). iPhone: iOS 16.4 and newer.
  */
 export function useKeepAwake() {
+  // In the phone app, Android itself keeps the screen on.
+  useEffect(() => {
+    phoneApp()?.awake?.(true);
+    return () => phoneApp()?.awake?.(false);
+  }, []);
   useEffect(() => {
     if (!('wakeLock' in navigator)) return;
     let lock: WakeLockSentinel | null = null;

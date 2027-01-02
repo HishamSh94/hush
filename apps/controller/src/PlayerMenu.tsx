@@ -25,6 +25,7 @@ const TEXT = texts(
     leaveLeader: 'Your seat is freed and the next player becomes the leader. ',
     leaveSeat: 'Your seat is freed. ',
     leaveAgain: 'You can join again with the code on the TV.',
+    leaveGame: 'You can join again when this game is over, with the code on the TV.',
     leaveButton: 'Leave',
     back: 'Back',
     close: 'Close',
@@ -50,6 +51,7 @@ const TEXT = texts(
     leaveLeader: 'سيُترك مقعدك ويصبح اللاعب التالي هو القائد. ',
     leaveSeat: 'سيُترك مقعدك. ',
     leaveAgain: 'يمكنك الدخول مجددًا بالرمز الظاهر على التلفاز.',
+    leaveGame: 'يمكنك الدخول مجددًا عند انتهاء هذه اللعبة، بالرمز الظاهر على التلفاز.',
     leaveButton: 'غادر',
     back: 'رجوع',
     close: 'إغلاق',
@@ -77,11 +79,13 @@ interface Props {
   onAvatar: (avatar: AvatarId) => void;
   onLeave: () => void;
   onClose: () => void;
+  /** Opened by the phone's Back button: only the question "Leave the room?". */
+  leaving?: boolean;
 }
 
-export function PlayerMenu({ snapshot, me, isLeader, connection, onRename, onAvatar, onLeave, onClose }: Props) {
+export function PlayerMenu({ snapshot, me, isLeader, connection, onRename, onAvatar, onLeave, onClose, leaving = false }: Props) {
   const t = useTexts(TEXT);
-  const [view, setView] = useState<View>({ kind: 'menu' });
+  const [view, setView] = useState<View>({ kind: leaving ? 'confirmLeave' : 'menu' });
   const others = snapshot.players.filter((p) => p.id !== me.id);
   /** Whoever has Hush Pro leads: only another player with Pro can take over. */
   const canLead = snapshot.players.some((p) => p.pro) ? others.filter((p) => p.pro) : others;
@@ -187,7 +191,7 @@ export function PlayerMenu({ snapshot, me, isLeader, connection, onRename, onAva
       <div className="menu-list">
         <p className="hint">
           {isLeader && others.length > 0 ? t.leaveLeader : t.leaveSeat}
-          {t.leaveAgain}
+          {snapshot.phase === 'playing' ? t.leaveGame : t.leaveAgain}
         </p>
         <button className="button danger" onClick={onLeave}>
           {t.leaveButton}
@@ -208,13 +212,13 @@ export function PlayerMenu({ snapshot, me, isLeader, connection, onRename, onAva
         onClick={(e) => e.stopPropagation()}
       >
         <div className="sheet-head">
-          {view.kind !== 'menu' && (
-            <button className="sheet-back" onClick={() => setView({ kind: 'menu' })} aria-label={t.back}>
+          {view.kind !== 'menu' && !leaving && (
+            <button data-back className="sheet-back" onClick={() => setView({ kind: 'menu' })} aria-label={t.back}>
               ‹
             </button>
           )}
           <h2>{title}</h2>
-          <button className="sheet-close" onClick={onClose} aria-label={t.close}>
+          <button data-back={view.kind === 'menu' || leaving ? '' : undefined} className="sheet-close" onClick={onClose} aria-label={t.close}>
             ×
           </button>
         </div>

@@ -25,9 +25,6 @@ export function inPhoneApp(userAgent: string = typeof navigator === 'undefined' 
   return /\bHushPartyPhone\/\d/.test(userAgent);
 }
 
-/** What the page can tell the phone app (PhoneActivity.kt). Undefined in a browser. */
-export const phoneApp = (): { night(on: boolean): void } | undefined => (window as unknown as { HushApp?: { night(on: boolean): void } }).HushApp;
-
 /**
  * A phone (touch screen first, small screen), as opposed to a computer, tablet or TV.
  * Some TV browsers say they are phones, so the screen size decides: no phone is 500 px on its short side,
