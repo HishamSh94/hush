@@ -43,11 +43,17 @@
 }
 .gr-banner {
   position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 2vh 5vh; border-radius: 4vh;
-  font-size: 9vh; font-weight: 800; white-space: nowrap; max-width: 90vw; overflow: hidden; text-overflow: ellipsis;
+  font-size: 8vh; font-weight: 800; white-space: nowrap; width: max-content; max-width: 100%; overflow: hidden; text-overflow: ellipsis;
   background: var(--yellow); color: var(--on-tone); pointer-events: none;
   --text: var(--on-tone); --ink-soft: var(--on-tone); --ink-faint: var(--on-tone); --danger-text: var(--on-tone); --edge: var(--yellow-edge);
 }
-.gr-goal { animation: gr-banner-pop 0.5s cubic-bezier(.2, 1.6, .4, 1) both; }
+.gr-named { display: flex; justify-content: center; white-space: pre; }
+.gr-named bdi { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.gr-news { display: flex; align-items: center; justify-content: center; height: 10vh; margin-bottom: 2vh; }
+.gr-goal {
+  max-width: 100%; padding: 1vh 3.5vh; border-radius: 3vh; font-size: 4.6vh; line-height: 1.35; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  background: var(--yellow); --text: var(--on-tone); --ink-soft: var(--on-tone); --ink-faint: var(--on-tone); --danger-text: var(--on-tone); --edge: var(--yellow-edge); color: var(--text);
+  animation: gr-pop 0.5s cubic-bezier(.2, 1.6, .4, 1) both; }
 .gr-win { background: var(--teal); animation: gr-banner-pop 0.6s cubic-bezier(.2, 1.6, .4, 1) both; --text: var(--on-tone); --ink-soft: var(--on-tone); --ink-faint: var(--on-tone); --danger-text: var(--on-tone); --edge: var(--teal-edge); color: var(--text); }
 .gr-kick { fill: none; stroke-width: 10; animation: gr-kick 0.35s ease-out forwards; }
 

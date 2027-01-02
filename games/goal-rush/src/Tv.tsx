@@ -1,7 +1,7 @@
 // Goal Rush on the TV: the octagon arena with every goal, paddle and ball. The server sends ~20 updates
 // a second; between them the TV moves the balls on by their speed and glides the paddles, so it looks
 // smooth. Moving parts are drawn straight onto the SVG (no React render per frame: light for TVs).
-import { memo, useEffect, useMemo, useRef, useState } from 'react';
+import { memo, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { TvScreenProps } from '@hush/sdk';
 import { useSoundCue } from '@hush/sdk/sound';
 import { Avatar } from '@hush/theme/avatar';
@@ -138,14 +138,17 @@ export function GoalRushTv({ view, secondsLeft, players }: TvScreenProps<GoalRus
     <main className="gr-tv gr-game">
       <Arena view={view}>
         {play && play.serveAt > 0 && <Countdown serveAt={play.serveAt} t={play.t} />}
-        {goal && !over && <GoalBanner key={goal.n} text={goal.by >= 0 ? t.scores(view.goals.find((g) => g.arm === goal.by)?.name ?? '') : view.mode === 'solo' ? t.noPoint : t.goal} />}
         {over && (
           <div className="gr-banner gr-win sticker">
-            <bdi>{t.wins(winnerName ?? '')}</bdi>
+            <Named say={t.wins} name={winnerName ?? ''} />
           </div>
         )}
       </Arena>
       <aside className="gr-side">
+        {/* Beside the arena: another ball can still be in play. The place is kept free, so the names never jump. */}
+        <div className="gr-news">
+          {goal && !over && <GoalBanner key={goal.n}>{goal.by >= 0 ? <Named say={t.scores} name={view.goals.find((g) => g.arm === goal.by)?.name ?? ''} /> : view.mode === 'solo' ? t.noPoint : t.goal}</GoalBanner>}
+        </div>
         <Teams mode={view.mode} goals={view.goals} avatarOf={avatarOf} race={view.race} showLives />
       </aside>
     </main>
@@ -220,7 +223,19 @@ function Countdown({ serveAt, t }: { serveAt: number; t: number }) {
   );
 }
 
-function GoalBanner({ text }: { text: string }) {
+/** A sentence about a player. The name keeps its own direction (an English name in an Arabic sentence), and only the name is cut when it is too long. */
+function Named({ say, name }: { say: (name: string) => string; name: string }) {
+  const [before, after] = say('|').split('|');
+  return (
+    <span className="gr-named">
+      <span>{before}</span>
+      <bdi>{name}</bdi>
+      <span>{after}</span>
+    </span>
+  );
+}
+
+function GoalBanner({ children }: { children: ReactNode }) {
   const [shown, setShown] = useState(true);
   useEffect(() => {
     const id = setTimeout(() => setShown(false), 1600);
@@ -228,8 +243,8 @@ function GoalBanner({ text }: { text: string }) {
   }, []);
   if (!shown) return null;
   return (
-    <div className="gr-banner gr-goal sticker">
-      <bdi>{text}</bdi>
+    <div className="gr-goal sticker">
+      {children}
     </div>
   );
 }
