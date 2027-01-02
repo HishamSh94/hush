@@ -484,7 +484,8 @@ The apps wrap the same website, so every game and fix reaches the apps too.
   - [x] Step 5, our part (2027-01-02): signing scripts (tried with a throwaway key), store texts and 27 pictures in both languages, form answers, reviewer steps: docs/google-play.md
     - [ ] Owner: make the key (release/make-key.ps1), keep two copies; build the signed file (release/build-release.ps1)
     - [ ] Owner: read the Arabic store text; make the reviewer account; confirm the form answers
-    - [ ] Report a player, and a removal that lasts: Google asks for both (docs/google-play.md, 6). Needs the owner's OK: it changes the privacy page
+    - [x] "Report a player" (dashboard → Reports) and "Remove and block" for the leader, until the room closes (2027-01-02, owner's OK)
+    - [ ] Owner: the lawyer checks the new privacy part "If someone reports a player"; read its Arabic
     - [ ] After the first upload: assetlinks.json with Google's fingerprints, so the QR code opens the app
   - [ ] Steps 6 and 7: closed test, production
   - [ ] The app's opening screen on the TV is still the old purple; the website is blue since 2026-12-31. Ask the owner, then delete res/values-television/colors.xml

@@ -92,6 +92,7 @@ const ERROR_STATUS: Record<JoinError, number> = {
   NOT_ALLOWED: 400,
   ROOM_NOT_FOUND: 404,
   ROOM_FULL: 409,
+  BLOCKED: 403, // only the Cloudflare server knows accounts
   ROOM_FULL_FREE: 409, // only the Cloudflare server knows Hush Pro
   GAME_STARTED: 409,
 };

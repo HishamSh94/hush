@@ -35,6 +35,7 @@ const TEXT = texts(
       'The link to your Google account, if you used Google',
       'The dates when you created the account and last signed in',
       'Hush Pro, if you have it',
+      'Reports about you from other players, if there are any',
     ],
     copies:
       'Our database provider keeps automatic safety copies. Your information disappears from those within 30 days. We keep nothing else that says who you are.',
@@ -67,6 +68,7 @@ const TEXT = texts(
       'الربط بحسابك في Google، إن استخدمته',
       'تاريخ إنشاء الحساب وتاريخ آخر تسجيل دخول',
       'خطة برو، إن كانت لديك',
+      'بلاغات اللاعبين الآخرين عنك، إن وُجدت',
     ],
     copies: 'يحتفظ مزوّد قاعدة البيانات بنسخ احتياطية تلقائية، وتختفي منها بياناتك خلال 30 يومًا. ولا نحتفظ بأي شيء آخر يدل عليك.',
     undo: 'لا يمكن التراجع عن الحذف. ويمكنك إنشاء حساب جديد لاحقًا.',

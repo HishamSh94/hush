@@ -8,6 +8,7 @@ export * from './text.ts';
 export * from './typedAnswer.ts';
 export * from './site.ts';
 export * from './avatar.ts';
+export * from './playerReport.ts';
 export * from './account.ts';
 export * from './stats.ts';
 export * from './statsPage.ts';

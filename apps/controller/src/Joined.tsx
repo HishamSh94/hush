@@ -23,6 +23,7 @@ const TEXT = texts(
     room: 'Room',
     leader: 'Leader',
     options: 'Options',
+    report: 'Report a player',
     alone: 'Waiting for friends to join…',
     others: (n: number) => `${n} other ${n === 1 ? 'player' : 'players'} here.`,
     youLead: " You're the party leader.",
@@ -37,6 +38,7 @@ const TEXT = texts(
     room: 'الغرفة',
     leader: 'القائد',
     options: 'خيارات',
+    report: 'أبلغ عن لاعب',
     alone: 'ننتظر انضمام الأصدقاء…',
     others: (n) => `معك هنا ${arCount(n, 'لاعب واحد', 'لاعبان', 'لاعبين', 'لاعبًا')}.`,
     youLead: ' أنت قائد الحفلة.',
@@ -64,6 +66,7 @@ export function Joined({ snapshot, connection, status, onRename, onAvatar, onLea
   const [menuOpen, setMenuOpen] = useState(false);
   // The phone app's Back button: "Leave the room?", in a game too.
   const [leaving, setLeaving] = useState(false);
+  const [reporting, setReporting] = useState(false);
   useBackAsks(useCallback(() => setLeaving(true), []));
   const myId = connection.myId;
   const me = snapshot.players.find((p) => p.id === myId);
@@ -125,6 +128,24 @@ export function Joined({ snapshot, connection, status, onRename, onAvatar, onLea
       <main className="screen">
         {banner}
         <PhoneResults snapshot={snapshot} connection={connection} me={me} isLeader={isLeader} />
+        {snapshot.players.length > 1 && (
+          <button className="report-link" onClick={() => setReporting(true)}>
+            {t.report}
+          </button>
+        )}
+        {reporting && (
+          <PlayerMenu
+            reporting
+            snapshot={snapshot}
+            me={me}
+            isLeader={isLeader}
+            connection={connection}
+            onRename={onRename}
+            onAvatar={onAvatar}
+            onLeave={onLeave}
+            onClose={() => setReporting(false)}
+          />
+        )}
         {leaveQuestion}
       </main>
     );

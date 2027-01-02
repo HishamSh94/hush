@@ -219,13 +219,13 @@ describe('Pro given by the owner', () => {
     await ask({ pro: 'give', id: 'sara', period: 'week' });
     const two = await ask({ pro: 'give', id: 'sara', period: 'month' });
     expect(two!.given).toMatchObject([{ id: 'sara', until: now + 37 * DAY, givenAt: now }]);
-    expect(await playerOf(request('sara'), deps)).toEqual({ proUntil: now + 37 * DAY });
-    expect(await playerOf(request('omar'), deps)).toEqual({ proUntil: 0 });
+    expect(await playerOf(request('sara'), deps)).toEqual({ id: 'sara', proUntil: now + 37 * DAY });
+    expect(await playerOf(request('omar'), deps)).toEqual({ id: 'omar', proUntil: 0 });
     expect(await playerOf(request('nobody'), deps)).toBeNull();
     expect(await (await handleAccounts(request('sara'), deps)).json()).toMatchObject({ me: { proUntil: now + 37 * DAY } });
     expect((await ask({ pro: 'give', id: 'sara', until: now + DAY }))!.given[0]!.until).toBe(now + DAY);
     now += 2 * DAY;
-    expect(await playerOf(request('sara'), deps)).toEqual({ proUntil: 0 });
+    expect(await playerOf(request('sara'), deps)).toEqual({ id: 'sara', proUntil: 0 });
     // Given again after it ended: counted from today.
     expect((await ask({ pro: 'give', id: 'sara', period: 'day' }))!.given).toMatchObject([{ until: now + DAY, givenAt: now }]);
   });

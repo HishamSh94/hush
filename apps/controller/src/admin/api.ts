@@ -49,6 +49,15 @@ export async function askPro(what: ProRequest): Promise<ProAnswer | 'NOT_SET_UP'
   }
 }
 
+/** A reported player was looked at, or not after all. */
+export async function markPlayer(player: number, status: 'open' | 'done'): Promise<boolean> {
+  try {
+    return (await ask('', { method: 'POST', body: JSON.stringify({ player, status }) })).ok;
+  } catch {
+    return false;
+  }
+}
+
 export async function markReport({ game, language, item }: QuestionReport, status: QuestionReport['status']): Promise<boolean> {
   try {
     return (await ask('', { method: 'POST', body: JSON.stringify({ game, language, item, status }) })).ok;

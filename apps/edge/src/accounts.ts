@@ -119,6 +119,11 @@ const TABLES = [
   'CREATE TABLE IF NOT EXISTS two_step (account_id TEXT PRIMARY KEY)',
   // Hush Pro given by the owner (proGifts.ts). Bought Pro will get a table of its own.
   'CREATE TABLE IF NOT EXISTS pro_gifts (account_id TEXT PRIMARY KEY, until INTEGER NOT NULL, given_at INTEGER NOT NULL)',
+  // Players reported by others in their room (playerReports.ts).
+  `CREATE TABLE IF NOT EXISTS player_reports (
+    id INTEGER PRIMARY KEY, account_id TEXT NOT NULL, name TEXT NOT NULL, reason TEXT NOT NULL,
+    reported_at INTEGER NOT NULL, done INTEGER NOT NULL)`,
+  'CREATE INDEX IF NOT EXISTS player_reports_account ON player_reports (account_id)',
   'CREATE TABLE IF NOT EXISTS limits (key TEXT PRIMARY KEY, count INTEGER NOT NULL, reset_at INTEGER NOT NULL)',
 ];
 const prepared = new WeakMap<AccountDb, Promise<unknown>>();
@@ -142,6 +147,7 @@ export async function cleanUpAccounts(db: AccountDb, now: number): Promise<void>
     db.prepare('DELETE FROM sessions WHERE expires_at <= ?1').bind(now),
     db.prepare('DELETE FROM limits WHERE reset_at <= ?1').bind(now),
     db.prepare('DELETE FROM pro_gifts WHERE until <= ?1').bind(now - 90 * DAY), // ended long ago (KEEP_ENDED_MS)
+    db.prepare('DELETE FROM player_reports WHERE reported_at <= ?1').bind(now - 90 * DAY), // the privacy page says 90 days
   ]);
 }
 
@@ -305,9 +311,9 @@ export async function isSignedIn(request: Request, deps: AccountDeps): Promise<b
 }
 
 /** For the rooms: who is this phone? Null = not signed in. `proUntil`: when their Hush Pro ends, 0 = they have none. */
-export async function playerOf(request: Request, deps: AccountDeps): Promise<{ proUntil: number } | null> {
+export async function playerOf(request: Request, deps: AccountDeps): Promise<{ id: string; proUntil: number } | null> {
   const session = await findSession(request, deps);
-  return session && { proUntil: proUntil(session.account, deps.now()) ?? 0 };
+  return session && { id: session.account.id, proUntil: proUntil(session.account, deps.now()) ?? 0 };
 }
 
 /** The fingerprint of an email address, to name the owner's account in wrangler.jsonc without writing the address there. */
@@ -491,6 +497,7 @@ export async function handleAccounts(request: Request, deps: AccountDeps): Promi
       await deps.db.batch([
         deps.db.prepare('DELETE FROM two_step WHERE account_id = ?1').bind(account.id),
         deps.db.prepare('DELETE FROM pro_gifts WHERE account_id = ?1').bind(account.id),
+        deps.db.prepare('DELETE FROM player_reports WHERE account_id = ?1').bind(account.id),
         deps.db.prepare('DELETE FROM sessions WHERE account_id = ?1').bind(account.id),
         deps.db.prepare('DELETE FROM requests WHERE email = ?1').bind(account.email),
         deps.db.prepare('DELETE FROM account_secrets WHERE account_id = ?1').bind(account.id),

@@ -2,6 +2,7 @@
 // Counts only, never names. The server's side: apps/edge/src/dashboard.ts; the page: apps/controller/src/admin.
 
 import type { Controls, LiveNow } from './controls.ts';
+import type { PlayerReport } from './playerReport.ts';
 
 /** What can be wrong with a question or card. */
 export const REPORT_REASONS = ['answer', 'unclear', 'spelling', 'unsuitable', 'difficulty'] as const;
@@ -87,6 +88,8 @@ export interface DashboardData {
   /** Player accounts; null where there are none (at home). */
   accounts: { total: number; fresh: number } | null;
   reports: QuestionReport[];
+  /** Reported players, the newest first. */
+  players: PlayerReport[];
   controls: Controls;
   live: LiveNow;
 }

@@ -131,7 +131,7 @@ Category: Game. Our questions were searched for sensitive words on 2027-01-02; t
 | Email address | Needed | Account management, security, messages about the account |
 | User IDs (our account number, the number of a Google account) | Needed | Account management |
 | Other personal info (date of birth) | Needed | Account management: 13 or older |
-| Other user-generated content (answers in games) | Needed | App functionality. Kept only while the room is open |
+| Other user-generated content (answers in games) | Needed | App functionality. Kept only while the room is open. Reports about a player (name, account, reason): 90 days |
 | App interactions (counts of games and pages, without names) | Needed | Analytics |
 | Approximate location (the country, from the internet address, in Cloudflare's visitor counts) | Needed | Analytics |
 | Crash logs and diagnostics | Needed | App functionality, analytics |
@@ -150,6 +150,8 @@ Hush Party needs two screens: a big screen shows the game, a phone is the contro
 3. Type the 4 letters and join.
 4. On the phone pick "Quick Quiz", then start. The question is on the big screen, the answer buttons are on the phone. Quick Quiz, Jakaroo (against the computer), Goal Rush, Tap Rush and Stopwatch Challenge work with one player.
 
+Report a player: in the room, tap your own name, then "Report a player" (needs a second player). The party leader can also remove and block a player.
+
 Delete account: on the join page, "My account", then "Delete my account". Also at https://hushparty.app/delete-account
 Nothing can be bought in this version, and there are no locked parts.
 ```
@@ -167,9 +169,8 @@ Test and release > Advanced settings > Form factors > Add form factor > Android 
 Whether the closed test reaches TVs too is not stated on Google's pages: check it in Play Console.
 
 ## 6. Still open
-- **Reporting and blocking players.** Google asks for both in every app where players see each other's texts, and has no exception for
-  private rooms. We have: the word filter, rules in the terms, "Report a question", and the leader can remove a player (who can come back).
-  Missing: "Report a player", and a removal that lasts.
+- Reporting and blocking players: built 2027-01-02 (tap your name, or at the results: "Report a player"; the leader: "Remove and block").
+  Google also wants us to act on reports. The dashboard shows them; shutting an account out everywhere is not built.
 - Staying signed in on a new phone (Restore Credentials): required from April 2027, but games are out of scope for now. Look again in March 2027.
 
 ## Google's pages

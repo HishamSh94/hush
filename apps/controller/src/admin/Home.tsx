@@ -16,6 +16,8 @@ export function Home({ data, go }: { data: DashboardData; go: (page: Page) => vo
   const todo: { text: string; page: Page; button: string }[] = [];
   const open = data.reports.filter((r) => r.status === 'open').length;
   if (open) todo.push({ text: `${many(open, 'reported question')} to check`, page: 'reports', button: 'See them' });
+  const people = data.players.filter((r) => r.status === 'open').length;
+  if (people) todo.push({ text: `${many(people, 'report')} about players to check`, page: 'reports', button: 'See them' });
   const crashed = games.filter((g) => g.crashed > 0);
   if (crashed.length) todo.push({ text: `Crashed in the last 30 days: ${crashed.map((g) => `${nameOf(g.id)} (${g.crashed})`).join(', ')}`, page: 'health', button: 'See health' });
   const tried = joins.joined + joins.gaveUp;

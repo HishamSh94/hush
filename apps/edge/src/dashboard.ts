@@ -93,7 +93,7 @@ export class Dashboard {
   }
 
   /** Everything the page shows. `old`: the plain counts since the beginning, used when `days` is 0. */
-  data(days: number, now: number, old: StatsSnapshot): Omit<DashboardData, 'accounts' | 'controls' | 'live'> {
+  data(days: number, now: number, old: StatsSnapshot): Omit<DashboardData, 'accounts' | 'players' | 'controls' | 'live'> {
     // From midnight in Jordan, today included.
     const start = days > 0 ? Date.parse(dayOf(now)) - JORDAN - (days - 1) * DAY : 0;
     const plays = this.sql.exec('SELECT * FROM plays WHERE at >= ? ORDER BY at DESC LIMIT ?', start, MAX_ROWS).toArray() as unknown as (Omit<PlayRecord, 'options'> & { at: number; options: string })[];

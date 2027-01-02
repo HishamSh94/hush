@@ -11,6 +11,7 @@ import { Home } from './Home.tsx';
 import { Message } from './Message.tsx';
 import { ProPage } from './ProPage.tsx';
 import { Questions, type Find } from './Questions.tsx';
+import { Players } from './Players.tsx';
 import { Reports } from './Reports.tsx';
 import { Statistics } from './Statistics.tsx';
 import './admin.css';
@@ -92,7 +93,7 @@ export function Admin() {
       </main>
     );
   }
-  const open = data.reports.filter((r) => r.status === 'open').length;
+  const open = [...data.reports, ...data.players].filter((r) => r.status === 'open').length;
   return (
     <div className="admin">
       <header className="admin-head">
@@ -123,6 +124,8 @@ export function Admin() {
         {page === 'home' && <Home data={data} go={go} />}
         {page === 'statistics' && <Statistics data={data} />}
         {page === 'reports' && (
+          <>
+          <Players players={data.players} onMarked={(id, status) => setData((d) => d && { ...d, players: d.players.map((r) => (r.id === id ? { ...r, status } : r)) })} />
           <Reports
             reports={data.reports}
             onFind={(r) => {
@@ -134,6 +137,7 @@ export function Admin() {
               setData((d) => d && { ...d, reports: d.reports.map((r) => (r === which ? { ...r, status } : r)), games: d.games.map((g) => (g.id === which.game ? { ...g, openReports: g.openReports + (status === 'done' ? -1 : 1) } : g)) })
             }
           />
+          </>
         )}
         {page === 'pro' && <ProPage controls={data.controls} onControls={onControls} />}
         {page === 'games' && <GamesPage controls={data.controls} onControls={onControls} />}

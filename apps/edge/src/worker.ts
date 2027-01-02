@@ -21,6 +21,7 @@ import { EDGE_GAMES } from './games.ts';
 import GAME_VERSIONS from './gameVersions.json';
 import { EDGE_CLOSE } from './protocol.ts';
 import { answerPro, readProRequest } from './proGifts.ts';
+import { markPlayerReport, playerReports, savePlayerReport } from './playerReports.ts';
 import { PartyCore, SAVE_VALID_MS, type JoinRequest, type Peer, type RoomKeeping, type SavedRoom } from './room.ts';
 import { cors, networkOf, originAllowed, readSmall, withSecurityHeaders, type Watched } from './security.ts';
 
@@ -154,7 +155,7 @@ async function admin(request: Request, env: Env, url: URL): Promise<Response> {
   if (request.method === 'POST') {
     // Browsers always say where a POST comes from; originAllowed checked it.
     if (!request.headers.get('Origin')) return reply({ error: 'BAD_REQUEST' }, 403);
-    type Asked = Partial<QuestionReport> & { set?: unknown; pro?: unknown };
+    type Asked = Partial<QuestionReport> & { set?: unknown; pro?: unknown; player?: unknown };
     let asked = null as Asked | null;
     try {
       asked = JSON.parse((await readSmall(request, 2500)) ?? '') as Asked | null;
@@ -175,6 +176,12 @@ async function admin(request: Request, env: Env, url: URL): Promise<Response> {
       return controls === 'LAST_ONE' ? reply({ error: controls }, 409) : reply({ controls });
     }
     const { game, language, item, status } = asked ?? {};
+    if (asked?.player !== undefined) {
+      if (!deps) return reply({ error: 'NOT_SET_UP' }, 503);
+      if (!Number.isSafeInteger(asked.player) || (status !== 'open' && status !== 'done')) return reply({ error: 'BAD_REQUEST' }, 400);
+      await markPlayerReport(deps.db, asked.player as number, status);
+      return reply({ ok: true });
+    }
     if (typeof game !== 'string' || typeof language !== 'string' || typeof item !== 'string' || (status !== 'open' && status !== 'done')) return reply({ error: 'BAD_REQUEST' }, 400);
     return reply({ ok: await statsOf(env).markReport(game, language, item, status) });
   }
@@ -182,11 +189,12 @@ async function admin(request: Request, env: Env, url: URL): Promise<Response> {
   if (content === 'all') return reply(countContent(EDGE_GAMES));
   if (content !== null) return reply(EDGE_GAMES.get(content)?.content?.(url.searchParams.get('language') === 'en' ? 'en' : 'ar') ?? []);
   const days = periodOf(url.searchParams.get('days'));
-  const [data, accounts] = await Promise.all([
+  const [data, accounts, players] = await Promise.all([
     statsOf(env).dashboard(days),
     deps ? countAccounts(deps.db, days ? Date.now() - days * 86_400_000 : 0) : null,
+    deps ? playerReports(deps.db) : [],
   ]);
-  return reply({ ...data, accounts } satisfies DashboardData);
+  return reply({ ...data, accounts, players } satisfies DashboardData);
 }
 
 async function answer(request: Request, env: Env, url: URL): Promise<Response> {
@@ -246,10 +254,11 @@ async function answer(request: Request, env: Env, url: URL): Promise<Response> {
   }
   // Coming back to a seat (ticket) needs no sign-in; it only brings Hush Pro along if they got it meanwhile.
   if (accountsMode(env) === 'on' && !back && !player) return refuseJoin('SIGN_IN');
-  // Only the account says who has Pro, never the address the phone asked for.
+  // Only the account says who this is and who has Pro, never the address the phone asked for.
   const params = new URLSearchParams(url.searchParams);
   params.set('code', code);
   params.set('pro', String(player?.proUntil ?? 0));
+  params.set('account', player?.id ?? '');
   return env.ROOMS.get(env.ROOMS.idFromName(code)).fetch(new Request(`${url.origin}/join?${params}`, request));
 }
 
@@ -298,6 +307,9 @@ export class PartyRoomObject extends DurableObject<Env> {
           this.ctx.storage.put('room', { code, room }),
           this.ctx.storage.setAlarm(Date.now() + SAVE_VALID_MS + 60_000), // an open room saves again long before this
         ]).catch((error: unknown) => console.error(`[${code}] could not save`, error));
+      },
+      onPlayerReport: (about) => {
+        if (this.env.ACCOUNTS_DB) void savePlayerReport(this.env.ACCOUNTS_DB, about, Date.now()).catch((error: unknown) => console.error(`[${code}] could not keep a player report`, error instanceof Error ? error.message : 'failed'));
       },
       // About once a minute; the answer brings the owner's switches, so open rooms follow a change too.
       onBusy: (players, playing) => learn(statsOf(this.env).busy(code, players, playing)),
@@ -351,9 +363,10 @@ export class PartyRoomObject extends DurableObject<Env> {
     let request_: JoinRequest;
     const ticket = params.get('ticket');
     const proUntil = Number(params.get('pro')) || 0;
+    const account = params.get('account') ?? '';
     if (opening) request_ = { role: 'host', language: params.get('language') ?? undefined, tryFree: params.get('free') === 'try' };
-    else if (ticket) request_ = { role: 'rejoin', ticket, proUntil };
-    else request_ = { role: 'player', name: params.get('name') ?? '', avatar: params.get('avatar') ?? undefined, language: params.get('language') ?? undefined, proUntil };
+    else if (ticket) request_ = { role: 'rejoin', ticket, proUntil, account };
+    else request_ = { role: 'player', name: params.get('name') ?? '', avatar: params.get('avatar') ?? undefined, language: params.get('language') ?? undefined, proUntil, account };
 
     if (!core) {
       peer.send({ t: 'error', reason: ticket ? 'SEAT_GONE' : 'ROOM_NOT_FOUND' });

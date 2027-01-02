@@ -18,6 +18,7 @@ import {
   isAvatarId,
   isButtonId,
   isLocked,
+  isPlayerReportReason,
   isReportReason,
   isRoomLanguage,
   type AvatarId,
@@ -26,6 +27,7 @@ import {
   type JoinError,
   type PlayRecord,
   type PlayerInfo,
+  type PlayerReportReason,
   type RoomLanguage,
   type RoomPhase,
   type RoomSnapshot,
@@ -52,8 +54,9 @@ export interface RoomClock {
 export type JoinRequest =
   | { role: 'host'; language?: unknown; tryFree?: boolean }
   /** `proUntil`: when their account's Hush Pro ends (the worker looks it up; phones can't say it themselves). */
-  | { role: 'player'; name?: unknown; avatar?: unknown; language?: unknown; proUntil?: number }
-  | { role: 'rejoin'; ticket: string; proUntil?: number };
+  | { role: 'player'; name?: unknown; avatar?: unknown; language?: unknown; proUntil?: number; account?: string }
+  /** `account`: whose phone it is, also from the worker ('' = not signed in). */
+  | { role: 'rejoin'; ticket: string; proUntil?: number; account?: string };
 
 type Refusal = JoinError | 'SEAT_GONE' | 'HOST_TAKEN';
 
@@ -89,6 +92,9 @@ export interface SavedRoom {
   leaderAway?: string;
   /** Player id -> when their Hush Pro ends. */
   pro?: Record<string, number>;
+  /** Player id -> their account, and the accounts that can't come back. */
+  accounts?: Record<string, string>;
+  blocked?: string[];
   /** Opened from the dashboard to try the free limits. */
   tryFree?: boolean;
   night: boolean;
@@ -111,6 +117,8 @@ export interface RoomKeeping {
   onSave?: (saved: SavedRoom) => void;
   /** About once a minute while phones are connected: "people are here". */
   onBusy?: (players: number, playing: boolean) => void;
+  /** Somebody reported a player. */
+  onPlayerReport?: (about: { account: string; name: string; reason: PlayerReportReason }) => void;
   /** Bring this room back instead of opening a new one. */
   saved?: SavedRoom;
   /** The running game's notes: a new game starts (head), another piece of notes, or null: no game to keep. */
@@ -130,6 +138,9 @@ export const PRO_GRACE_MS = 12 * 3_600_000;
 
 /** Most reported questions one room can send. */
 export const MAX_REPORTS = 40;
+
+/** Most reports about players, and most blocked accounts, in one room. */
+export const MAX_PLAYER_REPORTS = 40;
 
 /** Far longer than anything our own pages send. */
 export const MAX_MESSAGE_LENGTH = 16_000;
@@ -153,6 +164,11 @@ export class PartyCore {
   private pro: Record<string, number> = {};
   /** The free limits hold here, even while they are off for everybody. */
   private tryFree = false;
+  /** Player id -> their account; never sent to any screen. */
+  private accounts: Record<string, string> = {};
+  /** Accounts the leader removed for as long as this room is open. */
+  private blocked: string[] = [];
+  private readonly reportedPlayers = new Set<string>();
   private votes: Record<string, string> = {};
   /** What the owner switched off for every room, and the owner's message (worker.ts brings it). */
   private controls: Controls = ALL_ON;
@@ -257,6 +273,8 @@ export class PartyCore {
       leaderId: this.leaderId,
       leaderAway: this.leaderAway,
       pro: this.pro,
+      accounts: this.accounts,
+      blocked: this.blocked,
       tryFree: this.tryFree,
       night: this.night,
       language: this.language,
@@ -285,6 +303,8 @@ export class PartyCore {
     this.leaderId = saved.leaderId;
     this.leaderAway = saved.leaderAway ?? '';
     this.pro = saved.pro ?? {};
+    this.accounts = saved.accounts ?? {};
+    this.blocked = saved.blocked ?? [];
     this.tryFree = saved.tryFree === true;
     this.night = saved.night;
     this.language = saved.language;
@@ -338,6 +358,7 @@ export class PartyCore {
         old.close(EDGE_CLOSE.replaced);
       }
       this.knowPro(seat.id, request.proUntil);
+      if (this.players.has(seat.id) && request.account) this.accounts[seat.id] ??= request.account;
       this.attach(seat, peer);
       return seat.id;
     }
@@ -355,6 +376,7 @@ export class PartyCore {
       this.stat(['joinRefused', reason]);
       return refuse(reason);
     };
+    if (request.account && this.blocked.includes(request.account)) return refuseCounted('BLOCKED');
     const name = checkPlayerName(typeof request.name === 'string' ? request.name : '');
     if (!name.ok) return refuseCounted(name.problem);
     if (this.phase !== 'lobby') return refuseCounted('GAME_STARTED');
@@ -380,6 +402,7 @@ export class PartyCore {
       if (isRoomLanguage(request.language) && !this.languagePicked) this.language = request.language;
     }
     this.knowPro(seat.id, request.proUntil);
+    if (request.account) this.accounts[seat.id] = request.account;
     this.stat(['joinAccepted']);
     this.mostPlayers = Math.max(this.mostPlayers, this.players.size);
     this.attach(seat, peer);
@@ -568,6 +591,9 @@ export class PartyCore {
         return;
       case 'kick': {
         if (!isLeader || typeof m.playerId !== 'string' || m.playerId === id || !this.players.has(m.playerId)) return;
+        // Not the leader's own account (their second phone): they could not come back themselves.
+        const account = this.accounts[m.playerId];
+        if (m.block === true && account && account !== this.accounts[id] && !this.blocked.includes(account)) this.blocked = [...this.blocked, account].slice(-MAX_PLAYER_REPORTS);
         const target = this.seats.get(m.playerId);
         const peer = target?.peer;
         target?.cancelHold?.();
@@ -594,6 +620,16 @@ export class PartyCore {
         this.reported.add(key);
         const language = this.play.options[LANGUAGE_OPTION] ?? this.language;
         this.stat(['report', { game: this.gameId, language, item: item.id, text: item.text, ...(item.answer ? { answer: item.answer } : {}), reason: m.reason }]);
+        return;
+      }
+      case 'reportPlayer': {
+        const about = typeof m.playerId === 'string' && m.playerId !== id ? this.players.get(m.playerId) : undefined;
+        if (!player || !about || !isPlayerReportReason(m.reason)) return;
+        const key = `${id} ${about.id}`;
+        if (this.reportedPlayers.has(key) || this.reportedPlayers.size >= MAX_PLAYER_REPORTS) return;
+        this.reportedPlayers.add(key);
+        const account = this.accounts[about.id];
+        if (account) this.keeping.onPlayerReport?.({ account, name: about.name, reason: m.reason });
         return;
       }
       case 'press': {
@@ -897,6 +933,7 @@ export class PartyCore {
 
   private removePlayer(id: string) {
     this.players.delete(id);
+    delete this.accounts[id];
     if (this.leaderAway === id) this.leaderAway = '';
     if (this.votes[id]) {
       const { [id]: _gone, ...others } = this.votes;

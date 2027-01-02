@@ -8,6 +8,7 @@ import type { GameSwitches, Notice } from './controls.ts';
 import type { FreeLimits } from './pro.ts';
 import type { AvatarId } from './avatar.ts';
 import type { ReportReason } from './dashboard.ts';
+import type { PlayerReportReason } from './playerReport.ts';
 import type { PlayerNameProblem } from './playerName.ts';
 
 /** The languages a room can play in (game content: questions, words, prompts). English first: the default. */
@@ -129,6 +130,7 @@ export type JoinError =
   | 'ROOM_FULL'
   | 'ROOM_FULL_FREE' // a room without Hush Pro, with as many players as it can have
   | 'GAME_STARTED'
+  | 'BLOCKED' // the party leader removed this account for as long as the room is open
   | 'SIGN_IN' // accounts are required and this phone is not signed in
   | PlayerNameProblem; // 'EMPTY' | 'TOO_LONG' | 'NOT_ALLOWED'
 
@@ -139,6 +141,7 @@ export const JOIN_ERROR_TEXT: Record<JoinError, string> = {
   ROOM_FULL: 'This room is full.',
   ROOM_FULL_FREE: 'This room is full: free parties are for up to 4 players. With Hush Pro, 12 can play.',
   GAME_STARTED: 'This game has already started. Wait for the next round.',
+  BLOCKED: "The party leader removed you. You can't come back to this room.",
   SIGN_IN: 'Sign in to join the party.',
   EMPTY: 'Please enter your name.',
   TOO_LONG: 'That name is too long.',
@@ -157,7 +160,10 @@ export type ControllerMessage =
   | { type: 'lobby' }
   /** A player's move in the current game (the game decides its shape). */
   | { type: 'input'; data: unknown }
-  | { type: 'kick'; playerId: string }
+  /** Leader only. `block`: this account can't come back while the room is open. */
+  | { type: 'kick'; playerId: string; block?: boolean }
+  /** Tell the owner about a player in this room. */
+  | { type: 'reportPlayer'; playerId: string; reason: PlayerReportReason }
   /** Change your own name (lobby only). Same rules as joining. */
   | { type: 'rename'; name: string }
   /** Change your own avatar (any time). */

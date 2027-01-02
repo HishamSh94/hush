@@ -7,7 +7,8 @@
 // A lawyer checked the version with accounts in both languages (owner, 2026-12-20), also what was added
 // that day: "Visitor statistics" and codes for two-step sign-in. Change both languages together.
 // Not checked by the lawyer yet: "If you report a question" (2026-12-26); the date of birth is now asked with Google
-// too, and the link to /delete-account (2026-12-27); "Hush Pro" in the list of what an account keeps (2027-01-02).
+// too, and the link to /delete-account (2026-12-27); "Hush Pro" in the list of what an account keeps, and
+// "If someone reports a player" (2027-01-02).
 import { useEffect, useState, type ReactNode } from 'react';
 import { ACCOUNT_AGE, APP_NAME, PASSWORD_MIN, SITE } from '@hush/shared';
 import { LogoFace } from '@hush/theme/logo';
@@ -203,6 +204,21 @@ function PrivacyPolicyEn({ withAccounts }: Version) {
         If you report a question, our server keeps the question and the reason you chose, so we can correct it. It does
         not keep who reported it.
       </p>
+
+      {withAccounts && (
+        <>
+          <h3>If someone reports a player</h3>
+          <p>
+            Anyone in a room can report another player. We then keep the reported player's name in that room, which account
+            it was, the reason and the date, so that we can check it and act on it. We do not keep who reported, and we
+            don't tell the reported player. We delete a report after 90 days, or when the reported account is deleted.
+          </p>
+          <p>
+            If the party leader blocks a player, the room remembers that account so it can't come back. That is gone when
+            the room closes.
+          </p>
+        </>
+      )}
 
       <h3>Visitor statistics</h3>
       <p>

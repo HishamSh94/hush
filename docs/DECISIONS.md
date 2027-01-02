@@ -164,5 +164,9 @@
       If the player with Pro leaves the room for good, the free limits are back once the running game is over.
     - Pro has to be ready before the Android app goes public, so the free limits are there from the first day.
 
+47. **Report a player, remove and block (owner 2027-01-02)**. Google Play asks for both. Everybody in a room can report another player;
+    the owner sees the name, the account and the reason in the dashboard for 90 days, never who reported. The leader can remove a player
+    (they can come back: a stuck phone) or remove and block (that account stays out until the room closes).
+
 ## Open questions
 - None right now.

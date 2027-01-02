@@ -82,11 +82,14 @@ export function setup(games: ReadonlyMap<string, GameRules>, saved?: SavedRoom, 
   let closed = false;
   /** Play statistics the room reported. */
   const events: StatsEvent[] = [];
+  /** Players reported in this room. */
+  const playerReports: unknown[] = [];
   const room = new PartyCore('ABCD', clock, games, () => (closed = true), (event) => events.push(event), {
     saved,
     savedGame,
     version,
     onSave: (s) => saves.push(s),
+    onPlayerReport: (about) => playerReports.push(about),
     onGame: (what) => {
       if (!what) kept.game = undefined;
       else if ('head' in what) kept.game = { head: what.head, pieces: [] };
@@ -114,5 +117,5 @@ export function setup(games: ReadonlyMap<string, GameRules>, saved?: SavedRoom, 
     room.dropped(phone.id!, phone);
   };
   const tv = saved ? new FakePhone() : connect({ role: 'host', language: 'en' });
-  return { savedGameNow, saves, clock, room, connect, say, wait, drop, tv, events, isClosed: () => closed };
+  return { savedGameNow, saves, clock, room, connect, say, wait, drop, tv, events, playerReports, isClosed: () => closed };
 }
