@@ -10,6 +10,10 @@
     <string name="try_again">Try again</string>
     <string name="trying">Trying…</string>
 
+    <string name="old_title">One update first</string>
+    <string name="old_hint">A part of Android is too old for the games. Update “Android System WebView” in the Play Store, then open Hush\u00A0Party again.</string>
+    <string name="old_update">Update</string>
+
     <string name="leave_title">Leave the game?</string>
     <string name="leave_hint">The phones can\'t play without the TV.</string>
     <string name="leave_stay">Keep playing</string>

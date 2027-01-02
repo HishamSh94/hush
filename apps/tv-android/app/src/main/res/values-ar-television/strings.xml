@@ -2,5 +2,6 @@
 <resources>
     <string name="offline_hint">تحقّقوا من شبكة الواي فاي أو كابل الشبكة في التلفاز. تفتح اللعبة وحدها عند عودة الإنترنت.</string>
     <string name="unreachable_hint">التلفاز متصل بالإنترنت، لكن اللعبة لم تفتح. نواصل المحاولة تلقائيًا.</string>
+    <string name="old_hint">جزء من نظام أندرويد قديم ولا يشغّل الألعاب. حدّثوا \u2068Android System WebView\u2069 من متجر Play، ثم افتحوا \u2068Hush\u00A0Party\u2069 من جديد.</string>
     <string name="try_again">حاولوا مجددًا</string>
 </resources>

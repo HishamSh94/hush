@@ -21,7 +21,7 @@ What the TV screen does:
 - Only hushparty.app opens inside the app; other links are ignored (Google's TV rules: no web browser).
 - Sends `HushPartyTV/1` at the end of its user agent, so the site can tell it is in the app.
 
-What the phone screen does (the plan: docs/android-app-plan.md; steps 1 to 3 of 7 are done):
+What the phone screen does (the plan: docs/android-app-plan.md; steps 1 to 4 of 7 are done):
 - Opens on the join page; with a seat in a party that is still on, straight back into it (apps/controller/src/App.tsx).
 - A party link or QR code (hushparty.app/j/ABCD) opens the app in that room. Android does this by itself only once the site has
   `/.well-known/assetlinks.json` with the app's signing key (step 5); until then it asks, or opens the browser.
@@ -33,8 +33,10 @@ What the phone screen does (the plan: docs/android-app-plan.md; steps 1 to 3 of 
   The page asks for these through `window.HushApp` (packages/sdk/src/phoneApp.ts).
 - Keeps the page clear of the clock, the Back bar and the keyboard; those strips follow the room's night mode.
 - No internet: our own screen, as on the TV. If Android takes the page's memory away, it starts again in the same seat.
+- "Android System WebView" older than version 90 (TV too): a screen that asks for the update, with a button to the Play Store.
+  To see it in the test build: `adb shell am start -S -n app.hushparty/.PhoneActivity --ei browser 70`.
 - Email links and other websites open in the phone's own apps.
-- Sends `HushPartyPhone/1`, so the site hides "Host a party" and, until step 3, "Continue with Google".
+- Sends `HushPartyPhone/1`, so the site hides "Host a party".
 
 ## Build (on the owner's PC)
 Needs Java 21 (Microsoft OpenJDK) and the Android SDK in `%LOCALAPPDATA%\Android\Sdk` (`local.properties`).
@@ -74,6 +76,10 @@ adb shell am start -a android.intent.action.VIEW -d https://hushparty.app/j/ABCD
 
 The last two: let the app open party links, then open one (with the room's code). Android keeps the screen on while
 Chrome's inspector is connected to the app, so check "screen stays on" without it.
+
+## Install on a real phone (no Google Play)
+Copy the test app to the phone (`dist/HushParty-test-<version>.apk`), open it there and allow this one install. It is signed with this PC's
+test key: remove it before installing the one from Google Play.
 
 ## Install on the real TV (no Google Play)
 1. TV: Settings → System → About → press OK on "Android TV OS build" 7 times ("You are now a developer").

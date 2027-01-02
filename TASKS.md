@@ -478,7 +478,10 @@ The apps wrap the same website, so every game and fix reaches the apps too.
     - [ ] Owner: read the new Arabic sentence in "Leave the room?" during a game (PlayerMenu.tsx, leaveGame)
   - [x] Step 3: Google sign-in through the phone's browser (the button is hidden in the app until then) (2027-01-02)
     - [ ] With step 4: one real "Continue with Google" on a real phone (tested so far with a stand-in for Google)
-  - [ ] Steps 4 to 7: test file for a real phone, signed version and store page, closed test, production
+  - [x] Step 4, our part (2027-01-02): a whole evening with the TV app, the phone app and two more phones, English and Arabic; browsers from 2021
+        get what they miss (packages/sdk/src/oldBrowsers.ts), older ones an "update first" screen; "left ×2" no longer sticks out of the TV card
+    - [ ] Owner: install the test file (version 0.2) on an Android phone and try it with the TV; sign in with Google once; read the Arabic of the "update first" screen
+  - [ ] Steps 5 to 7: signed version and store page, closed test, production
   - [ ] The app's opening screen on the TV is still the old purple; the website is blue since 2026-12-31. Ask the owner, then delete res/values-television/colors.xml
 - [x] New game **Don't Blink** (لا ترمش; first called Float Count, so its folder and id stay float-count), the owner's idea (2026-12-26): ten objects, one kind per player, float up the TV, slow to
       fastest, sometimes two together; one tap = one counted; results show each count, the real number and who was perfect.

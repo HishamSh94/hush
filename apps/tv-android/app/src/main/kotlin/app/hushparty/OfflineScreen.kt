@@ -1,4 +1,4 @@
-// Shown instead of a blank page when hushparty.app can't be opened.
+// Shown instead of a blank page when hushparty.app can't be opened, or when the device's browser part is too old for it.
 package app.hushparty
 
 import android.annotation.SuppressLint
@@ -12,10 +12,11 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 
 @SuppressLint("ViewConstructor") // only made in code
-class OfflineScreen(context: Context, onRetry: () -> Unit) : FrameLayout(context) {
+class OfflineScreen(context: Context, private val onRetry: () -> Unit) : FrameLayout(context) {
     private val title = Look.title(context)
     private val hint = Look.text(context)
-    private val again = Look.button(context, onRetry)
+    private val again = Look.button(context) { press() }
+    private var press = onRetry
 
     init {
         setBackgroundColor(context.getColor(R.color.page))
@@ -25,7 +26,8 @@ class OfflineScreen(context: Context, onRetry: () -> Unit) : FrameLayout(context
         addView(Look.column(context).apply {
             clipChildren = false
             addView(ImageView(context).apply { setImageResource(R.drawable.logo_face) }, LinearLayout.LayoutParams(face, face))
-            if (!Look.isTv(context)) setPadding(Look.dp(context, 24), 0, Look.dp(context, 24), 0)
+            val side = Look.dp(context, if (Look.isTv(context)) 72 else 24)
+            setPadding(side, 0, side, 0)
             addView(title)
             addView(hint)
             addView(again, LinearLayout.LayoutParams(-2, -2).apply { topMargin = Look.dp(context, 28) })
@@ -33,10 +35,24 @@ class OfflineScreen(context: Context, onRetry: () -> Unit) : FrameLayout(context
     }
 
     fun show() {
+        press = onRetry
         val noInternet = !hasInternet()
         title.setText(if (noInternet) R.string.offline_title else R.string.unreachable_title)
         hint.setText(if (noInternet) R.string.offline_hint else R.string.unreachable_hint)
         again.setText(R.string.try_again)
+        appear()
+    }
+
+    /** "Android System WebView", the part of Android that shows our pages, is from before the site's oldest browser. */
+    fun showTooOld(onUpdate: () -> Unit) {
+        press = onUpdate
+        title.setText(R.string.old_title)
+        hint.setText(R.string.old_hint)
+        again.setText(R.string.old_update)
+        appear()
+    }
+
+    private fun appear() {
         if (visibility == View.VISIBLE) return
         visibility = View.VISIBLE
         again.requestFocus()

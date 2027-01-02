@@ -7,6 +7,10 @@
     <string name="try_again">حاول مجددًا</string>
     <string name="trying">نحاول…</string>
 
+    <string name="old_title">يلزم تحديث أولًا</string>
+    <string name="old_hint">جزء من نظام أندرويد قديم ولا يشغّل الألعاب. حدّث \u2068Android System WebView\u2069 من متجر Play، ثم افتح \u2068Hush\u00A0Party\u2069 من جديد.</string>
+    <string name="old_update">تحديث</string>
+
     <string name="leave_title">هل تريدون مغادرة اللعبة؟</string>
     <string name="leave_hint">لا تستطيع الهواتف اللعب من دون التلفاز.</string>
     <string name="leave_stay">نكمل اللعب</string>

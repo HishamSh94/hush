@@ -5,6 +5,8 @@ package app.hushparty
 
 import android.annotation.SuppressLint
 import android.app.Activity
+import android.content.ActivityNotFoundException
+import android.content.Intent
 import android.graphics.Bitmap
 import android.net.Uri
 import android.net.http.SslError
@@ -108,11 +110,34 @@ abstract class SiteActivity : Activity() {
     protected open fun arrange(root: FrameLayout) {}
 
     protected fun load() {
-        starting = true
         clock.removeCallbacksAndMessages(null)
+        if (browserVersion() < OLDEST_BROWSER) {
+            failed = true
+            web.visibility = View.INVISIBLE
+            offline.showTooOld { updateBrowser() }
+            closeOpening()
+            return
+        }
+        starting = true
         failed = false
         clock.postDelayed(tooSlow, TOO_SLOW_MS)
         web.loadUrl(startUrl())
+    }
+
+    /** The test build can pretend, to see the screen: --ei browser 70 */
+    private fun browserVersion(): Int {
+        if (isTestBuild && intent.hasExtra("browser")) return intent.getIntExtra("browser", 0)
+        // Unknown: try the page.
+        return WebView.getCurrentWebViewPackage()?.versionName?.substringBefore('.')?.toIntOrNull() ?: OLDEST_BROWSER
+    }
+
+    private fun updateBrowser() {
+        val part = WebView.getCurrentWebViewPackage()?.packageName ?: "com.google.android.webview"
+        try {
+            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=$part")))
+        } catch (_: ActivityNotFoundException) {
+            // No Play Store on this device: the text says what to update.
+        }
     }
 
     /** The page could not be opened: say why, and keep trying every few seconds. */
@@ -245,6 +270,9 @@ abstract class SiteActivity : Activity() {
         const val AGENT_VERSION = "1"
         const val RETRY_MS = 5_000L
         const val TOO_SLOW_MS = 30_000L
+
+        /** The TV page is checked with version 91 (2021), the oldest we could test. */
+        const val OLDEST_BROWSER = 90
 
         fun isOurs(url: Uri): Boolean {
             val host = url.host ?: return false

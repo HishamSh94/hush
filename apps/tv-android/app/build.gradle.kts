@@ -11,8 +11,8 @@ android {
         applicationId = "app.hushparty"
         minSdk = 28 // Android 9: older devices often have a WebView too old for the game
         targetSdk = 36
-        versionCode = 1
-        versionName = "0.1"
+        versionCode = 2
+        versionName = "0.2"
     }
 
     buildTypes {

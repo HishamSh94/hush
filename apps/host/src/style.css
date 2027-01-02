@@ -144,7 +144,7 @@
 }
 .player-who { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 0.3vh; }
 .player-who .name { max-width: 100%; line-height: 1.3; }
-.player-tags { display: flex; align-items: center; gap: 0.8vh; max-width: 100%; min-width: 0; }
+.player-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.8vh; max-width: 100%; min-width: 0; }
 .leader-word { font-size: 2.6vh; font-weight: 700; line-height: 1.2; }
 /* Away or reconnecting: faded. */
 .player.dim { background: var(--mist); --text: var(--on-card); --ink-soft: var(--on-card-soft); --ink-faint: var(--on-card-faint); --danger-text: var(--on-card-danger); --edge: var(--mist-edge); color: var(--ink-soft); }
@@ -244,6 +244,9 @@
 .players.compact .player-who { flex-direction: row; align-items: center; gap: 1vh; }
 .players.compact .player-who .name { flex: 1; }
 .players.compact .leader-word { font-size: 2.2vh; }
+/* One row only: a long "left ×12" ends in "…". */
+.players.compact .player-tags { flex-wrap: nowrap; }
+.players.compact .left-count { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .players.compact .tag { font-size: 1.9vh; padding: 0.2vh 1vh; }
 .players.compact .press { width: 4.4vh; height: 4.4vh; font-size: 2.8vh; }
 /* 11 or 12 players: six toys a row. */

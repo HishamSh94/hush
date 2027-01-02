@@ -1,6 +1,6 @@
 # Plan: the Android app (phone + TV in one Google Play app)
 
-Written 2026-12-26. Status: owner's OK 2027-01-02; steps 1 to 3 done that day, step 4 is next. Facts marked (G) were read on Google's own pages that day; links at the end.
+Written 2026-12-26. Status: owner's OK 2027-01-02; steps 1 to 3 done that day; step 4: checked on the test phone and TV, the owner's own phone is next. Facts marked (G) were read on Google's own pages that day; links at the end.
 
 ## In short
 One app on Google Play, "Hush Party". On a phone it opens the player page; on a TV it opens the TV page.

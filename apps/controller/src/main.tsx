@@ -1,3 +1,4 @@
+import '@hush/sdk/old-browsers'; // before everything that needs it
 // The shared look loads first, so app and game styles can build on it.
 import '@hush/theme/pop.css';
 import { StrictMode, Suspense, lazy, type ReactNode } from 'react';
