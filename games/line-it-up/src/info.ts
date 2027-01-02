@@ -24,6 +24,8 @@ export const lineItUpInfo: GameInfo = {
     { id: 'maps', label: 'Maps', byLanguage: { ar: { label: 'خرائط' } } },
     { id: 'famous', label: 'Famous people', byLanguage: { ar: { label: 'مشاهير' } } },
     { id: 'history', label: 'History', byLanguage: { ar: { label: 'تاريخ' } } },
+    { id: 'emoji', label: 'Emoji puzzles', byLanguage: { ar: { label: 'رموز' } } },
+    { id: 'riddles', label: 'Riddles and proverbs', byLanguage: { ar: { label: 'ألغاز وأمثال' } } },
   ],
   options: [
     {

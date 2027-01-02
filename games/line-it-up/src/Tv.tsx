@@ -8,6 +8,9 @@ import { TEXT, teamLabel } from './texts.ts';
 import { pointsFor, type LineView, type TeamId, type TeamInfo } from './types.ts';
 import './lineItUp.css';
 
+/** A clue of symbols only: bigger, and from right to left like the Arabic around it. */
+const isEmoji = (clue: string) => !/\p{L}/u.test(clue);
+
 function TeamPanels({ teams, players }: { teams: TeamInfo[]; players: PlayerInfo[] }) {
   const t = useTexts(TEXT);
   return (
@@ -139,7 +142,7 @@ export function LineItUpTv({ view, secondsLeft, players }: TvScreenProps<LineVie
             {p.picture && <img className="li-picture" src={`data:image/svg+xml,${encodeURIComponent(p.picture)}`} alt="" />}
             <span className="li-words">
               {(p.text !== null || !p.clue) && <bdi className="li-answer">{p.text ?? '? ? ?'}</bdi>}
-              {p.clue && <bdi className={p.text === null ? 'li-clue' : 'li-clue small'}>{p.clue}</bdi>}
+              {p.clue && <bdi dir={isEmoji(p.clue) ? 'rtl' : undefined} className={`li-clue${p.text === null ? '' : ' small'}${isEmoji(p.clue) ? ' emoji' : ''}`}>{p.clue}</bdi>}
             </span>
             <span className="li-points">{pointsFor(p.place)}</span>
           </li>
