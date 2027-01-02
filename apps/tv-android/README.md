@@ -3,7 +3,7 @@
 A small Android app (Kotlin, no libraries) with two screens. The device decides which one opens:
 - **TV** (MainActivity.kt): https://hushparty.app/tv, full screen.
 - **Phone or tablet** (PhoneActivity.kt, since 2027-01-02): https://hushparty.app/join, the player's page.
-- What both share is in SiteActivity.kt. Colours and texts for the TV: `res/values-television`, `res/values-ar-television`.
+- What both share is in SiteActivity.kt. Texts for the TV: `res/values-television`, `res/values-ar-television`.
 
 The games live on the website, so new games and fixes reach the TV without an app update.
 App ID: `app.hushparty` (permanent once on Google Play).

@@ -11,8 +11,8 @@ android {
         applicationId = "app.hushparty"
         minSdk = 28 // Android 9: older devices often have a WebView too old for the game
         targetSdk = 36
-        versionCode = 2
-        versionName = "0.2"
+        versionCode = 3
+        versionName = "0.3"
     }
 
     // The owner's key for Google Play. The file and its password are never in the project: release/build-release.ps1 asks for them.

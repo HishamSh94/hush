@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The phone screen: the website's own colours (packages/theme/src/pop.css). The TV has its own in values-television. -->
+<!-- The website's own colours (packages/theme/src/pop.css), on phones and TVs. -->
 <resources>
     <color name="page">#2857e0</color>
     <color name="page_night">#0f1a3d</color>

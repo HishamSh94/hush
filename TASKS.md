@@ -488,7 +488,7 @@ The apps wrap the same website, so every game and fix reaches the apps too.
     - [ ] Owner: the lawyer checks the new privacy part "If someone reports a player"; read its Arabic
     - [ ] After the first upload: assetlinks.json with Google's fingerprints, so the QR code opens the app
   - [ ] Steps 6 and 7: closed test, production
-  - [ ] The app's opening screen on the TV is still the old purple; the website is blue since 2026-12-31. Ask the owner, then delete res/values-television/colors.xml
+  - [x] The TV app's own screens, its picture in the apps row, and the website's icons are on the blue of the page (owner 2027-01-02, app version 0.3)
 - [x] New game **Don't Blink** (لا ترمش; first called Float Count, so its folder and id stay float-count), the owner's idea (2026-12-26): ten objects, one kind per player, float up the TV, slow to
       fastest, sometimes two together; one tap = one counted; results show each count, the real number and who was perfect.
       1 round (about a minute) or 3. Each object comes 5 to 9 times; kinds nobody owns float by too
