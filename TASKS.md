@@ -578,7 +578,7 @@ General
 - [x] Also fixed on the way: the scoreboards of Quick Quiz and Fake Facts and the player list in the lobby cut off the 9th and 10th player
 Owner to check
 - [ ] Play again with friends at hushparty.app: iPhone keyboard in Letter Grab, phones that lock, 9-10 players on every board
-- [ ] Read the new Arabic: 96 movie and series questions (content/ar/quick-quiz/movies.json) and the titles of Act It Out (content/ar/act-it-out/titles.json)
+- [ ] Read the new Arabic: 96 movie and series questions (content/ar/quick-quiz/movies.json) and the titles of Act It Out (content/ar/act-it-out/titles.json): 32 more were added on 2 January 2027 (Jordan, Syria, Lebanon, the Gulf, Palestine; ids ar-act-222 to 253)
 - [x] Line It Up: only the captain's own team sees the suggested words (owner 2026-12-26)
 - [x] Line It Up: all suggested words of a turn stay, and the captain has a second button to suggest a word to the team (owner 2027-01-01)
 
